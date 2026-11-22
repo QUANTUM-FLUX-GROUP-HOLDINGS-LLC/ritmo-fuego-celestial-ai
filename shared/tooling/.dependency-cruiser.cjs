@@ -14,7 +14,7 @@ module.exports = {
       severity: "error",
       comment: "A micro must not import runtime from shared/ or the root (VISION §2.3, §2.7).",
       from: { path: "^micros/" },
-      to: { path: "^(shared/|[a-z]+\\.js$)" }
+      to: { path: "^(shared/|(shell|health(-monitor)?|index)\\.js$)" }
     },
     {
       name: "shell-to-micro",

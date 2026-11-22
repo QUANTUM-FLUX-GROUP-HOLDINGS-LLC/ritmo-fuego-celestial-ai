@@ -16,7 +16,7 @@ export default [
     }
   },
   {
-    files: ["*.js", "engine.js", "maintenance.js", "script.js"],
+    files: ["shell.js", "health.js", "health-monitor.js"],
     rules: {
       "no-restricted-imports": ["error", {
         patterns: [

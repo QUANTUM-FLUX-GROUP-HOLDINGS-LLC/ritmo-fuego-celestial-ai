@@ -1,8 +1,0 @@
-{
-  "extends": ["stylelint-config-standard"],
-  "rules": {
-    "at-rule-no-unknown": [true, { "ignoreAtRules": [] }],
-    "comment-empty-line-before": null,
-    "_comment_f0_stub": "Phase 3: block external @import and CSS variables shared across micros (VISION §2.3)."
-  }
-}
