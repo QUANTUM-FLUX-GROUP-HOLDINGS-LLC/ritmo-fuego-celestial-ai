@@ -1,5 +1,12 @@
 {
   "_comment": "Global registry of micros + health_url. EMPTY until Phase 3 (ROADMAP 1.1). Populated as each micro is built.",
   "version": 1,
-  "micros": []
+  "micros": [
+    {
+      "id": "ritmo-musical",
+      "name": "ritmo-musical",
+      "url": "./micros/ritmo-musical/index.html",
+      "health_url": "https://PLACEHOLDER.r2.cloudflarestorage.com/ritmo-musical/health.json"
+    }
+  ]
 }

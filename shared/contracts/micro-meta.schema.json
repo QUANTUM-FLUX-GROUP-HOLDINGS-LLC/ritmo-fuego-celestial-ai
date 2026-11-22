@@ -3,13 +3,37 @@
   "$id": "rfc/micro-meta.schema.json",
   "title": "metadata.json per micro (F0 stub — complete in Phase 3)",
   "type": "object",
-  "required": ["micro", "synthetic_voice", "ai_disclosure"],
+  "required": [
+    "micro",
+    "synthetic_voice",
+    "ai_disclosure"
+  ],
   "properties": {
-    "micro": { "type": "string" },
-    "synthetic_voice": { "const": true },
-    "ai_disclosure": { "const": "100% AI-generated" },
-    "source_voice_owner": { "type": "string" },
-    "license": { "const": "CC BY-NC-ND 4.0 + anti-voice addendum" },
-    "version": { "type": "string" }
+    "micro": {
+      "type": "string"
+    },
+    "synthetic_voice": {
+      "const": true
+    },
+    "ai_disclosure": {
+      "const": "100% AI-generated"
+    },
+    "source_voice_owner": {
+      "type": "string"
+    },
+    "license": {
+      "const": "CC BY-NC-ND 4.0 + anti-voice addendum"
+    },
+    "version": {
+      "type": "string"
+    },
+    "required_files": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "description": "Files validate-micro.sh checks for; rev 2 modern names"
+    }
   }
 }
