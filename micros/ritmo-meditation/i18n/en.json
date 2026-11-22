@@ -1,0 +1,10 @@
+{
+  "title": "ritmo-meditation",
+  "focus_enter": "Focus mode",
+  "focus_exit": "Exit focus",
+  "timer_label": "Session length (min)",
+  "timer_full": "Full track",
+  "empty_catalog": "No meditations published yet. Calm arrives as the pipeline releases sessions.",
+  "store_error": "Content is temporarily unavailable. Breathe; try again later.",
+  "ai_footer": "All meditations are 100% AI-generated with a human-owned, licensed source voice. Free to share, not to clone."
+}

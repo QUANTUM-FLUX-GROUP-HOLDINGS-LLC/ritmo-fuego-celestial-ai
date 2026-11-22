@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ritmo-meditation — Ritmo Fuego Celestial AI</title>
+  <link rel="stylesheet" href="meditation.css">
+  <meta name="description" content="Guided meditation, 100% AI-generated. AI-generated content, human-owned voice.">
+</head>
+<body>
+  <header>
+    <span class="ai-badge" title="100% AI-generated">AI</span>
+    <h1 data-i18n="title">ritmo-meditation</h1>
+    <button id="focus-toggle" data-i18n="focus_enter"></button>
+  </header>
+  <main>
+    <section id="session-list" aria-label="Meditations"></section>
+    <section id="session" hidden>
+      <img id="session-cover" alt="" width="120" height="120">
+      <h2 id="session-title"></h2>
+      <p id="instruction" class="instruction" aria-live="polite"></p>
+      <audio id="session-audio" controls preload="none" loop></audio>
+      <label for="session-minutes" data-i18n="timer_label"></label>
+      <select id="session-minutes">
+        <option value="3">3</option>
+        <option value="5" selected>5</option>
+        <option value="10">10</option>
+        <option value="0" data-i18n="timer_full"></option>
+      </select>
+      <p id="watermark-info" class="watermark"></p>
+    </section>
+    <p id="empty-catalog" hidden data-i18n="empty_catalog"></p>
+    <p id="store-error" hidden data-i18n="store_error"></p>
+  </main>
+  <footer><p data-i18n="ai_footer"></p></footer>
+  <script src="health-monitor.js" defer></script>
+  <script src="router.js" defer></script>
+  <script src="timer.js" defer></script>
+  <script src="meditation.js" defer></script>
+</body>
+</html>

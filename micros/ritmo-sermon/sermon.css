@@ -1,0 +1,22 @@
+/* ritmo-sermon — OWN identity: warm neutrals, comfortable reading (VISION §2.1). */
+:root {
+  --paper: #f4efe6;
+  --ink: #2e2a24;
+  --accent: #8a5a2b;
+  --highlight: rgba(138, 90, 43, .18);
+}
+body {
+  font-family: Georgia, "Times New Roman", serif; /* reading serif is the product */
+  background: var(--paper); color: var(--ink);
+  margin: 0; line-height: 1.7; /* acceptance criterion #12: >= 1.6 */
+}
+.ai-badge { background: var(--accent); color: #fff; font-weight: 700; border-radius: 4px; padding: 0 6px; font-size: .8rem; font-family: system-ui, sans-serif; }
+#sermon-list { max-width: 720px; margin: 0 auto; padding: 1rem; }
+.sermon-item { padding: .8rem 0; border-bottom: 1px solid rgba(46,42,36,.15); cursor: pointer; }
+.sermon-item:hover { color: var(--accent); }
+#reader { max-width: 720px; margin: 0 auto; padding: 1rem; }
+#reader-audio { width: 100%; }
+#chapters a { display: inline-block; margin: .2rem .6rem .2rem 0; font-size: .85rem; color: var(--accent); text-decoration: none; font-family: system-ui, sans-serif; }
+.transcript-body p { margin: 0 0 1rem; transition: background-color .3s; }
+.transcript-body p.current { background: var(--highlight); border-radius: 4px; }
+.watermark { font-size: .75rem; opacity: .6; font-family: monospace; }

@@ -1,0 +1,14 @@
+{
+  "micro": "ritmo-sermon",
+  "synthetic_voice": true,
+  "ai_disclosure": "100% AI-generated",
+  "source_voice_owner": "PLACEHOLDER-LEGAL-ENTITY",
+  "license": "CC BY-NC-ND 4.0 + anti-voice addendum",
+  "version": "0.1.0",
+  "health_url": "https://PLACEHOLDER.r2.cloudflarestorage.com/ritmo-sermon/health.json",
+  "required_files": [
+    "config.json", "index.html", "sermon.css", "sermon.js",
+    "transcript.js", "health-monitor.js", "router.js", "README.md",
+    "metadata.json", "LICENSE-CONTENT.md", "data/index.json"
+  ]
+}

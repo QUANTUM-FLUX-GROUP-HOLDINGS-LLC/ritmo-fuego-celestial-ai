@@ -8,8 +8,8 @@ only (ADR 0003).
 
 - `ritmo-musical/` — **CREATED** (Phase 3.1, design review rev 2). Worship music,
   52 genres at scale, dark theme + fire accents.
-- `ritmo-sermon/` — future. Teaching, 20-40 min, warm neutrals. Design review ready.
-- `ritmo-meditation/` — future. Contemplative, 3-7 min, cool tones. Design review ready.
+- `ritmo-sermon/` — **CREATED** (Phase 3.2, design review rev 2). Teaching, 20-40 min, warm neutrals. Teaching, 20-40 min, warm neutrals. Design review ready.
+- `ritmo-meditation/` — **CREATED** (Phase 3.3, design review rev 2). Contemplative, 3-7 min, cool tones. Contemplative, 3-7 min, cool tones. Design review ready.
 
 ## Before creating the NEXT micro, read and comply with
 

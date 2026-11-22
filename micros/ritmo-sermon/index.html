@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ritmo-sermon — Ritmo Fuego Celestial AI</title>
+  <link rel="stylesheet" href="sermon.css">
+  <meta name="description" content="Bible teaching, 100% AI-generated. AI-generated content, human-owned voice.">
+</head>
+<body>
+  <header>
+    <span class="ai-badge" title="100% AI-generated">AI</span>
+    <h1 data-i18n="title">ritmo-sermon</h1>
+  </header>
+  <main>
+    <section id="sermon-list" aria-label="Sermons"></section>
+    <section id="reader" hidden>
+      <img id="reader-cover" alt="" width="140" height="140">
+      <h2 id="reader-title"></h2>
+      <audio id="reader-audio" controls preload="none"></audio>
+      <label for="speed">Speed</label>
+      <select id="speed">
+        <option value="0.75">0.75x</option>
+        <option value="1" selected>1x</option>
+        <option value="1.25">1.25x</option>
+        <option value="1.5">1.5x</option>
+        <option value="2">2x</option>
+      </select>
+      <nav id="chapters" aria-label="Chapters"></nav>
+      <article id="transcript" class="transcript-body"></article>
+      <p id="watermark-info" class="watermark"></p>
+    </section>
+    <p id="empty-catalog" hidden data-i18n="empty_catalog"></p>
+    <p id="store-error" hidden data-i18n="store_error"></p>
+  </main>
+  <footer><p data-i18n="ai_footer"></p></footer>
+  <script src="health-monitor.js" defer></script>
+  <script src="router.js" defer></script>
+  <script src="transcript.js" defer></script>
+  <script src="sermon.js" defer></script>
+</body>
+</html>

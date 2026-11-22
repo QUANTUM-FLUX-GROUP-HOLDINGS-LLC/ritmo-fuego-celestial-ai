@@ -7,6 +7,18 @@
       "name": "ritmo-musical",
       "url": "./micros/ritmo-musical/index.html",
       "health_url": "https://PLACEHOLDER.r2.cloudflarestorage.com/ritmo-musical/health.json"
+    },
+    {
+      "id": "ritmo-sermon",
+      "name": "ritmo-sermon",
+      "url": "./micros/ritmo-sermon/index.html",
+      "health_url": "https://PLACEHOLDER.r2.cloudflarestorage.com/ritmo-sermon/health.json"
+    },
+    {
+      "id": "ritmo-meditation",
+      "name": "ritmo-meditation",
+      "url": "./micros/ritmo-meditation/index.html",
+      "health_url": "https://PLACEHOLDER.r2.cloudflarestorage.com/ritmo-meditation/health.json"
     }
   ]
 }
