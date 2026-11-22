@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rfc/health.schema.json",
+  "title": "health.json of a micro (F0 stub)",
+  "type": "object",
+  "required": ["status", "version"],
+  "properties": {
+    "status": { "enum": ["ok", "degraded", "down"] },
+    "version": { "type": "string" },
+    "last_check": { "type": "string", "format": "date-time" }
+  },
+  "additionalProperties": true
+}

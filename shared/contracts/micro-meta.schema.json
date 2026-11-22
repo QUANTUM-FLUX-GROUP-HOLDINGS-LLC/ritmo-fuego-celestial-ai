@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rfc/micro-meta.schema.json",
+  "title": "metadata.json per micro (F0 stub — complete in Phase 3)",
+  "type": "object",
+  "required": ["micro", "synthetic_voice", "ai_disclosure"],
+  "properties": {
+    "micro": { "type": "string" },
+    "synthetic_voice": { "const": true },
+    "ai_disclosure": { "const": "100% AI-generated" },
+    "source_voice_owner": { "type": "string" },
+    "license": { "const": "CC BY-NC-ND 4.0 + anti-voice addendum" },
+    "version": { "type": "string" }
+  }
+}

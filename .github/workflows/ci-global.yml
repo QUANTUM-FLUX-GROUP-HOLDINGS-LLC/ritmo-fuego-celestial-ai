@@ -1,0 +1,22 @@
+# Public repo CI: always runs on push/PR to main.
+# Validates CODE and CONTRACTS. Availability is checked by scheduled-healthcheck.yml.
+name: ci-global
+on: [push, pull_request]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate JSON contracts and shell
+        run: |
+          python3 - <<'PY'
+          import json, glob, sys
+          ok = True
+          for f in glob.glob('**/*.json', recursive=True):
+              if 'node_modules' in f: continue
+              try: json.load(open(f))
+              except Exception as e:
+                  ok = False; print(f'Invalid JSON: {f}: {e}')
+          sys.exit(0 if ok else 1)
+          PY
+      # TODO(F1/F3): ajv against schemas · eslint · stylelint · depcruise · validate-micro.sh

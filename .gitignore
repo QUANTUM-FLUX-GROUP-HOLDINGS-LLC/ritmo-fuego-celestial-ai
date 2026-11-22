@@ -1,0 +1,15 @@
+# Binaries and heavy content: NEVER in this repo (external content store)
+*.mp3 *.wav *.ogg *.flac
+*.mp4 *.mov *.avi *.mkv
+*.jpg *.jpeg *.png *.gif *.webp
+*.zip *.tar *.gz
+
+# Environment
+node_modules/
+.env .env.*
+__pycache__/ .venv/ venv/
+dist/ build/ coverage/
+
+# System
+.DS_Store Thumbs.db
+*.log

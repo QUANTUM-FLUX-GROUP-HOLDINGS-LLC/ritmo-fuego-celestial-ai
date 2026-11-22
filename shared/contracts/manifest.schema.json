@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rfc/manifest.schema.json",
+  "title": "manifest.json per album (F0 stub — complete in Phase 2/3)",
+  "type": "object",
+  "required": ["album_id", "version", "hashes"],
+  "properties": {
+    "album_id": { "type": "string" },
+    "version": { "type": "string" },
+    "release_date": { "type": "string", "format": "date" },
+    "last_updated": { "type": "string", "format": "date" },
+    "hashes": {
+      "type": "object",
+      "required": ["audio", "image"],
+      "properties": {
+        "audio": { "$ref": "#/$defs/sha256" },
+        "video": { "$ref": "#/$defs/sha256" },
+        "image": { "$ref": "#/$defs/sha256" }
+      },
+      "additionalProperties": false
+    },
+    "watermark_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+(:[a-z0-9.-]+){3,}$",
+      "_comment": "Deterministic: micro:album_id:track_id:language:version (ADR 0002). Fail-closed: no watermark_id, no publish."
+    },
+    "changelog": {
+      "type": "array",
+      "maxItems": 10,
+      "_comment": "Trimmed to 10 entries (VISION §4.5); full history lives in git history."
+    }
+  },
+  "$defs": {
+    "sha256": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" }
+  }
+}

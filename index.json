@@ -1,0 +1,5 @@
+{
+  "_comment": "Global registry of micros + health_url. EMPTY until Phase 3 (ROADMAP 1.1). Populated as each micro is built.",
+  "version": 1,
+  "micros": []
+}

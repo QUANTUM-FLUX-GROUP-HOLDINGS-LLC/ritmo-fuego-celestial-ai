@@ -1,0 +1,13 @@
+# Secret scanning and dependency checks (ROADMAP F0.3). Push protection:
+# enable under Settings -> Code security (not configurable via file).
+name: security
+on: [push]
+permissions: {}
+jobs:
+  security:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      # TODO(F0.3): optional Scorecard, Dependabot checks

@@ -1,0 +1,7 @@
+{
+  "_comment": "Shell space. The shell's ONLY config; each micro ships ITS OWN config.json (VISION §2.6.3).",
+  "repo_base": "./",
+  "content_store_base": "https://PLACEHOLDER.r2.cloudflarestorage.com/",
+  "health_check_timeout_ms": 5000,
+  "health_check_interval_ms": 45000
+}

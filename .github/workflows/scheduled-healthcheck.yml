@@ -1,0 +1,23 @@
+# Monitoring is not CI (ROADMAP F1.7). Cron every 30-60 min against micro health_urls and the shell.
+# The client-side health check cannot report the shell's own death: the EXTERNAL
+# monitor (UptimeRobot/Cloudflare, ROADMAP F1.6) watches the shell itself.
+name: scheduled-healthcheck
+on:
+  schedule:
+    - cron: "*/45 * * * *"
+  workflow_dispatch:
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ping health_urls of registered micros
+        run: |
+          node -e '
+          const idx = require("./index.json");
+          const urls = (idx.micros||[]).map(m=>m.health_url);
+          if (urls.length===0){ console.log("No micros registered (expected pre-Phase 3)"); process.exit(0); }
+          (async()=>{ const bad=[];
+            await Promise.all(urls.map(async u=>{ try{ const r=await fetch(u); if(!r.ok) bad.push(u);}catch{bad.push(u);} }));
+            if(bad.length){ console.log("DOWN:",bad.join(", ")); process.exit(1);} })();
+          '
