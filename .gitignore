@@ -1,15 +1,54 @@
-# Binaries and heavy content: NEVER in this repo (external content store)
-*.mp3 *.wav *.ogg *.flac
-*.mp4 *.mov *.avi *.mkv
-*.jpg *.jpeg *.png *.gif *.webp
-*.zip *.tar *.gz
+# ── Binarios y media: PROHIBIDO en el repo (VISION §4.3) ──
+*.mp3
+*.mp4
+*.wav
+*.flac
+*.ogg
+*.aac
+*.m4a
+*.jpg
+*.jpeg
+*.png
+*.gif
+*.webp
+*.webm
+*.mkv
+*.zip
+*.tar
+*.tar.gz
+*.7z
+*.rar
 
-# Environment
+# ── Git LFS: prohibido para audio (VISION §4.3) ──
+*.lfs
+
+# ── Entornos y secretos ──
+.env
+.env.*
+*.pem
+*.key
+secrets/
+.credentials
+
+# ── Dependencias / build ──
 node_modules/
-.env .env.*
-__pycache__/ .venv/ venv/
-dist/ build/ coverage/
+dist/
+build/
+coverage/
+.cache/
 
-# System
-.DS_Store Thumbs.db
-*.log
+# ── Firmas legales: PDFs con datos personales NO se commitean en branches de trabajo ──
+legal/contracts/signatures/*
+!legal/contracts/signatures/.gitkeep
+
+# ── Sistema ──
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# ── Editor/IDE ──
+.vscode/
+.idea/
+*.sublime-*
