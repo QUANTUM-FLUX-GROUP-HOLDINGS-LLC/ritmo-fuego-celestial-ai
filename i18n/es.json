@@ -1,0 +1,17 @@
+{
+  "_comment": "SOLO del shell (VISION 2.6.3): titulo, error global, mensaje de mantenimiento. Los micros traen su propia i18n/ interna.",
+  "shell": {
+    "title": "Ritmo Fuego Celestial AI",
+    "tagline": "Contenido cristiano 100% generado por IA, en 30 idiomas",
+    "badge_ai": "Contenido 100% IA"
+  },
+  "error": {
+    "load_failed": "No pudimos cargar la lista de micros. Reintentando…",
+    "retry": "Reintentar"
+  },
+  "maintenance": {
+    "all_down": "Los micros están en mantenimiento. Vuelve a intentarlo en unos minutos.",
+    "partial": "Algunos micros no están disponibles en este momento.",
+    "recovery_note": "La disponibilidad se verifica automáticamente cada 45 segundos."
+  }
+}

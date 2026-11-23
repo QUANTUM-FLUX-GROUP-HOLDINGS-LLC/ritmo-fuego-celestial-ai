@@ -1,0 +1,25 @@
+{
+  "version": "1.0.0",
+  "generated": "2026-11-23",
+  "micros": [
+    {
+      "id": "ritmo-worship",
+      "path": "micros/ritmo-worship/",
+      "health_url": "https://content.ritmofuegocelestialai.com/ritmo-worship/health.json",
+      "status": "pending"
+    },
+    {
+      "id": "ritmo-preaching",
+      "path": "micros/ritmo-preaching/",
+      "health_url": "https://content.ritmofuegocelestialai.com/ritmo-preaching/health.json",
+      "status": "pending"
+    },
+    {
+      "id": "ritmo-meditation",
+      "path": "micros/ritmo-meditation/",
+      "health_url": "https://content.ritmofuegocelestialai.com/ritmo-meditation/health.json",
+      "status": "pending"
+    }
+  ],
+  "note": "status: pending hasta Fase 3 (micros MVP). El shell hace ping en paralelo a cada health_url (timeout 5s) y oculta los caidos (degradacion elegante, VISION 5.2-5.3)."
+}

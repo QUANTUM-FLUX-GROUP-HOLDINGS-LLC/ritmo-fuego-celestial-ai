@@ -1,0 +1,17 @@
+{
+  "_comment": "Shell-only i18n (VISION 2.6.3): title, global error, maintenance message. Micros ship their own i18n/.",
+  "shell": {
+    "title": "Ritmo Fuego Celestial AI",
+    "tagline": "100% AI-generated Christian content, in 30 languages",
+    "badge_ai": "100% AI content"
+  },
+  "error": {
+    "load_failed": "We couldn't load the list of micros. Retrying…",
+    "retry": "Retry"
+  },
+  "maintenance": {
+    "all_down": "The micros are under maintenance. Please try again in a few minutes.",
+    "partial": "Some micros are currently unavailable.",
+    "recovery_note": "Availability is checked automatically every 45 seconds."
+  }
+}

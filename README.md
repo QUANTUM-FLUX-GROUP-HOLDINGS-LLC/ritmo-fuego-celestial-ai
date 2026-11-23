@@ -1,1 +1,53 @@
-# ritmo-fuego-celestial-ai
+# Ritmo Fuego Celestial AI
+
+> "La AI trabajando para el Reino de Dios."
+
+Repositorio de contenido cristiano **100% generado por inteligencia artificial**, disponible en **30 idiomas** y organizado en **tres micros independientes** detrás de un **shell global**. Gratuito, descargable y compartible; sostenido solo por donaciones voluntarias.
+
+Titular: **Quantum Flux Group Holdings LLC** (Delaware, EE. UU.)
+
+## Estructura
+
+| Pieza | Espacio | Qué es |
+|---|---|---|
+| `ritmo-worship` | `micros/ritmo-worship/` | Música de adoración en 52 géneros (2-5 min por track) |
+| `ritmo-preaching` | `micros/ritmo-preaching/` | Predicaciones de 20-40 min, tono docente |
+| `ritmo-meditation` | `micros/ritmo-meditation/` | Meditaciones guiadas de 3-7 min, voz susurrada |
+| **Shell** | `/` (raíz) | Registro de micros, routing y salud global. No es producto |
+
+## Reglas de oro
+
+1. **Cada micro es autónomo:** se copia su carpeta y funciona solo; solo cambia su `config.json`.
+2. **Frontera shell↔micros:** solo `fetch` de JSON por HTTP. Cero imports de código en ambas direcciones.
+3. **El repo es liviano:** audio/video/imagen viven en un Content Store externo (Cloudflare R2), referenciado por manifiestos JSON. Prohibido subir binarios.
+4. **Watermark fail-closed (ADR 0002):** ningún audio se publica sin marca forense AudioSeal verificada (confianza ≥ 0.90), aplicada sobre WAV antes de comprimir a MP3.
+5. **Transparencia radical:** badge "AI" visible, metadatos `synthetic_voice: true` + `ai_disclosure`, C2PA Content Credentials (ADR 0003) y README por descarga.
+
+## Documentación
+
+- [`VISION.md`](VISION.md) — fuente de verdad del proyecto
+- [`ROADMAP.md`](ROADMAP.md) — 6 fases, de legal a escala
+- [`ARCHITECTURE.md`](ARCHITECTURE.md) — arquitectura técnica
+- [`REPO-MAP.md`](REPO-MAP.md) — árbol del repo comentado
+- [`SECURITY.md`](SECURITY.md) / [`COMPLIANCE.md`](COMPLIANCE.md)
+- [`docs/decisions/`](docs/decisions/) — ADRs (AudioSeal, C2PA)
+
+## Licencias
+
+- **Código:** MIT ([LICENSE](LICENSE)) — © Quantum Flux Group Holdings LLC
+- **Contenido:** CC BY-NC-ND 4.0 + addendum anti-extracción de voz ([LICENSE-CONTENT.md](LICENSE-CONTENT.md))
+- La voz es propiedad de Quantum Flux Group Holdings LLC, cedida por su titular con consentimiento documentado (`legal/contracts/VOICE-CESSION-CONTRACT.md`). Prohibido usarla para entrenar modelos de IA.
+
+## Donaciones
+
+El proyecto no vende nada. Si quieres sostenerlo: **https://ritmofuegocelestialai.com** — las donaciones son voluntarias y no otorgan derechos adicionales.
+
+## Contacto
+
+- General: hello@ritmofuegocelestialai.com
+- Seguridad (reporte privado): security@ritmofuegocelestialai.com
+- Legal: legal@ritmofuegocelestialai.com
+
+---
+
+*Ritmo Fuego Celestial AI — todo el contenido de este repositorio es sintético y está etiquetado como tal (EU AI Act, Art. 50).*

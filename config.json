@@ -1,0 +1,9 @@
+{
+  "micro": "shell",
+  "repo_base": "https://github.com/QUANTUM-FLUX-GROUP-HOLDINGS-LLC/ritmo-fuego-celestial-ai/",
+  "site_base": "https://ritmofuegocelestialai.com/",
+  "content_store_base": "https://content.ritmofuegocelestialai.com/",
+  "health_check_interval_sec": 45,
+  "health_timeout_sec": 5,
+  "note": "Todas las URLs del shell se construyen desde este archivo; nunca hardcodeadas. Relleno de content_store_base al crear el bucket R2 (Fase 1.2)."
+}
