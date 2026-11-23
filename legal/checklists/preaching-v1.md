@@ -1,4 +1,4 @@
-# Checklist Doctrinal — Vertical Preaching (Sermones)
+# Checklist Doctrinal — Vertical Preaching (Predicaciones)
 ## Ritmo Fuego Celestial AI
 
 **Versión:** v1 · **Última actualización:** 2026-11-23
@@ -39,7 +39,7 @@
 ## 5. Público y momento
 
 - [ ] Contenido apto para el público declarado (familias / niños 6-10 / adolescentes 13-18 / adultos).
-- [ ] En sermones infantiles: sin material que pueda atemorizar innecesariamente (infierno gráfico, violencia narrativa detallada).
+- [ ] En predicaciones infantiles: sin material que pueda atemorizar innecesariamente (infierno gráfico, violencia narrativa detallada).
 - [ ] Sin contenido que explote culpa emocional o manipulación (chantaje espiritual).
 
 ## 6. Registro
