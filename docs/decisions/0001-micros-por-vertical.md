@@ -11,7 +11,7 @@
 
 El repositorio anterior colapsó por dos razones estructurales:
 
-1. El generador de video creaba carpetas mezcladas (audio, video, letras, imagen, código) y el **código del generador se mezcló entre verticales** (música, sermones, meditaciones), haciendo imposible separarlas después.
+1. El generador de video creaba carpetas mezcladas (audio, video, letras, imagen, código) y el **código del generador se mezcló entre verticales** (música, predicaciones, meditaciones), haciendo imposible separarlas después.
 2. Una sola SPA monolítica hacía que cada mejora de una vertical rompiera a las demás, y un fallo tiraba todo el producto.
 
 Además, el proyecto tiene tres experiencias de usuario radicalmente distintas (música de adoración en 52 géneros, predicaciones de 20-40 min, meditaciones susurradas de 3-7 min) con identidades visuales propias, lo que desaconseja una UI unificada.

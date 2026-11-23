@@ -8,7 +8,7 @@
 
 ## 1. Licencia del Contenido
 
-Todo el contenido generado del proyecto (audio, video, imagen, letras, sermones, meditaciones, timelines) se publica bajo:
+Todo el contenido generado del proyecto (audio, video, imagen, letras, predicaciones, meditaciones, timelines) se publica bajo:
 
 **Creative Commons BY-NC-ND 4.0** (Attribution–NonCommercial–NoDerivatives)
 

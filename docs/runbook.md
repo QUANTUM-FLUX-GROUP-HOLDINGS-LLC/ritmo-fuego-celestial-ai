@@ -64,7 +64,7 @@ python3 pipeline/audio/watermark.py --detect \
 
 ## 7. Workflow colgado / timeout
 
-- `publish-preaching.yml` (90 min) reventando con sermones de 40 min → revisar cold-start de torch (cache pip), el paso watermark corre en Python dedicado.
+- `publish-preaching.yml` (90 min) reventando con predicaciones de 40 min → revisar cold-start de torch (cache pip), el paso watermark corre en Python dedicado.
 - Nunca "publicar igual" saltándose el watermark: es **fail-closed** (ADR 0002); sin marca no hay ruta de publicación.
 - Reintento: el workflow retoma desde el último track completado (track_state).
 
