@@ -1,6 +1,0 @@
-{
-  "_comment": "Lightweight catalog index (~30 KB target). EMPTY until Phase 5 populates albums via the pipeline. Album manifests land in data/{genre}/{album}/manifest.json.",
-  "version": 0,
-  "genres": [],
-  "albums": []
-}
