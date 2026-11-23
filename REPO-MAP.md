@@ -105,7 +105,7 @@ ritmo-fuego-celestial-ai/
 │   ├── prompts/                    ← Prompts maestros del pipeline
 │   │   ├── LYRICS-GUIDELINES.md    ← 5 filtros + géneros; ejemplos CUMPLEN sus reglas
 │   │   ├── PROMPT-LYRICS-MASTER.md
-│   │   ├── PROMPT-PREACHING-MASTER.md    ← (renombrado; "sermon" PROHIBIDO)
+│   │   ├── PROMPT-PREACHING-MASTER.md    ← convención PREACHING
 │   │   └── PROMPT-MEDITATION-MASTER.md
 │   └── examples/                   ← Ejemplos aprobados (referencia del pipeline)
 │       ├── EXAMPLE-PREACHING-APPROVED.md
@@ -133,7 +133,7 @@ ritmo-fuego-celestial-ai/
 ## Reglas del mapa
 
 1. **Canonicidad:** una sola versión vigente por documento; lo muerto va a `docs/history/*-ARCHIVED.md`.
-2. **Naming:** nombres de archivo en inglés; vertical de predicación = PREACHING ("sermon" prohibido en nombres nuevos, VISION §6.11).
+2. **Naming:** nombres de archivo en inglés; vertical de predicación = PREACHING en todos los nombres nuevos (VISION §6.11).
 3. **Espacios:** shell (raíz) / micros / shared — cada uno con régimen propio; frontera = fetch JSON, nunca imports.
 4. **Binarios:** cero audio/video/imagen en este repo (VISION §4.3); `.gitignore` lo impone.
 5. **Este mapa se actualiza en cada fase** — si un archivo existe en disco pero no aquí (o viceversa), el REPO-MAP miente y hay que corregirlo en el mismo commit.

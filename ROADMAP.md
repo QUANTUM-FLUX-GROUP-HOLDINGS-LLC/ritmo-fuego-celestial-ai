@@ -376,7 +376,7 @@ Escalar a 30 idiomas x 52 géneros, con 90% coverage y servidor propio si es nec
 | **Mezcla de código entre micros o con el shell** | Alta (sin enforcement) | Alto | ESLint + Stylelint + depcruise + CI bidireccional |
 | **Filtración de borradores** | Media | Medio | Staging privado + permisos granulares + confidencialidad contractual |
 | **Costos de TTS descontrolados** | Media | Medio | Límite 10,000 caracteres + mocks en CI |
-| **Timeout de workflow con sermones largos** | Media | Alto | Benchmark de peor caso en F2.0 antes de comprometer timeouts |
+| **Timeout de workflow con predicaciones largas** | Media | Alto | Benchmark de peor caso en F2.0 antes de comprometer timeouts |
 | **Cuello de botella en GitHub Actions** | Media (al escalar) | Medio | Migración al 80% de cuota mensual + resumibilidad D1 |
 | **Locize sube precios o desaparece** | Media | Alto | Repo maestro staging como fuente canónica |
 | **CORS mal configurado en R2** | Alta (si se olvida) | Alto | Tarea explícita F1.2 + test de aceptación con fetch real |
