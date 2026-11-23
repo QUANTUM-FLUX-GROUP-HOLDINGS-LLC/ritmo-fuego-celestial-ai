@@ -1,0 +1,9 @@
+{
+  "extends": ["stylelint-config-standard"],
+  "rules": {
+    "at-rule-disallowed-list": ["import"],
+    "custom-property-pattern": "^rfc-(wsh|pre|med)[a-z0-9-]*$",
+    "declaration-block-no-duplicate-properties": true,
+    "no-duplicate-selectors": true
+  }
+}

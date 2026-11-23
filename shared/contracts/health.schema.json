@@ -1,0 +1,18 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "health.schema.json",
+  "title": "health.json por micro (estático, actualizado en deploy)",
+  "type": "object",
+  "required": ["status", "version", "last_check"],
+  "properties": {
+    "status": { "type": "string", "enum": ["ok", "degraded", "down"] },
+    "micro": { "type": "string", "enum": ["ritmo-worship", "ritmo-preaching", "ritmo-meditation"] },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "last_check": { "type": "string", "format": "date-time" },
+    "deploy": { "type": "string" },
+    "note": {
+      "type": "string",
+      "description": "health.json estático confirma que el deploy pasó, no que el servicio esté vivo (VISION 5.5). La señal de verdad la calcula el engine en cliente."
+    }
+  }
+}

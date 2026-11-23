@@ -1,0 +1,51 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "manifest.schema.json",
+  "title": "Manifest por álbum (data/{categoria}/{album}/manifest.json)",
+  "type": "object",
+  "required": ["album_id", "version", "tracks"],
+  "properties": {
+    "album_id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "content_store_base": { "type": "string", "format": "uri" },
+    "tracks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["track_id", "title", "audio_url", "sha256", "watermark_id"],
+        "properties": {
+          "track_id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "title": { "type": "string", "maxLength": 200 },
+          "language": { "type": "string", "pattern": "^[a-z]{2}$" },
+          "duration_sec": { "type": "integer", "minimum": 1 },
+          "audio_url": { "type": "string", "format": "uri-reference" },
+          "video_url": { "type": ["string", "null"], "format": "uri-reference" },
+          "image_url": { "type": ["string", "null"], "format": "uri-reference" },
+          "lyrics_url": { "type": ["string", "null"], "format": "uri-reference" },
+          "sha256": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" },
+          "watermark_id": {
+            "type": "string",
+            "description": "Obligatorio en 100% de tracks (ADR 0002, fail-closed).",
+            "pattern": "^(ritmo-worship|ritmo-preaching|ritmo-meditation):[a-z0-9-]+:[a-z0-9-]+:[a-z]{2}:\\d+\\.\\d+\\.\\d+$"
+          },
+          "ai_disclosure": { "const": "100% AI-generated" },
+          "synthetic_voice": { "const": true }
+        }
+      }
+    },
+    "changelog": {
+      "type": "array",
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "required": ["version", "date", "description"],
+        "properties": {
+          "version": { "type": "string" },
+          "date": { "type": "string", "format": "date" },
+          "description": { "type": "string", "maxLength": 200 }
+        }
+      }
+    }
+  }
+}

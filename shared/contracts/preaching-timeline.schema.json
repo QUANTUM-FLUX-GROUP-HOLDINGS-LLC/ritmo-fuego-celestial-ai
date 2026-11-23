@@ -1,0 +1,42 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "preaching-timeline.schema.json",
+  "title": "Timeline JSON de preaching (engine de ritmo-preaching: secciones + capítulos)",
+  "type": "object",
+  "required": ["preaching_id", "title", "language", "duration_sec", "timeline"],
+  "properties": {
+    "preaching_id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "title": { "type": "string", "maxLength": 200 },
+    "language": { "type": "string", "pattern": "^[a-z]{2}$" },
+    "duration_sec": { "type": "integer", "minimum": 600, "maximum": 2700, "description": "20-40 min (VISION 1.1); ejemplos infantiles admiten menos (720 = 12 min de referencia)" },
+    "voice_style": { "type": "string", "enum": ["docente", "calido", "narrativo", "narrativo_infantil"] },
+    "audience": { "type": "string", "enum": ["adultos", "ninos", "teen", "familias", "adults", "children", "teens", "families", "children_6_10", "children_4_8", "teens_13_18"] },
+    "age_range": { "type": "string" },
+    "text_base": { "type": "string", "maxLength": 120, "description": "Pasaje bíblico base (ej. 'Genesis 6:9-22')" },
+    "timeline": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": ["timestamp", "type", "section"],
+        "properties": {
+          "timestamp": { "type": "string", "pattern": "^\\d{2}:\\d{2}$" },
+          "type": { "type": "string", "enum": ["voice", "illustration", "application", "prayer", "cta"] },
+          "section": { "type": "string", "enum": ["intro", "punto_1", "punto_2", "punto_3", "application", "conclusion", "outro"] },
+          "text": { "type": "string", "maxLength": 1000 }
+        }
+      }
+    },
+    "chapters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["title", "timestamp"],
+        "properties": {
+          "title": { "type": "string", "maxLength": 120 },
+          "timestamp": { "type": "string", "pattern": "^\\d{2}:\\d{2}$" }
+        }
+      }
+    }
+  }
+}
