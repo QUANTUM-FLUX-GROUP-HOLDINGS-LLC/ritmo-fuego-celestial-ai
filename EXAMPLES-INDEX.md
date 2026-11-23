@@ -1,0 +1,93 @@
+# EXAMPLES-INDEX.md — Índice de Ejemplos Aprobados
+## Ritmo Fuego Celestial AI
+
+**Versión:** 1.1.1
+**Última actualización:** 2026-11-23
+**Uso:** Referencia canónica del pipeline de generación, revisión y publicación. Cada ejemplo aquí listado APRUEBA de verdad sus propios filtros (los v1.0.0 de la conversación previa violaban sus tablas — fueron reemplazados).
+
+---
+
+## 1. Inventario REAL de ejemplos
+
+> Regla anti-fantasma: esta lista solo incluye archivos que existen. Nada de coberturas aspiracionales presentadas como hechas.
+
+### 1.1 Vertical Preaching (3)
+
+| # | Archivo | Idioma | Nivel | Público | Duración | Nota |
+|---|---|---|---|---|---|---|
+| 1 | `docs/examples/EXAMPLE-PREACHING-APPROVED.md` | es | N1 | Adultos | 30 min | Base; benchmark de peor caso (40 min) aún pendiente |
+| 2 | `docs/examples/EXAMPLE-PREACHING-ARABIC-APPROVED.md` | ar | **N2** | Familias | 25 min | Firmado contra acuerdo voluntario N2 + `maintainer_approval` |
+| 3 | `docs/examples/EXAMPLE-PREACHING-CHILDREN-ENGLISH-APPROVED.md` | en | N1 | Niños 6-10 | 12 min | Adaptación simultánea público + idioma |
+
+### 1.2 Vertical Meditation (9)
+
+| # | Archivo | Idioma | Nivel | Público/Momento | Duración | Nota |
+|---|---|---|---|---|---|---|
+| 4 | `docs/examples/EXAMPLE-MEDITATION-APPROVED.md` | es | N1 | Adultos / dormir | 5 min | Base; silence_ratio 0.6 |
+| 5 | `docs/examples/EXAMPLE-MEDITATION-MORNING-APPROVED.md` | es | N1 | Adultos / madrugar | 4 min | Variación de timeline; sin loop |
+| 6 | `docs/examples/EXAMPLE-MEDITATION-CHILDREN-APPROVED.md` | es | N1 | Niños 4-8 / dormir | 3 min | silence_ratio 0.5; lenguaje sencillo |
+| 7 | `docs/examples/EXAMPLE-MEDITATION-TEEN-APPROVED.md` | es | N1 | Adolescentes 13-18 | 5 min | `audience_note` con rigor extra (menores) |
+| 8 | `docs/examples/EXAMPLE-MEDITATION-ENGLISH-APPROVED.md` | en | N1 | Adultos / noche | 5 min | — |
+| 9 | `docs/examples/EXAMPLE-MEDITATION-PORTUGUESE-APPROVED.md` | pt | N1 | Adultos / dormir | 5 min | Cierra N1 de meditaciones 5/5 |
+| 10 | `docs/examples/EXAMPLE-MEDITATION-HINDI-APPROVED.md` | hi | N1 | Adultos / noche | 5 min | Anexo con asesoría legal local obligatoria |
+| 11 | `docs/examples/EXAMPLE-MEDITATION-MANDARIN-APPROVED.md` | zh | N1 | Adultos / noche | 5 min | — |
+| 12 | `docs/examples/EXAMPLE-MEDITATION-ARABIC-APPROVED.md` | ar | **N2** | Adultos / noche | 5 min | Firmado contra acuerdo N2 (NO anexo N1) |
+
+### 1.3 Vertical Worship (0)
+
+⚠️ **Sin cobertura.** Ningún ejemplo worship existe aún. Urgente: es la única vertical sin referencia para el pipeline de música (generación de letra, timestamps, video, hashes.video). Es el siguiente ejemplo a crear.
+
+---
+
+## 2. Qué certifica cada ejemplo
+
+Todos los ejemplos de este índice comparten plantilla v1.1.x, que garantiza:
+
+| Elemento | Requisito | Referencia |
+|---|---|---|
+| `watermark_id` | Determinista: `{micro}:{album}:{track}:{lang}:{version}` | ADR 0002 |
+| `source_voice_owner` | `"Quantum Flux Group Holdings LLC"` | COMPLIANCE §2.2 |
+| `linguistic_review` | Bloque estructurado (reviewer, fecha, contract_ref) | Anexo 5bis |
+| `doctrinal_review` | Bloque estructurado (reviewer, fecha, scope, checklist_ref, result) — NO un booleano | Anexo 5bis + `legal/checklists/` |
+| CTA | Al sitio + donaciones — sin apps inexistentes | — |
+| Silencio (meditaciones) | ≥ 50% del total | `timeline.schema.json` |
+| Fences Markdown | Válidos, sin residuo de chat | — |
+
+---
+
+## 3. Reglas del índice
+
+1. **Naming:** nombres de archivo en inglés; la vertical de predicación es PREACHING en todos los nombres nuevos (VISION §6.11). Los archivos históricos con "SERMON" fueron renombrados a PREACHING — el término está abolido del proyecto.
+2. **Anti-fantasma:** si un archivo no existe en disco, no se lista como hecho. Pendientes van a §4.
+3. **Niveles:** N1 (es,en,pt,zh,hi — contratados, firman contra anexo) vs. N2 (ar,fr,ru,ja,de — voluntarios, firman contra acuerdo N2 + `maintainer_approval`). El árabe es N2: cualquier metadata árabe con `anexo_ref` N1 es un error.
+4. **Cobertura completa:** cada ejemplo debe poder reproducirse de punta a punta por el pipeline y pasar todos sus propios filtros — si el ejemplo viola una regla que él mismo declara, no es un ejemplo aprobado.
+
+---
+
+## 4. Ejemplos pendientes (priorizados)
+
+| Prioridad | Ejemplo faltante | Bloquea | Cobertura que cierra |
+|---|---|---|---|
+| 🔴 1 | **Predicación adulta es, 40 min** | Validación del timeout 90 min de `publish-preaching.yml` (benchmark de peor caso, ROADMAP F2.0) | Preaching worst-case |
+| 🔴 2 | **Ejemplo worship** (es, género piloto: Trap) | Pipeline de música entero (F2.1): letras, timestamps, video, hashes.video | Vertical worship 0→1 |
+| 🟠 3 | Preaching pt / zh / hi | Referencias N1 del MVP (F5) | Preaching N1 3/5 |
+| 🟡 4 | Meditación fr / ru / ja / de | N2 de Fase 6 | Meditation N2 1→5 |
+| 🟡 5 | Preaching fr / ru / ja / de | N2 de Fase 6 | Preaching N2 1→5 |
+
+---
+
+## 5. Mapa de cobertura actual (instantánea 2026-11-23)
+
+```
+             es     en     pt     zh     hi     ar(N2)
+Preaching    30min  12min  ⏳     ⏳     ⏳     25min
+Meditation   5x4¹   5min   5min   5min   5min   5min
+Worship      ⚠️ 0   ⚠️ 0   ⚠️ 0   ⚠️ 0   ⚠️ 0   ⚠️ 0
+```
+¹ Español tiene 4 variantes: base, madrugar, niños, teen.
+
+---
+
+**Versión:** 1.1.1
+**Última actualización:** 2026-11-23
+**Referencias:** ADR 0002 · VISION §9.5 · `legal/checklists/` · Anexos N1 / Acuerdo N2
