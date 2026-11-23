@@ -1,23 +1,40 @@
-# Monitoring is not CI (ROADMAP F1.7). Cron every 30-60 min against micro health_urls and the shell.
-# The client-side health check cannot report the shell's own death: the EXTERNAL
-# monitor (UptimeRobot/Cloudflare, ROADMAP F1.6) watches the shell itself.
+# Health check programado — monitoreo separado del CI (ROADMAP F1.7).
+# El CI valida código; este cron valida DISPONIBILIDAD. CI que falla por red es CI inútil.
 name: scheduled-healthcheck
 on:
   schedule:
-    - cron: "*/45 * * * *"
-  workflow_dispatch:
+    - cron: '*/45 * * * *'   # cada 45 min
+  workflow_dispatch: {}
+permissions:
+  contents: read
 jobs:
   health:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Ping health_urls of registered micros
+      - name: Ping health_url de cada micro (desde index.json)
         run: |
-          node -e '
-          const idx = require("./index.json");
-          const urls = (idx.micros||[]).map(m=>m.health_url);
-          if (urls.length===0){ console.log("No micros registered (expected pre-Phase 3)"); process.exit(0); }
-          (async()=>{ const bad=[];
-            await Promise.all(urls.map(async u=>{ try{ const r=await fetch(u); if(!r.ok) bad.push(u);}catch{bad.push(u);} }));
-            if(bad.length){ console.log("DOWN:",bad.join(", ")); process.exit(1);} })();
-          '
+          python3 - <<'PY'
+          import json, urllib.request, sys, concurrent.futures
+          idx = json.load(open('index.json'))
+          urls = [m['health_url'] for m in idx['micros'] if m.get('status') == 'active']
+          if not urls:
+              print('Sin micros activos aún (Fase 3) — OK, nada que vigilar.')
+              sys.exit(0)
+          def ping(u):
+              try:
+                  r = urllib.request.urlopen(u, timeout=5)
+                  return (u, r.status)
+              except Exception as e:
+                  return (u, f'DOWN: {e}')
+          with concurrent.futures.ThreadPoolExecutor() as ex:
+              for u, s in ex.map(ping, urls):
+                  mark = '✅' if s == 200 else '⚠️'
+                  print(f'{mark} {u} -> {s}')
+          downs = [1 for _, s in [(u, s) for u, s in map(ping, urls)] if s != 200]
+          downs = sum(1 for u, s in map(ping, urls) if s != 200)
+          sys.exit(0 if downs == 0 else 1)
+          PY
+      - name: Recordatorio
+        if: failure()
+        run: echo "⚠️ Micro caído — notificar al mantenedor (canal email/Telegram, ROADMAP F1.6). El shell degrada elegante; el usuario no ve errores."

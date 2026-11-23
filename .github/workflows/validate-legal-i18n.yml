@@ -1,0 +1,32 @@
+# Valida JSONs de i18n (global + shell) y el contenido del _meta de textos legales.
+# La aprobación (doble firma) vive en repos staging; este CI solo valida ESTRUCTURA.
+name: validate-legal-i18n
+on:
+  push:
+    paths:
+      - 'shared/i18n-global/**'
+      - 'i18n/**'
+  pull_request:
+    paths:
+      - 'shared/i18n-global/**'
+      - 'i18n/**'
+jobs:
+  i18n:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validar JSON y estructura _meta
+        run: |
+          python3 - <<'PY'
+          import json, glob, sys
+          errors = []
+          for f in glob.glob('shared/i18n-global/*.json') + glob.glob('i18n/*.json'):
+              try:
+                  d = json.load(open(f))
+              except Exception as e:
+                  errors.append(f'{f}: JSON inválido: {e}'); continue
+              if 'shared/i18n-global/' in f and d.get('_meta', {}).get('source') is None:
+                  errors.append(f"{f}: falta _meta.source (canonicidad, VISION 6.7)")
+          for e in errors: print('❌', e)
+          sys.exit(1 if errors else 0)
+          PY

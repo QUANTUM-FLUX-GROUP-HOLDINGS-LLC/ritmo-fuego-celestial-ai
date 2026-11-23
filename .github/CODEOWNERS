@@ -1,7 +1,8 @@
-# Mandatory human approval on license, security and contract changes.
-* @QUANTUM-FLUX-GROUP-HOLDINGS-LLC
-/LICENSE* @QUANTUM-FLUX-GROUP-HOLDINGS-LLC
-/SECURITY.md @QUANTUM-FLUX-GROUP-HOLDINGS-LLC
-/COMPLIANCE.md @QUANTUM-FLUX-GROUP-HOLDINGS-LLC
-/legal/ @QUANTUM-FLUX-GROUP-HOLDINGS-LLC
-/shared/contracts/ @QUANTUM-FLUX-GROUP-HOLDINGS-LLC
+# CODEOWNERS — aprobación humana obligatoria en zonas sensibles (ROADMAP F0.3)
+# Por ahora solo el mantenedor; revisores por idioma se agregan en Fase 4.
+*                                    @maximumflashpower
+/LICENSE*                            @maximumflashpower
+/SECURITY.md                         @maximumflashpower
+/COMPLIANCE.md                       @maximumflashpower
+/legal/                              @maximumflashpower
+/shared/contracts/                   @maximumflashpower

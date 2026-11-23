@@ -1,0 +1,15 @@
+# Valida manifiestos y metadata modificados en el PR (formato, no recalculo de hashes).
+# La lógica vive en shared/tooling/validate-manifest.sh (VISION 4.7: el pipeline calcula, el CI valida formato).
+name: validate-manifests
+on:
+  pull_request:
+    paths:
+      - 'micros/**/data/**'
+      - 'micros/**/metadata.json'
+jobs:
+  manifests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validar formato de manifiestos
+        run: ./shared/tooling/validate-manifest.sh
