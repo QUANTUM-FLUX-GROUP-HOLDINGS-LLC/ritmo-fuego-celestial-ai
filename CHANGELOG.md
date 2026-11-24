@@ -40,6 +40,14 @@ Formato: Keep a Changelog · Versionado: la versión del proyecto sigue a VISION
 
 ---
 
+## [2026-11-24] — Secrets R2 cargados: F2-código desbloqueado (sesión 7)
+
+### Hecho
+- **Mantenedor (fuera del repo):** Cloudflare R2 activado (tier gratuito, egress gratis); bucket `ritmo-fuego-content` creado (ENAM); token S3 `pipeline-github-actions` con permiso Object Read & Write limitado al bucket; **secrets R2 4/4 cargados en el repo pipeline** (R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET) vía prompt interactivo — verificados con `gh secret list`. `PUBLIC_REPO_TOKEN` no se carga (obsoleta por ADR 0005; publicación vía GitHub App en F2).
+- `docs/handoffs/SESSION-2026-11-24-07.md`: handoff con el registro, el procedimiento de rotación de credenciales R2, y los errores de proceso corregidos (página de tokens generales vs R2 S3, comentario inline en `gh secret set`, error transitorio de creación de token resuelto con TTL 1 año).
+
+---
+
 ## [2026-11-24] — STAGING.md v1.1.0: flujo F1.7 con ADR 0005 (sesión 6)
 
 ### Corregido
