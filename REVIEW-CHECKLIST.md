@@ -15,7 +15,7 @@
 2. **Un archivo, una ubicación:** `compute-hashes.js` y `validate-text.js` viven en `pipeline/shared/` — sin copia en `shared/tooling/` (el repo público no ejecuta hash).
 3. **Canonicidad:** un solo contrato marco (`LEVEL-1-REVIEWER-CONTRACT.md`), un solo anexo por idioma (`{IDIOMA}-APPENDIX.md`), `signatures/` unificada.
 4. **Fantasmas marcados:** lo inexistente va a la sección pendientes con 👻, nunca listo como hecho.
-5. **Naming:** PREACHING en todos los nombres nuevos; "sermon" abolido (VISION §6.11).
+5. **Naming:** nombres de archivo en inglés; la vertical de predicación es PREACHING en todos los nombres nuevos; el término antiguo está abolido del proyecto (VISION §6.11).
 
 **Leyenda:** ⏳ por crear · ✅ contenido en repo · 🔴 crítico · 👻 fantasma (no existe, está pendiente de crear) · 📁 carpeta
 
