@@ -1,0 +1,19 @@
+# docs/handoffs/ — Archivo Histórico de Sesiones
+## Ritmo Fuego Celestial AI
+
+**Convención:** un archivo por sesión de trabajo significativa, con fecha ISO en el nombre:
+`SESSION-YYYY-MM-DD.md` (si hay varias sesiones el mismo día: `SESSION-YYYY-MM-DD-02.md`).
+
+**Qué va en cada SESSION-*.md:** estado del repo al cierre (commits, archivos pendientes), decisiones tomadas, errores encontrados/corregidos, pendientes oficiales y hoja de ruta de continuación — ver `SESSION-2026-11-24.md` como plantilla de referencia.
+
+**Reglas:**
+1. Nunca sobreescribir un SESSION existente — la historia es append-only.
+2. Cada handoff nuevo se escribe al CIERRE de la sesión y se commitea con su propio commit `feat(handoffs): SESSION-...`.
+3. El handoff más reciente es el punto de entrada de la siguiente sesión; leer primero el más reciente, luego VISION → REVIEW-CHECKLIST.
+4. Lo que ya está en VISION/ROADMAP/REVIEW-CHECKLIST no se duplica — cada SESSION referencia, no copia.
+
+## Índice (más reciente primero)
+
+| Fecha | Archivo | Resumen |
+|---|---|---|
+| 2026-11-24 | SESSION-2026-11-24.md | Construcción de la base Fase 0 documental completa: 30 commits, corpus consolidado (12 ejemplos, 5 anexos, 3 contratos, 3 checklists), 77/82 archivos con contenido, gobernanza + docs operativos, Pendientes 1-2-3 oficiales. Solo quedan los 5 archivos del shell (F3). |
