@@ -1,8 +1,8 @@
 # EXAMPLES-INDEX.md — Índice de Ejemplos Aprobados
 ## Ritmo Fuego Celestial AI
 
-**Versión:** 1.1.1
-**Última actualización:** 2026-11-23
+**Versión:** 1.1.2
+**Última actualización:** 2026-11-24
 **Uso:** Referencia canónica del pipeline de generación, revisión y publicación. Cada ejemplo aquí listado APRUEBA de verdad sus propios filtros (los v1.0.0 de la conversación previa violaban sus tablas — fueron reemplazados).
 
 ---
@@ -33,9 +33,11 @@
 | 11 | `docs/examples/EXAMPLE-MEDITATION-MANDARIN-APPROVED.md` | zh | N1 | Adultos / noche | 5 min | — |
 | 12 | `docs/examples/EXAMPLE-MEDITATION-ARABIC-APPROVED.md` | ar | **N2** | Adultos / noche | 5 min | Firmado contra acuerdo N2 (NO anexo N1) |
 
-### 1.3 Vertical Worship (0)
+### 1.3 Vertical Worship (1)
 
-⚠️ **Sin cobertura.** Ningún ejemplo worship existe aún. Urgente: es la única vertical sin referencia para el pipeline de música (generación de letra, timestamps, video, hashes.video). Es el siguiente ejemplo a crear.
+| # | Archivo | Idioma | Nivel | Género | Duración | Nota |
+|---|---|---|---|---|---|---|
+| 13 | `docs/examples/EXAMPLE-WORSHIP-APPROVED.md` | es | N1 | Trap (piloto #1) | 3 min | Primer ejemplo worship; base Daniel 3 + Isaías 43:2; `hashes.video` poblado; desarrolla el fragmento aprobado de LYRICS-GUIDELINES §4 |
 
 ---
 
@@ -69,10 +71,10 @@ Todos los ejemplos de este índice comparten plantilla v1.1.x, que garantiza:
 | Prioridad | Ejemplo faltante | Bloquea | Cobertura que cierra |
 |---|---|---|---|
 | 🔴 1 | **Predicación adulta es, 40 min** | Validación del timeout 90 min de `publish-preaching.yml` (benchmark de peor caso, ROADMAP F2.0) | Preaching worst-case |
-| 🔴 2 | **Ejemplo worship** (es, género piloto: Trap) | Pipeline de música entero (F2.1): letras, timestamps, video, hashes.video | Vertical worship 0→1 |
-| 🟠 3 | Preaching pt / zh / hi | Referencias N1 del MVP (F5) | Preaching N1 3/5 |
-| 🟡 4 | Meditación fr / ru / ja / de | N2 de Fase 6 | Meditation N2 1→5 |
-| 🟡 5 | Preaching fr / ru / ja / de | N2 de Fase 6 | Preaching N2 1→5 |
+| 🟠 2 | Preaching pt / zh / hi | Referencias N1 del MVP (F5) | Preaching N1 3/5 |
+| 🟡 3 | Meditación fr / ru / ja / de | N2 de Fase 6 | Meditation N2 1→5 |
+| 🟡 4 | Preaching fr / ru / ja / de | N2 de Fase 6 | Preaching N2 1→5 |
+| 🟢 5 | Worship en / pt / zh / hi (otros géneros piloto) | Referencias multilingües del pipeline de música (F6) | Worship N1 1→5 |
 
 ---
 
@@ -82,12 +84,12 @@ Todos los ejemplos de este índice comparten plantilla v1.1.x, que garantiza:
              es     en     pt     zh     hi     ar(N2)
 Preaching    30min  12min  ⏳     ⏳     ⏳     25min
 Meditation   5x4¹   5min   5min   5min   5min   5min
-Worship      ⚠️ 0   ⚠️ 0   ⚠️ 0   ⚠️ 0   ⚠️ 0   ⚠️ 0
+Worship      3min   ⏳     ⏳     ⏳     ⏳     ⏳
 ```
 ¹ Español tiene 4 variantes: base, madrugar, niños, teen.
 
 ---
 
-**Versión:** 1.1.1
-**Última actualización:** 2026-11-23
+**Versión:** 1.1.2
+**Última actualización:** 2026-11-24
 **Referencias:** ADR 0002 · VISION §9.5 · `legal/checklists/` · Anexos N1 / Acuerdo N2

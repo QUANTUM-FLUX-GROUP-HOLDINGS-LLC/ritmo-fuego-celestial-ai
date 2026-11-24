@@ -38,4 +38,12 @@ Formato: Keep a Changelog · Versionado: la versión del proyecto sigue a VISION
 
 ---
 
+## [2026-11-24] — Primer ejemplo de worship (cobertura 0→1)
+
+### Añadido
+- `docs/examples/EXAMPLE-WORSHIP-APPROVED.md` v1.1.1: primer ejemplo de la vertical worship — español, Trap (género piloto #1), 3 min, base Daniel 3 + Isaías 43:2. Timeline `sections[]` contiguo (0→180s), `hashes.video` poblado, doble firma estructurada, autoevaluación de los 5 filtros + checklist worship-v1. Desarrolla a track completo el fragmento aprobado de LYRICS-GUIDELINES §4.
+- EXAMPLES-INDEX v1.1.2: vertical worship 0→1, mapa de cobertura actualizado, pendientes repriorizados (worship multilingüe pasa a 🟢 5).
+
+---
+
 **Formato referencia:** https://keepachangelog.com
