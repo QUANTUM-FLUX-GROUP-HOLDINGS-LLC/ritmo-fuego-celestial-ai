@@ -1,0 +1,41 @@
+# CHANGELOG.md — Historial de Versiones del Repo
+## Ritmo Fuego Celestial AI
+
+Formato: Keep a Changelog · Versionado: la versión del proyecto sigue a VISION.md; los commits son granulares.
+
+---
+
+## [2026-11-23] — Construcción de la base (Fase 0 documental)
+
+### Añadido
+- Estructura base del repo público: 4 espacios (shell, micros, legal, shared, docs, .github) — 82 placeholders, árbol según REPO-MAP.md.
+- Contratos legales: VOICE-CESSION-CONTRACT v1.0.0 (pendiente de firma 🔴), LEVEL-1-REVIEWER-CONTRACT v1.1.0 (doble firma), LEVEL-2-VOLUNTEER-AGREEMENT v1.1.0, 5 anexos N1 (SPANISH v1.1.1; ENGLISH/PORTUGUESE/CHINESE/HINDI v1.1.0).
+- Checklists doctrinales: preaching-v1, meditation-v1, worship-v1.
+- Licencias: LICENSE (MIT © Quantum Flux Group Holdings LLC), LICENSE-CONTENT v1.1.0 (CC BY-NC-ND + anti-voz + C2PA).
+- Seguridad y cumplimiento: SECURITY v1.1.1, COMPLIANCE v1.1.0.
+- Documentación canónica: VISION v1.2.1 (fuente de verdad), ROADMAP v1.2.1 (progreso real F0), ARCHITECTURE v1.1.0, REPO-MAP v1.1.0, MANIFESTO v1.1.0.
+- Índices: EXAMPLES-INDEX v1.1.1 (cobertura real anti-fantasma), REVIEW-CHECKLIST v2.0.0 (inventario 4 repos + Pendientes 1-2-3).
+- ADRs: 0001 (micros por vertical), 0002 (AudioSeal fail-closed), 0003 (C2PA fail-open — validación pendiente 🔴).
+- Prompts maestros v1.1.0: LYRICS-GUIDELINES, PROMPT-LYRICS, PROMPT-PREACHING (benchmark 40-min), PROMPT-MEDITATION.
+- 12 ejemplos aprobados v1.1.1: 3 preaching + 9 meditations (es/en/pt/hi/zh/ar + morning/children/teen).
+- Catálogos: GENRES v1.0.0 (52 géneros), LANGUAGES v1.0.0 (30 idiomas × 3 niveles), THEOLOGICAL-REVIEW v1.0.0 (5 filtros + doble firma).
+- Gobernanza: CONTRIBUTING, CODE_OF_CONDUCT, GOVERNANCE.
+- Contratos JSON Schema (ajv): metadata (watermark_id), manifest, index, health, config, timeline (silencio ≥ 50%), preaching-timeline.
+- Tooling de enforcement: eslint (bidireccional), stylelint, dependency-cruiser, validate-micro.sh, validate-manifest.sh.
+- Workflows: ci-global, scheduled-healthcheck (cron 45 min), validate-manifests, validate-legal-i18n, security, dependabot (PR #1 merged), CODEOWNERS.
+- Shell mínimo: config.json, index.json (3 micros, status: pending), i18n es/en.
+
+### Decidido
+- Entidad legal: Quantum Flux Group Holdings LLC (Delaware) — resuelve el bloqueante de Fase 0 documental.
+- Renombrado oficial: ritmo-worship / ritmo-preaching / ritmo-meditation; el término "sermón-inglés" queda abolido (0 ocurrencias verificadas).
+- Cifra canónica de catálogo: ~18,600 audios a escala (toda otra cifra es drift).
+- Watermark AudioSeal fail-closed (WAV antes de MP3) + C2PA fail-open — defensa en profundidad.
+
+### Pendiente (bloqueantes de Fase 0)
+1. **Firmar VOICE-CESSION-CONTRACT** (bloquea toda generación de audio).
+2. **Asesoría legal zh/hi** + registro de marca (bloquea anexos zh/hi).
+3. **Validar ADR 0003 (C2PA)** con sample real.
+
+---
+
+**Formato referencia:** https://keepachangelog.com
