@@ -60,7 +60,7 @@ El orquestador trata cualquier exit ≠ 0 como aborto del track (fail-closed).
 - Contrato stdin/stdout aísla Python del pipeline Node; testeable con mocks en CI Node y real en CI nocturno.
 
 **Negativas / costos:**
-- Dependencia torch (~2 GB) en el runner → cache pip obligatorio; riesgo de timeout en sermones largos → benchmark de peor caso (ROADMAP F2.0) es bloqueante.
+- Dependencia torch (~2 GB) en el runner → cache pip obligatorio; riesgo de timeout en predicaciones largas → benchmark de peor caso (ROADMAP F2.0) es bloqueante.
 - Paso extra por track (~segundos); aceptable.
 
 **Punto 7 (revisión a escala):** si la cuota de Actions se agota, evaluar GPU/procesamiento por lotes para watermarking. El contrato stdin/stdout NO cambia.
