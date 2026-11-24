@@ -205,7 +205,7 @@
 - Owner: mantenedor + titular de la voz. Sin terceros.
 
 **Pendiente 2 — Asesoría legal por jurisdicción (zh, hi) + registro de marca**
-- Qué: abogado local para validar CHINESE-APPENDIX e HINDI-APPENDIX (confidencialidad + cesión de PI adaptadas); registrar la marca "Ritmo Fuego Celestial AI" (clases 9, 41, 42).
+- Qué: abogado local para validar CHINESE-APPENDIX e HINDI-APPENDIX (confidencialidad + cesión de PI adaptadas); registrar la marca "Ritmo Fuego Celestial AI" (clases 9, 41, 42); **verificar traducciones bíblicas de dominio público por idioma para `ritmo-study` (ADR 0004 §4) — hindi sin traducción PD identificada, bloqueante para esa vertical en ese idioma.**
 - Bloquea: firma de anexos zh/hi → revisores N1 de esos idiomas → publicación en mandarín e hindi.
 - Presupuesto: $500-1,500 reservado (ROADMAP §Presupuesto).
 
