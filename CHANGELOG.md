@@ -38,11 +38,12 @@ Formato: Keep a Changelog · Versionado: la versión del proyecto sigue a VISION
 
 ---
 
-## [2026-11-24] — Primer ejemplo de worship (cobertura 0→1)
+## [2026-11-24] — Benchmark de peor caso de preaching + primer ejemplo de worship
 
 ### Añadido
+- `docs/examples/EXAMPLE-PREACHING-JOB-40MIN-APPROVED.md` v1.1.1: benchmark de peor caso de preaching — español, adultos, 40 min, Job 1-2 y 42 (input exacto de PROMPT-PREACHING-MASTER §4). Cuerpo de 7,499 caracteres (rango 6,000-7,500 §4; límite 10,000 `validate-text.js`). Primer ejemplo preaching con timeline JSON completo validado contra `preaching-timeline.schema.json` (22 eventos, 5 capítulos sincronizados). Sin teodicea especulativa; checklist preaching-v1 autoevaluado punto por punto.
 - `docs/examples/EXAMPLE-WORSHIP-APPROVED.md` v1.1.1: primer ejemplo de la vertical worship — español, Trap (género piloto #1), 3 min, base Daniel 3 + Isaías 43:2. Timeline `sections[]` contiguo (0→180s), `hashes.video` poblado, doble firma estructurada, autoevaluación de los 5 filtros + checklist worship-v1. Desarrolla a track completo el fragmento aprobado de LYRICS-GUIDELINES §4.
-- EXAMPLES-INDEX v1.1.2: vertical worship 0→1, mapa de cobertura actualizado, pendientes repriorizados (worship multilingüe pasa a 🟢 5).
+- EXAMPLES-INDEX v1.1.3: preaching 3→4 (benchmark como fila 2), worship 0→1, mapa de cobertura actualizado, pendientes repriorizados — 40-min cerrado; N1 preaching pt/zh/hi pasa a 🔴1.
 
 ---
 

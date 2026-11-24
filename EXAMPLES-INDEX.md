@@ -1,7 +1,7 @@
 # EXAMPLES-INDEX.md — Índice de Ejemplos Aprobados
 ## Ritmo Fuego Celestial AI
 
-**Versión:** 1.1.2
+**Versión:** 1.1.3
 **Última actualización:** 2026-11-24
 **Uso:** Referencia canónica del pipeline de generación, revisión y publicación. Cada ejemplo aquí listado APRUEBA de verdad sus propios filtros (los v1.0.0 de la conversación previa violaban sus tablas — fueron reemplazados).
 
@@ -11,33 +11,34 @@
 
 > Regla anti-fantasma: esta lista solo incluye archivos que existen. Nada de coberturas aspiracionales presentadas como hechas.
 
-### 1.1 Vertical Preaching (3)
+### 1.1 Vertical Preaching (4)
 
 | # | Archivo | Idioma | Nivel | Público | Duración | Nota |
 |---|---|---|---|---|---|---|
-| 1 | `docs/examples/EXAMPLE-PREACHING-APPROVED.md` | es | N1 | Adultos | 30 min | Base; benchmark de peor caso (40 min) aún pendiente |
-| 2 | `docs/examples/EXAMPLE-PREACHING-ARABIC-APPROVED.md` | ar | **N2** | Familias | 25 min | Firmado contra acuerdo voluntario N2 + `maintainer_approval` |
-| 3 | `docs/examples/EXAMPLE-PREACHING-CHILDREN-ENGLISH-APPROVED.md` | en | N1 | Niños 6-10 | 12 min | Adaptación simultánea público + idioma |
+| 1 | `docs/examples/EXAMPLE-PREACHING-APPROVED.md` | es | N1 | Adultos | 30 min | Base (Daniel 3) |
+| 2 | `docs/examples/EXAMPLE-PREACHING-JOB-40MIN-APPROVED.md` | es | N1 | Adultos | 40 min | **Benchmark de peor caso** (Job 1-2, 42): rango alto de TTS, timeline validado contra schema |
+| 3 | `docs/examples/EXAMPLE-PREACHING-ARABIC-APPROVED.md` | ar | **N2** | Familias | 25 min | Firmado contra acuerdo voluntario N2 + `maintainer_approval` |
+| 4 | `docs/examples/EXAMPLE-PREACHING-CHILDREN-ENGLISH-APPROVED.md` | en | N1 | Niños 6-10 | 12 min | Adaptación simultánea público + idioma |
 
 ### 1.2 Vertical Meditation (9)
 
 | # | Archivo | Idioma | Nivel | Público/Momento | Duración | Nota |
 |---|---|---|---|---|---|---|
-| 4 | `docs/examples/EXAMPLE-MEDITATION-APPROVED.md` | es | N1 | Adultos / dormir | 5 min | Base; silence_ratio 0.6 |
-| 5 | `docs/examples/EXAMPLE-MEDITATION-MORNING-APPROVED.md` | es | N1 | Adultos / madrugar | 4 min | Variación de timeline; sin loop |
-| 6 | `docs/examples/EXAMPLE-MEDITATION-CHILDREN-APPROVED.md` | es | N1 | Niños 4-8 / dormir | 3 min | silence_ratio 0.5; lenguaje sencillo |
-| 7 | `docs/examples/EXAMPLE-MEDITATION-TEEN-APPROVED.md` | es | N1 | Adolescentes 13-18 | 5 min | `audience_note` con rigor extra (menores) |
-| 8 | `docs/examples/EXAMPLE-MEDITATION-ENGLISH-APPROVED.md` | en | N1 | Adultos / noche | 5 min | — |
-| 9 | `docs/examples/EXAMPLE-MEDITATION-PORTUGUESE-APPROVED.md` | pt | N1 | Adultos / dormir | 5 min | Cierra N1 de meditaciones 5/5 |
-| 10 | `docs/examples/EXAMPLE-MEDITATION-HINDI-APPROVED.md` | hi | N1 | Adultos / noche | 5 min | Anexo con asesoría legal local obligatoria |
-| 11 | `docs/examples/EXAMPLE-MEDITATION-MANDARIN-APPROVED.md` | zh | N1 | Adultos / noche | 5 min | — |
-| 12 | `docs/examples/EXAMPLE-MEDITATION-ARABIC-APPROVED.md` | ar | **N2** | Adultos / noche | 5 min | Firmado contra acuerdo N2 (NO anexo N1) |
+| 5 | `docs/examples/EXAMPLE-MEDITATION-APPROVED.md` | es | N1 | Adultos / dormir | 5 min | Base; silence_ratio 0.6 |
+| 6 | `docs/examples/EXAMPLE-MEDITATION-MORNING-APPROVED.md` | es | N1 | Adultos / madrugar | 4 min | Variación de timeline; sin loop |
+| 7 | `docs/examples/EXAMPLE-MEDITATION-CHILDREN-APPROVED.md` | es | N1 | Niños 4-8 / dormir | 3 min | silence_ratio 0.5; lenguaje sencillo |
+| 8 | `docs/examples/EXAMPLE-MEDITATION-TEEN-APPROVED.md` | es | N1 | Adolescentes 13-18 | 5 min | `audience_note` con rigor extra (menores) |
+| 9 | `docs/examples/EXAMPLE-MEDITATION-ENGLISH-APPROVED.md` | en | N1 | Adultos / noche | 5 min | — |
+| 10 | `docs/examples/EXAMPLE-MEDITATION-PORTUGUESE-APPROVED.md` | pt | N1 | Adultos / dormir | 5 min | Cierra N1 de meditaciones 5/5 |
+| 11 | `docs/examples/EXAMPLE-MEDITATION-HINDI-APPROVED.md` | hi | N1 | Adultos / noche | 5 min | Anexo con asesoría legal local obligatoria |
+| 12 | `docs/examples/EXAMPLE-MEDITATION-MANDARIN-APPROVED.md` | zh | N1 | Adultos / noche | 5 min | — |
+| 13 | `docs/examples/EXAMPLE-MEDITATION-ARABIC-APPROVED.md` | ar | **N2** | Adultos / noche | 5 min | Firmado contra acuerdo N2 (NO anexo N1) |
 
 ### 1.3 Vertical Worship (1)
 
 | # | Archivo | Idioma | Nivel | Género | Duración | Nota |
 |---|---|---|---|---|---|---|
-| 13 | `docs/examples/EXAMPLE-WORSHIP-APPROVED.md` | es | N1 | Trap (piloto #1) | 3 min | Primer ejemplo worship; base Daniel 3 + Isaías 43:2; `hashes.video` poblado; desarrolla el fragmento aprobado de LYRICS-GUIDELINES §4 |
+| 14 | `docs/examples/EXAMPLE-WORSHIP-APPROVED.md` | es | N1 | Trap (piloto #1) | 3 min | Primer ejemplo worship; base Daniel 3 + Isaías 43:2; `hashes.video` poblado; desarrolla el fragmento aprobado de LYRICS-GUIDELINES §4 |
 
 ---
 
@@ -70,11 +71,10 @@ Todos los ejemplos de este índice comparten plantilla v1.1.x, que garantiza:
 
 | Prioridad | Ejemplo faltante | Bloquea | Cobertura que cierra |
 |---|---|---|---|
-| 🔴 1 | **Predicación adulta es, 40 min** | Validación del timeout 90 min de `publish-preaching.yml` (benchmark de peor caso, ROADMAP F2.0) | Preaching worst-case |
-| 🟠 2 | Preaching pt / zh / hi | Referencias N1 del MVP (F5) | Preaching N1 3/5 |
-| 🟡 3 | Meditación fr / ru / ja / de | N2 de Fase 6 | Meditation N2 1→5 |
-| 🟡 4 | Preaching fr / ru / ja / de | N2 de Fase 6 | Preaching N2 1→5 |
-| 🟢 5 | Worship en / pt / zh / hi (otros géneros piloto) | Referencias multilingües del pipeline de música (F6) | Worship N1 1→5 |
+| 🔴 1 | Preaching pt / zh / hi | Referencias N1 del MVP (F5) | Preaching N1 3/5 |
+| 🟡 2 | Meditación fr / ru / ja / de | N2 de Fase 6 | Meditation N2 1→5 |
+| 🟡 3 | Preaching fr / ru / ja / de | N2 de Fase 6 | Preaching N2 1→5 |
+| 🟢 4 | Worship en / pt / zh / hi (otros géneros piloto) | Referencias multilingües del pipeline de música (F6) | Worship N1 1→5 |
 
 ---
 
@@ -82,7 +82,7 @@ Todos los ejemplos de este índice comparten plantilla v1.1.x, que garantiza:
 
 ```
              es     en     pt     zh     hi     ar(N2)
-Preaching    30min  12min  ⏳     ⏳     ⏳     25min
+Preaching    30+40  12min  ⏳     ⏳     ⏳     25min
 Meditation   5x4¹   5min   5min   5min   5min   5min
 Worship      3min   ⏳     ⏳     ⏳     ⏳     ⏳
 ```
