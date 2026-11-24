@@ -40,6 +40,16 @@ Formato: Keep a Changelog · Versionado: la versión del proyecto sigue a VISION
 
 ---
 
+## [2026-11-24] — ADR 0005: gobernanza multi-repo validada externamente (sesión 5)
+
+### Añadido
+- `docs/decisions/0005-multi-repo-i18n-governance.md`: ADR 0005 — frontera de seguridad = repositorio (13 repos), doble firma técnica (2 revisores por idioma + branch protection de 2 aprobaciones con descarte de obsoletas), anti-drift (`source_hash` del texto es por lote) y autenticación de publicación vía GitHub App en vez de PAT. Validado por dos dictámenes externos ciegos (ambos convergen en la estructura; ambos descartan el monorepo por lectura=clon completo). Alternativas consideradas: monorepo+CODEOWNERS, repo por revisor, TMS canónico, ramas por idioma en público.
+
+### Cambiado
+- `docs/scripts/create-staging-children.sh` y `docs/scripts/README.md` v1.1.0: colaboradores por hijo = DOS (lingüístico + doctrinal) con regla de 2 aprobaciones; `create-pipeline-repo.sh`: secrets sin PUBLIC_REPO_TOKEN (GitHub App en F2/F1.7). `bash -n` re-verificado.
+
+---
+
 ## [2026-11-24] — F1.3-F1.5 ejecutados: 12 repos privados creados (sesión 4)
 
 ### Hecho
