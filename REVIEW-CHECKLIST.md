@@ -199,9 +199,22 @@
 
 ## 🔴 CRÍTICOS ABIERTOS (orden de ejecución)
 
-1. **Firmar VOICE-CESSION-CONTRACT** — bloquea toda generación de audio.
-2. **Asesoría legal zh/hi** + registro de marca — bloquea anexos y contratos en 2 jurisdicciones.
-3. **Validar ADR 0003 (C2PA)** con sample real — puerta de F0.4.
+**Pendiente 1 — Firmar VOICE-CESSION-CONTRACT**
+- Qué: reunir al titular de la voz y a Quantum Flux Group Holdings LLC, firmar `legal/contracts/VOICE-CESSION-CONTRACT.md` v1.0.0, escanear a `legal/contracts/signatures/`.
+- Bloquea: TODA generación de audio del proyecto (ningún TTS puede correr antes).
+- Owner: mantenedor + titular de la voz. Sin terceros.
+
+**Pendiente 2 — Asesoría legal por jurisdicción (zh, hi) + registro de marca**
+- Qué: abogado local para validar CHINESE-APPENDIX e HINDI-APPENDIX (confidencialidad + cesión de PI adaptadas); registrar la marca "Ritmo Fuego Celestial AI" (clases 9, 41, 42).
+- Bloquea: firma de anexos zh/hi → revisores N1 de esos idiomas → publicación en mandarín e hindi.
+- Presupuesto: $500-1,500 reservado (ROADMAP §Presupuesto).
+
+**Pendiente 3 — Validar ADR 0003 (C2PA) con sample real**
+- Qué: ejecutar el checklist §4 del ADR (incrustar C2PA en MP3 de prueba, verificar con validator público, documentar gestión de claves).
+- Bloquea: aceptación formal del ADR 0003 y el paso C2PA del pipeline.
+- Checklist completo en: `docs/decisions/0003-c2pa-content-credentials.md` §4.
+
+> Mientras los 3 sellos no existan, Fase 0 no cierra. Nada de esto depende del código — son acciones del mantenedor en el mundo físico/legal.
 4. Benchmark de peor caso 40-min (F2.0) y primer ejemplo worship — creación nueva.
 
 ---
