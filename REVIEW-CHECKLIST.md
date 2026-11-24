@@ -130,7 +130,7 @@
 
 ---
 
-## REPO 2 — `ritmo-fuego-celestial-ai-pipeline` (PRIVADO) 👻 repo entero por crear (F1.3)
+## REPO 2 — `ritmo-fuego-celestial-ai-pipeline` (PRIVADO) ✅ repo creado en GitHub (F1.3, ejecutado 2026-11-24; estructura interna ⏳ F2+)
 
 | # | Archivo | Estado |
 |---|---------|--------|
@@ -167,7 +167,7 @@
 
 ---
 
-## REPO 3 — `ritmo-fuego-celestial-ai-staging` (MAESTRO, PRIVADO) 👻 F1.4
+## REPO 3 — `ritmo-fuego-celestial-ai-staging` (MAESTRO, PRIVADO) ✅ repo creado en GitHub (F1.4, ejecutado 2026-11-24; contenido ⏳ F4)
 
 | # | Archivo | Estado |
 |---|---------|--------|
@@ -176,7 +176,7 @@
 
 ---
 
-## REPO 4 — `ritmo-fuego-celestial-ai-staging-{lang}` (HIJOS ×10) 👻 F1.5
+## REPO 4 — `ritmo-fuego-celestial-ai-staging-{lang}` (HIJOS ×10) ✅ 10 repos creados en GitHub (F1.5, ejecutado 2026-11-24; contenido ⏳ F4/F5)
 
 | # | Archivo | Estado |
 |---|---------|--------|
@@ -190,9 +190,9 @@
 | Repositorio | Archivos | Con contenido | Pendientes |
 |---|---|---|---|
 | Público | ~93 | 55 | ~38 |
-| Pipeline | ~30 | 0 | 30 (repo F1.3) |
-| Staging maestro | ~32 | 0 | 32 (F1.4/F4) |
-| Staging hijos | ~20 | 0 | 20 (F1.5/F4) |
+| Pipeline | ~30 | 0 | ~30 (estructura; **repo ya creado** F1.3) |
+| Staging maestro | ~32 | 0 | ~32 (contenido; **repo ya creado** F1.4) |
+| Staging hijos | ~20 | 0 | ~20 (contenido; **10 repos ya creados** F1.5) |
 | **Total** | **~175** | **55** | **~120** |
 
 ---
