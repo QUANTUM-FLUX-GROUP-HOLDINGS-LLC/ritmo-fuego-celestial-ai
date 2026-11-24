@@ -40,6 +40,26 @@ Formato: Keep a Changelog · Versionado: la versión del proyecto sigue a VISION
 
 ---
 
+## [2026-11-24] — F2 arrancado: watermark.py ADR 0002 + bootstrap repos (sesión 8)
+
+### Añadido
+- `pipeline/audio/watermark.py`: paso de watermarking AudioSeal con el contrato stdin/stdout completo de ADR 0002 §2.1 — acciones `embed`/`verify`, fail-closed total (TODO error ⇒ exit ≠ 0 + `{"ok": false}`), exit codes documentados (0 ok · 1 bajo umbral · 2 request inválido · 3 archivo ausente · 4 sin torch/audioseal · 5 fallo embed · 6 mismatch de mensaje · 70 inesperado), umbral NO hardcodeado (se lee de `pipeline/config/watermark.json`, override con `WATERMARK_CONFIG`), payload de 16 bits determinista (SHA-256 de `{micro}:{album_id}:{track_id}:{language}:{version}`), resample a 16 kHz para el modelo conservando el sample rate del master.
+- `pipeline/config/watermark.json`: umbral 0.90 + modelos AudioSeal + sample rate (config fuera del código, ADR 0002 punto 6).
+- `pipeline/tests/test_watermark.py`: 20 tests del contrato sin torch (fakes de modelos/IO): validación de request (exit 2), archivo ausente (3), dependencias ausentes (4), embed ok/crash (0/5), test positivo `detect_confidence ≥ 0.90` y negativo exit ≠ 0 (criterios ADR 0002 §5), mismatch de mensaje (6), error inesperado (70), determinismo del payload, umbral desde config, e integración como subproceso real.
+- `pipeline/tests/audio/test_audioseal_real.py`: tests §5 con AudioSeal REAL (embed→verify round-trip ≥ 0.90; audio sin marcar ⇒ exit ≠ 0). Se auto-saltan sin torch; para repo pipeline y CI nocturno.
+- `pipeline/workflows/publish-watermark-test.yml`: borrador de workflow Actions para el repo pipeline — setup-python 3.11 + cache pip (torch), tests de contrato + AudioSeal real, slot comentado para el benchmark 40-min (bloqueante de F2).
+- `pipeline/README-pipeline.md`: nota de staging (este código migra al repo privado `ritmo-fuego-celestial-ai-pipeline` al aprobarse), resumen del contrato, ejemplo de invocación fail-closed desde Node.
+- `pipeline/requirements-audio.txt`: torch/torchaudio/audioseal/numpy (solo publish + CI nocturno, ~2 GB — cache pip obligatorio).
+
+### Hecho
+- Bootstrap de commits iniciales: `main` con README + .gitignore en 12/12 repos privados (pipeline + staging maestro + 10 hijos es/en/pt/zh/hi/ar/fr/ru/ja/de) — prerequisito cumplido para rulesets sobre default branch.
+- `.gitignore`: añadidos `__pycache__/`, `*.pyc`, `.pytest_cache/`.
+
+### Bloqueado
+- **Rulesets `protect-main` (12 repos privados):** GitHub API devuelve HTTP 403 "Upgrade to GitHub Pro or make this repository public to enable this feature" — los rulesets sobre repos privados requieren plan de pago (Free solo los permite en públicos). La nota de la sesión -06 ("posible en repos vacíos") era incorrecta. Alternativas para decidir: plan de pago de la org, rulesets a nivel org (pendiente de probar), o dejar `main` sin proteger en los staging privados (los contenidos aprobados igualmente se protegen vía doble firma + rama `approved` en F4/F5 — pero esa también requiere plan).Registrado para decisión del mantenedor.
+
+---
+
 ## [2026-11-24] — Secrets R2 cargados: F2-código desbloqueado (sesión 7)
 
 ### Hecho

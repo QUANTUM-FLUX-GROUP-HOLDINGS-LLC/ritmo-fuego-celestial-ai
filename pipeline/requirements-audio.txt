@@ -1,0 +1,7 @@
+# requirements-audio.txt — dependencias del paso watermark.py (ADR 0002)
+# Instalación pesada (~2 GB torch): usar SOLO en workflows de publish y CI nocturno.
+# Cache pip obligatorio en Actions (ROADMAP §2.0).
+torch>=2.2
+torchaudio>=2.2
+audioseal>=0.1
+numpy

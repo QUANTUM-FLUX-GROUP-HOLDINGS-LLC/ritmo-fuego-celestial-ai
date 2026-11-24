@@ -1,0 +1,52 @@
+# publish-watermark-test.yml — BORRADOR para el repo pipeline (ritmo-fuego-celestial-ai-pipeline)
+# Validación de watermark.py con AudioSeal REAL: test positivo (≥ 0.90) + negativo (exit ≠ 0)
+# según ADR 0002 §5, y con cache de pip para torch (ROADMAP §2.0).
+# Nota: en el repo pipeline este archivo va a .github/workflows/ y las rutas son pipeline/...
+
+name: Watermark AudioSeal (contract + real)
+
+on:
+  push:
+    branches: [main]
+    paths: ["pipeline/**", ".github/workflows/publish-watermark-test.yml"]
+  workflow_dispatch:
+  schedule:
+    - cron: "0 3 * * *"  # CI nocturno: AudioSeal real (ROADMAP §2.5)
+
+concurrency:
+  group: watermark-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  watermark-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Python 3.11 (torch-compatible)
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: pipeline/requirements-audio.txt
+
+      - name: Instalar dependencias de audio (torch + audioseal)
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r pipeline/requirements-audio.txt
+          pip install pytest
+
+      - name: Tests de contrato (sin torch, rapidos)
+        run: python -m pytest pipeline/tests/ -q --ignore=pipeline/tests/audio
+
+      - name: Tests con AudioSeal real (ADR 0002 §5)
+        run: |
+          python -m pytest pipeline/tests/audio -q -m slow
+
+      # 🆕 Benchmark de peor caso (bloqueante de F2, ROADMAP §2.0):
+      # preaching de 40 min con torch cold-start dentro del timeout de 90 min.
+      # Descomentar cuando exista pipeline/tests/audio/test_benchmark_40min.py:
+      #
+      # - name: Benchmark 40-min (bloqueante F2)
+      #   run: python -m pytest pipeline/tests/audio/test_benchmark_40min.py -q -m slow
