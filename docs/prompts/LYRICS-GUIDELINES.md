@@ -1,9 +1,9 @@
 # LYRICS-GUIDELINES.md — Guía de Letras y Filtros de Contenido (Vertical Worship)
 ## Ritmo Fuego Celestial AI
 
-**Versión:** 1.1.0
-**Última actualización:** 2026-11-23
-**Aplica a:** `ritmo-worship` (52 géneros) — letrase timestamps para el pipeline.
+**Versión:** 1.2.0
+**Última actualización:** 2026-11-24
+**Aplica a:** `ritmo-worship` (52 géneros) — letras e timestamps para el pipeline.
 **Checklist doctrinal asociado:** `legal/checklists/worship-v1.md`
 
 ---
@@ -110,5 +110,44 @@ pipeline de música: letra → audio → watermark → publicación
 
 ---
 
-**Versión:** 1.1.0
-**Cambios vs 1.0.0:** ejemplo Trap reconstruido (cumplía nada de sus tablas); tabla de vocabulario prohibido amplificada; regla anti-"poder de la AI"; CTA sin app.
+## 6. Plantillas por género (52 géneros — GENRES.md)
+
+> El género marca **flow, tempo y tono — nunca relaja los 5 filtros** (GENRES "Reglas transversales" 1). Cada plantilla define estructura típica, elementos distintivos y vigilancias específicas. Los 5 pilotos (F5.1) tienen plantilla completa; el resto sigue el patrón: estructura + vigilancias.
+
+### 6.1 Pilotos (5 — plantillas completas)
+
+| Género | Estructura típica | Tempo/Flow | Vigilancias específicas |
+|---|---|---|---|
+| **Trap** (#1) | intro / 2 verses / pre-chorus / chorus ×2 / outro | 130-160 BPM half-time | Anti-narco estética (§2 vocabulario); sin flexing materialista — "reputación/tatuaje" solo negados como fundamento (ejemplo §4) |
+| **Gospel** (#2) | intro coral / verse / chorus congregacional / bridge / outro | 70-110 BPM coral | Terminología congregacional estándar; coro repetible por una iglesia — sin exigir solista virtuoso |
+| **Bachata** (#3) | intro guitarra 8 cuerdas / verse / chorus melódico / bridge / outro | 120-135 BPM | Registro romántico-sacro sin sensualidad explícita (Filtro 3); el "amor" siempre dirigido a Dios, no eros humano |
+| **Meditación instrumental** (#4) | intro ambient / secciones atmosféricas / outro fade | 50-70 BPM | Sin letra vocal — timeline con `text` vacío; watermarks igual obligatorios; TTS narrativo opcional breve |
+| **Preaching con base musical** (#5) | colchón musical bajo voz docente | Libre | Pertenece a vertical preaching (VISION §2.4); comparte pipeline de audio con worship; Filtros 1-5 de preaching aplican |
+
+### 6.2 Patrón para géneros no-piloto (47)
+
+Para cualquier género nuevo, la plantilla se construye con este patrón y se añade a esta sección vía PR:
+
+1. **Estructura típica del género** (secciones válidas de §3: intro/verse/pre-chorus/chorus/bridge/hook/outro).
+2. **Tempo y flow** (de GENRES.md; si el género no figura, proponer entrada nueva allí PRIMERO — regla 3 transversal).
+3. **Vigilancias específicas**: qué elementos estéticos del género tensionan los filtros y la alternativa limpia (columna "Alternativa" como §2).
+4. **Un fragmento de control** (4-8 líneas) que pase los 5 filtros, con su tabla de verificación como §4.
+
+**Ejemplos de vigilancias por familia (guía rápida, no exhaustive):**
+
+- **Urbano/hip-hop (Drill, Boom Bap, Reggaetón, Afrobeats):** estética de calle sin armas ni glorificación; reggaetón sin eros (Filtro 3); teología densa en 16 barras permitida.
+- **Caribe/Latinoamérica (Salsa, Cumbia, Vallenato, Corrido, Bolero, Tango...):** fiesta congregacional sin alcohol/ exhibición; corrido de martirio = violencia referencial narrativa, no celebrada (Filtro 3); tango de contrición, no desesperación nihilista.
+- **Rock/Metal/Punk:** rage sin blasfemia; metal sin imaginería infernal como veneración (worship-v1 §5); emo/pop-punk con vulnerabilidad adolescente sin idealización de auto-daño (Filtro 3 + protección de menores, VISION §9.5).
+- **Electrónica (House, Techno, Trance, DnB, Lofi):** éxtasis congregacional sin hedonismo de club; mantra repetitivo con sentido teológico claro, no vacío (Filtro 1).
+- **Gospel derivados (CCM, anthem, southern gospel, spirituals, himnos, coro infantil):** liturgia viva con límites de copyright en himnos (usar dominio público o adaptación declarada); spirituals honrando raíz histórica sin apropiación estereotipada.
+- **Mundial/Tradicional (Mariachi sacro, Flamenco, Fado, Highlife, Soukous, Klezmer, Qawwali-estilo, Zamba):** qawwali con cuidado doctrinal ESPECIAL (GENRES #49 — éxtasis devocional solo hacia Dios); flamenco quejido sin desesperación final; klezmer festivo sin sincretismo (Filtro 1).
+- **Especiales (Spoken word, Góspel trap navideño):** spoken word = poesía oracional, sin slam de ataque (Filtro 3); navideño = advento sin kitsch comercial (Filtro 5).
+
+### 6.3 Regla de precedencia
+
+Ante conflicto: **5 Filtros (§1) > vocabulario (§2) > plantilla de género (§6)**. Ninguna plantilla habilita lo que §1-§2 prohíben; si un género popular exige violar un filtro, ese género no entra al catálogo (GENRES regla 1: el género no diluye la doctrina).
+
+---
+
+**Versión:** 1.2.0
+**Cambios vs 1.1.0:** nueva §6 "Plantillas por género" — 5 pilotos con plantilla completa (estructura/tempo/vigilancias), patrón de construcción para los 47 no-piloto, guía rápida de vigilancias por familia y regla de precedencia filtros > vocabulario > plantilla. Corregido typo "letrase" en cabecera. Cierra el gap de plantillas señalado en el handoff (ruta d).

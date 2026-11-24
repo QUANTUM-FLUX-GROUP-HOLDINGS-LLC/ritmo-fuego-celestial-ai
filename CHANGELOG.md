@@ -8,6 +8,7 @@ Formato: Keep a Changelog · Versionado: la versión del proyecto sigue a VISION
 ## [2026-11-23] — Construcción de la base (Fase 0 documental)
 
 ### Añadido
+- `docs/prompts/LYRICS-GUIDELINES.md` v1.2.0: nueva §6 "Plantillas por género" — 5 pilotos con plantilla completa (estructura típica, tempo/flow, vigilancias específicas), patrón de 4 pasos para los 47 géneros no-piloto, guía rápida de vigilancias por familia musical y regla de precedencia (filtros > vocabulario > plantilla). Cierra el gap de plantillas señalado en el handoff inicial (ruta d).
 - Estructura base del repo público: 4 espacios (shell, micros, legal, shared, docs, .github) — 82 placeholders, árbol según REPO-MAP.md.
 - Contratos legales: VOICE-CESSION-CONTRACT v1.0.0 (pendiente de firma 🔴), LEVEL-1-REVIEWER-CONTRACT v1.1.0 (doble firma), LEVEL-2-VOLUNTEER-AGREEMENT v1.1.0, 5 anexos N1 (SPANISH v1.1.1; ENGLISH/PORTUGUESE/CHINESE/HINDI v1.1.0).
 - Checklists doctrinales: preaching-v1, meditation-v1, worship-v1.
