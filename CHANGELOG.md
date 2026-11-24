@@ -40,6 +40,14 @@ Formato: Keep a Changelog · Versionado: la versión del proyecto sigue a VISION
 
 ---
 
+## [2026-11-24] — STAGING.md v1.1.0: flujo F1.7 con ADR 0005 (sesión 6)
+
+### Cambiado
+- `docs/STAGING.md` v1.0.0 → v1.1.0: §4 flujo completo rehecho con `source_hash` anti-drift (check como Action en el repo hijo, antes del sync a maestro), doble firma técnica explícita (2 revisores + branch protection de 2 aprobaciones con descarte de obsoletas) y publicación vía GitHub App; §3 permisos con nota de doble firma; §6 estado real (repos ✅ creados F1.3-F1.5, contenido ⏳). Fuente: ADR 0005.
+- `docs/handoffs/SESSION-2026-11-24-06.md`: handoff de la sexta sesión.
+
+---
+
 ## [2026-11-24] — ADR 0005: gobernanza multi-repo validada externamente (sesión 5)
 
 ### Añadido

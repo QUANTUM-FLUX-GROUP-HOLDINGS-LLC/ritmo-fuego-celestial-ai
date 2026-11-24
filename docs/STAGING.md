@@ -1,9 +1,9 @@
 # STAGING.md — Arquitectura de Staging Privado (4 Repos)
 ## Ritmo Fuego Celestial AI
 
-**Versión:** 1.0.0
-**Última actualización:** 2026-11-23
-**Fuente:** VISION §6.7-§6.9, §7
+**Versión:** 1.1.0
+**Última actualización:** 2026-11-24
+**Fuente:** VISION §6.7-§6.9, §7 · ADR 0005 (gobernanza multi-repo, dictámenes externos)
 
 ---
 
@@ -27,19 +27,26 @@ Los borradores de traducciones y textos legales no pueden ser públicos: un text
 | Rol | Maestro | Su idioma | Otros idiomas |
 |---|---|---|---|
 | Mantenedor | Admin | Admin | Admin |
-| Revisor N1/N2 | Sin acceso | Write (vía PR) | Sin acceso |
+| Revisor N1/N2 (×2 por idioma: lingüístico + doctrinal) | Sin acceso | Write (vía PR) | Sin acceso |
 | Resto | Sin acceso | Sin acceso | Sin acceso |
+
+**Doble firma técnica (ADR 0005):** cada repo hijo tiene DOS colaboradores con identidades distintas. La rama `approved` de cada hijo exige branch protection con "requerir 2 aprobaciones" + "descartar aprobaciones obsoletas ante nuevos commits" — la firma vive en la configuración, no en la buena voluntad.
 
 ## 4. Flujo completo
 
 ```
-Revisor firma en {lang}.json vía PR a staging-{lang}
-        ↓ (merge del revisor con doble firma registrada)
-Sync hijo → maestro (Action)
+Pipeline genera lote desde el canónico es (lleva source_hash del SHA del texto es)
+        ↓
+Revisor lingüístico + revisor doctrinal firman en {lang}.json vía PR a staging-{lang}
+        ↓ (merge a rama approved: 2 aprobaciones exigidas por branch protection)
+Check anti-drift (Action en el hijo): source_hash del lote == SHA vigente del canónico es;
+        si el español cambió, el lote se bloquea y se re-envía a revisión (no se consolida)
+        ↓
+Sync hijo → maestro (Action; registra SHA de origen)
         ↓
 Maestro consolida copias reales (NO submódulos) — i18n-staging/
         ↓
-Mantenedor aprueba → sync maestro → público
+Mantenedor aprueba → sync maestro → público (GitHub App: token de instalación efímero)
         ↓
 public: shared/i18n-global/{lang}.json (status: published)
         ↓
@@ -58,10 +65,10 @@ Jamás existe texto `draft` en el repo público. La sync es unidireccional (stag
 
 ## 6. Estado actual
 
-- Repos pipeline/maestro/hijos: 👻 por crear (F1.3-F1.5).
+- Repos pipeline/maestro/hijos: ✅ creados en GitHub (F1.3-F1.5 ejecutados 2026-11-24; 12 repos privados verificados). Contenido interno ⏳ (pipeline F2, staging F4/F5).
 - El repo público ya tiene la estructura de destino (`shared/i18n-global/es.json` fuente).
-- 10 repos hijos: 5 N1 (F4) + 5 N2 (F6).
+- 10 repos hijos: 5 N1 (F4) + 5 N2 (F6). Los 20 N3 no tienen hijo (auditoría por muestreo, LANGUAGES.md §4); hijo solo por excepción (promoción a revisión humana).
 
 ---
 
-**Versión:** 1.0.0
+**Versión:** 1.1.0 — flujo actualizado con ADR 0005: doble firma técnica (2 revisores + branch protection), source_hash anti-drift, GitHub App para publicación; §6 refleja repos creados. Anterior: 1.0.0.

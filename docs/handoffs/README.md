@@ -16,6 +16,7 @@
 
 | Fecha | Archivo | Resumen |
 |---|---|---|
+| 2026-11-24 | SESSION-2026-11-24-06.md | STAGING.md v1.1.0: flujo F1.7 con `source_hash` anti-drift (check como Action en el hijo), doble firma técnica en branch protection y publicación vía GitHub App. §6 refleja repos ya creados. F2-documentación listo; F2-código espera secrets R2 del mantenedor. |
 | 2026-11-24 | SESSION-2026-11-24-05.md | Contraste A/B con dos dictámenes externos ciegos: convergencia estructural total con la arquitectura multi-repo. 3 ajustes adoptados vía ADR 0005 (doble firma = 2 identidades por hijo + regla 2 aprobaciones; `source_hash` anti-drift; GitHub App en vez de PAT). Cifra canónica: 13 repos. Scripts y README de docs/scripts v1.1.0. |
 | 2026-11-24 | SESSION-2026-11-24-04.md | Mantenedor ejecutó F1.3-F1.5: 12/12 repos privados creados y verificados en GitHub (pipeline, staging maestro, 10 hijos). REVIEW-CHECKLIST actualizado (👻→✅ repo creado, contenido ⏳). Pasos manuales pendientes: branch protection ×12 + secrets R2 en pipeline. |
 | 2026-11-24 | SESSION-2026-11-24-03.md | Sesión de verificación y cierre: pasos 6.2(a)/(b) del handoff -02 confirmados resueltos (commits `3501198`/`ea89bc6`), CI-equivalente local en verde (JSON + bash -n), pendientes físicos sin cambio. Cierre formal del corpus N1 ejecutable; siguiente acción = ejecución de scripts gh por el mantenedor. |
