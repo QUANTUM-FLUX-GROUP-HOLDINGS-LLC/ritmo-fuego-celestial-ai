@@ -10,6 +10,8 @@
 | Archivo | Rol |
 |---|---|
 | `audio/watermark.py` | Paso de watermarking AudioSeal. Contrato stdin/stdout ADR 0002 §2.1. Fail-closed: TODO error ⇒ exit ≠ 0, jamás publica audio sin marca. |
+| `shared/track-state.js` | Estado por track en SQLite (`better-sqlite3`): resumibilidad e idempotencia — un workflow interrumpido reintenta SOLO los tracks no-`done` (ROADMAP §2.0). WAL + synchronous FULL. |
+| `tests/test-track-state.js` | 7 tests node:test de track-state: idempotencia de `ensureAlbum` (`INSERT OR IGNORE`), reintentos selectivos, álbumes independientes, validaciones. |
 | `config/watermark.json` | Umbral ≥ 0.90 + modelos + sample rate. NO hardcodeado en el script (ADR 0002 punto 6). |
 | `tests/test_watermark.py` | 20 tests del contrato con fakes (sin torch): validación de request, exit codes, fail-closed, determinismo del payload. |
 | `workflows/publish-watermark-test.yml` | Borrador de workflow Actions para el repo pipeline: setup-python, cache pip (torch), test positivo/negativo con AudioSeal REAL. |

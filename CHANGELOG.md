@@ -55,6 +55,11 @@ Formato: Keep a Changelog · Versionado: la versión del proyecto sigue a VISION
 - Bootstrap de commits iniciales: `main` con README + .gitignore en 12/12 repos privados (pipeline + staging maestro + 10 hijos es/en/pt/zh/hi/ar/fr/ru/ja/de) — prerequisito cumplido para rulesets sobre default branch.
 - `.gitignore`: añadidos `__pycache__/`, `*.pyc`, `.pytest_cache/`.
 
+### Añadido (track_state — misma sesión 8, ROADMAP §2.0)
+- `pipeline/shared/track-state.js`: estado por track en SQLite (better-sqlite3) para resumibilidad e idempotencia del workflow: `ensureAlbum` con `INSERT OR IGNORE` (segunda pasada inserta 0), `markStatus` con contador de intentos, `pendingTracks` reintenta solo los no-`done` (incluye `failed`), `albumComplete`, `resetAlbum`. WAL + synchronous FULL (un timeout a mitad de álbum deja estado consistente: `done` DE VERDAD = publicado). Validación de track/álbum con throw.
+- `pipeline/tests/test-track-state.js`: 7 tests node:test verdes con better-sqlite3 real (instalada fuera del repo en pruebas locales): esquema/WAL, idempotencia, interrupción simulada → reintento selectivo, álbumes independientes, validaciones de status desconocido.
+- Bugs corregidos durante el desarrollo (transparentados): destructuring `{Database} = require(...)` fallaba con el export CJS real de better-sqlite3 → soporte de `mod.Database \|\| mod.default \|\| mod`; `INSERT` con PK duplicada lanzaba UNIQUE en vez de ser idempotente → `INSERT OR IGNORE`.
+
 ### Bloqueado
 - **Rulesets `protect-main` (12 repos privados):** GitHub API devuelve HTTP 403 "Upgrade to GitHub Pro or make this repository public to enable this feature" — los rulesets sobre repos privados requieren plan de pago (Free solo los permite en públicos). La nota de la sesión -06 ("posible en repos vacíos") era incorrecta. Alternativas para decidir: plan de pago de la org, rulesets a nivel org (pendiente de probar), o dejar `main` sin proteger en los staging privados (los contenidos aprobados igualmente se protegen vía doble firma + rama `approved` en F4/F5 — pero esa también requiere plan).Registrado para decisión del mantenedor.
 
