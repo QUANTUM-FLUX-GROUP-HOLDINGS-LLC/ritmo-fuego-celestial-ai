@@ -44,9 +44,12 @@ jobs:
         run: |
           python -m pytest pipeline/tests/audio -q -m slow
 
-      # 🆕 Benchmark de peor caso (bloqueante de F2, ROADMAP §2.0):
+      # Benchmark de peor caso (bloqueante de F2, ROADMAP §2.0):
       # preaching de 40 min con torch cold-start dentro del timeout de 90 min.
-      # Descomentar cuando exista pipeline/tests/audio/test_benchmark_40min.py:
-      #
-      # - name: Benchmark 40-min (bloqueante F2)
-      #   run: python -m pytest pipeline/tests/audio/test_benchmark_40min.py -q -m slow
+      # FAIL si embed+verify consume más de 2700 s (margen ≥ 2× del budget de 5400 s).
+      - name: Benchmark 40-min (bloqueante F2)
+        run: python -m pytest pipeline/tests/audio/test_benchmark_40min.py -q -m slow
+
+      # Retención de la marca AudioSeal en derivados (ADR 0002 punto 3 + §5):
+      - name: Derivados retienen marca (preview + instrumental)
+        run: python -m pytest pipeline/tests/audio/test_derive_audioseal_real.py -q -m slow

@@ -5,6 +5,23 @@ Formato: Keep a Changelog · Versionado: la versión del proyecto sigue a VISION
 
 ---
 
+## [2026-11-24] — F2 benchmark 40-min esqueleto + retención de marca en derivados (sesión 9b)
+
+### Añadido
+- `pipeline/tests/audio/test_benchmark_40min.py`: esqueleto del benchmark de peor caso F2 (bloqueante, ROADMAP §2.0) — genera un WAV PCM de 40 min por bloques (sin torch), mide cold-start+embed y verify con torch REAL, imprime línea `BENCHMARK: {...}` para el log de Actions, y FALLA si total > 2700 s (margen ≥ 2× del timeout de 90 min; ADR 0002 punto 7 como remedio si estalla). Auto-skip sin torch: corre SOLO en repo pipeline / CI nocturno.
+- `pipeline/tests/audio/test_derive_audioseal_real.py`: extensión del criterio ADR 0002 §5 al paso de derivados — preview e instrumental generados del master YA marcado deben seguir verificándose ≥ 0.90 (la cancelación de centro y el recorte+fade NO destruyen la marca). Auto-skip sin torch.
+- Slot del benchmark 40-min DESCOMENTADO en `pipeline/workflows/publish-watermark-test.yml` (+ paso nuevo de retención en derivados): ambos pasos activos para el repo pipeline.
+
+### Hecho
+- `pipeline/README-pipeline.md`: tabla actualizada con derive.py/derive.json/test_derive.py y los tres tests de audio reales; contrato con línea `derive` (entrada = master ya marcado, verificación obligatoria del derivado).
+- Ambos esqueletos: 2 skipped sin torch (comportamiento esperado en el repo público); suite de contrato 38 passed intacta.
+
+### Estado
+- F2 §2.0 tras esta sesión: watermark.py ✅ · track_state ✅ · derive.py ✅ (contrato) · benchmark 40-min ⏳ esqueleto (real solo en repo pipeline) · derivados con AudioSeal real ⏳ esqueleto · C2PA fail-open (ADR 0003) pendiente de arrancar.
+- Migración a `ritmo-fuego-celestial-ai-pipeline` sigue siendo el paso que desbloquea las mediciones reales (torch + AudioSeal).
+
+---
+
 ## [2026-11-24] — F2 derivados: derive.py desde el master YA marcado (sesión 9)
 
 ### Añadido

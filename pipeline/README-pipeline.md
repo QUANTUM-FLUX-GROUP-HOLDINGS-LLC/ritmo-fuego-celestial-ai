@@ -9,17 +9,23 @@
 
 | Archivo | Rol |
 |---|---|
-| `audio/watermark.py` | Paso de watermarking AudioSeal. Contrato stdin/stdout ADR 0002 §2.1. Fail-closed: TODO error ⇒ exit ≠ 0, jamás publica audio sin marca. |
+| `audio/derive.py` | Paso de derivados desde el master YA marcado (ADR 0002 punto 3): `preview` (recorte+fade) e `instrumental` (supresión de centro). Stdlib pura, fail-closed. El orquestador debe verificar cada derivado con watermark.py verify antes de publicar. |
 | `shared/track-state.js` | Estado por track en SQLite (`better-sqlite3`): resumibilidad e idempotencia — un workflow interrumpido reintenta SOLO los tracks no-`done` (ROADMAP §2.0). WAL + synchronous FULL. |
 | `tests/test-track-state.js` | 7 tests node:test de track-state: idempotencia de `ensureAlbum` (`INSERT OR IGNORE`), reintentos selectivos, álbumes independientes, validaciones. |
 | `config/watermark.json` | Umbral ≥ 0.90 + modelos + sample rate. NO hardcodeado en el script (ADR 0002 punto 6). |
+| `config/derive.json` | `preview_seconds` 30 · `fade_seconds` 2.0 · `instrumental_suppression` 1.0 (override con `DERIVE_CONFIG`). |
 | `tests/test_watermark.py` | 20 tests del contrato con fakes (sin torch): validación de request, exit codes, fail-closed, determinismo del payload. |
-| `workflows/publish-watermark-test.yml` | Borrador de workflow Actions para el repo pipeline: setup-python, cache pip (torch), test positivo/negativo con AudioSeal REAL. |
+| `tests/test_derive.py` | 18 tests del contrato de derive.py (sin dependencias): recorte/fade, triple criterio de cancelación, exit codes, fail-closed. |
+| `tests/audio/test_audioseal_real.py` | Tests §5 con AudioSeal REAL: embed→verify round-trip ≥ 0.90; audio sin marcar ⇒ exit ≠ 0. Auto-skip sin torch. |
+| `tests/audio/test_derive_audioseal_real.py` | Retención de marca en derivados: preview e instrumental del master marcado siguen verificándose ≥ 0.90 (extensión §5). Auto-skip sin torch. |
+| `tests/audio/test_benchmark_40min.py` | Benchmark de peor caso F2 (bloqueante): embed+verify de un WAV de 40 min con torch cold-start; FAIL si consume > 2700 s (margen ≥ 2× del timeout de 90 min). Auto-skip sin torch. |
+| `workflows/publish-watermark-test.yml` | Borrador de workflow Actions para el repo pipeline: setup-python, cache pip (torch), test positivo/negativo con AudioSeal REAL, benchmark 40-min y retención de marca en derivados (ambos activos). |
 | `requirements-audio.txt` | Dependencias pesadas (torch/torchaudio/audioseal) — solo publish + CI nocturno. |
 
 ## Contrato (resumen)
 
 - **embed:** WAV PCM crudo → WAV marcado (antes de comprimir a MP3). `preview-30s` e `instrumental` se derivan del master YA marcado.
+- **derive:** `preview` (recorte+fade) e `instrumental` (supresión de centro) — entrada SIEMPRE el master ya marcado; cada derivado se verifica con `watermark.py verify` ≥ 0.90 antes de publicar.
 - **verify:** `detect_confidence ≥ 0.90` (del config) + mensaje de 16 bits coincidente con `watermark_id`.
 - **Exit codes:** 0 ok · 1 bajo umbral · 2 request inválido · 3 archivo ausente · 4 sin torch/audioseal · 5 fallo de embed · 6 mismatch de mensaje · 70 inesperado.
 - **Payload de 16 bits:** SHA-256 determinista de `{micro}:{album_id}:{track_id}:{language}:{version}`.
