@@ -20,6 +20,9 @@ Formato: Keep a Changelog · Versionado: la versión del proyecto sigue a VISION
 - F2 §2.0 tras esta sesión: watermark.py ✅ · track_state ✅ · derive.py ✅ (contrato) · benchmark 40-min ⏳ esqueleto (real solo en repo pipeline) · derivados con AudioSeal real ⏳ esqueleto · C2PA fail-open (ADR 0003) pendiente de arrancar.
 - Migración a `ritmo-fuego-celestial-ai-pipeline` sigue siendo el paso que desbloquea las mediciones reales (torch + AudioSeal).
 
+### Hecho
+- `docs/handoffs/SESSION-2026-11-24-09.md`: handoff de la novena sesión — derivados del master marcado (derive.py stdlib pura + config + 18 tests), benchmark 40-min y retención de marca en derivados como esqueletos auto-skip con slots de workflow activos; gestión de 4 rechazos de toolcall (causa raíz: fatiga de aprobación; flujo ajustado a llamadas atómicas).
+
 ---
 
 ## [2026-11-24] — F2 derivados: derive.py desde el master YA marcado (sesión 9)
