@@ -5,6 +5,19 @@ Formato: Keep a Changelog · Versionado: la versión del proyecto sigue a VISION
 
 ---
 
+## [2026-11-24] — F2 derivados: derive.py desde el master YA marcado (sesión 9)
+
+### Añadido
+- `pipeline/audio/derive.py`: paso de derivados con contrato stdin/stdout espejo de watermark.py — acciones `preview` (recorte a `preview_seconds` con fade lineal final de `fade_seconds`) e `instrumental` (supresión de canal central: la voz TTS vive centrada, out = L − (L+R)·k/2; la voz se cancela algebraicamente, los elementos laterales sobreviven). Solo stdlib de Python (wave/array) — sin torch, sin numpy. Fail-closed total: TODO error ⇒ exit ≠ 0 + `{"ok": false}` en stdout y stderr. Exit codes: 0 ok · 2 request inválido · 3 archivo ausente/ilegible · 5 fallo derive · 6 formato incompatible (WAV no PCM 16-bit; mono para instrumental) · 70 inesperado. Input debe ser el MASTER YA MARCADO (ADR 0002 punto 3); el orquestador DEBE verificar cada derivado con watermark.py verify antes de publicar.
+- `pipeline/config/derive.json`: `preview_seconds` 30 · `fade_seconds` 2.0 · `instrumental_suppression` 1.0 (config fuera del código, patrón ADR 0002 punto 6; override con `DERIVE_CONFIG`).
+- `pipeline/tests/test_derive.py`: 18 tests del contrato sin dependencias — validación de request (exit 2, incluido input_wav '-' prohibido: el master vive en disco), archivo ausente (3), preview recorta/fade lineal (energía de la mitad con fade entre 40% y 60% de la mitad sin fade — lineal, no hard-cut), instrumental triple criterio (energía de salida ≈ instrumento/2 ±15%, correlación con la voz ≈ 0, correlación positiva con el instrumento), mono ⇒ exit 6, WAV 8-bit/comprimido ⇒ exit 6, error inesperado ⇒ 70, integración como subproceso real.
+- Bug de test corregido durante el desarrollo (transparentado): el primer assertion de cancelación comparaba contra la energía de la VOZ en vez del INSTRUMENTO/2 que queda por construcción (out = L − mid = inst/2); verificación numérica confirmó ratio 0.25 voz-inst/2 exacto. derive.py no cambió — solo el test.
+
+### Hecho
+- Suite de contrato completa en verde: 38 passed (20 watermark + 18 derive), sin torch.
+
+---
+
 ## [2026-11-23] — Construcción de la base (Fase 0 documental)
 
 ### Añadido
