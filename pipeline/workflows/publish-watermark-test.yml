@@ -40,6 +40,18 @@ jobs:
       - name: Tests de contrato (sin torch, rapidos)
         run: python -m pytest pipeline/tests/ -q --ignore=pipeline/tests/audio
 
+      # C2PA fail-open (ADR 0003): en CI sin lib ni claves el paso DEBE salir
+      # exit 0 con c2pa_status "failed" + alerta bien formada — la transparencia
+      # NUNCA bloquea la publicación. Con lib+claves presentes el mismo smoke
+      # acepta "embedded"; lo que rompe el job es solo un contrato roto.
+      - name: C2PA fail-open smoke (ADR 0003)
+        run: |
+          printf 'fake-mp3-bytes' > /tmp/c2pa-in.mp3
+          OUT=$(printf '{"action":"embed","input_file":"/tmp/c2pa-in.mp3","output_file":"/tmp/c2pa-out.mp3","asset":{"title":"ci-smoke"}}' \
+            | python3 pipeline/audio/c2pa.py)
+          echo "C2PA_SMOKE: $OUT"
+          echo "$OUT" | python3 -c "import json,sys; d=json.load(sys.stdin); assert d['ok'] is True and d['c2pa_status'] in ('failed','embedded'), d"
+
       - name: Tests con AudioSeal real (ADR 0002 §5)
         run: |
           python -m pytest pipeline/tests/audio -q -m slow

@@ -5,6 +5,26 @@ Formato: Keep a Changelog · Versionado: la versión del proyecto sigue a VISION
 
 ---
 
+## [2026-11-26] — F2 paso C2PA fail-open (ADR 0003) — sesión 10
+
+### Añadido
+- `pipeline/audio/c2pa.py`: paso C2PA Content Credentials con contrato stdin/stdout espejo de watermark/derive y la asimetría de ADR 0003 invertida — **fail-open**: exit 0 con `c2pa_status: "failed"` es resultado legítimo (transparencia no bloquea; el gate sigue siendo AudioSeal). Solo exit 2 (request inválido) aborta. `action: embed` única; manifiesto con `signer_entity` + divulgación AI-generated; `embed()` aislado como adaptador único a la lib oficial (c2pa-python); guard anti-sombra sys.path para que el binding real no sea eclipsado por el propio script. Dry-run determinista sin lib/claves.
+- `pipeline/config/c2pa.json`: `signer_entity` Quantum Flux Group Holdings LLC (vigente según ADR), rutas de clave/cert vacías por defecto (claves NUNCA en repo), `es256`, override `C2PA_CONFIG` (ADR 0002 punto 6).
+- `pipeline/tests/test_c2pa.py`: 17 tests (55 passed la suite de contrato completa) — exit 2 ×8 variantes, fail-open ×5 motivos (claves no configuradas/ausentes, input inexistente, formato no soportado, lib ausente tras validar todo el plumbing), override de config, camino `embedded` simulado con stub (manifiesto correcto + output escrito + fallback uuid + binding que lanza ⇒ fail-open, nunca crash).
+
+### Hecho
+- Par de firma de PRUEBA generado (EC P-256 self-signed, CN Ritmo Fuego Celestial AI LLC, vigencia 1 año) y movido FUERA del repo (`~/.ritmo-c2pa/`, chmod 600) — material del checklist §4 (F0.4): embed real + validator público quedan pendientes del mantenedor con lib instalada.
+- `pipeline/README-pipeline.md`: filas c2pa.py/c2pa.json/test_c2pa.py + línea de contrato c2pa en la tabla; pendientes §2.0 actualizados.
+
+### Lecciones (transparentadas)
+- **Auto-import descubierto por el test:** `import c2pa` desde el propio script se sombra a sí mismo (sys.path[0] = dir del script) — el test de lib-ausente lo cazó antes de producción; corregido con guard durante el import.
+- **Parche que mutó un contrato observable:** al aplicar el guard, el mensaje del RuntimeError perdió su acento ("libreria") y el test quedó rojo con el código correcto — criterio de evitar acentos debe aplicarse solo a comentarios, nunca a strings que los tests asertan.
+
+### Estado
+- F2 §2.0 tras esta sesión: watermark.py ✅ · track_state ✅ · derive.py ✅ · **c2pa.py ✅ (contrato)** · benchmark 40-min ⏳ esqueleto · retención derivados ⏳ esqueleto · C2PA checklist §4 ⏳ (validación con lib real, mantenedor).
+- Decisión abierta anotada (🟡): entidad firmante definitiva — Quantum Flux (ADR vigente) vs Ritmo Fuego Celestial AI LLC (preferencia expresada en el CN del cert de prueba); el par de prueba no compromete la decisión.
+
+
 ## [2026-11-24] — F2 benchmark 40-min esqueleto + retención de marca en derivados (sesión 9b)
 
 ### Añadido
