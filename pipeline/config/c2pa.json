@@ -1,7 +1,0 @@
-{
-  "signer_entity": "Quantum Flux Group Holdings LLC",
-  "signing_key_path": "",
-  "signing_cert_path": "",
-  "claim_algorithm": "es256",
-  "provenance_declaration": "AI-generated"
-}

@@ -1,6 +1,0 @@
-{
-  "threshold": 0.90,
-  "sample_rate": 16000,
-  "generator_model": "audioseal_wm_16bits",
-  "detector_model": "audioseal_detector_16bits"
-}
