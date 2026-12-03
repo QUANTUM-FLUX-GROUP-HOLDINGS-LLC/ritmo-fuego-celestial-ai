@@ -4,7 +4,7 @@
 
 Repositorio de contenido cristiano **100% generado por inteligencia artificial**, disponible en **30 idiomas** y organizado en **tres micros independientes** detrás de un **shell global**. Gratuito, descargable y compartible; sostenido solo por donaciones voluntarias.
 
-Titular: **Quantum Flux Group Holdings LLC** (Delaware, EE. UU.)
+Titular: **Ritmo Fuego Celestial AI LLC** (EE. UU.)
 
 ## Estructura
 
@@ -15,13 +15,15 @@ Titular: **Quantum Flux Group Holdings LLC** (Delaware, EE. UU.)
 | `ritmo-meditation` | `micros/ritmo-meditation/` | Meditaciones guiadas de 3-7 min, voz susurrada |
 | **Shell** | `/` (raíz) | Registro de micros, routing y salud global. No es producto |
 
+**Pipeline de producción:** el código que genera, marca y firma el audio vive en el repo separado `ritmo-fuego-celestial-ai-pipeline` (este repositorio es contenido y registro, no ejecuta producción). Tras la sesión 14, toda la verdad viva del código es allá — si algo existe en `pipeline/` local aquí, es reliquia histórica en camino de purga.
+
 ## Reglas de oro
 
 1. **Cada micro es autónomo:** se copia su carpeta y funciona solo; solo cambia su `config.json`.
 2. **Frontera shell↔micros:** solo `fetch` de JSON por HTTP. Cero imports de código en ambas direcciones.
 3. **El repo es liviano:** audio/video/imagen viven en un Content Store externo (Cloudflare R2), referenciado por manifiestos JSON. Prohibido subir binarios.
-4. **Watermark fail-closed (ADR 0002):** ningún audio se publica sin marca forense AudioSeal verificada (confianza ≥ 0.90), aplicada sobre WAV antes de comprimir a MP3.
-5. **Transparencia radical:** badge "AI" visible, metadatos `synthetic_voice: true` + `ai_disclosure`, C2PA Content Credentials (ADR 0003) y README por descarga.
+4. **Watermark fail-closed (ADR 0002):** ningún audio se publica sin marca forense AudioSeal verificada (confianza ≥ 0.90), aplicada sobre WAV antes de comprimir a MP3. El instrumental exige además `watermark_id` obligatorio desde la sesión 14 (exit 2 antes de tocar disco).
+5. **Transparencia radical:** badge "AI" visible, metadatos `synthetic_voice: true` + `ai_disclosure`, C2PA Content Credentials (ADR 0003) **firmadas por Ritmo Fuego Celestial AI LLC** (par ES256 self-signed, ADR 0003 enmendado 2026-12-03) y README por descarga.
 
 ## Documentación
 
@@ -30,13 +32,15 @@ Titular: **Quantum Flux Group Holdings LLC** (Delaware, EE. UU.)
 - [`ARCHITECTURE.md`](ARCHITECTURE.md) — arquitectura técnica
 - [`REPO-MAP.md`](REPO-MAP.md) — árbol del repo comentado
 - [`SECURITY.md`](SECURITY.md) / [`COMPLIANCE.md`](COMPLIANCE.md)
+- [`docs/PIPELINE-OPS.md`](docs/PIPELINE-OPS.md) — operación del pipeline: logs vía API, mapa de canales, contrato del `watermark_id`
+- [`docs/handoffs/`](docs/handoffs/) — actas de sesión (sesión 13 en adelante)
 - [`docs/decisions/`](docs/decisions/) — ADRs (AudioSeal, C2PA)
 
 ## Licencias
 
 - **Código:** MIT ([LICENSE](LICENSE)) — © Quantum Flux Group Holdings LLC
-- **Contenido:** CC BY-NC-ND 4.0 + addendum anti-extracción de voz ([LICENSE-CONTENT.md](LICENSE-CONTENT.md))
-- La voz es propiedad de Quantum Flux Group Holdings LLC, cedida por su titular con consentimiento documentado (`legal/contracts/VOICE-CESSION-CONTRACT.md`). Prohibido usarla para entrenar modelos de IA.
+- **Contenido:** CC BY-NC-ND 4.0 + addendum anti-extracción de voz ([LICENSE-CONTENT.md](LICENSE-CONTENT.md)) — © Ritmo Fuego Celestial AI LLC
+- La voz es propiedad de Ritmo Fuego Celestial AI LLC, cedida con consentimiento documentado (`legal/contracts/VOICE-CESSION-CONTRACT.md`). Prohibido usarla para entrenar modelos de IA.
 
 ## Donaciones
 
@@ -50,4 +54,4 @@ El proyecto no vende nada. Si quieres sostenerlo: **https://ritmofuegocelestiala
 
 ---
 
-*Ritmo Fuego Celestial AI — todo el contenido de este repositorio es sintético y está etiquetado como tal (EU AI Act, Art. 50).*
+*Ritmo Fuego Celestial AI — todo el contenido de este repositorio es sintético y está etiquetado como tal (EU AI Act, Art. 50). Los manifiestos C2PA de procedencia los firma Ritmo Fuego Celestial AI LLC.*
