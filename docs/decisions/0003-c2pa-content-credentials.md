@@ -14,7 +14,7 @@ El watermark AudioSeal (ADR 0002) es la evidencia forense — invisible, robusta
 ## 2. Decisión
 
 1. **Capa visible:** incrustar manifiesto C2PA firmado por Quantum Flux Group Holdings LLC en cada MP3/MP4 publicado.
-   - Entidad firmante: Quantum Flux Group Holdings LLC.
+   - Entidad firmante: Ritmo Fuego Celestial AI LLC.
    - Procedencia declarada: AI-generated, coherente con el campo de divulgación de metadata.json.
 2. **Fail-open con alerta (distinto del fail-closed de AudioSeal):** si la incrustación C2PA falla, el track se publica igual (el watermark ADR 0002 sigue siendo el gate) pero se dispara una alerta al mantenedor y queda registrado `c2pa_status: "failed"` en metadata.
    - Razón: C2PA es transparencia; AudioSeal es protección. No bloquear el negocio por la capa opcional.
@@ -48,3 +48,13 @@ El watermark AudioSeal (ADR 0002) es la evidencia forense — invisible, robusta
 - [ ] Checklist §4 completo con evidencia (capturas + archivos de prueba).
 - [ ] Paso C2PA en el pipeline con fail-open + alerta.
 - [ ] `c2pa_status` en el schema de metadata (extensión compatible).
+
+---
+
+## Enmienda 2026-12-03 — Entidad firmante
+
+- **Decisión enmendada:** §2.1 pasa de "Quantum Flux Group Holdings LLC" a **Ritmo Fuego Celestial AI LLC** (marca operativa, Delaware).
+- **Decisor:** mantenedor/negocio (sesión 14, actas SESSION-2026-12-03-13/14).
+- **Justificación:** coherencia de superficie legal — firma de procedencia (Art. 50 EU AI Act) bajo la misma entidad que opera el contenido. Quantum Flux Group Holdings LLC conserva titularidad del repo (`QUANTUM-FLUX-GROUP-HOLDINGS-LLC/*`).
+- **Consecuencias:** claves de firma nacen con CN = Ritmo Fuego Celestial AI LLC; titularidad de las claves bajo RFC AI LLC, jamás bajo la holding. Ruta de confianza inicial: self-signed (validación de plumbing); CA C2PA-recognised queda como decisión presupuestaria posterior.
+- **Estado de claves al firmar esta enmienda:** par ECDSA P-256 self-signed de prueba generado 2026-12-03; rutas de config vacías hasta que las claves vivan en secrets del runner.
