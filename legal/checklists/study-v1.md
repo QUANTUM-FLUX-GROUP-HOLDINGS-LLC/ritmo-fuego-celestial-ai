@@ -73,3 +73,6 @@ Firmar en `_meta.doctrinal_review`:
   "exceptions": [],
   "result": "approved"
 }
+```
+
+Si alguna casilla falla: `result: "rejected"`, detallar en `exceptions` y escalar al mantenedor (NUNCA rechazar sin causa documentada, LEVEL-2-AGREEMENT §7). Si falla §4b (copyright): no hay `result` que registrar — el contenido no se genera.
