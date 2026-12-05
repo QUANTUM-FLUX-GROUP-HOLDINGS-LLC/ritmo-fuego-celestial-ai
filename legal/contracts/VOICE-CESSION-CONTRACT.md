@@ -1,7 +1,7 @@
 # VOICE-CESSION-CONTRACT.md — Contrato de Cesión de Voz
 ## Ritmo Fuego Celestial AI
 
-**Versión:** 1.0.0 · **Última actualización:** 2026-11-23
+**Versión:** 1.0.1 · **Última actualización:** 2026-11-23
 **Cesionario:** Ritmo Fuego Celestial AI LLC (Delaware, EE. UU.)
 **Estado:** 🔴 BLOQUEANTE — sin firma, no se genera ni publica audio alguno.
 

@@ -1,7 +1,7 @@
 # LEVEL-2-VOLUNTEER-AGREEMENT.md — Acuerdo de Revisor Voluntario (Nivel 2)
 ## Ritmo Fuego Celestial AI
 
-**Versión:** 1.1.0 · **Última actualización:** 2026-11-23
+**Versión:** 1.1.1 · **Última actualización:** 2026-11-23
 **Aplica a:** idiomas Nivel 2 — ar, fr, ru, ja, de (VISION §6.4)
 **Cierra la referencia:** `acuerdo-voluntario-nivel2-2026-001`
 

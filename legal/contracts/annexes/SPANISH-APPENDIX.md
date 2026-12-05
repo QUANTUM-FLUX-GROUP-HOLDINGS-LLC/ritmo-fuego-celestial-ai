@@ -1,6 +1,6 @@
 # SPANISH-APPENDIX.md — Anexo Español del Contrato Marco de Revisión (Nivel 1)
 
-**Versión:** 1.1.1
+**Versión:** 1.1.2
 **Última actualización:** 2026-11-23
 **Referencia:** contract-marco-2026-001 · anexo-es-2026-001
 **Contratante:** Ritmo Fuego Celestial AI LLC (Delaware, EE. UU.)

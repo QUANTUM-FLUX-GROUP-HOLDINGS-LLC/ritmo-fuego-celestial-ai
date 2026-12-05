@@ -1,7 +1,7 @@
 # LEVEL-1-REVIEWER-CONTRACT.md — Contrato Marco de Revisión (Nivel 1)
 ## Ritmo Fuego Celestial AI
 
-**Versión:** 1.1.0
+**Versión:** 1.1.1
 **Última actualización:** 2026-11-23
 **Referencia:** contract-marco-2026-001
 **Contratante:** Ritmo Fuego Celestial AI LLC (Delaware, EE. UU.)
@@ -102,7 +102,7 @@ Leyes de **Delaware, EE. UU.**, tribunales competentes de Delaware.
 
 ---
 
-**Versión:** 1.1.0
+**Versión:** 1.1.1
 **Cambios vs 1.0.0:** checkpoint doctrinal con doble firma y tarifa separada; flujo de firma vía PR (sin push directo); bloque `_meta` estructurado con `checklist_ref`.
 
 **Cambios v1.1.1:** Contratante actualizada de Quantum Flux Group Holdings LLC a **Ritmo Fuego Celestial AI LLC** (Delaware) previo a firma — transferencia README (`a84c026`), purga 2026-12-05 (`cbe14e4`). Resto del contrato inalterado.

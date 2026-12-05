@@ -1,6 +1,6 @@
 # ENGLISH-APPENDIX.md — English Appendix of the Framework Review Contract (Level 1)
 
-**Version:** 1.1.0
+**Version:** 1.1.1
 **Last updated:** 2026-11-23
 **Reference:** contract-marco-2026-001 · anexo-en-2026-001
 **Contracting party:** Ritmo Fuego Celestial AI LLC (Delaware, USA)
