@@ -1,10 +1,10 @@
 # EXAMPLES-INDEX.md — Índice de Ejemplos Aprobados
 ## Ritmo Fuego Celestial AI
 
-**Versión:** 1.1.5
+**Versión:** 1.1.6
 **Última actualización:** 2026-12-05
 **Uso:** Referencia canónica del pipeline de generación, revisión y publicación. Cada ejemplo aquí listado APRUEBA de verdad sus propios filtros (los v1.0.0 de la conversación previa violaban sus tablas — fueron reemplazados).
-**Cambios v1.1.5:** worship 1→4 tracks (B01: Pop EN `cbaac6d`, Himno PT `099ea61`, Balada ES `2500514`); `source_voice_owner` armonizado a Ritmo Fuego Celestial AI LLC en todo el corpus (transferencia README `a84c026`, barrido `56a8e99`); pendientes §4 y mapa §5 actualizados; estatuto de referencia del `-APPROVED` explicitado en §2.
+**Cambios v1.1.6:** worship 4→6 (EN-2 Rock `349b9a9`, PT-2 Gospel `d2b4021`) — cobertura N2 mínima cerrada en EN y PT; regla x1/x2 (LYRICS-GUIDELINES §7) aplicada en ambos tracks: seis fundaciones distintas, cero repetición por idioma. §4 y §5 actualizados. Corrige la infracción de §3.5: el push `d2b4021` viajó sin este índice (lección registrada: la sincronía índice-disco no se comenta — se comitea).
 
 ---
 
@@ -36,7 +36,7 @@
 | 13 | `docs/examples/EXAMPLE-MEDITATION-MANDARIN-APPROVED.md` | zh | N1 | Adultos / noche | 5 min | — |
 | 14 | `docs/examples/EXAMPLE-MEDITATION-ARABIC-APPROVED.md` | ar | **N2** | Adultos / noche | 5 min | Firmado contra acuerdo N2 (NO anexo N1) |
 
-### 1.3 Vertical Worship (4)
+### 1.3 Vertical Worship (6)
 
 | # | Archivo | Idioma | Nivel | Género | Duración | Nota |
 |---|---|---|---|---|---|---|
@@ -44,8 +44,10 @@
 | 16 | `docs/examples/EXAMPLE-WORSHIP-ENGLISH-POP-APPROVED.md` | en | N1 | Pop | 3 min | "Lift My Eyes" — Salmo 121 + Sofonías 3:17; 102 bpm (B01, `cbaac6d`) |
 | 17 | `docs/examples/EXAMPLE-WORSHIP-PORTUGUESE-REVERENTE-APPROVED.md` | pt | N1 | Himno | 3 min | "Bondade e Misericórdia" — Salmo 23 (Almeida); 72 bpm (B01, `099ea61`) |
 | 18 | `docs/examples/EXAMPLE-WORSHIP-SPANISH-BALADA-APPROVED.md` | es | N1 | Balada | 3 min | "Cada Mañana" — Lamentaciones 3:22-23 + Salmo 30:5 (RV 1909); 86 bpm (B01, `2500514`) |
+| 19 | `docs/examples/EXAMPLE-WORSHIP-ENGLISH-ROCK-APPROVED.md` | en | N1 | Rock | 3 min | "Still My Soul" — Salmo 46 + Isaías 41:10; 76 bpm (B02, `349b9a9`); **cierra N2 mínima EN** |
+| 20 | `docs/examples/EXAMPLE-WORSHip-PORTUGUESE-GOSPEL-APPROVED.md` | pt | N1 | Gospel (piloto #2) | 3 min | "Aleluia do Redentor" — Salmo 100 + Apocalipse 5:12-13 (Almeida); 104 bpm (B02, `d2b4021`); **cierra N2 mínima PT** |
 
-> Diversidad worship conforme a la regla x1/x2 (practicada desde B01, formalización en LYRICS-GUIDELINES pendiente): cuatro géneros, cuatro pasajes distintos, tres idiomas — Daniel 3, Salmo 121, Salmo 23, Lamentaciones 3. Cero repetición temática.
+> Diversidad worship conforme a la regla x1/x2 (**formalizada en LYRICS-GUIDELINES §7, v1.3.0**): seis tracks, seis géneros (Trap/Pop/Himno/Balada/Rock/Gospel), seis fundaciones bíblicas distintas (Daniel 3 · Salmo 121 · Salmo 23 · Lamentaciones 3 · Salmo 46 · Salmo 100+Apocalipse 5), tres idiomas con N2 mínima cubierta. Cero repetición temática en cualquier idioma.
 
 ---
 
@@ -84,9 +86,9 @@ Todos los ejemplos de este índice comparten plantilla v1.1.x, que garantiza:
 | 🔴 1 | Preaching zh / hi | Referencias N1 del MVP (F5) — **bloqueados por Pendiente 2 (asesoría legal)** | Preaching N1 4/5 |
 | 🟡 2 | Meditación fr / ru / ja / de | N2 de Fase 6 | Meditation N2 1→5 |
 | 🟡 3 | Preaching fr / ru / ja / de | N2 de Fase 6 | Preaching N2 1→5 |
-| 🟢 4 | Worship zh / hi (otros géneros piloto) | Referencias multilingües del pipeline de música (F6) — zh/hi bajo Pendiente 2 (asesoría legal) | Worship N1 3→5 |
+| 🟢 4 | Worship zh / hi (otros géneros piloto) | Referencias multilingües del pipeline de música (F6) — zh/hi bajo Pendiente 2 (asesoría legal) | Worship N1: es 2/2 · en 2/2 · pt 2/2 · zh 0 · hi 0 |
 
-> Nota: preaching pt cubierto el 2026-11-24 (fila 5). Worship en/pt cubiertos el 2026-12-05 (filas 16-17, Serie B01). zh/hi dependen de resolución del Pendiente 2 (asesoría legal local + registro de marca).
+> Nota: preaching pt cubierto el 2026-11-24 (fila 5). Worship en/pt cubiertos el 2026-12-05 (B01 filas 16-17 + B02 filas 19-20 — N2 mínima cerrada en ambos idiomas). zh/hi dependen de resolución del Pendiente 2 (asesoría legal local + registro de marca).
 
 ---
 
@@ -96,14 +98,14 @@ Todos los ejemplos de este índice comparten plantilla v1.1.x, que garantiza:
              es     en     pt     zh     hi     ar(N2)
 Preaching    30+40  12min  25min  ⏳¹    ⏳¹    25min
 Meditation   5x4²   5min   5min   5min   5min   5min
-Worship      3+3³   3min   3min   ⏳¹    ⏳¹    ⏳
+Worship      3+3⁴   3+3⁴   3+3⁴   ⏳¹    ⏳¹    ⏳
 ```
 ¹ Bloqueado por Pendiente 2 (asesoría legal zh/hi).
 ² Español tiene 4 variantes de meditación: base, madrugar, niños, teen.
-³ Español tiene 2 variantes de worship: trap (base) + balada.
+⁴ Cada idioma N1 con worship tiene 2 tracks (géneros distintos, fundaciones distintas — regla x1/x2 §7).
 
 ---
 
-**Versión:** 1.1.5
+**Versión:** 1.1.6
 **Última actualización:** 2026-12-05
-**Referencias:** ADR 0002 · VISION §9.5 · `legal/checklists/` · Anexos N1 / Acuerdo N2 · HANDOFF-ORIGINAL-B01 (Serie B)
+**Referencias:** ADR 0002 · VISION §9.5 · `legal/checklists/` · Anexos N1 / Acuerdo N2 · LYRICS-GUIDELINES §7 (regla x1/x2) · HANDOFF-ORIGINAL-B01 (Serie B)
