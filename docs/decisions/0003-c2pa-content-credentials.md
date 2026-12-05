@@ -58,3 +58,13 @@ El watermark AudioSeal (ADR 0002) es la evidencia forense — invisible, robusta
 - **Justificación:** coherencia de superficie legal — firma de procedencia (Art. 50 EU AI Act) bajo la misma entidad que opera el contenido. Quantum Flux Group Holdings LLC conserva titularidad del repo (`QUANTUM-FLUX-GROUP-HOLDINGS-LLC/*`).
 - **Consecuencias:** claves de firma nacen con CN = Ritmo Fuego Celestial AI LLC; titularidad de las claves bajo RFC AI LLC, jamás bajo la holding. Ruta de confianza inicial: self-signed (validación de plumbing); CA C2PA-recognised queda como decisión presupuestaria posterior.
 - **Estado de claves al firmar esta enmienda:** par ECDSA P-256 self-signed de prueba generado 2026-12-03; rutas de config vacías hasta que las claves vivan en secrets del runner.
+
+---
+
+## Enmienda 2 (2026-12-05)
+
+**Decisión:** se retira toda mención de Quantum Flux Group Holdings LLC como titular del contenido, la voz y la marca en el corpus y los contratos vivos (purga `56a8e99` · `cbe14e4`). La titularidad vigente es de **Ritmo Fuego Celestial AI LLC** (Delaware) en exclusiva. La namespace de GitHub `QUANTUM-FLUX-GROUP-HOLDINGS-LLC/*` queda como residuo técnico pendiente de migración de org (TODO del mantenedor).
+
+**Justificación:** decreto del mantenedor — la entidad operativa es Ritmo Fuego Celestial AI LLC. La Enmienda 1 (§2.1) ya había movido la firma C2PA a RFC AI LLC; esta enmienda extiende el principio a la titularidad completa. Las menciones de Quantum Flux en este ADR se conservan como registro histórico, no como estado vigente.
+
+**Consecuencias:** los 7 contratos sin firmar se corrigen ANTES de la firma (Pendiente 1); la entrada CHANGELOG [2026-12-05] documenta la purga completa.

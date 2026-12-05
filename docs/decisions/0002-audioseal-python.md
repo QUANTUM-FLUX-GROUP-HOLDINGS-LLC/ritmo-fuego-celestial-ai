@@ -83,3 +83,7 @@ Auditorías: 10 audios aleatorios pre-lanzamiento (F5.2) + trimestral en escala 
 - [ ] Workflow interrumpido a mitad de álbum no publica nada sin marca (fail-closed).
 - [ ] `watermark_id` presente en 100% de metadata.json (validado en CI).
 - [ ] Auditoría pre-lanzamiento 10/10.
+
+---
+
+> **Enmienda (2026-12-05):** las menciones de Quantum Flux Group Holdings LLC como decisor/titular en este ADR se conservan como registro histórico. La titularidad y contraparte vigente es **Ritmo Fuego Celestial AI LLC** (Delaware) — ver ADR 0003, Enmienda 2, y CHANGELOG [2026-12-05].

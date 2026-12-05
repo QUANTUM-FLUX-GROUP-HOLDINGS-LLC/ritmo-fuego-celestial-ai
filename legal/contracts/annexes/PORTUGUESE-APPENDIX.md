@@ -97,3 +97,5 @@ Leis de Delaware, EUA (idem contrato marco §11).
 - Revisor: ________________ Data: ______
 
 > Ao assinar: digitalizar para legal/contracts/signatures/level1-pt-[revisor]-AAAA-MM-DD-signed.pdf
+
+**Alterações v1.1.1:** Contratante atualizada para **Ritmo Fuego Celestial AI LLC** (Delaware) antes da assinatura — transferência de titularidade do README (`a84c026`), varredura 2026-12-05 (`cbe14e4`). O restante permanece inalterado.

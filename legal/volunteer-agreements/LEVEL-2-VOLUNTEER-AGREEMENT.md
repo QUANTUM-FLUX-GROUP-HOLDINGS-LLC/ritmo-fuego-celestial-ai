@@ -111,3 +111,5 @@ Leyes del estado de **Delaware, EE. UU.** Se procura resolución amistosa antes 
 ---
 
 **Cambios v1.1.0:** Contrato creado a nombre de Ritmo Fuego Celestial AI LLC (Delaware). Doble firma (lingüística + doctrinal), firma vía PR con `maintainer_approval`, alcance por vertical, no vínculo laboral, confidencialidad reforzada por sensibilidad doctrinal, PI con derechos morales mínimos, código de conducta, crédito opcional, ley Delaware.
+
+**Cambios v1.1.1:** Contratante actualizada de Quantum Flux Group Holdings LLC a **Ritmo Fuego Celestial AI LLC** (Delaware) previo a firma — transferencia README (`a84c026`), purga 2026-12-05 (`cbe14e4`). Resto del acuerdo inalterado.

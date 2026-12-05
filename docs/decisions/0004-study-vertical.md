@@ -63,3 +63,7 @@ El catálogo original definió 3 verticales (worship, preaching, meditation). El
 - [ ] Ampliar Pendiente 2 en REVIEW-CHECKLIST: asesoría legal incluye traducciones bíblicas por idioma (⏭ próximo commit)
 - [ ] F4: study-v1 checklist + PROMPT-STUDY-MASTER + ejemplo piloto
 - [ ] F6.1: build del micro + tabla PD por los 30 idiomas
+
+---
+
+> **Enmienda (2026-12-05):** las menciones de Quantum Flux Group Holdings LLC como decisor/titular en este ADR se conservan como registro histórico. La titularidad y contraparte vigente es **Ritmo Fuego Celestial AI LLC** (Delaware) — ver ADR 0003, Enmienda 2, y CHANGELOG [2026-12-05].

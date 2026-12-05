@@ -50,3 +50,7 @@ Además, el proyecto tiene tres experiencias de usuario radicalmente distintas (
 - VISION §2 (arquitectura de 4 piezas), §2.6 (shell), §3 (generador)
 - ROADMAP F3 (micros MVP + tooling de enforcement)
 - ADR 0002 (AudioSeal), ADR 0003 (C2PA)
+
+---
+
+> **Enmienda (2026-12-05):** las menciones de Quantum Flux Group Holdings LLC como decisor/titular en este ADR se conservan como registro histórico. La titularidad y contraparte vigente es **Ritmo Fuego Celestial AI LLC** (Delaware) — ver ADR 0003, Enmienda 2, y CHANGELOG [2026-12-05].

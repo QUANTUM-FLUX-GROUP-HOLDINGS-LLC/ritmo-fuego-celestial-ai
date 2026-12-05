@@ -117,3 +117,5 @@ Acuerdo completo entre las partes; modificaciones solo por escrito firmado por a
 ---
 
 **Cambios v1.0.0:** Contrato creado a nombre de Ritmo Fuego Celestial AI LLC (Delaware). Incluye cesión completa (clonar/usar/modificar/distribuir/proteger/sublicenciar), contraprestación documentada, límites con veto del Cedente, consentimiento informado con inicial, protección deepfakes a favor del Cedente, retirada por pieza, ley Delaware, watermark/C2PA como prueba forense. Enlaza ADR 0002, LICENSE-CONTENT, SECURITY.
+
+**Cambios v1.0.1:** Cesionario actualizada de Quantum Flux Group Holdings LLC a **Ritmo Fuego Celestial AI LLC** (Delaware) previo a firma — transferencia README (`a84c026`), purga 2026-12-05 (`cbe14e4`). Resto del contrato inalterado.

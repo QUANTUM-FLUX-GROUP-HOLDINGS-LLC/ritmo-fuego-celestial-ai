@@ -58,3 +58,7 @@
 - Scripts: `docs/scripts/create-staging-children.sh` v1.1.0 (nota doble firma), `create-pipeline-repo.sh` v1.1.0 (nota GitHub App), `docs/scripts/README.md` v1.1.0.
 - El flujo detallado hijo→maestro→público se documentará en `docs/STAGING.md` (F2/F1.7).
 - Los pasos manuales de branch protection "2 aprobaciones" se aplican al activar `approved` en cada hijo (F4/F5).
+
+---
+
+> **Enmienda (2026-12-05):** las menciones de Quantum Flux Group Holdings LLC como decisor/titular en este ADR se conservan como registro histórico. La titularidad y contraparte vigente es **Ritmo Fuego Celestial AI LLC** (Delaware) — ver ADR 0003, Enmienda 2, y CHANGELOG [2026-12-05].

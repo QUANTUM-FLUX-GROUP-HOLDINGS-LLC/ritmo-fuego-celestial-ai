@@ -99,3 +99,5 @@ Laws of Delaware, USA (same as framework contract §11), except where mandatory 
 - Reviewer: ________________ Date: ______
 
 Upon signing: scan to legal/contracts/signatures/level1-hi-[reviewer]-YYYY-MM-DD-signed.pdf
+
+**Changes v1.1.1:** Contracting party updated to **Ritmo Fuego Celestial AI LLC** (Delaware) prior to signature — README ownership transfer (`a84c026`), purge 2026-12-05 (`cbe14e4`). Banner of mandatory local legal counsel remains in force. Remainder unchanged.
