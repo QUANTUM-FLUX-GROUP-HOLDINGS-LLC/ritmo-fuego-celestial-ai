@@ -45,7 +45,7 @@
 | 17 | `docs/examples/EXAMPLE-WORSHIP-PORTUGUESE-REVERENTE-APPROVED.md` | pt | N1 | Himno | 3 min | "Bondade e Misericórdia" — Salmo 23 (Almeida); 72 bpm (B01, `099ea61`) |
 | 18 | `docs/examples/EXAMPLE-WORSHIP-SPANISH-BALADA-APPROVED.md` | es | N1 | Balada | 3 min | "Cada Mañana" — Lamentaciones 3:22-23 + Salmo 30:5 (RV 1909); 86 bpm (B01, `2500514`) |
 | 19 | `docs/examples/EXAMPLE-WORSHIP-ENGLISH-ROCK-APPROVED.md` | en | N1 | Rock | 3 min | "Still My Soul" — Salmo 46 + Isaías 41:10; 76 bpm (B02, `349b9a9`); **cierra N2 mínima EN** |
-| 20 | `docs/examples/EXAMPLE-WORSHip-PORTUGUESE-GOSPEL-APPROVED.md` | pt | N1 | Gospel (piloto #2) | 3 min | "Aleluia do Redentor" — Salmo 100 + Apocalipse 5:12-13 (Almeida); 104 bpm (B02, `d2b4021`); **cierra N2 mínima PT** |
+| 20 | `docs/examples/EXAMPLE-WORSHIP-PORTUGUESE-GOSPEL-APPROVED.md` | pt | N1 | Gospel (piloto #2) | 3 min | "Aleluia do Redentor" — Salmo 100 + Apocalipse 5:12-13 (Almeida); 104 bpm (B02, `d2b4021`); **cierra N2 mínima PT** |
 
 > Diversidad worship conforme a la regla x1/x2 (**formalizada en LYRICS-GUIDELINES §7, v1.3.0**): seis tracks, seis géneros (Trap/Pop/Himno/Balada/Rock/Gospel), seis fundaciones bíblicas distintas (Daniel 3 · Salmo 121 · Salmo 23 · Lamentaciones 3 · Salmo 46 · Salmo 100+Apocalipse 5), tres idiomas con N2 mínima cubierta. Cero repetición temática en cualquier idioma.
 
