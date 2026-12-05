@@ -1,10 +1,10 @@
 # EXAMPLES-INDEX.md — Índice de Ejemplos Aprobados
 ## Ritmo Fuego Celestial AI
 
-**Versión:** 1.1.6
+**Versión:** 1.1.7
 **Última actualización:** 2026-12-05
 **Uso:** Referencia canónica del pipeline de generación, revisión y publicación. Cada ejemplo aquí listado APRUEBA de verdad sus propios filtros (los v1.0.0 de la conversación previa violaban sus tablas — fueron reemplazados).
-**Cambios v1.1.6:** worship 4→6 (EN-2 Rock `349b9a9`, PT-2 Gospel `d2b4021`) — cobertura N2 mínima cerrada en EN y PT; regla x1/x2 (LYRICS-GUIDELINES §7) aplicada en ambos tracks: seis fundaciones distintas, cero repetición por idioma. §4 y §5 actualizados. Corrige la infracción de §3.5: el push `d2b4021` viajó sin este índice (lección registrada: la sincronía índice-disco no se comenta — se comitea).
+**Cambios v1.1.7:** cuarta vertical ABIERTA — §1.4 Vertical Study (1): primer ejemplo `study-romanos-01` (Rom 1:1-17, RV 1909), nacido contra suelo comiteado el mismo día (checklist study-v1 + PROMPT-STUDY-MASTER). Corrección de cifra heredada: el corpus total es 21 EXAMPLE-* (B03 §1b lo fijó en 20 antes de este ejemplo — los totales se cuentan por familias contra el disco). Mapa §5 con fila Study. En el MISMO push que el ejemplo (§3.5 cumplida).
 
 ---
 
@@ -47,7 +47,15 @@
 | 19 | `docs/examples/EXAMPLE-WORSHIP-ENGLISH-ROCK-APPROVED.md` | en | N1 | Rock | 3 min | "Still My Soul" — Salmo 46 + Isaías 41:10; 76 bpm (B02, `349b9a9`); **cierra N2 mínima EN** |
 | 20 | `docs/examples/EXAMPLE-WORSHIP-PORTUGUESE-GOSPEL-APPROVED.md` | pt | N1 | Gospel (piloto #2) | 3 min | "Aleluia do Redentor" — Salmo 100 + Apocalipse 5:12-13 (Almeida); 104 bpm (B02, `d2b4021`); **cierra N2 mínima PT** |
 
-> Diversidad worship conforme a la regla x1/x2 (**formalizada en LYRICS-GUIDELINES §7, v1.3.0**): seis tracks, seis géneros (Trap/Pop/Himno/Balada/Rock/Gospel), seis fundaciones bíblicas distintas (Daniel 3 · Salmo 121 · Salmo 23 · Lamentaciones 3 · Salmo 46 · Salmo 100+Apocalipse 5), tres idiomas con N2 mínima cubierta. Cero repetición temática en cualquier idioma.
+> Diversidad worship conforme a la regla x1/x2 (**formalizada en LYRICS-GUIDELINES §7, v1.3.0**): seis tracks, seis géneros, seis fundaciones bíblicas distintas, tres idiomas con N2 mínima cubierta. Cero repetición temática en cualquier idioma.
+
+### 1.4 Vertical Study (1)
+
+| # | Archivo | Idioma | Nivel | Serie | Duración | Nota |
+|---|---|---|---|---|---|---|
+| 21 | `docs/examples/EXAMPLE-STUDY-ROMANOS-01-APPROVED.md` | es | N1* | `study-romanos` 1/8 | 30 min | "El Evangelio Como Potencia de Dios" — Rom 1:1-17 (RV 1909); primer ejemplo de la vertical; disputas etiquetadas (Rom 1:17); disclaimer extendido; nace contra suelo comiteado el mismo día |
+
+> *Nivel de revisión: study exige **N2 mínimo — N3 PROHIBIDO** (ADR 0004 §5, checklist study-v1 §5). La metadata del ejemplo documenta la condición de publicación como ejemplo de referencia (hasta F5).
 
 ---
 
@@ -61,11 +69,12 @@ Todos los ejemplos de este índice comparten plantilla v1.1.x, que garantiza:
 | `source_voice_owner` | `"Ritmo Fuego Celestial AI LLC"` | COMPLIANCE §2.2 · transferencia README (`a84c026`) · barrido corpus `56a8e99` |
 | `linguistic_review` | Bloque estructurado (reviewer, fecha, contract_ref) | Anexo 5bis |
 | `doctrinal_review` | Bloque estructurado (reviewer, fecha, scope, checklist_ref, result) — NO un booleano | Anexo 5bis + `legal/checklists/` |
+| `bible_translation_ref` (study) | Traducción de dominio público de la tabla ADR 0004 §4 + `copyright_status: "public_domain"` | checklist study-v1 §4b — fuera de tabla = NO GENERACIÓN |
 | CTA | Al sitio + donaciones — sin apps inexistentes | — |
 | Silencio (meditaciones) | ≥ 50% del total | `timeline.schema.json` |
 | Fences Markdown | Válidos, sin residuo de chat | — |
 
-**Estatuto del `-APPROVED` (aplica a TODO el inventario, §1.1–§1.3):** el sufijo certifica la aprobación doctrinal estructural auto-aplicada (checklist correspondiente con notas verso a verso) como **EJEMPLO DE REFERENCIA**. No es publication-ready: la publicación queda supeditada a la doble firma real — lingüística + doctrinal — de los Pendientes 1-2-3 (hasta F5).
+**Estatuto del `-APPROVED` (aplica a TODO el inventario, §1.1–§1.4):** el sufijo certifica la aprobación doctrinal estructural auto-aplicada (checklist correspondiente con notas verso a verso) como **EJEMPLO DE REFERENCIA**. No es publication-ready: la publicación queda supeditada a la doble firma real — lingüística + doctrinal — de los Pendientes 1-2-3 (hasta F5).
 
 ---
 
@@ -73,7 +82,7 @@ Todos los ejemplos de este índice comparten plantilla v1.1.x, que garantiza:
 
 1. **Naming:** nombres de archivo en inglés; la vertical de predicación es PREACHING en todos los nombres nuevos (VISION §6.11). Los archivos históricos con "SERMON" fueron renombrados a PREACHING — el término está abolido del proyecto.
 2. **Anti-fantasma:** si un archivo no existe en disco, no se lista como hecho. Pendientes van a §4.
-3. **Niveles:** N1 (es,en,pt,zh,hi — contratados, firman contra anexo) vs. N2 (ar,fr,ru,ja,de — voluntarios, firman contra acuerdo N2 + `maintainer_approval`). El árabe es N2: cualquier metadata árabe con `anexo_ref` N1 es un error.
+3. **Niveles:** N1 (es,en,pt,zh,hi — contratados, firman contra anexo) vs. N2 (ar,fr,ru,ja,de — voluntarios, firman contra acuerdo N2 + `maintainer_approval`). El árabe es N2: cualquier metadata árabe con `anexo_ref` N1 es un error. Study: N3 prohibido en todo caso (ADR 0004).
 4. **Cobertura completa:** cada ejemplo debe poder reproducirse de punta a punta por el pipeline y pasar todos sus propios filtros — si el ejemplo viola una regla que él mismo declara, no es un ejemplo aprobado.
 5. **Sincronía con el disco:** este índice se actualiza en el MISMO push que cualquier commit que añada o modifique un ejemplo. Un índice desactualizado no es un índice — es un fantasma con formato de tabla.
 
@@ -87,8 +96,9 @@ Todos los ejemplos de este índice comparten plantilla v1.1.x, que garantiza:
 | 🟡 2 | Meditación fr / ru / ja / de | N2 de Fase 6 | Meditation N2 1→5 |
 | 🟡 3 | Preaching fr / ru / ja / de | N2 de Fase 6 | Preaching N2 1→5 |
 | 🟢 4 | Worship zh / hi (otros géneros piloto) | Referencias multilingües del pipeline de música (F6) — zh/hi bajo Pendiente 2 (asesoría legal) | Worship N1: es 2/2 · en 2/2 · pt 2/2 · zh 0 · hi 0 |
+| 🟢 5 | Study: partes 2-8 de `study-romanos` + audio-bible (Salmo 119 como benchmark de peor caso) | Build del micro F6.1 (ADR 0004) | Study es 1/8 · audio-bible 0 |
 
-> Nota: preaching pt cubierto el 2026-11-24 (fila 5). Worship en/pt cubiertos el 2026-12-05 (B01 filas 16-17 + B02 filas 19-20 — N2 mínima cerrada en ambos idiomas). zh/hi dependen de resolución del Pendiente 2 (asesoría legal local + registro de marca).
+> Nota: worship en/pt cubiertos 2026-12-05 (B01+B02). Study abierto 2026-12-05 (B03): parte 1/8 en disco; el resto de la serie y el modo audio-bible son contenido de F6, no de referencia — el benchmark de lectura continua (Salmo 119) está registrado en PROMPT-STUDY-MASTER §4. zh/hi dependen de resolución del Pendiente 2.
 
 ---
 
@@ -98,14 +108,15 @@ Todos los ejemplos de este índice comparten plantilla v1.1.x, que garantiza:
              es     en     pt     zh     hi     ar(N2)
 Preaching    30+40  12min  25min  ⏳¹    ⏳¹    25min
 Meditation   5x4²   5min   5min   5min   5min   5min
-Worship      3+3⁴   3+3⁴   3+3⁴   ⏳¹    ⏳¹    ⏳
+Worship      3+3³   3+3³   3+3³   ⏳¹    ⏳¹    ⏳
+Study        30min³ ⏳      ⏳      ⏳¹    ⏳¹    ⏳
 ```
 ¹ Bloqueado por Pendiente 2 (asesoría legal zh/hi).
 ² Español tiene 4 variantes de meditación: base, madrugar, niños, teen.
-⁴ Cada idioma N1 con worship tiene 2 tracks (géneros distintos, fundaciones distintas — regla x1/x2 §7).
+³ Cada idioma N1 con worship tiene 2 tracks (géneros distintos, fundaciones distintas — regla x1/x2 §7). Study: serie `study-romanos` 1/8 en es.
 
 ---
 
-**Versión:** 1.1.6
+**Versión:** 1.1.7
 **Última actualización:** 2026-12-05
-**Referencias:** ADR 0002 · VISION §9.5 · `legal/checklists/` · Anexos N1 / Acuerdo N2 · LYRICS-GUIDELINES §7 (regla x1/x2) · HANDOFF-ORIGINAL-B01 (Serie B)
+**Referencias:** ADR 0002 · ADR 0004 (vertical study) · VISION §9.5 · `legal/checklists/` · Anexos N1 / Acuerdo N2 · LYRICS-GUIDELINES §7 (regla x1/x2) · HANDOFF-ORIGINAL-B01/B02/B03 (Serie B)
