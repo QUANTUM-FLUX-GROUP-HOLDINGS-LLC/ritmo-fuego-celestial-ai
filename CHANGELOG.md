@@ -5,6 +5,41 @@ Formato: Keep a Changelog · Versionado: la versión del proyecto sigue a VISION
 
 ---
 
+## [2026-12-05] — Serie B02: purga Quantum Flux + EXAMPLES-INDEX v1.1.5 (en curso)
+
+### Cambiado
+- **Purga Quantum Flux del corpus (decisión del mantenedor: purga total, no armonización puntual):** `source_voice_owner` armonizado a **Ritmo Fuego Celestial AI LLC** en los 16 archivos `EXAMPLE-*.md` legacy (Trap ES + preaching/meditation pre-B01) — `56a8e99`, 16 insertiones/16 eliminaciones, verificación `grep -rni quantum docs/examples/ = 0`.
+- **Docs vivos + contratos + anexos:** sed de titularidad en 24 archivos (LICENSE-CONTENT, VISION, GOVERNANCE, SECURITY, COMPLIANCE, REPO-MAP, MANIFESTO, BRAND, DONATIONS, README, ARCHITECTURE, ROADMAP, FAQ, runbook, VOICE-CESSION, LEVEL-1, LEVEL-2, 5 anexos N1…) — `cbe14e4`, 24 archivos, 62/62. Ventana pre-firma aprovechada: los contratos siguen 🔴 sin firmar (Pendiente 1), la contratante se corrige ANTES de congelarla en papel.
+- `EXAMPLES-INDEX.md` v1.1.4 → **v1.1.5** (`192410d`): worship 1→4 (filas 16-18 con título/pasaje/bpm/commit), `source_voice_owner` actualizado con citas (`a84c026` transferencia + `56a8e99` barrido), estatuto de referencia del `-APPROVED` explicitado en §2 (no publication-ready hasta doble firma real, F5), regla nueva §3.5 de sincronía índice-disco, §4/§5 al día 2026-12-05.
+
+### Corregido
+- **Supuesto doblemente desmentido, registrado por honestidad:** `EXAMPLES-INDEX.md` SÍ existe — vive en la raíz del repo; el `find` del preflight B01 buscó solo dentro de `docs/` (radio corto) y certificó una ausencia inexistente. El punto 1 de la cola B02 pasó de "crear el índice que falta" a "actualizar el índice que dormía a 40 cm del comando".
+
+### Decidido
+- El nombre **Quantum Flux Group Holdings LLC queda extinto del corpus y de los docs vivos.** Sobrevive únicamente como: (a) registro histórico — handoffs, ADRs y entradas fechadas de este changelog, que no se reescriben; (b) namespace de GitHub `QUANTUM-FLUX-GROUP-HOLDINGS-LLC` — org real donde vive el repo, hardcoded en `config.json` y 4 scripts de `docs/scripts/`. La namespace NO se toca con sed: primero renombrar el org en GitHub (mantiene redirects), luego actualizar remote/scripts/config. **TODO del mantenedor.**
+
+### Pendiente (de esta entrada)
+- Notas de versión de contratos (VOICE-CESSION, LEVEL-1, LEVEL-2, 5 anexos: "Contratante actualizada a RFC AI LLC previo a firma, `a84c026`") + **Enmienda 2 del ADR 0003** + línea de enmienda de decisores en ADRs 0001/0002/0004/0005 — NO viajaron en `cbe14e4` (fue sed puro, sin inserciones de texto nuevo).
+- Push de `56a8e99` / `192410d` / `cbe14e4` — verde local ≠ verde remoto.
+- Migración de namespace GitHub (operación en GitHub, lado mantenedor).
+
+---
+
+## [2026-12-05] — Serie B01: reactivación del frente de contenido — worship 1→4 (sesión B01)
+
+### Añadido
+- `docs/examples/EXAMPLE-WORSHIP-ENGLISH-POP-APPROVED.md` — "Lift My Eyes" (Pop EN, Salmo 121 + Sofonías 3:17, 102 bpm) — `cbaac6d`. Primer worship en inglés del corpus.
+- `docs/examples/EXAMPLE-WORSHIP-PORTUGUESE-REVERENTE-APPROVED.md` — "Bondade e Misericórdia" (Himno PT, Salmo 23 Almeida, 72 bpm) — `099ea61`. Primer worship en portugués.
+- `docs/examples/EXAMPLE-WORSHIP-SPANISH-BALADA-APPROVED.md` — "Cada Mañana" (Balada ES, Lamentaciones 3:22-23 + Salmo 30:5 RV 1909, 86 bpm) — `2500514`.
+- `docs/handoffs/HANDOFF-ORIGINAL-B01.md` — nacimiento de la Serie B: el repo original reactivado como frente de contenido y doctrina (la Serie A/pipeline sigue su propia serie en su propio repo).
+
+### Hecho
+- **Criterio de cierre B01 cumplido:** worship ES-2, EN-1, PT-1 — cuatro géneros (Trap/Pop/Himno/Balada), cuatro pasajes distintos (Daniel 3 / Salmo 121 / Salmo 23 / Lamentaciones 3), tres idiomas, cero repetición temática. Regla x1/x2 practicada por diseño desde el primer track nuevo.
+- Protocolo herencia-de-la-casa por track: molde v1.1.1 clonado del Trap ES canónico, timeline `sections[]` contiguo 0→180, `watermark_id` determinista, 5 filtros + checklist worship-v1 auto-aplicado verso a verso, traducciones de dominio público exclusivamente (RV 1909 / Almeida / paráfrasis litúrgica directa), verificación estructural antes del commit (`wc -c`, 7 secciones, `sermon`=0, 9 `start_sec`), commits de un archivo `feat(worship):`.
+- **Enmienda honesta v1.1 del propio handoff:** §1a describía un corpus imaginario (layout jerárquico, índices "desincronizados", predicación 40-min "faltante"); el preflight con `ls`/`cat` lo corrigió en §1b antes de escribir una sola línea de contenido. Lección institucional: `ls` y `cat` antes de escribir misión.
+
+---
+
 ## [2026-11-26] — F2 paso C2PA fail-open (ADR 0003) — sesión 10
 
 ### Añadido
