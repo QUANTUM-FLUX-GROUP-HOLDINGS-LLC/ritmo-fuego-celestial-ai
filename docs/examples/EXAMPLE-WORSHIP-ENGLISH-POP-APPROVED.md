@@ -58,7 +58,7 @@ Notas de plantilla:
 - `album` requerido en worship; entra en el `watermark_id` con formato `{micro}:{album}:{track}:{lang}:{version}` (ADR 0002).
 - Los hashes ilustran el formato `sha256:` + 64 hex; los reales se calculan sobre los archivos finales en F2 (voz aún no firmada — Pendiente 1).
 - Los bloques de revisión documentan la condición de publicación (doble firma, N1/N2); ejemplo de referencia hasta contratar revisores (F5).
-- `source_voice_owner`: Ritmo Fuego Celestial AI LLC, conforme a la transferencia de titularidad del README (commit `a84c026`); el ejemplo Trap ES (2026-11-24) aún lista Quantum Flux Group Holdings LLC y queda como decisión editorial si se armoniza retroactivamente.
+- `source_voice_owner`: Ritmo Fuego Celestial AI LLC, conforme a la transferencia de titularidad del README (commit `a84c026`); el ejemplo Trap ES (2026-11-24) aún lista Ritmo Fuego Celestial AI LLC y queda como decisión editorial si se armoniza retroactivamente.
 
 ---
 

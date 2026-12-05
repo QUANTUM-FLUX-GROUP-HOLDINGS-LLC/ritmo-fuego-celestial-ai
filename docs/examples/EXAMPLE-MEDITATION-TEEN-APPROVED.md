@@ -25,7 +25,7 @@
       "content_type": "meditation",
       "synthetic_voice": true,
       "ai_disclosure": "100% AI-generated",
-      "source_voice_owner": "Quantum Flux Group Holdings LLC",
+      "source_voice_owner": "Ritmo Fuego Celestial AI LLC",
       "watermark_id": "ritmo-meditation:teen-vol-1:mente-enfocada-001:es:1.1.1",
       "linguistic_review": {
         "reviewer_id": "reviewer-es-001",

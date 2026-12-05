@@ -28,7 +28,7 @@
   "content_type": "preaching",
   "synthetic_voice": true,
   "ai_disclosure": "100% AI-generated",
-  "source_voice_owner": "Quantum Flux Group Holdings LLC",
+  "source_voice_owner": "Ritmo Fuego Celestial AI LLC",
   "watermark_id": "ritmo-preaching:pastor-vol-1:salmo23-pastor-001:pt:1.1.1",
   "linguistic_review": {
     "reviewer_id": "reviewer-pt-001",
