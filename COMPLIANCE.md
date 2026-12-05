@@ -3,7 +3,7 @@
 
 **Versión:** 1.1.0
 **Última actualización:** 2026-11-23
-**Titular:** Quantum Flux Group Holdings LLC (Delaware, EE. UU.)
+**Titular:** Ritmo Fuego Celestial AI LLC (Delaware, EE. UU.)
 
 ---
 
@@ -36,7 +36,7 @@ En varias jurisdicciones (EE. UU. con el ELVIS Act de Tennessee, la UE, LatAm), 
 
 | Requisito | Implementación |
 |-----------|----------------|
-| **Consentimiento documentado** | `legal/contracts/VOICE-CESSION-CONTRACT.md` — cesión del titular a **Quantum Flux Group Holdings LLC**. 🔴 **Firma pendiente = bloqueante de toda generación de audio** |
+| **Consentimiento documentado** | `legal/contracts/VOICE-CESSION-CONTRACT.md` — cesión del titular a **Ritmo Fuego Celestial AI LLC**. 🔴 **Firma pendiente = bloqueante de toda generación de audio** |
 | **Divulgación** | Badge "AI" + metadatos + README por descarga |
 | **Protección contra deepfakes** | AudioSeal + C2PA + monitoreo + acción legal (SECURITY §2.4) |
 
@@ -62,7 +62,7 @@ El usuario debe saber que el contenido es AI antes de consumirlo.
 ## 4. Licencias
 
 ### 4.1 Código
-- **MIT** (`LICENSE`) — © Quantum Flux Group Holdings LLC.
+- **MIT** (`LICENSE`) — © Ritmo Fuego Celestial AI LLC.
 - Permite uso, copia, modificación, distribución; requiere conservar el aviso de copyright.
 
 ### 4.2 Contenido
@@ -133,5 +133,5 @@ Las donaciones son liberalidades, no pagos por servicio. Deben ser claras para e
 
 **Versión:** 1.1.0
 **Última actualización:** 2026-11-23
-**Titular:** Quantum Flux Group Holdings LLC (Delaware, EE. UU.)
+**Titular:** Ritmo Fuego Celestial AI LLC (Delaware, EE. UU.)
 **Dominio oficial:** https://ritmofuegocelestialai.com

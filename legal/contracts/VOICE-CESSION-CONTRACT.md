@@ -2,7 +2,7 @@
 ## Ritmo Fuego Celestial AI
 
 **Versión:** 1.0.0 · **Última actualización:** 2026-11-23
-**Cesionario:** Quantum Flux Group Holdings LLC (Delaware, EE. UU.)
+**Cesionario:** Ritmo Fuego Celestial AI LLC (Delaware, EE. UU.)
 **Estado:** 🔴 BLOQUEANTE — sin firma, no se genera ni publica audio alguno.
 
 ---
@@ -10,7 +10,7 @@
 ## 1. Partes
 
 - **Cedente (titular de la voz):** ______________________________, mayor de edad, con domicilio en ______________________________, identificado/a con ______________________________.
-- **Cesionario:** **Quantum Flux Group Holdings LLC**, Limited Liability Company registrada en el estado de **Delaware, EE. UU.**, con dirección principal en ______________________________ ("la Compañía"), operadora del proyecto **Ritmo Fuego Celestial AI**.
+- **Cesionario:** **Ritmo Fuego Celestial AI LLC**, Limited Liability Company registrada en el estado de **Delaware, EE. UU.**, con dirección principal en ______________________________ ("la Compañía"), operadora del proyecto **Ritmo Fuego Celestial AI**.
 
 ---
 
@@ -46,7 +46,7 @@ Pago único de $________________ y/o regalía del ______% sobre donaciones netas
 
 ## 5. Alcance y Límites de Uso
 
-5.1 **Permitido:** Contenido cristiano del proyecto, con transparencia AI obligatoria (badge "AI", `synthetic_voice: true`, `ai_disclosure: "100% AI-generated"`, `source_voice_owner: Quantum Flux Group Holdings LLC`).
+5.1 **Permitido:** Contenido cristiano del proyecto, con transparencia AI obligatoria (badge "AI", `synthetic_voice: true`, `ai_disclosure: "100% AI-generated"`, `source_voice_owner: Ritmo Fuego Celestial AI LLC`).
 
 5.2 **Prohibido a la Compañía:**
 - Contenido que el Cedente rechace por escrito (violencia explícita, contenido sexual, ataques a personas o religiones, partidismo político, blasfemo).
@@ -109,11 +109,11 @@ Acuerdo completo entre las partes; modificaciones solo por escrito firmado por a
 | Parte | Firma | Fecha |
 |---|---|---|
 | **Cedente** (titular de la voz) | ______________________________ | ________ |
-| **Quantum Flux Group Holdings LLC** (Delaware) — nombre/cargo: ____________ | ______________________________ | ________ |
+| **Ritmo Fuego Celestial AI LLC** (Delaware) — nombre/cargo: ____________ | ______________________________ | ________ |
 | **Testigo** (recomendado) | ______________________________ | ________ |
 
 > Al firmar: escanear PDF a `legal/contracts/signatures/` con nombre `voice-cession-[cedente]-YYYY-MM-DD-signed.pdf`.
 
 ---
 
-**Cambios v1.0.0:** Contrato creado a nombre de Quantum Flux Group Holdings LLC (Delaware). Incluye cesión completa (clonar/usar/modificar/distribuir/proteger/sublicenciar), contraprestación documentada, límites con veto del Cedente, consentimiento informado con inicial, protección deepfakes a favor del Cedente, retirada por pieza, ley Delaware, watermark/C2PA como prueba forense. Enlaza ADR 0002, LICENSE-CONTENT, SECURITY.
+**Cambios v1.0.0:** Contrato creado a nombre de Ritmo Fuego Celestial AI LLC (Delaware). Incluye cesión completa (clonar/usar/modificar/distribuir/proteger/sublicenciar), contraprestación documentada, límites con veto del Cedente, consentimiento informado con inicial, protección deepfakes a favor del Cedente, retirada por pieza, ley Delaware, watermark/C2PA como prueba forense. Enlaza ADR 0002, LICENSE-CONTENT, SECURITY.

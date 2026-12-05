@@ -3,7 +3,7 @@
 
 **Versión:** 1.0.0
 **Última actualización:** 2026-11-23
-**Titular:** Quantum Flux Group Holdings LLC (Delaware, EE. UU.)
+**Titular:** Ritmo Fuego Celestial AI LLC (Delaware, EE. UU.)
 
 ---
 
@@ -22,7 +22,7 @@ El proyecto es **gratuito, descargable y compartible**. Se sostiene con donacion
 
 - **Ko-fi o Buy Me a Coffee** — 0% o comisión baja, sin facturación de servicio.
 - Botón/página visible en el shell y en el README.txt por descarga.
-- Plataforma a nombre de Quantum Flux Group Holdings LLC.
+- Plataforma a nombre de Ritmo Fuego Celestial AI LLC.
 
 ## 4. Fiscalidad (⚠️ consultar a contador — no es asesoría)
 

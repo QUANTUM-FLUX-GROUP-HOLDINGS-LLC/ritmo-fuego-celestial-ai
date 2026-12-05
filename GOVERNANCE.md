@@ -3,7 +3,7 @@
 
 **Versión:** 1.0.0
 **Última actualización:** 2026-11-23
-**Titular legal:** Quantum Flux Group Holdings LLC (Delaware, EE. UU.)
+**Titular legal:** Ritmo Fuego Celestial AI LLC (Delaware, EE. UU.)
 
 ---
 
@@ -11,7 +11,7 @@
 
 | Rol | Quién | Autoridad |
 |---|---|---|
-| **Titular legal** | Quantum Flux Group Holdings LLC | Dueño de marca, voz, contenido y contratos |
+| **Titular legal** | Ritmo Fuego Celestial AI LLC | Dueño de marca, voz, contenido y contratos |
 | **Mantenedor** | @maximumflashpower | Merge de PRs, releases, decidir arquitectura, admin de los 4 repos |
 | **CODEOWNERS** | El mantenedor (hoy) | Guarda de zonas sensibles: LICENSE*, SECURITY.md, COMPLIANCE.md, legal/, shared/contracts/ |
 | **Revisores N1** | 5 contratados (es,en,pt,zh,hi) | Firma lingüística + doctrinal de SU idioma vía PR |

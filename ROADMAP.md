@@ -25,7 +25,7 @@ Blindar el proyecto legalmente antes de escribir una línea de código público.
 - [x] Redactar **contrato marco** de revisores Nivel 1 (con cláusula 6 de confidencialidad + checkpoint doctrinal). → `legal/contracts/LEVEL-1-REVIEWER-CONTRACT.md`
 - [x] Redactar **5 anexos** (es, en, pt, zh, hi). → `legal/contracts/annexes/` — **🔴 pendiente asesoría de abogado por jurisdicción para zh y hi** (presupuesto reservado, ver sección Presupuesto).
 - [x] Redactar **acuerdo de voluntario** Nivel 2 (con confidencialidad simplificada). → `legal/volunteer-agreements/LEVEL-2-VOLUNTEER-AGREEMENT.md`
-- [x] Crear `LICENSE` (MIT — © Quantum Flux Group Holdings LLC).
+- [x] Crear `LICENSE` (MIT — © Ritmo Fuego Celestial AI LLC).
 - [x] Crear `LICENSE-CONTENT.md` (CC BY-NC-ND 4.0 + addendum anti-voz).
 - [ ] Registrar la marca "Ritmo Fuego Celestial AI" (clases 9, 41, 42).
 - [x] **Contrato de cesión de voz** (consentimiento documentado del titular). → `legal/contracts/VOICE-CESSION-CONTRACT.md` — 🔴 **firmarlo es bloqueante; sin firma no se genera audio.**

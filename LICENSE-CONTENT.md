@@ -2,7 +2,7 @@
 ## Ritmo Fuego Celestial AI
 
 **Versión:** 1.1.0 · **Última actualización:** 2026-11-23
-**Titular del contenido y de la voz:** Quantum Flux Group Holdings LLC (Delaware, EE. UU.)
+**Titular del contenido y de la voz:** Ritmo Fuego Celestial AI LLC (Delaware, EE. UU.)
 
 ---
 
@@ -32,9 +32,9 @@ Además de la licencia CC, queda **expresamente prohibido**:
 
 2.4 Presentar la voz como la de una persona real en contextos engañosos (deepfakes, suplantación).
 
-**Enforcement:** Quantum Flux Group Holdings LLC usa AudioSeal y C2PA como prueba forense de origen. El uso no autorizado será perseguido legalmente (cease & desist, retiro de plataforma, acción legal).
+**Enforcement:** Ritmo Fuego Celestial AI LLC usa AudioSeal y C2PA como prueba forense de origen. El uso no autorizado será perseguido legalmente (cease & desist, retiro de plataforma, acción legal).
 
-Fundamento contractual: `legal/contracts/VOICE-CESSION-CONTRACT.md` — cesión de voz del titular a Quantum Flux Group Holdings LLC.
+Fundamento contractual: `legal/contracts/VOICE-CESSION-CONTRACT.md` — cesión de voz del titular a Ritmo Fuego Celestial AI LLC.
 
 ---
 
@@ -56,7 +56,7 @@ Cumplimiento: Artículo 50 del EU AI Act (etiquetado machine-readable + percepti
 |---|---|---|
 | Código (JS, CSS, HTML, JSON, YAML, scripts) | MIT | `LICENSE` |
 | Contenido generado (audio, video, imagen, letras, textos) | CC BY-NC-ND 4.0 + addendum anti-voz | Este archivo |
-| Voz (clonada con consentimiento documentado) | Propiedad de Quantum Flux Group Holdings LLC | `legal/contracts/VOICE-CESSION-CONTRACT.md` |
+| Voz (clonada con consentimiento documentado) | Propiedad de Ritmo Fuego Celestial AI LLC | `legal/contracts/VOICE-CESSION-CONTRACT.md` |
 
 ---
 
@@ -73,4 +73,4 @@ El proyecto es gratuito. Las donaciones son voluntarias y no otorgan derechos ad
 
 ---
 
-**Cambios v1.1.0:** Titular explicitado (Quantum Flux Group Holdings LLC, Delaware). Dominio corregido (antes citaba dominio fantasma). C2PA/ADR 0003 añadido. Prohibición explícita de remover watermark/C2PA.
+**Cambios v1.1.0:** Titular explicitado (Ritmo Fuego Celestial AI LLC, Delaware). Dominio corregido (antes citaba dominio fantasma). C2PA/ADR 0003 añadido. Prohibición explícita de remover watermark/C2PA.

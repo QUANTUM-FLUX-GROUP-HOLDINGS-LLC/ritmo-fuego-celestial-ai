@@ -2,7 +2,7 @@
 ## Ritmo Fuego Celestial AI
 
 **Versión:** 1.0.0 · **Última actualización:** 2026-11-23
-**Para:** Mantenedor (Quantum Flux Group Holdings LLC)
+**Para:** Mantenedor (Ritmo Fuego Celestial AI LLC)
 
 ---
 
@@ -60,7 +60,7 @@ python3 pipeline/audio/watermark.py --detect \
 1. Documentar evidencia: URL, capturas, fecha.
 2. Descargar el audio y correr la detección del §5 — el watermark es la prueba forense de origen.
 3. Cease & desist vía `legal@ritmofuegocelestialai.com`; retiro de plataforma (YouTube/TikTok/Spotify tienen formularios de IP).
-4. Si persiste: acción legal — titular: Quantum Flux Group Holdings LLC (ver VOICE-CESSION-CONTRACT §6bis).
+4. Si persiste: acción legal — titular: Ritmo Fuego Celestial AI LLC (ver VOICE-CESSION-CONTRACT §6bis).
 
 ## 7. Workflow colgado / timeout
 

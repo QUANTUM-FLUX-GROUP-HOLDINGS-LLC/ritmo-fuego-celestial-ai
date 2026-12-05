@@ -2,7 +2,7 @@
 
 **Versión:** 1.1.0
 **Última actualización:** 2026-11-23
-**Titular:** Quantum Flux Group Holdings LLC (Delaware, EE. UU.)
+**Titular:** Ritmo Fuego Celestial AI LLC (Delaware, EE. UU.)
 
 ---
 
@@ -26,7 +26,7 @@ Todo en tu idioma. Todo gratuito. Todo descargable y compartible.
 
 ## Cómo funciona (transparencia radical)
 
-1. **Una voz humana original** cede sus derechos a Quantum Flux Group Holdings LLC mediante contrato documentado.
+1. **Una voz humana original** cede sus derechos a Ritmo Fuego Celestial AI LLC mediante contrato documentado.
 2. **IA generativa** produce el contenido: música, letras, predicaciones y meditaciones — basados en la Escritura, nunca reemplazando la autoridad pastoral local.
 3. **Revisión humana en cada idioma** — y no una, sino **dos firmas**: una revisión lingüística y un **checkpoint teológico independiente**, porque un error de matiz doctrinal invisible para un lingüista puede ser grave para la comunidad. Cada idioma aprobado lleva ambas firmas registradas.
 4. **Cada archivo lleva marca forense** (watermark AudioSeal) y **Content Credentials C2PA** verificables: puedes comprobar que este contenido viene de aquí, y la voz queda protegida contra la extracción no autorizada.

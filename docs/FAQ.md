@@ -23,7 +23,7 @@ No. La licencia es No Comercial, explícitamente.
 Por escala y idiomas: una voz cedida por un humano + IA permite llevar predicaciones y meditaciones a 30 idiomas con revisión teológica humana en cada uno. "La AI trabajando para el Reino de Dios" — con transparencia radical: badge "AI" en cada pieza, metadatos que lo declaran, y revisión humana doble (lingüística + doctrinal) por idioma.
 
 **¿La voz es de una persona real?**
-La voz original es humana (cedida por contrato a Quantum Flux Group Holdings LLC); todo el audio final es sintético. Cada archivo lleva watermark forense (AudioSeal) y Content Credentials (C2PA) para probar el origen y proteger la voz contra extracción o deepfakes.
+La voz original es humana (cedida por contrato a Ritmo Fuego Celestial AI LLC); todo el audio final es sintético. Cada archivo lleva watermark forense (AudioSeal) y Content Credentials (C2PA) para probar el origen y proteger la voz contra extracción o deepfakes.
 
 **¿Cómo sé que la doctrina no está torcida?**
 Cada idioma Nivel 1-2 pasa por DOS firmas humanas: revisión lingüística + checkpoint teológico independiente con checklist por vertical (ver THEOLOGICAL-REVIEW.md). El nivel 3 se muestrea ≥5%. Aun así: el disclaimer teológico te recuerda que esto no reemplaza la autoridad pastoral local.

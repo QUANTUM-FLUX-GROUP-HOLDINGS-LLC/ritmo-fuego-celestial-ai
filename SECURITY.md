@@ -3,7 +3,7 @@
 
 **Versión:** 1.1.1
 **Última actualización:** 2026-11-23
-**Titular:** Quantum Flux Group Holdings LLC (Delaware, EE. UU.)
+**Titular:** Ritmo Fuego Celestial AI LLC (Delaware, EE. UU.)
 
 ---
 
@@ -28,7 +28,7 @@ Si encuentras una vulnerabilidad de seguridad en Ritmo Fuego Celestial AI, repó
 - Si alguien extrae la voz y la usa fuera, el watermark prueba el origen.
 
 ### 2.2 Licencia Anti-Extracción
-- La voz es propiedad de **Quantum Flux Group Holdings LLC** (cesión documentada en `legal/contracts/VOICE-CESSION-CONTRACT.md` — 🔴 sin firma no se genera audio).
+- La voz es propiedad de **Ritmo Fuego Celestial AI LLC** (cesión documentada en `legal/contracts/VOICE-CESSION-CONTRACT.md` — 🔴 sin firma no se genera audio).
 - Prohibida su extracción, clonación o uso para entrenamiento de IA sin autorización expresa.
 - Ver `LICENSE-CONTENT.md` para detalles.
 
@@ -77,7 +77,7 @@ Si encuentras una vulnerabilidad de seguridad en Ritmo Fuego Celestial AI, repó
 Cada track/predicación/meditación lleva:
 - `synthetic_voice: true`
 - `ai_disclosure: "100% AI-generated"`
-- `source_voice_owner: "Quantum Flux Group Holdings LLC"`
+- `source_voice_owner: "Ritmo Fuego Celestial AI LLC"`
 - `watermark_id: [ID determinista]`
 
 ### 4.2 Badge "AI"
@@ -146,5 +146,5 @@ Cada track/predicación/meditación lleva:
 
 **Versión:** 1.1.1
 **Última actualización:** 2026-11-23
-**Titular:** Quantum Flux Group Holdings LLC (Delaware, EE. UU.)
+**Titular:** Ritmo Fuego Celestial AI LLC (Delaware, EE. UU.)
 **Dominio oficial:** https://ritmofuegocelestialai.com

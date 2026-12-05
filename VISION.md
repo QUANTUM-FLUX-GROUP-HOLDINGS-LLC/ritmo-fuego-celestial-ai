@@ -18,7 +18,7 @@ El repositorio es **gratuito, descargable y compartible**. Se sostiene únicamen
 El nombre del repositorio incluye **"AI"** de forma visible. Cada track, predicación y meditación lleva un **badge "AI"** y metadatos que declaran:
 - `synthetic_voice: true`
 - `ai_disclosure: "100% AI-generated"`
-- `source_voice_owner: Quantum Flux Group Holdings LLC`
+- `source_voice_owner: Ritmo Fuego Celestial AI LLC`
 
 La voz original es humana (cedida por su titular mediante `legal/contracts/VOICE-CESSION-CONTRACT.md`), pero todo el output final es sintético, traducido y adaptado por IA.
 
@@ -433,9 +433,9 @@ El workflow `validate-pipeline.yml` valida solo código (lint, tests, build). No
 **Complemento (ADR 0003):** C2PA Content Credentials — manifiesto criptográfico firmado embebido en cada archivo, unificando "watermark + badge" y satisfaciendo el Art. 50 con etiquetado machine-readable. Estrategia propuesta: fail-open con alerta (a validar en F0.4).
 
 ### 9.2 Licencias
-- **Código:** MIT (`LICENSE`) — © Quantum Flux Group Holdings LLC.
+- **Código:** MIT (`LICENSE`) — © Ritmo Fuego Celestial AI LLC.
 - **Contenido:** CC BY-NC-ND 4.0 + addendum anti-extracción de voz (`LICENSE-CONTENT.md`).
-- **Voz:** propiedad de Quantum Flux Group Holdings LLC, cedida con consentimiento documentado (`VOICE-CESSION-CONTRACT.md`).
+- **Voz:** propiedad de Ritmo Fuego Celestial AI LLC, cedida con consentimiento documentado (`VOICE-CESSION-CONTRACT.md`).
 - **Prohibición explícita:** extracción, clonación o uso para entrenamiento de modelos de IA sin autorización.
 
 ### 9.3 Seguridad del Repositorio
@@ -536,8 +536,8 @@ El repositorio es gratuito, descargable y compartible. Se sostiene con donacione
 
 **Versión:** 1.2.1
 **Última actualización:** 2026-11-23
-**Cambios vs 1.2.0:** Entidad legal resuelta (Quantum Flux Group Holdings LLC, Delaware) en §1.3 y §9.2; checklists doctrinales referenciados en §9.5; muestreo Nivel 3 ≥ 5%; PR-only unificado en §6.10; VOICE-CESSION-CONTRACT enlazado.
+**Cambios vs 1.2.0:** Entidad legal resuelta (Ritmo Fuego Celestial AI LLC, Delaware) en §1.3 y §9.2; checklists doctrinales referenciados en §9.5; muestreo Nivel 3 ≥ 5%; PR-only unificado en §6.10; VOICE-CESSION-CONTRACT enlazado.
 **Cambios vs 1.1.0:** Micros renombrados (worship/preaching/meditation); cifras canónicas §4.2 (~18,600); criterio de migración al 80% de cuota mensual + benchmark de peor caso (§8.4); workflows renombrados; resumibilidad en D1 (§7.2); C2PA/ADR 0003 (§9.1); canonicidad documental (§6.11).
 **Próxima revisión:** 2026-12-21
-**Licencia del código:** MIT — © Quantum Flux Group Holdings LLC
+**Licencia del código:** MIT — © Ritmo Fuego Celestial AI LLC
 **Licencia del contenido:** CC BY-NC-ND 4.0 + addendum anti-voz

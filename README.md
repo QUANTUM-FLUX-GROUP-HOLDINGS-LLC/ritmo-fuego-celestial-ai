@@ -38,7 +38,7 @@ Titular: **Ritmo Fuego Celestial AI LLC** (EE. UU.)
 
 ## Licencias
 
-- **Código:** MIT ([LICENSE](LICENSE)) — © Quantum Flux Group Holdings LLC
+- **Código:** MIT ([LICENSE](LICENSE)) — © Ritmo Fuego Celestial AI LLC
 - **Contenido:** CC BY-NC-ND 4.0 + addendum anti-extracción de voz ([LICENSE-CONTENT.md](LICENSE-CONTENT.md)) — © Ritmo Fuego Celestial AI LLC
 - La voz es propiedad de Ritmo Fuego Celestial AI LLC, cedida con consentimiento documentado (`legal/contracts/VOICE-CESSION-CONTRACT.md`). Prohibido usarla para entrenar modelos de IA.
 

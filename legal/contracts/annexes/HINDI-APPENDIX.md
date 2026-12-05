@@ -3,7 +3,7 @@
 **Version:** 1.1.0
 **Last updated:** 2026-11-23
 **Reference:** contract-marco-2026-001 / anexo-hi-2026-001
-**Contracting party:** Quantum Flux Group Holdings LLC (Delaware, USA)
+**Contracting party:** Ritmo Fuego Celestial AI LLC (Delaware, USA)
 **Framework contract:** legal/contracts/LEVEL-1-REVIEWER-CONTRACT.md v1.1.0
 
 > IMPORTANT — MANDATORY LOCAL LEGAL COUNSEL: this appendix requires review by a lawyer qualified in the applicable Indian jurisdiction BEFORE signature (ROADMAP F0.1, budget reserved). Confidentiality clauses and IP assignments may require local adaptation. Do not sign without that sign-off.
@@ -95,7 +95,7 @@ Laws of Delaware, USA (same as framework contract §11), except where mandatory 
 
 ## 9. Signatures
 
-- Contractor (Quantum Flux Group Holdings LLC): ________________ Date: ______
+- Contractor (Ritmo Fuego Celestial AI LLC): ________________ Date: ______
 - Reviewer: ________________ Date: ______
 
 Upon signing: scan to legal/contracts/signatures/level1-hi-[reviewer]-YYYY-MM-DD-signed.pdf

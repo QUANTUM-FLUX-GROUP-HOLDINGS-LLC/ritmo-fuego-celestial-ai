@@ -3,7 +3,7 @@
 **Version:** 1.1.0
 **Last updated:** 2026-11-23
 **Reference:** contract-marco-2026-001 · anexo-en-2026-001
-**Contracting party:** Quantum Flux Group Holdings LLC (Delaware, USA)
+**Contracting party:** Ritmo Fuego Celestial AI LLC (Delaware, USA)
 **Framework contract:** legal/contracts/LEVEL-1-REVIEWER-CONTRACT.md v1.1.0
 
 > Document language convention: appendices for Level 1 languages are drafted in English for the contractor-facing parts, with the reviewed strings being in the target language. Review work itself is performed in the appendix language.
@@ -95,7 +95,7 @@ Laws of Delaware, USA (same as framework contract §11).
 
 ## 9. Signatures
 
-- Contractor (Quantum Flux Group Holdings LLC): ________________ Date: ______
+- Contractor (Ritmo Fuego Celestial AI LLC): ________________ Date: ______
 - Reviewer: ________________ Date: ______
 
 > Upon signing: scan to legal/contracts/signatures/level1-en-[reviewer]-YYYY-MM-DD-signed.pdf

@@ -3,7 +3,7 @@
 
 **Versión:** 1.1.0
 **Última actualización:** 2026-11-23
-**Titular:** Quantum Flux Group Holdings LLC (Delaware, EE. UU.)
+**Titular:** Ritmo Fuego Celestial AI LLC (Delaware, EE. UU.)
 
 > Este archivo es el mapa del repo público. La regla de canonicidad es VISION.md v1.2.1 (§6.11): una sola versión vigente por documento; las versiones muertas van a `docs/history/` con sufijo `-ARCHIVED`.
 
@@ -15,7 +15,7 @@ ritmo-fuego-celestial-ai/
 ├── ROADMAP.md                       ← v1.2.1: 6 fases, hitos, presupuesto, progreso real
 ├── ARCHITECTURE.md                  ← v1.1.0: deriva de VISION, jamás la contradice
 ├── REPO-MAP.md                      ← Este árbol comentado
-├── LICENSE                          ← MIT © Quantum Flux Group Holdings LLC (SOLO código)
+├── LICENSE                          ← MIT © Ritmo Fuego Celestial AI LLC (SOLO código)
 ├── LICENSE-CONTENT.md               ← CC BY-NC-ND 4.0 + addendum anti-voz + C2PA (ADR 0003)
 ├── SECURITY.md                      ← Reporte privado + voz marcada + CSP + incidentes
 ├── COMPLIANCE.md                    ← EU AI Act Art. 50, ELVIS Act, GDPR, doble firma

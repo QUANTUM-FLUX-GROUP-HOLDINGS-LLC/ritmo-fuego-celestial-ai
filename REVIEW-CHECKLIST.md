@@ -3,7 +3,7 @@
 
 **Versión:** 2.0.0
 **Última actualización:** 2026-11-23
-**Titular:** Quantum Flux Group Holdings LLC (Delaware, EE. UU.)
+**Titular:** Ritmo Fuego Celestial AI LLC (Delaware, EE. UU.)
 
 > Inventario deduplicado y repartido en los **4 repos reales** (VISION §7). Este checklist es la referencia de estado; el REPO-MAP.md es el árbol del repo público vigente.
 
@@ -26,7 +26,7 @@
 ### 1.1 Raíz
 | # | Archivo | Estado | Notas |
 |---|---------|--------|-------|
-| 1 | `LICENSE` | ✅ | MIT © Quantum Flux Group Holdings LLC |
+| 1 | `LICENSE` | ✅ | MIT © Ritmo Fuego Celestial AI LLC |
 | 2 | `LICENSE-CONTENT.md` | ✅ | v1.1.0 — CC BY-NC-ND + anti-voz + C2PA |
 | 3 | `SECURITY.md` | ✅ | v1.1.1 |
 | 4 | `COMPLIANCE.md` | ✅ | v1.1.0 — Art. 50 + doble firma |
@@ -200,7 +200,7 @@
 ## 🔴 CRÍTICOS ABIERTOS (orden de ejecución)
 
 **Pendiente 1 — Firmar VOICE-CESSION-CONTRACT**
-- Qué: reunir al titular de la voz y a Quantum Flux Group Holdings LLC, firmar `legal/contracts/VOICE-CESSION-CONTRACT.md` v1.0.0, escanear a `legal/contracts/signatures/`.
+- Qué: reunir al titular de la voz y a Ritmo Fuego Celestial AI LLC, firmar `legal/contracts/VOICE-CESSION-CONTRACT.md` v1.0.0, escanear a `legal/contracts/signatures/`.
 - Bloquea: TODA generación de audio del proyecto (ningún TTS puede correr antes).
 - Owner: mantenedor + titular de la voz. Sin terceros.
 

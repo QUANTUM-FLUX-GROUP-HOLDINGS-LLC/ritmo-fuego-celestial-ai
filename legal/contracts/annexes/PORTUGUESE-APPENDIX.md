@@ -3,7 +3,7 @@
 **Versão:** 1.1.0
 **Última atualização:** 2026-11-23
 **Referência:** contract-marco-2026-001 · anexo-pt-2026-001
-**Contratante:** Quantum Flux Group Holdings LLC (Delaware, EUA)
+**Contratante:** Ritmo Fuego Celestial AI LLC (Delaware, EUA)
 **Contrato marco associado:** legal/contracts/LEVEL-1-REVIEWER-CONTRACT.md v1.1.0
 
 ---
@@ -93,7 +93,7 @@ Leis de Delaware, EUA (idem contrato marco §11).
 
 ## 9. Assinaturas
 
-- Contratante (Quantum Flux Group Holdings LLC): ________________ Data: ______
+- Contratante (Ritmo Fuego Celestial AI LLC): ________________ Data: ______
 - Revisor: ________________ Data: ______
 
 > Ao assinar: digitalizar para legal/contracts/signatures/level1-pt-[revisor]-AAAA-MM-DD-signed.pdf

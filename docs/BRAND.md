@@ -3,7 +3,7 @@
 
 **Versión:** 1.0.0
 **Última actualización:** 2026-11-23
-**Titular de la marca:** Quantum Flux Group Holdings LLC (Delaware) — registro pendiente (Pendiente 2, clases 9/41/42).
+**Titular de la marca:** Ritmo Fuego Celestial AI LLC (Delaware) — registro pendiente (Pendiente 2, clases 9/41/42).
 
 ---
 

@@ -11,7 +11,7 @@
 
 Ritmo Fuego Celestial AI se organiza en **4 piezas** — 3 micros independientes + 1 shell — y **4 tipos de repositorios**. Cada micro es autónomo, extraíble y funcional por sí mismo. El contenido (audio, video, imagen) vive fuera del repo, en un Content Store externo (Cloudflare R2).
 
-**Titular:** Quantum Flux Group Holdings LLC (Delaware, EE. UU.)
+**Titular:** Ritmo Fuego Celestial AI LLC (Delaware, EE. UU.)
 **Dominio oficial:** `https://ritmofuegocelestialai.com`
 
 **Los 3 micros oficiales:**
@@ -290,7 +290,7 @@ Ambas se registran en `metadata.json` (`watermark_id` siempre; `c2pa_manifest_id
 
 **Versión:** 1.1.0
 **Última actualización:** 2026-11-23
-**Titular:** Quantum Flux Group Holdings LLC (Delaware, EE. UU.)
+**Titular:** Ritmo Fuego Celestial AI LLC (Delaware, EE. UU.)
 **Dominio oficial:** https://ritmofuegocelestialai.com
 **Licencia del código:** MIT
 **Licencia del contenido:** CC BY-NC-ND 4.0 + addendum anti-voz
