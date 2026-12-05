@@ -55,14 +55,14 @@ Toda letra se entrega con timeline JSON (schema: `shared/contracts/preaching-tim
   "track_id": "trap-vol-1-001-es",
   "sections": [
     { "type": "intro", "start_sec": 0, "end_sec": 8, "text": "" },
-    { "type": "verse", "start_sec": 8, "end_sec": 40, "text": "[verso 1]" },
-    { "type": "chorus", "start_sec": 40, "end_sec": 72, "text": "[coro]" },
-    { "type": "verse", "start_sec": 72, "end_sec": 104, "text": "[verso 2]" },
-    { "type": "pre-chorus", "start_sec": 104, "end_sec": 122, "text": "[pre-coro]" },
-    { "type": "chorus", "start_sec": 122, "end_sec": 154, "text": "[coro]" },
-    { "type": "bridge", "start_sec": 154, "end_sec": 166, "text": "[puente]" },
-    { "type": "chorus", "start_sec": 166, "end_sec": 176, "text": "[coro final]" },
-    { "type": "outro", "start_sec": 176, "end_sec": 180, "text": "" }
+    { "type": "verse", "start_sec": 8, "end_sec": 36, "text": "[verso 1]" },
+    { "type": "pre-chorus", "start_sec": 36, "end_sec": 48, "text": "[pre-coro]" },
+    { "type": "chorus", "start_sec": 48, "end_sec": 80, "text": "[coro]" },
+    { "type": "verse", "start_sec": 80, "end_sec": 108, "text": "[verso 2]" },
+    { "type": "pre-chorus", "start_sec": 108, "end_sec": 120, "text": "[pre-coro 2]" },
+    { "type": "chorus", "start_sec": 120, "end_sec": 152, "text": "[coro]" },
+    { "type": "bridge", "start_sec": 152, "end_sec": 170, "text": "[puente]" },
+    { "type": "outro", "start_sec": 170, "end_sec": 180, "text": "" }
   ]
 }
 ```
