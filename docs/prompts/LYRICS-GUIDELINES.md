@@ -1,8 +1,8 @@
 # LYRICS-GUIDELINES.md — Guía de Letras y Filtros de Contenido (Vertical Worship)
 ## Ritmo Fuego Celestial AI
 
-**Versión:** 1.2.0
-**Última actualización:** 2026-11-24
+**Versión:** 1.3.0
+**Última actualización:** 2026-12-05
 **Aplica a:** `ritmo-worship` (52 géneros) — letras e timestamps para el pipeline.
 **Checklist doctrinal asociado:** `legal/checklists/worship-v1.md`
 
@@ -48,7 +48,7 @@
 
 ## 3. Estructura de letra con timestamps
 
-Toda letra se entrega con timeline JSON (schema: `shared/contracts/preaching-timeline.schema.json` NO aplica; las letras usan el manifest de worship) con:
+Toda letra se entrega con timeline JSON (schema: `shared/contracts/preaching-timeline.schema.json` NO aplica; las letras usan el manifest de worship). **El timeline es contiguo: comienza en 0 y termina en la duración del track (180 s por estándar del corpus), sin huecos entre secciones.** Un salto entre `end_sec` de una sección y `start_sec` de la siguiente es un defecto estructural — el mismo criterio que valida el pipeline (`grep -c '"start_sec"'` = 9 en un track de 3 min).
 
 ```json
 {
@@ -57,7 +57,12 @@ Toda letra se entrega con timeline JSON (schema: `shared/contracts/preaching-tim
     { "type": "intro", "start_sec": 0, "end_sec": 8, "text": "" },
     { "type": "verse", "start_sec": 8, "end_sec": 40, "text": "[verso 1]" },
     { "type": "chorus", "start_sec": 40, "end_sec": 72, "text": "[coro]" },
-    { "type": "outro", "start_sec": 200, "end_sec": 210, "text": "" }
+    { "type": "verse", "start_sec": 72, "end_sec": 104, "text": "[verso 2]" },
+    { "type": "pre-chorus", "start_sec": 104, "end_sec": 122, "text": "[pre-coro]" },
+    { "type": "chorus", "start_sec": 122, "end_sec": 154, "text": "[coro]" },
+    { "type": "bridge", "start_sec": 154, "end_sec": 166, "text": "[puente]" },
+    { "type": "chorus", "start_sec": 166, "end_sec": 176, "text": "[coro final]" },
+    { "type": "outro", "start_sec": 176, "end_sec": 180, "text": "" }
   ]
 }
 ```
@@ -88,7 +93,7 @@ El Rey que camino acompaña, Él detrona a mi orgullo.
 
 | Filtro | Estado | Nota |
 |---|---|---|
-| Teológico | ✅ | Daniel 3 correcto; la única agenta espiritual es Dios ("Él detrona a mi orgullo" — no la AI) |
+| Teológico | ✅ | Daniel 3 correcto; la única agente espiritual es Dios ("Él detrona a mi orgullo" — no la AI) |
 | Humildad | ✅ | El lirico testifica, no decreta |
 | Plataforma | ✅ | Sin armas, sin "blam", sin glorificación de violencia |
 | Cultural | ✅ | Trap auténtico en español: presión, reputación, tatuajes — contexto real |
@@ -149,5 +154,21 @@ Ante conflicto: **5 Filtros (§1) > vocabulario (§2) > plantilla de género (§
 
 ---
 
-**Versión:** 1.2.0
-**Cambios vs 1.1.0:** nueva §6 "Plantillas por género" — 5 pilotos con plantilla completa (estructura/tempo/vigilancias), patrón de construcción para los 47 no-piloto, guía rápida de vigilancias por familia y regla de precedencia filtros > vocabulario > plantilla. Corregido typo "letrase" en cabecera. Cierra el gap de plantillas señalado en el handoff (ruta d).
+## 7. Regla x1/x2 — diversidad temática obligatoria
+
+> Esta regla gobierna la **selección de pasajes** del corpus de worship. NO es un filtro doctrinal y nunca habilita lo que §1-§2 prohíben — encuadrada por la precedencia de §6.3.
+
+**Principio:** un mismo pasaje bíblico fundamenta como máximo **2 tracks de worship por idioma**. El corpus debe mostrar el rango de la Escritura, no un pasaje favorito reciclado.
+
+1. **Tope x2 por pasaje-obvio e idioma.** "Pasaje-obvio": el que identifica el track sin leer la letra completa (Daniel 3 = el horno; Salmo 23 = el Pastor).
+2. **Fundación, luego diversificación.** Los dos primeros tracks de un idioma pueden compartir pasaje de fundación; desde el tercero, cada track nuevo trae un pasaje no usado aún en ese idioma.
+3. **La regla cuenta por idioma, no global.** Salmo 23 en PT no bloquea Salmo 23 en EN; cada idioma diversifica dentro de su propia veta.
+4. **Verificación por track.** Junto a las cuatro verificaciones estructurales, antes del commit: grep del pasaje nuevo contra los EXAMPLE-WORSHIP del idioma — debe dar 0 (o ≤1 si es par de fundación).
+
+*Estado del corpus tras B01: 4 tracks, 4 pasajes distintos, 3 idiomas (es: Daniel 3 + Lamentaciones 3 · en: Salmo 121 · pt: Salmo 23) — x1/x2 practicada por diseño desde el primer track nuevo; esta sección la formaliza en letra.*
+
+---
+
+**Versión:** 1.3.0
+**Cambios vs 1.2.0:** nueva §7 "Regla x1/x2 — diversidad temática obligatoria" (formaliza la práctica de B01: máx. 2 tracks por pasaje-obvio por idioma; fundación → diversificación; verificación por grep previa al commit). Corregido: §3 timeline ilustrativo ahora **contiguo 0→180 sin huecos** (el v1.2.0 mostraba un salto 72→200 y fin en 210 — exactamente el defecto que el pipeline castiga; la guía ahora enseña lo que el corpus practica) con nota del criterio de contigüidad; typo "agenta"→"agente" en §4.
+**Cambios vs 1.1.0 (historial):** v1.2.0 añadió §6 "Plantillas por género" — 5 pilotos con plantilla completa (estructura/tempo/vigilancias), patrón de construcción para los 47 no-piloto, guía rápida de vigilancias por familia y regla de precedencia filtros > vocabulario > plantilla. Corregido typo "letrase" en cabecera.
