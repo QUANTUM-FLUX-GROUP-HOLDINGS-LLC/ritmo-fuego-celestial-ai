@@ -4,7 +4,7 @@
 **Versión:** 1.1.1
 **Última actualización:** 2026-12-05
 **Aplica a:** ritmo-study — este ejemplo: 30 min, español, adultos, serie `study-romanos`, parte 1/8
-**Uso:** Primer ejemplo de la vertical study (cobertura 0→1). Referencia del pipeline F6.1: estudio expositivo multi-parte conforme a PROMPT-STUDY-MASTER v1.1.0. Plantilla v1.1.x compartida con los demás ejemplos aprobados.
+**Uso:** Primer ejemplo de la vertical study (cobertura 0→1). Referencia del pipeline 6.5 (ROADMAP §6.5 — Hogar canónico de la Vertical Study): estudio expositivo multi-parte conforme a PROMPT-STUDY-MASTER v1.1.0. Plantilla v1.1.x compartida con los demás ejemplos aprobados.
 **Base bíblica:** Romanos 1:1-17 — RV 1909 (Reina-Valera 1909, dominio público).
 **Ejemplo de control:** PROMPT-STUDY-MASTER §4 (ejemplo de serie fundación). Checklist: `legal/checklists/study-v1` (auto-aplicado §5).
 
@@ -31,7 +31,7 @@
       "synthetic_voice": true,
       "ai_disclosure": "100% AI-generated",
       "source_voice_owner": "Ritmo Fuego Celestial AI LLC",
-      "watermark_id": "ritmo-study:study-romanos:study-romanos-01:es:1.1.1",
+      "watermark_id": "ritmo-study:study-romans:study-romans-01:es:1.1.1",
       "linguistic_review": {
         "reviewer_id": "reviewer-es-001",
         "review_date": "2026-12-05",

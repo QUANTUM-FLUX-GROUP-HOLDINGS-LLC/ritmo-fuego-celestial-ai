@@ -5,7 +5,7 @@
 **Version:** 1.1.1
 **Last updated:** 2026-12-06
 **Applies to:** ritmo-study — this example: 30 min, English, adults, series `study-romans`, part 1/8
-**Use:** First English example of the study vertical (N1 EN coverage 0→1). Reference for pipeline F6.1: multi-part expository study per PROMPT-STUDY-MASTER v1.1.0. Shared v1.1.x template with the other approved examples.
+**Use:** First English example of the study vertical (N1 EN coverage 0→1). Reference for pipeline 6.5 (ROADMAP §6.5 — canonical home of the Vertical Study): multi-part expository study per PROMPT-STUDY-MASTER v1.1.0. Shared v1.1.x template with the other approved examples.
 **Biblical basis:** Romans 1:1-17 — KJV (King James Version, public domain).
 **Control example:** PROMPT-STUDY-MASTER §4 (foundation series example). Checklist: `legal/checklists/study-v1` (self-applied, §5).
 
