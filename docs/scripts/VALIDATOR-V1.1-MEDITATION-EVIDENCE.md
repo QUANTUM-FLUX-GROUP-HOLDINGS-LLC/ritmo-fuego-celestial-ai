@@ -91,4 +91,4 @@ python3 docs/scripts/validate_timeline.py --mode meditation docs/examples/EXAMPL
 
 ---
 
-**Verificación estructural:** `grep -c '^## '` = **8** (subtítulo de casa + §1-5). La obra en disco, el acta junto a la obra.
+**Verificación estructural:** `grep -c '^## '` = **6** (subtítulo de casa + §1-5) — medido contra el texto, no fabricado: una primera versión de este pie afirmaba 8 y el propio contador la desmintió (lección №12, golpe final de la sesión). La obra en disco, el acta junto a la obra.
