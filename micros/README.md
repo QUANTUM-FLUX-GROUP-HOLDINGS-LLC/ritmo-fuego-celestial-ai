@@ -2,19 +2,20 @@
 ## Ritmo Fuego Celestial AI
 
 **Versión:** 1.0.0
-**Última actualización:** 2026-11-23
+**Última actualización:** 2026-12-06
 
 > ⚠️ Esta carpeta está **vacía a propósito hasta la Fase 3** (Semana 9-12, ROADMAP §F3). No crear los micros antes: sin pipeline ni content store, un micro sería una cáscara sin contenido que rompería la promesa de "funciona solo".
 
 ---
 
-## Los 3 slots futuros
+## Los 4 slots futuros
 
 | Slot | Vertical | Estado |
 |---|---|---|
 | `ritmo-worship/` | Música de adoración, 52 géneros, 2-5 min, video | ⏳ F3 |
 | `ritmo-preaching/` | Predicaciones 20-40 min, transcripción + capítulos | ⏳ F3 |
 | `ritmo-meditation/` | Meditaciones 3-7 min, timer/loop/fade | ⏳ F3 |
+| `ritmo-study/` | Estudio expositivo en series + audio bíblico PD, 15-35 min/parte | ⏳ F6.5 |
 
 ## El contrato que el CI verificará (VISION §2.6.2)
 

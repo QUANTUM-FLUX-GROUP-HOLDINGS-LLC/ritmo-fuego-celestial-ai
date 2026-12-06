@@ -45,8 +45,8 @@ ritmo-fuego-celestial-ai/
 │   └── en.json
 │
 ├── micros/                          ← PLACEHOLDER hasta Fase 3. NO crear aún los micros.
-│   └── README.md                    ← Explica los 3 slots futuros (ritmo-worship/ ·
-│                                      ritmo-preaching/ · ritmo-meditation/), el contrato
+│   └── README.md                    ← Explica los 4 slots futuros (ritmo-worship/ ·
+│                                      ritmo-preaching/ · ritmo-meditation/ · ritmo-study/), el contrato
 │                                      §2.6.2 y los criterios §2.6.4 que el CI verificará
 │
 ├── legal/                           ← Contratos y firmas [V§6.5, R-F0.1]
