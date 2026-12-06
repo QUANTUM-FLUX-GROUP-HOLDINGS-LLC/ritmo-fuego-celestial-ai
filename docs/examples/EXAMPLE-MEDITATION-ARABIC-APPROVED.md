@@ -21,7 +21,7 @@
       "moment": "layl",
       "moment_es": "noche",
       "audience": "adultos",
-      "silence_ratio": 0.6,
+      "silence_ratio": 0.76,
       "voice_style": "susurro",
       "content_type": "meditation",
       "synthetic_voice": true,
@@ -54,7 +54,7 @@
 
 ## Meditación Completa (Árabe, 5 min)
 
-[نسبة الصمت/الصوت: 60% صمت، 40% صوت]
+[نسبة الصمت/الصوت: 76% صمت، 24% صوت]
 
 [مقدمة هادئة] (30 ثانية)
 (خذ نفسًا عميقًا...)
@@ -107,7 +107,7 @@
       "language": "ar",
       "duration_sec": 300,
       "voice_style": "susurro",
-      "silence_ratio": 0.6,
+      "silence_ratio": 0.76,
       "fade_out_sec": 10,
       "loop_optional": true,
       "audience": "adultos",
@@ -155,4 +155,4 @@
 | "Él te sostiene" | — | "هو يحملك" | Expresión natural |
 | Referencias | Salmo 4:8 / Isaías 41:10 | مزمور 4: 8 / إشعياء 41: 10 | Nombres del libro en árabe |
 
-Verificación de silencio: voz ~120 seg (40%) / silencio ~180 seg (60%). Cumple el mínimo de 50%. Firma N2: linguistic_review con contract_ref del acuerdo voluntario + doctrinal_review con maintainer_approval: true.
+Verificación de silencio: voz ~71 seg (24%) / silencio ~229 seg (76%). Cumple el mínimo de 50%. Firma N2: linguistic_review con contract_ref del acuerdo voluntario + doctrinal_review con maintainer_approval: true.
