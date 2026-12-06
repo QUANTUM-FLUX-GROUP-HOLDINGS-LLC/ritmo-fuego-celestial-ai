@@ -5,7 +5,27 @@ Formato: Keep a Changelog · Versionado: la versión del proyecto sigue a VISION
 
 ---
 
-## [2026-12-05] — Serie B02: purga Quantum Flux + EXAMPLES-INDEX v1.1.5 (en curso)
+## [2026-12-05] — Serie B03: deuda legal liquidada + vertical study ABIERTA (0→1)
+
+### Añadido
+- **Vertical study abierta de punta a punta en una sola sesión** (ADR 0004, en pausa desde el 11-24): `PROMPT-STUDY-MASTER.md` v1.1.0 (derivado de preaching; modo audio-bible §1b; regla dura de copyright bloqueante en el pipeline; disputas etiquetadas; consejos individualizados prohibidos; N3 prohibido) — `c1ede20`. `legal/checklists/study-v1.md` v1 (hereda preaching-v1 §§1-5 + §§4b/5/6 propias: suelo niceno, disputas etiquetadas, copyright bíblico = NO GENERACIÓN) — `8a251b2` + fix cola truncada `8a9317c`. `EXAMPLE-STUDY-ROMANOS-01-APPROVED.md` — estudio fundación `study-romanos` 1/8, Rom 1:1-17 RV 1909, 30 min, disputas etiquetadas (Rom 1:17), disclaimer extendido, timeline contiguo 0→1800 con capítulos — `b0b8812`.
+- `EXAMPLES-INDEX.md` v1.1.6 → **v1.1.7**: §1.4 Vertical Study (fila 21), fila Study en mapa §5, pendientes §4 ampliado (partes 2-8 + audio-bible), sincronía §3.5 cumplida — MISMO push que el ejemplo — `09fdcf9`.
+
+### Hecho
+- **Purga Quantum Flux cerrada en letra:** Enmienda 2 al ADR 0003 + línea de enmienda en ADRs 0001/0002/0004/0005 + notas de versión en 8 archivos legales (3 contratos + 5 anexos, en sus idiomas) — `0c78872`; bumps de encabezados a las versiones de las notas — `f5e7f27`. Los contratos quedan listos para la firma del Pendiente 1 con la contratante correcta.
+- **LG §3 alineado al molde canónico** (B02 §4.3 saldada): reemplazo completo del JSON ilustrativo — el sed parcial de la primera pasada dejó solapes; el reemplazo integral + validación automática por python3 (`OK: contiguo 0->180, 9 secciones`) cerró la deuda — `956c15a`.
+- Charter B03 enmendado honestamente §1b (corpus 20, estudio sin suelo nunca existente, Tanda 2 por fases) — `c6c8d9f`.
+
+### Lecciones (ed. 18 del mapa de canales que mienten — tres nuevas)
+- **№4:** los totales se cuentan por familias contra el disco, no se citan de acta en acta — un índice numerado es el contador más honesto del repo (el "22" vivió tres handoffs).
+- **№5:** la entrega vive en el hash del commit, no en el resumen de sesión ("entregado" del 11-24 = jamás existió; el disco y el git log lo desmintieron dos semanas después).
+- **№6:** el bisturí tentativo no viaja con su retractación en el mismo bloque — lo que se pega se ejecuta; el sed a ciegas produjo solapes y exigió reemplazo integral.
+
+### Estado
+- Verticales: worship 6 · preaching 5 · meditation 9 · **study 1** — cuatro vivas, corpus 21 EXAMPLE-*.
+- Pendientes del mantenedor sin cambio: firma (1), asesoría zh/hi (2), C2PA real (3) + namespace GitHub.
+
+## [2026-12-05] — Serie B02: purga Quantum Flux + EXAMPLES-INDEX v1.1.5 (cerrada)
 
 ### Cambiado
 - **Purga Quantum Flux del corpus (decisión del mantenedor: purga total, no armonización puntual):** `source_voice_owner` armonizado a **Ritmo Fuego Celestial AI LLC** en los 16 archivos `EXAMPLE-*.md` legacy (Trap ES + preaching/meditation pre-B01) — `56a8e99`, 16 insertiones/16 eliminaciones, verificación `grep -rni quantum docs/examples/ = 0`.
@@ -208,25 +228,3 @@ Formato: Keep a Changelog · Versionado: la versión del proyecto sigue a VISION
 ---
 
 **Formato referencia:** https://keepachangelog.com
-
----
-
-## [2026-12-05] — Serie B03: deuda legal liquidada + vertical study ABIERTA (0→1)
-
-### Añadido
-- **Vertical study abierta de punta a punta en una sola sesión** (ADR 0004, en pausa desde el 11-24): `PROMPT-STUDY-MASTER.md` v1.1.0 (derivado de preaching; modo audio-bible §1b; regla dura de copyright bloqueante en el pipeline; disputas etiquetadas; consejos individualizados prohibidos; N3 prohibido) — `c1ede20`. `legal/checklists/study-v1.md` v1 (hereda preaching-v1 §§1-5 + §§4b/5/6 propias: suelo niceno, disputas etiquetadas, copyright bíblico = NO GENERACIÓN) — `8a251b2` + fix cola truncada `8a9317c`. `EXAMPLE-STUDY-ROMANOS-01-APPROVED.md` — estudio fundación `study-romanos` 1/8, Rom 1:1-17 RV 1909, 30 min, disputas etiquetadas (Rom 1:17), disclaimer extendido, timeline contiguo 0→1800 con capítulos — `b0b8812`.
-- `EXAMPLES-INDEX.md` v1.1.6 → **v1.1.7**: §1.4 Vertical Study (fila 21), fila Study en mapa §5, pendientes §4 ampliado (partes 2-8 + audio-bible), sincronía §3.5 cumplida — MISMO push que el ejemplo — `09fdcf9`.
-
-### Hecho
-- **Purga Quantum Flux cerrada en letra:** Enmienda 2 al ADR 0003 + línea de enmienda en ADRs 0001/0002/0004/0005 + notas de versión en 8 archivos legales (3 contratos + 5 anexos, en sus idiomas) — `0c78872`; bumps de encabezados a las versiones de las notas — `f5e7f27`. Los contratos quedan listos para la firma del Pendiente 1 con la contratante correcta.
-- **LG §3 alineado al molde canónico** (B02 §4.3 saldada): reemplazo completo del JSON ilustrativo — el sed parcial de la primera pasada dejó solapes; el reemplazo integral + validación automática por python3 (`OK: contiguo 0->180, 9 secciones`) cerró la deuda — `956c15a`.
-- Charter B03 enmendado honestamente §1b (corpus 20, estudio sin suelo nunca existente, Tanda 2 por fases) — `c6c8d9f`.
-
-### Lecciones (ed. 18 del mapa de canales que mienten — tres nuevas)
-- **№4:** los totales se cuentan por familias contra el disco, no se citan de acta en acta — un índice numerado es el contador más honesto del repo (el "22" vivió tres handoffs).
-- **№5:** la entrega vive en el hash del commit, no en el resumen de sesión ("entregado" del 11-24 = jamás existió; el disco y el git log lo desmintieron dos semanas después).
-- **№6:** el bisturí tentativo no viaja con su retractación en el mismo bloque — lo que se pega se ejecuta; el sed a ciegas produjo solapes y exigió reemplazo integral.
-
-### Estado
-- Verticales: worship 6 · preaching 5 · meditation 9 · **study 1** — cuatro vivas, corpus 21 EXAMPLE-*.
-- Pendientes del mantenedor sin cambio: firma (1), asesoría zh/hi (2), C2PA real (3) + namespace GitHub.
