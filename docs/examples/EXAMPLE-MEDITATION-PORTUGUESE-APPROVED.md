@@ -20,7 +20,7 @@
       "moment": "dormir",
       "moment_es": "dormir",
       "audience": "adultos",
-      "silence_ratio": 0.6,
+      "silence_ratio": 0.76,
       "voice_style": "sussurro",
       "content_type": "meditation",
       "synthetic_voice": true,
@@ -53,7 +53,7 @@
 
 ## Meditação Completa (Português, 5 min)
 
-[Proporção silêncio/voz: 60% silêncio, 40% voz]
+[Proporção silêncio/voz: 76% silêncio, 24% voz]
 
 [Intro Suave] (30 seg)
 (Respire fundo...)
@@ -106,7 +106,7 @@ Dorme em paz. Ele cuida de ti.
       "language": "pt",
       "duration_sec": 300,
       "voice_style": "sussurro",
-      "silence_ratio": 0.6,
+      "silence_ratio": 0.76,
       "fade_out_sec": 10,
       "loop_optional": true,
       "audience": "adultos",
@@ -153,4 +153,4 @@ Dorme em paz. Ele cuida de ti.
 | "Cierre Suave" | — | "Fecho Suave" | Lenguaje natural (no espanglish) |
 | Referencias | Salmo/Isaías | Salmo/Isaías | Coinciden en portugués |
 
-Verificación de silencio: voz ~120 seg (40%) / silencio ~180 seg (60%). Cumple el mínimo de 50%. Con este ejemplo, la cobertura Nivel 1 de meditaciones queda 5/5 (es, en, pt, zh, hi).
+Verificación de silencio: voz ~71 seg (24%) / silêncio ~229 seg (76%). Cumple el mínimo de 50%. Con este ejemplo, la cobertura Nivel 1 de meditaciones queda 5/5 (es, en, pt, zh, hi).
