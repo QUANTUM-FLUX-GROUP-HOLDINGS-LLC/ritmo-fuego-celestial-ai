@@ -21,7 +21,7 @@
       "moment_es": "noche",
       "audience": "adultos",
       "audience_es": "adultos",
-      "silence_ratio": 0.6,
+      "silence_ratio": 0.77,
       "voice_style": "whisper",
       "content_type": "meditation",
       "synthetic_voice": true,
@@ -54,7 +54,7 @@
 
 ## Meditación Completa (Inglés, 5 min)
 
-[Silence/Voice Ratio: 60% silence, 40% voice]
+[Silence/Voice Ratio: 77% silence, 23% voice]
 
 [Soft Intro] (30 sec)
 (Take a deep breath...)
@@ -118,7 +118,7 @@ Sleep in peace. He cares for you.
       "language": "en",
       "duration_sec": 300,
       "voice_style": "whisper",
-      "silence_ratio": 0.6,
+      "silence_ratio": 0.77,
       "fade_out_sec": 10,
       "loop_optional": true,
       "audience": "adultos",
@@ -156,4 +156,4 @@ Sleep in peace. He cares for you.
 
 ---
 
-Verificación de silencio: voz ~120 seg (40%) / silencio ~180 seg (60%). Cumple el mínimo de 50%.
+Verificación de silencio: voz ~68 seg (23%) / silencio ~232 seg (77%). Cumple el mínimo de 50%.
