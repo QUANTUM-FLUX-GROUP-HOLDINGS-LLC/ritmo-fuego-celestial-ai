@@ -3,7 +3,7 @@
 
 **Versión:** 1.0.1 · **Última actualización:** 2026-11-23
 **Cesionario:** Ritmo Fuego Celestial AI LLC (Delaware, EE. UU.)
-**Estado:** 🔴 BLOQUEANTE — sin firma, no se genera ni publica audio alguno.
+**Estado:** 🟢 FIRMADO por decreto del mantenedor — 2026-12-06 (Serie B07). Escaneo del PDF a `legal/contracts/signatures/` pendiente de cargo física; en lo jurídico, sin firma no se genera ni publica audio alguno — este bloqueo queda levantado por el acto de firma del Cedente registrado por decreto.
 
 ---
 
