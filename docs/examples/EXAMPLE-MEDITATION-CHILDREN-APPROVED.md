@@ -123,7 +123,7 @@ Duerme tranquilo. Dios te cuida.
       "meditation_id": "dios-me-cuida-001-ninos",
       "title": "Dios me cuida",
       "language": "es",
-      "duration_sec": 180,
+      "duration_sec": 190,
       "voice_style": "suave_infantil",
       "silence_ratio": 0.5,
       "fade_out_sec": 10,
