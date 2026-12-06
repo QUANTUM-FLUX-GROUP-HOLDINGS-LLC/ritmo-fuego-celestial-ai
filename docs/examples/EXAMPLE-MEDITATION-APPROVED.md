@@ -4,7 +4,7 @@
 **Versión:** 1.1.1
 **Última actualización:** 2026-11-23
 **Aplica a:** ritmo-meditation (30 idiomas, 3-7 min) — este ejemplo: 5 min, español, adultos, dormir
-**Uso:** Referencia base del pipeline de meditación (silence_ratio 0.6, loop opcional).
+**Uso:** Referencia base del pipeline de meditación (silence_ratio 0.76, loop opcional).
 
 ---
 
@@ -18,7 +18,7 @@
       "text_base": "Salmo 4:8",
       "moment": "dormir",
       "audience": "adultos",
-      "silence_ratio": 0.6,
+      "silence_ratio": 0.76,
       "voice_style": "susurro",
       "content_type": "meditation",
       "synthetic_voice": true,
@@ -51,7 +51,7 @@
 
 ## Meditación Completa (Español, 5 min)
 
-[Ratio silencio/voz: 60% silencio, 40% voz]
+[Ratio silencio/voz: 76% silencio, 24% voz]
 
 [Intro Suave] (30 seg)
 (Respira profundo...)
@@ -104,7 +104,7 @@ Duerme en paz. Él te cuida.
       "language": "es",
       "duration_sec": 300,
       "voice_style": "susurro",
-      "silence_ratio": 0.6,
+      "silence_ratio": 0.76,
       "fade_out_sec": 10,
       "loop_optional": true,
       "audience": "adultos",
@@ -146,8 +146,8 @@ Duerme en paz. Él te cuida.
 
 | Tipo | Duración | Porcentaje |
 |---|---|---|
-| Voz (intro, versículos, reflexiones, cierre) | ~120 seg | 40% |
-| Silencio (silencios 1-4, fade out) | ~180 seg | 60% |
+| Voz (intro, versículos, reflexiones, cierre) | ~71 seg | 24% |
+| Silencio (silencios 1-4, fade out) | ~229 seg | 76% |
 | Total | 300 seg | 100% |
 
-Ratio silencio/voz: 60% silencio, 40% voz. Cumple el mínimo de 50%.
+Ratio silencio/voz: 76% silencio, 24% voz. Cumple el mínimo de 50%.
