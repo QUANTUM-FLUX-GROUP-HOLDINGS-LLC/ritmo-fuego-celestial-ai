@@ -5,6 +5,18 @@ Formato: Keep a Changelog · Versionado: la versión del proyecto sigue a VISION
 
 ---
 
+## [2026-12-06] — Serie B05: fundación trilingüe study + parches heredados + paquete validador v1.1
+
+- **feat(study):** `study-romans-01` PT (Rom 1:1-17, Almeida rev. 1911 verificada contra fuente de dominio público antes de escribir — bibliaalmeida.com; ediciones modernas derivadas con reclamos de copyright NO usadas); triple identificador alineado desde el nacimiento; timeline contiguo 0->1800 validado binariamente (`ce45625`). Con ella la vertical study queda **trilingüe en su fundación** (es/en/pt).
+- **docs(index):** EXAMPLES-INDEX v1.1.9 — fila 23, §1.4 (3), mapa §5 study es/en/pt 30min; errata confesada: el header quedó en v1.1.7 durante la entrada v1.1.8 (`baa7b8c` añadió contenido sin bump); LANGUAGES study 3/3 (`ee53785`, MISMO push que el ejemplo — §3.5 cumplida).
+- **fix(study):** parches heredados con decreto del mantenedor — watermark ES `study-romanos→study-romans` (alineación triple, B04 §6.2) y cita `F6.1→6.5` en ambos APPROVED ES/EN (hogar canónico ROADMAP §6.5); grep F6.1 en corpus = 0 (`9bda205`, diffs de 3 líneas exactas verificados con contadores).
+- **docs(scripts):** `VALIDATOR-V1.1-MEDITATION-EVIDENCE.md` — censo completo 9/9 del dialecto meditation contra disco: un solo dialecto paramétrico (20 eventos, 8 silencios, reloj MM:SS, tipos fade_in/voice/silence/scripture/reflection/fade_out/end); dos erratas del acta B04 §6.1 corregidas (`fade_out`/`end` omitidos; el silencio ≥50% es del TIEMPO vía silence_ratio, no del conteo de eventos); criterios de aceptación v1.1.0 para la Serie A (`9539876` + errata del propio pie `86f9f82`).
+- **Limpieza:** removida copia duplicada byte-idéntica de `handoff-014` del neobank que amaneció untracked en `docs/handoffs/` de este repo (el original vive legítimo en `full-service-neobank`; nunca viajó a este remoto) — sin commit propio: nunca existió en el árbol del repo.
+
+**Estado:** ver entrada final de esta serie en `docs/handoffs/HANDOFF-ORIGINAL-B05.md` (acta).
+
+---
+
 ## [2026-12-06] — Serie B04: cadena CHANGELOG reparada + study N1 EN + cascada canónica de la cuarta vertical
 
 - **fix(changelog):** la entrada B03 nació enterrada bajo el footer (append de `4aba14a`) y el reorden prometido por `42552bd` nunca existió (diff CHANGELOG = 0) — llevada al tope, Serie B02 cerrada, separador del empalme restaurado (`416a612`, `0d33891`).
