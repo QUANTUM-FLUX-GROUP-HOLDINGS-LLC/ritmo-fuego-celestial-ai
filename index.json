@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "generated": "2026-11-23",
+  "generated": "2026-12-06",
   "micros": [
     {
       "id": "ritmo-worship",
@@ -18,6 +18,12 @@
       "id": "ritmo-meditation",
       "path": "micros/ritmo-meditation/",
       "health_url": "https://content.ritmofuegocelestialai.com/ritmo-meditation/health.json",
+      "status": "pending"
+    },
+    {
+      "id": "ritmo-study",
+      "path": "micros/ritmo-study/",
+      "health_url": "https://content.ritmofuegocelestialai.com/ritmo-study/health.json",
       "status": "pending"
     }
   ],

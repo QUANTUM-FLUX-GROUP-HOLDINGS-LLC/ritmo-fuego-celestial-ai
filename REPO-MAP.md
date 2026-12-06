@@ -66,7 +66,8 @@ ritmo-fuego-celestial-ai/
 │   └── checklists/                         ← Citados por TODOS los _meta.doctrinal_review
 │       ├── preaching-v1.md                 ← Fidelidad bíblica, ortodoxia, humildad
 │       ├── meditation-v1.md               ← + guardas: sin promesas de curación
-│       └── worship-v1.md                   ← + red flags de letras (LYRICS-GUIDELINES)
+│       ├── worship-v1.md                   ← + red flags de letras (LYRICS-GUIDELINES)
+│       └── study-v1.md                     ← ADR 0004: suelo niceno, disputas etiquetadas, copyright bíblico PD (regla dura)
 │
 ├── shared/                          ← Contratos + tooling. NADA aquí corre en el
 │                                      navegador del usuario [V§2.7]

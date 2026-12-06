@@ -251,7 +251,7 @@ Configurar el sistema de traducción para 5 idiomas core, con revisión lingüí
 - [ ] Traducir a 5 idiomas core.
 
 #### 4.4 Revisión Doctrinal por Idioma
-- [x] Checklists por vertical. → `legal/checklists/{preaching,meditation,worship}-v1.md`
+- [x] Checklists por vertical. → `legal/checklists/{preaching,meditation,worship,study}-v1.md`
 - [ ] Asignar revisor doctrinal Nivel 1 por idioma (segundo checkpoint si el lingüista no tiene perfil teológico).
 - [ ] Criterio: lingüística aprueba el idioma; doctrinal aprueba el contenido. **Ambas firmas para publicar.**
 - [ ] Registrar en `_meta.doctrinal_review` (reviewer, fecha, alcance, checklist_ref).
