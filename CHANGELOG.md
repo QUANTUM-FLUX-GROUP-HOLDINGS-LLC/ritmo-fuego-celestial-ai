@@ -5,6 +5,20 @@ Formato: Keep a Changelog · Versionado: la versión del proyecto sigue a VISION
 
 ---
 
+## [2026-12-06] — Serie B07: firma decretada + 9 silence_ratio corregidos + tests de contrato + validador en CI
+
+- **legal(contracts):** `VOICE-CESSION-CONTRACT` v1.0.1 **FIRMADO por decreto del mantenedor — 2026-12-06**; estado 🔴→🟢, escaneo del PDF a `legal/contracts/signatures/` queda como cargo física. El pendiente rojo de cinco actas consecutivas (B03→B07) queda liquidado; F2 desbloqueado (`ace610c`).
+- **fix(meditation) ×9, un commit por archivo por decreto:** `silence_ratio` declarado = ratio real del timeline en los **9/9** archivos (base 0.6→0.76, arabic 0.6→0.76, hindi 0.6→0.76, portuguese 0.6→0.76, english 0.6→0.77, mandarin 0.6→0.75, children 0.5→0.67, morning 0.5→0.63, teen 0.55→0.65) — prosa, metadata JSON, tablas de verificación y tablas comparativas alineadas (`3fd39f2`..`8ccc6d7`). La NOTA del validador queda **extinta: 9/9 OK sin NOTA**, study 3/3 intacta.
+- **Errata del acta propia B06 confesada:** reportó el hallazgo como 8/9 — era **9/9**. Trampa de patrón de glob: `MEDITATION-*-APPROVED` excluye al base sin sufijo. El censo contra disco la desmintió antes de abrir la sesión; documentada en la evidencia del validador (`8f34eea`).
+- **docs(scripts):** `VALIDATOR-V1.1-MEDITATION-EVIDENCE.md` actualizado — NOTA extinta, errata del glob documentada, ratio declarado = ratio real desde B07 (`8f34eea`).
+- **feat(scripts):** `test_validate_timeline.py` v1.0.0 — **batería de tests de contrato 15/15**: 9 negativos (sin terminador `end`, hueco de reloj, solape, `end`≠`duration_sec`, silencio <50% del tiempo, `duration_sec` faltante, reloj inválido `00:60`, capítulo huérfano, hueco study), ratio mentiroso=NOTA (decreto B06), locks de regresión 9/9+3/3 con **lista explícita anti-trampa-de-glob** (`e72e0fb`).
+- **feat(ci):** workflow `validate-timeline` — **ascenso a CI del validador v1.1.0** (la sesión 18 de la Serie A, ejecutada en B07): batería completa + runner `shared/tooling/validate-timeline-ci.sh` **12/12** del corpus study+meditation, lógica en script siguiendo el patrón `validate-manifest` (`6fc0d55`).
+- **Observación de schema (decreto B07):** los ratios reales del corpus (0.63–0.77) caben holgados en el rango 0.5–0.9 de `timeline.schema.json` — el schema no exigía nada aquí; la errata era de documentación, no de contrato.
+
+**Estado:** ver entrada final de esta serie en `docs/handoffs/HANDOFF-ORIGINAL-B07.md` (acta).
+
+---
+
 ## [2026-12-06] — Serie B06: validador v1.1.0 modo meditation + erratas de disco (LANGUAGES, CHILDREN)
 
 - **feat(scripts):** `validate_timeline.py` **v1.1.0** — modo meditation (auto-detect por firma de timeline + `--mode` explícito; parseo reloj MM:SS; contigüidad dura `ts[i+1]==ts[i]+dur[i]`; terminador `end` obligatorio cerrando en `duration_sec`; regla de silencio ≥50% **del tiempo real** con NOTA para el ratio declarado divergente) — implementado en su hogar del repo original contra los criterios del paquete de evidencia de B05 (`9539876`). Corpus meditation **9/9 OK**; regresión study 3/3 OK; worship/preaching rehusados por alcance declarado (`f5994d4`).
