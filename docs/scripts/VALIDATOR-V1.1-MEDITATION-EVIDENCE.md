@@ -52,7 +52,7 @@
 - `end`: SOLO `timestamp` — terminador; no lleva `duration_sec`.
 - `chapters[]`: `title` + `timestamp` (reloj) — distinto de study (`text` + timestamp numérico).
 
-**Metadatos hermanos (metadata del track):** `duration_sec` (total), `voice_style`, `silence_ratio` (declarado; la tabla de verificación del ejemplo lo confirma), `fade_out_sec`, `loop_optional`.
+**Metadatos hermanos (metadata del track):** `duration_sec` (total), `voice_style`, `silence_ratio` (declarado = ratio real del timeline desde los parches B07 de 2026-12-06; antes: aproximaciones que no cuadraban con los eventos), `fade_out_sec`, `loop_optional`.
 
 ## 3. Criterios de aceptación v1.1.0 (propuestos para que la Serie A implemente)
 
@@ -84,6 +84,8 @@ python3 docs/scripts/validate_timeline.py --mode meditation docs/examples/EXAMPL
 ```
 
 ## 5. Erratas y hallazgos para el acta B05
+
+> **Actualización B07 (2026-12-06):** los ratios declarados quedaron corregidos en los 9/9 archivos (commits `3fd39f2`..`8ccc6d7`, uno por archivo por decreto). La NOTA del validador v1.1.0 queda extinta en el corpus: 9/9 OK sin NOTA, study 3/3 intacta. El acta B06 reportó el hallazgo como 8/9 — errata de patrón de glob: `MEDITATION-*-APPROVED` excluye al base sin sufijo; el censo contra disco dio 9/9.
 
 1. **B04 §6.1 decía "tipos con duration_sec propio (fade_in, voice, silence, scripture, reflection)"** — faltaba `fade_out` y `end` en la lista; y **el silencio "≥50% del schema" es del TIEMPO** (silence_ratio 0.5-0.6 declarado), no del conteo de eventos (8/20=40%). Censo de B05 corrige el acta de B04.
 2. **El validador v1.0.0 rehusó los 9/9 por alcance declarado** — confirmado en STAGE 0 de esta sesión (OK=2, REHUSADO=20 en corpus completo de 22; los 9 meditation entre los rehusados junto a worship/preaching, también fuera del alcance v1).
