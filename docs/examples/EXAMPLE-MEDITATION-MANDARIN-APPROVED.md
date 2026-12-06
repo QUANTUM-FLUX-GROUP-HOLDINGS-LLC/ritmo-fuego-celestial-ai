@@ -21,7 +21,7 @@
       "moment": "night",
       "moment_es": "noche",
       "audience": "adultos",
-      "silence_ratio": 0.6,
+      "silence_ratio": 0.75,
       "voice_style": "whisper",
       "content_type": "meditation",
       "synthetic_voice": true,
@@ -54,7 +54,7 @@
 
 ## Meditación Completa (Mandarín, 5 min)
 
-[静默/声音比例：60% 静默，40% 声音]
+[静默/声音比例：75% 静默，25% 声音]
 
 [柔和引言] (30 秒)
 (深呼吸...)
@@ -108,7 +108,7 @@
       "language": "zh",
       "duration_sec": 300,
       "voice_style": "whisper",
-      "silence_ratio": 0.6,
+      "silence_ratio": 0.75,
       "fade_out_sec": 10,
       "loop_optional": true,
       "audience": "adultos",
@@ -156,4 +156,4 @@
 | "Suéltalo" | — | "放下它" | Expresión natural |
 | Referencias | Juan 14:27 / Filipenses 4:6 | 约翰福音 14:27 / 腓立比书 4:6 | Nombres del libro en mandarín |
 
-Verificación de silencio: voz ~120 seg (40%) / silencio ~180 seg (60%). Cumple el mínimo de 50%.
+Verificación de silencio: voz ~74 seg (25%) / silencio ~226 seg (75%). Cumple el mínimo de 50%.
