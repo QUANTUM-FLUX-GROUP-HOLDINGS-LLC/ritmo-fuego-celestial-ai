@@ -1,0 +1,20 @@
+# Valida timelines de los EXAMPLE-* modificados y corre la batería de tests de contrato.
+# El validador vive en docs/scripts/validate_timeline.py v1.1.0 (Serie B07, ascenso a CI);
+# sus tests en docs/scripts/test_validate_timeline.py — 15/15 verdes al momento del ascenso.
+name: validate-timeline
+on:
+  pull_request:
+    paths:
+      - 'docs/examples/**'
+      - 'docs/scripts/validate_timeline.py'
+      - 'docs/scripts/test_validate_timeline.py'
+      - '.github/workflows/validate-timeline.yml'
+jobs:
+  timeline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Batería de tests de contrato (negativos + regresión 9/9+3/3)
+        run: python3 docs/scripts/test_validate_timeline.py
+      - name: Validación de timelines modificados en el PR
+        run: ./shared/tooling/validate-timeline-ci.sh
