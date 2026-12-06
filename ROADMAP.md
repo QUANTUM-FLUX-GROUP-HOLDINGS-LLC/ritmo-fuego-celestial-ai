@@ -343,11 +343,20 @@ Escalar a 30 idiomas x 52 géneros, con 90% coverage y servidor propio si es nec
 - [ ] Auditoría trimestral de watermark (muestra aleatoria, ≥ 0.90).
 - [ ] Mejoras de calidad; nuevos géneros según demanda.
 
+#### 6.5 Vertical Study (`ritmo-study`)
+
+- [ ] Desplegar micro `ritmo-study` (series con progreso + biblioteca de audio bíblico navegable por libro/capítulo).
+- [ ] Pipeline de study (`pipeline/study/`): series expositivas multi-parte conforme a PROMPT-STUDY-MASTER; workflow resumible.
+- [ ] Audio bíblico: SOLO traducciones PD de la tabla ADR 0004 §4 (regla dura — fuera de tabla, no-generación).
+- [ ] Benchmark propio de peor caso para lectura continua de capítulos largos (sumar al de preaching 40-min).
+- [ ] Entrada por libros clave (Génesis, Salmos, Mateo, Juan, Romanos) por idioma, no por portada completa (ADR 0004).
+
 ### Criterio de Aceptación
 - [ ] 30 idiomas activos; 52 géneros activos; coverage ≥ 90%.
 - [ ] Muestreo doctrinal Nivel 3 ≥ 5% documentado.
 - [ ] Auditoría trimestral de watermark ≥ 0.90.
 - [ ] Pipeline escala sin cuellos de botella (o migración ejecutada al 80% de cuota).
+- [ ] `ritmo-study` desplegado con audio bíblico PD (tabla ADR 0004 §4) y benchmark de lectura continua.
 
 ---
 
@@ -393,7 +402,7 @@ Escalar a 30 idiomas x 52 géneros, con 90% coverage y servidor propio si es nec
 | **Géneros** | 5 | 52 |
 | **Audios** | ~350 | **~18,600 (cifra canónica)** |
 | **Audios con watermark verificado** | 100% | 100% (auditoría trimestral) |
-| **Micros** | 3 | 3 |
+| **Micros** | 3 | 4 (`ritmo-study`, §6.5) |
 | **Coverage** | 80% | 90% |
 | **Health check** | 3 capas | 3 capas + servidor/GPU si migró |
 | **Doble firma registrada** | 5/5 idiomas N1 | 10/10 N1-N2; N3 muestreo ≥ 5% |

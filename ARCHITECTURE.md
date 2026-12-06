@@ -14,13 +14,16 @@ Ritmo Fuego Celestial AI se organiza en **4 piezas** — 3 micros independientes
 **Titular:** Ritmo Fuego Celestial AI LLC (Delaware, EE. UU.)
 **Dominio oficial:** `https://ritmofuegocelestialai.com`
 
-**Los 3 micros oficiales:**
+**Los 4 micros oficiales:**
 
 | Micro | Vertical | Duración | Video |
 |---|---|---|---|
 | `ritmo-worship` | Música de adoración, 52 géneros | 2-5 min/track | ✅ (music video + lyric video) |
 | `ritmo-preaching` | Predicaciones | 20-40 min | ❌ |
 | `ritmo-meditation` | Meditaciones guiadas | 3-7 min | ❌ (fondo estático) |
+| `ritmo-study` | Estudio expositivo + audio bíblico PD | 15-35 min/parte (series) | ❌ |
+
+> Cuarto micro (ADR 0004): `ritmo-study` — vertical de contenido ya abierta; micro desplegable en F6.5. La arquitectura de tres micros desplegados + shell no cambia hasta esa fase.
 
 ---
 
@@ -271,7 +274,7 @@ Ambas se registran en `metadata.json` (`watermark_id` siempre; `c2pa_manifest_id
 
 | Término | Definición |
 |---------|------------|
-| **Micro** | Unidad autónoma de producto: `ritmo-worship`, `ritmo-preaching`, `ritmo-meditation` |
+| **Micro** | Unidad autónoma de producto: `ritmo-worship`, `ritmo-preaching`, `ritmo-meditation`; `ritmo-study` desde F6.5 (ADR 0004) |
 | **Shell** | Capa fina en la raíz: registro, routing y salud global. No es producto |
 | **Content Store** | Cloudflare R2 para audio/video/imagen |
 | **Manifiesto** | JSON que referencia contenido del content store |

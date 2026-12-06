@@ -37,6 +37,9 @@ El repositorio se organiza en **cuatro piezas**: tres micros independientes y **
 | `ritmo-worship` | Adoración, expresión | Agresivo, energético, melódico | 2-5 min por track | Dark theme, acentos fuego |
 | `ritmo-preaching` | Enseñanza, discipulado | Sobrio, claro, didáctico | 20-40 min | Neutros cálidos, lectura cómoda |
 | `ritmo-meditation` | Reflexión, descanso | Calmado, lento, contemplativo | 3-7 min | Minimalista, tonos fríos, fade suave |
+| `ritmo-study` | Estudio expositivo en series + audio bíblico PD | Docente, denso, serio | 15-35 min por parte (series multi-parte) | A definir — identidad visual propia (ADR 0004) |
+
+> **Cuarta vertical (ADR 0004):** `ritmo-study` — estudio teológico expositivo + audio bíblico de dominio público (regla dura §4 del ADR). Vertical de contenido abierta (suelo + ejemplos es/en); micro desplegable en F6.5 (ROADMAP). La arquitectura de tres micros + shell vigente no cambia hasta esa fase.
 
 El shell **no es un producto**: es una capa fina de descubrimiento y salud global (ver §2.6).
 
@@ -453,7 +456,7 @@ El workflow `validate-pipeline.yml` valida solo código (lint, tests, build). No
 - Cumplimiento del **Artículo 50 del EU AI Act** (machine-readable + perceptible).
 
 ### 9.5 Revisión Teológica por Idioma
-El contenido doctrinal traducido por IA puede introducir errores de matiz teológico invisibles para un lingüista pero graves para la comunidad. Cada idioma Nivel 1 y Nivel 2 incluye **checkpoint de revisión teológica** además de la lingüística, con checklists por vertical (`legal/checklists/{preaching,meditation,worship}-v1.md`). El badge "AI" es transparencia, no escudo doctrinal. Nivel 3: muestreo doctrinal periódico ≥ 5% de tracks.
+El contenido doctrinal traducido por IA puede introducir errores de matiz teológico invisibles para un lingüista pero graves para la comunidad. Cada idioma Nivel 1 y Nivel 2 incluye **checkpoint de revisión teológica** además de la lingüística, con checklists por vertical (`legal/checklists/{preaching,meditation,worship,study}-v1.md`). El badge "AI" es transparencia, no escudo doctrinal. Nivel 3: muestreo doctrinal periódico ≥ 5% de tracks.
 
 ---
 

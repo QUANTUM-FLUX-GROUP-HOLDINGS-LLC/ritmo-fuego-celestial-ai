@@ -2,7 +2,7 @@
 ## Ritmo Fuego Celestial AI
 
 **Versión:** 1.0.0
-**Última actualización:** 2026-11-23
+**Última actualización:** 2026-12-06
 **Titular de la marca:** Ritmo Fuego Celestial AI LLC (Delaware) — registro pendiente (Pendiente 2, clases 9/41/42).
 
 ---
@@ -11,7 +11,7 @@
 
 - Completo: **Ritmo Fuego Celestial AI** — el "AI" siempre visible (transparencia radical, no es decorativo).
 - Corto: **Ritmo Fuego** (usos informales).
-- Repo/productos: ritmo-worship · ritmo-preaching · ritmo-meditation (minúsculas, kebab-case, SIEMPRE; jamás el término abolido).
+- Repo/productos: ritmo-worship · ritmo-preaching · ritmo-meditation · ritmo-study (minúsculas, kebab-case, SIEMPRE; jamás el término abolido).
 
 ## 2. Identidad visual por pieza
 
@@ -21,6 +21,7 @@
 | ritmo-worship | Dark theme, acentos fuego (naranjas/rojos), energía |
 | ritmo-preaching | Neutros cálidos, lectura cómoda, sobrio |
 | ritmo-meditation | Minimalista, tonos fríos, fades suaves |
+| ritmo-study | A definir en F6.5 — identidad visual propia obligatoria (ADR 0004); registro serio, docente, lectura densa |
 
 **Regla dura (VISION §2.3):** los micros NO comparten identidad visual. El branding del proyecto (shell, README, redes) es distinto del branding de cada micro.
 

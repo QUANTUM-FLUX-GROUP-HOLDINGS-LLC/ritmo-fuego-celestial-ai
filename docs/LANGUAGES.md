@@ -2,7 +2,7 @@
 ## Ritmo Fuego Celestial AI
 
 **Versión:** 1.0.0
-**Última actualización:** 2026-11-23
+**Última actualización:** 2026-12-06
 **Aplica a:** todo el proyecto (30 idiomas).
 **Fuente canónica:** este documento; `pipeline/config/languages.json` se genera desde aquí.
 
@@ -28,7 +28,7 @@
 | Chino mandarín | zh | CHINESE-APPENDIX v1.1.0 | 🔴 **Obligatoria** (Pendiente 2) |
 | Hindi | hi | HINDI-APPENDIX v1.1.0 | 🔴 **Obligatoria** (Pendiente 2) |
 
-Estado: 5 anexos redactados; 2 bloqueados por asesoría legal (zh, hi). Ejemplos de contenido: meditation 5/5 ✓ · preaching 3/5 (pt, zh, hi pendientes).
+Estado: 5 anexos redactados; 2 bloqueados por asesoría legal (zh, hi). Ejemplos de contenido: meditation 5/5 ✓ · preaching 3/5 (pt, zh, hi pendientes) · study 2/2 (es, en ✓).
 
 ## 3. Nivel 2 — Voluntarios (5) — Fase 6
 
@@ -70,5 +70,5 @@ Estado: acuerdo redactado y en repo; los 5 idiomas entran en F6.1 con repos hijo
 ---
 
 **Versión:** 1.0.0
-**Última actualización:** 2026-11-23
+**Última actualización:** 2026-12-06
 **Licencia del contenido:** CC BY-NC-ND 4.0 + addendum anti-voz
