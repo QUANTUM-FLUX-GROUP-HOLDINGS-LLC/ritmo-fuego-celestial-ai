@@ -5,6 +5,18 @@ Formato: Keep a Changelog · Versionado: la versión del proyecto sigue a VISION
 
 ---
 
+## [2026-12-06] — Serie B04: cadena CHANGELOG reparada + study N1 EN + cascada canónica de la cuarta vertical
+
+- **fix(changelog):** la entrada B03 nació enterrada bajo el footer (append de `4aba14a`) y el reorden prometido por `42552bd` nunca existió (diff CHANGELOG = 0) — llevada al tope, Serie B02 cerrada, separador del empalme restaurado (`416a612`, `0d33891`).
+- **feat(study):** `study-romans-01` EN (Rom 1:1-17, KJV verificada contra fuente PD antes de escribir); timeline contiguo 0->1800 validado binariamente; índice v1.1.8 en push subsiguiente tras breach §3.5 confeso y remediado (`d80627b`, `baa7b8c`).
+- **docs(cascada):** cuarta vertical canónica en VISION, ARCHITECTURE, ROADMAP (nueva 6.5 + métrica Micros 4), REPO-MAP, index.json (`ritmo-study` pending), BRAND, LANGUAGES, micros/README (`7576778`, `a90cd95` y cascada-3).
+- **feat(scripts):** `validate_timeline.py` v1.0.0 — veredicto binario de contigüidad; estudios ES+EN OK; alcance v1.0.0 = formato study (`5ee4b54`).
+- **Charter B04 v1.0** tras STAGE 0 de tres pasadas (`6c39d80`) — nacido después del disco, sin §1b de emergencia.
+
+**Estado:** ver entrada final de esta serie en `docs/handoffs/HANDOFF-ORIGINAL-B04.md` (acta).
+
+---
+
 ## [2026-12-05] — Serie B03: deuda legal liquidada + vertical study ABIERTA (0→1)
 
 ### Añadido
