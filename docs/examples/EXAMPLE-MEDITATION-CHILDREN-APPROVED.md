@@ -20,7 +20,7 @@
       "moment": "dormir",
       "audience": "niños",
       "age_range": "4-8",
-      "silence_ratio": 0.5,
+      "silence_ratio": 0.67,
       "voice_style": "suave_infantil",
       "content_type": "meditation",
       "synthetic_voice": true,
@@ -55,7 +55,7 @@
 ## Meditación Completa (Infantil, Español, 3 min)
 
 [Público: Niños de 4 a 8 años]
-[Ratio silencio/voz: 50% silencio, 50% voz]
+[Ratio silencio/voz: 67% silencio, 33% voz]
 
 [Intro Suave] (20 seg)
 (Hola, amiguito...)
@@ -112,7 +112,7 @@ Duerme tranquilo. Dios te cuida.
 | Preguntas | "¿Qué te quita la paz?" | "Cuando tengas miedo..." | Conexión emocional |
 | Tono | Susurro adulto | Susurro cálido infantil | Engagement infantil |
 | Versículos | Salmo 4:8, Isaías 41:10 | Salmo 121:1-2, 121:7 | Más cortos y concretos |
-| Ratio silencio/voz | 60% silencio | 50% silencio | Más voz para mantener atención |
+| Ratio silencio/voz | 76% silencio | 67% silencio | Más voz para mantener atención |
 | Cierre | "Duerme en paz" | "Duerme tranquilo. Dios te cuida." | Lenguaje infantil |
 
 ---
@@ -125,7 +125,7 @@ Duerme tranquilo. Dios te cuida.
       "language": "es",
       "duration_sec": 190,
       "voice_style": "suave_infantil",
-      "silence_ratio": 0.5,
+      "silence_ratio": 0.67,
       "fade_out_sec": 10,
       "loop_optional": true,
       "audience": "niños",
@@ -164,4 +164,4 @@ Duerme tranquilo. Dios te cuida.
 
 ---
 
-Verificación de silencio: voz ~90 seg (50%) / silencio ~90 seg (50%). Cumple el mínimo de 50%. Doctrinal review con `audience_note` de rigor extra por tratarse de menores.
+Verificación de silencio: voz ~63 seg (33%) / silencio ~127 seg (67%). Cumple el mínimo de 50%. Doctrinal review con `audience_note` de rigor extra por tratarse de menores.
