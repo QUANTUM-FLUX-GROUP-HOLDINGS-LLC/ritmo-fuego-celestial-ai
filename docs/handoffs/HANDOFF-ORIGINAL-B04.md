@@ -34,7 +34,7 @@
 - **CHANGELOG íntegro:** 15 entradas fechadas (contadas sin censor), B04 al tope, empalme B03/B02 cosido, B02 des-"(en curso)". Los mensajes mentirosos de `42552bd` y el entierro de `4aba14a` quedan documentados en la entrada, no reescritos (sin history rewrite).
 - **Validador:** veredicto binario de contigüidad (tabla §4 + events/chapters §3); alcance v1.0.0 = formato study, declarado en su encabezado.
 
-## 3. Ledger — 11 commits, todos en origin/main
+## 3. Ledger — 13 commits, todos en origin/main (hash del 13º citado por B05)
 
 | # | Commit | Contenido |
 |---|---|---|
@@ -47,8 +47,10 @@
 | 7 | `5ee4b54` | feat(scripts): `validate_timeline.py` v1.0.0 |
 | 8 | `a90cd95` | docs(cascada-2): VISION, ARCHITECTURE, ROADMAP 6.5, BRAND, LANGUAGES |
 | 9 | `a2ead0e` | docs(cascada-3): micros/README 4 slots + espejo REPO-MAP |
-| 10 | `69f6992` | docs(changelog): entrada B04 al tope | docs(changelog): entrada B04 al tope |
-| 11 | *(esta acta)* | docs(handoff): acta final B04 v1.1 |
+| 10 | `69f6992` | docs(changelog): entrada B04 al tope |
+| 11 | `7248c92` | docs(handoff): acta final B04 v1.1 |
+| 12 | `4cd5353` | docs(handoff): acta B04 v1.2 — verificación honesta |
+| 13 | *(errata — hash citado por B05)* | docs(handoff): fila 10 del ledger reparada (ancla prefija, №12 bis) |
 
 *Contado del ledger, no heredado: B03 cerró con 12; esta serie con 11. La tradición no es una cifra.*
 
