@@ -28,7 +28,7 @@
 | Chino mandarín | zh | CHINESE-APPENDIX v1.1.0 | 🔴 **Obligatoria** (Pendiente 2) |
 | Hindi | hi | HINDI-APPENDIX v1.1.0 | 🔴 **Obligatoria** (Pendiente 2) |
 
-Estado: 5 anexos redactados; 2 bloqueados por asesoría legal (zh, hi). Ejemplos de contenido: meditation 5/5 ✓ · preaching 3/5 (pt, zh, hi pendientes) · study 2/2 (es, en ✓).
+Estado: 5 anexos redactados; 2 bloqueados por asesoría legal (zh, hi). Ejemplos de contenido: meditation 5/5 ✓ · preaching 3/5 (pt, zh, hi pendientes) · study 3/3 (es, en, pt ✓ — fundación trilingüe B05).
 
 ## 3. Nivel 2 — Voluntarios (5) — Fase 6
 

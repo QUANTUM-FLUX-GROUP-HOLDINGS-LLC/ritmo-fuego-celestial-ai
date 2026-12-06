@@ -1,9 +1,10 @@
 # EXAMPLES-INDEX.md — Índice de Ejemplos Aprobados
 ## Ritmo Fuego Celestial AI
 
-**Versión:** 1.1.7
+**Versión:** 1.1.9
 **Última actualización:** 2026-12-06
 **Uso:** Referencia canónica del pipeline de generación, revisión y publicación. Cada ejemplo aquí listado APRUEBA de verdad sus propios filtros (los v1.0.0 de la conversación previa violaban sus tablas — fueron reemplazados).
+**Cambios v1.1.9:** N1 PT de la vertical study — §1.4 Vertical Study (3): `study-romans-01` (Rom 1:1-17, Almeida rev. 1911), primer ejemplo en portugués, verificado contra fuente PD antes de escribir (bibliaalmeida.com; ediciones modernas derivadas con reclamos de copyright NO usadas). Corpus total: 23 EXAMPLE-* contado por familias contra el disco. Errata heredada confesada: el header quedó en v1.1.7 durante la entrada v1.1.8 (`baa7b8c` añadió el contenido de cambios pero no bumpó el número); este bump salta directo a 1.1.9, la secuencia no se reescribe.
 **Cambios v1.1.8:** N1 EN de la vertical study — §1.4 Vertical Study (2): `study-romans-01` (Rom 1:1-17, KJV), primer ejemplo en inglés, KJV verificada contra fuente PD antes de escribir. Remediación §3.5: el parche original abortó por centinela genérico (ed.18 №9) y el push salió sin índice — breach de mismo-push registrado en el acta B04. Corpus total: 22 EXAMPLE-* contado por familias contra el disco. Identificadores alineados en `study-romans` (pregunta del watermark del ES registrada para el acta B04).
 
 ---
@@ -49,14 +50,17 @@
 
 > Diversidad worship conforme a la regla x1/x2 (**formalizada en LYRICS-GUIDELINES §7, v1.3.0**): seis tracks, seis géneros, seis fundaciones bíblicas distintas, tres idiomas con N2 mínima cubierta. Cero repetición temática en cualquier idioma.
 
-### 1.4 Vertical Study (2)
+### 1.4 Vertical Study (3)
 
 | # | Archivo | Idioma | Nivel | Serie | Duración | Nota |
 |---|---|---|---|---|---|---|
 | 21 | `docs/examples/EXAMPLE-STUDY-ROMANOS-01-APPROVED.md` | es | N1* | `study-romanos` 1/8 | 30 min | "El Evangelio Como Potencia de Dios" — Rom 1:1-17 (RV 1909); primer ejemplo de la vertical; disputas etiquetadas (Rom 1:17); disclaimer extendido; nace contra suelo comiteado el mismo día |
 | 22 | `docs/examples/EXAMPLE-STUDY-ROMANS-01-ENGLISH-APPROVED.md` | en | N1* | `study-romans` 1/8 | 30 min | "The Gospel as the Power of God" — Rom 1:1-17 (KJV); primer ejemplo en inglés de la vertical; disputas etiquetadas (Rom 1:17); disclaimer extendido; timeline contiguo 0->1800 |
+| 23 | `docs/examples/EXAMPLE-STUDY-ROMANS-01-PORTUGUESE-APPROVED.md` | pt | N1* | `study-romans` 1/8 | 30 min | "O Evangelho Como Poder de Deus" — Rom 1:1-17 (Almeida rev. 1911); primer ejemplo en portugués de la vertical; N1 PT cierra la fundación trilingüe (es/en/pt); triple identificador alineado desde el nacimiento; disputas etiquetadas (Rom 1:17); timeline contiguo 0->1800 |
 
 > *Nivel de revisión: study exige **N2 mínimo — N3 PROHIBIDO** (ADR 0004 §5, checklist study-v1 §5). La metadata del ejemplo documenta la condición de publicación como ejemplo de referencia (hasta F5).
+
+**Fundación trilingüe cerrada:** study cubre es/en/pt 1/8 en la serie fundación — la vertical queda trilingüe en su N1 (Romanos 1:1-17 en RV 1909, KJV y Almeida rev. 1911).
 
 ---
 
@@ -110,14 +114,14 @@ Todos los ejemplos de este índice comparten plantilla v1.1.x, que garantiza:
 Preaching    30+40  12min  25min  ⏳¹    ⏳¹    25min
 Meditation   5x4²   5min   5min   5min   5min   5min
 Worship      3+3³   3+3³   3+3³   ⏳¹    ⏳¹    ⏳
-Study        30min³ ⏳      ⏳      ⏳¹    ⏳¹    ⏳
+Study        30min³ 30min³ 30min³ ⏳¹    ⏳¹    ⏳
 ```
 ¹ Bloqueado por Pendiente 2 (asesoría legal zh/hi).
 ² Español tiene 4 variantes de meditación: base, madrugar, niños, teen.
-³ Cada idioma N1 con worship tiene 2 tracks (géneros distintos, fundaciones distintas — regla x1/x2 §7). Study: serie `study-romanos` 1/8 en es.
+³ Cada idioma N1 con worship tiene 2 tracks (géneros distintos, fundaciones distintas — regla x1/x2 §7). Study: serie fundación trilingüe 1/8 en es/en/pt.
 
 ---
 
-**Versión:** 1.1.7
-**Última actualización:** 2026-12-05
-**Referencias:** ADR 0002 · ADR 0004 (vertical study) · VISION §9.5 · `legal/checklists/` · Anexos N1 / Acuerdo N2 · LYRICS-GUIDELINES §7 (regla x1/x2) · HANDOFF-ORIGINAL-B01/B02/B03 (Serie B)
+**Versión:** 1.1.9
+**Última actualización:** 2026-12-06
+**Referencias:** ADR 0002 · ADR 0004 (vertical study) · VISION §9.5 · `legal/checklists/` · Anexos N1 / Acuerdo N2 · LYRICS-GUIDELINES §7 (regla x1/x2) · HANDOFF-ORIGINAL-B01/B02/B03/B04 (Serie B)
