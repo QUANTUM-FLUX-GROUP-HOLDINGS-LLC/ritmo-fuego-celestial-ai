@@ -25,6 +25,8 @@ Formato: Keep a Changelog · Versionado: la versión del proyecto sigue a VISION
 - Verticales: worship 6 · preaching 5 · meditation 9 · **study 1** — cuatro vivas, corpus 21 EXAMPLE-*.
 - Pendientes del mantenedor sin cambio: firma (1), asesoría zh/hi (2), C2PA real (3) + namespace GitHub.
 
+---
+
 ## [2026-12-05] — Serie B02: purga Quantum Flux + EXAMPLES-INDEX v1.1.5 (cerrada)
 
 ### Cambiado
