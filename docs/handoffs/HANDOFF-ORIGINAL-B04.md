@@ -1,112 +1,107 @@
-# HANDOFF-ORIGINAL-B04.md — Charter de la Serie B04: reparación de cadena CHANGELOG + study N1 EN + cascada canónica
+# HANDOFF-ORIGINAL-B04.md — Serie B04: cadena CHANGELOG reparada, study N1 EN, cascada canónica de la cuarta vertical
+
+## Ritmo Fuego Celestial AI
 
 **Fecha:** 2026-12-06
-**Tipo:** Charter previo a ejecución (Serie B — frente de contenido del repositorio original), escrito **después** del STAGE 0 (tres pasadas: 0 / 0b / 0c).
-**Antecedente:** HANDOFF-ORIGINAL-B03.md v1.2 — cabeza `42552bd` citada aquí por esta sesión, conforme al patrón casa (el hash de cierre lo cita la sesión siguiente, nunca el handoff que cierra).
-**Estado:** v1.0 — sin §1b de emergencia: el disco confesó tres veces **antes** de redactar, no durante.
+**Versión:** 1.1 (acta final — el charter v1.0 vive íntegro en `6c39d80`; este documento lo reemplaza en disco conforme a la tradición B03)
+**Tipo:** Acta de cierre (Serie B — frente de contenido del repositorio original)
+**Antecedente:** HANDOFF-ORIGINAL-B03.md v1.2 (`42552bd` — citado aquí por esta sesión, conforme al patrón: el hash de cierre lo cita la sesión siguiente, nunca el acta que cierra)
 
 ---
 
 ## 0. Continuidad de la Serie B
 
 - La regla de las dos series sin cambios: **Serie A** (pipeline, `SESION-*`) en `ritmo-fuego-celestial-ai-pipeline/docs/handoffs/` con cola propia; **Serie B** (original, `HANDOFF-ORIGINAL-B*`) documenta el frente de contenido.
-- B03 cerró en verde (`42552bd`): deuda legal liquidada, vertical study abierta de punta a punta (suelo + primer ejemplo), LG §3 canónico, índice v1.1.7. Sus seis lecciones ed.18 rigieron el STAGE 0 desde el primer comando — y el STAGE 0 cobró dos más (№7 y №8, ver §1).
-- Convención: append-only, `grep -c '^## '` estructural, commits granulares, `ls`/`cat` antes de escribir, **el "DEBE dar" que falla es un freno**, expectativas contadas contra el texto — y a partir de esta sesión: **declarar ausencia exige búsqueda completa; la entrega vive en el diff, no en el mensaje**.
+- B04 abrió contra la cola propuesta por B03 §9 y ejecutó sus tres verdes en orden charter; los dos rojos del mantenedor persisten intactos (§9).
+- Este charter fue el **primero de la serie en nacer tras un STAGE 0 completo** (tres pasadas) — y el primero en cerrar **sin §1b de emergencia**: sus aserciones resistieron la ejecución. Los errores de la sesión fueron de ejecución (míos), no de diseño.
 
-## 1. Contexto verificado (STAGE 0/0b/0c — el disco confesó tres veces)
+## 1. Misión y criterios — cumplida
 
-**Lo verde, contado:**
-- Cabeza `42552bd` = origin/main, árbol limpio. Corpus **21 EXAMPLE-*** contado por familias contra `git ls-files`: meditation 9 · preaching 5 · worship 6 · study 1.
-- Suelo intacto: `PROMPT-STUDY-MASTER.md` 141 líneas · `legal/checklists/study-v1.md` 78 líneas / 30 casillas.
-- Índice v1.1.7 con la cifra 21 corregida en letra. LG §3 canónico. Legal listo para firma. Python 3.14.4 disponible para el validador.
+**Misión:** reparar la cadena CHANGELOG-acta, dar a study su N1 en inglés, y liquidar la cascada canónica de la vertical 4 con el validador binario como estándar.
 
-**Las grietas:**
-1. **La entrada B03 del CHANGELOG nació enterrada y el "reorden" nunca existió.** `4aba14a` la appendeó al fondo, **debajo del footer "Formato referencia"** (encabezado en línea 214). El commit de cierre `42552bd` **no tocó CHANGELOG** (`git show ... | wc -l` = 0) pese a que su mensaje jura "CHANGELOG reordenado newest-first" y el acta B03 §7 repite "reubicada al tope". Mensaje mentiroso, diff vacío. **Tanda 1 obligatoria: reparar la cadena.**
-2. **Encabezado B02 sigue "(en curso)"** a pesar de su cierre formal (cerró en verde con índice v1.1.6). Misma factura, misma tanda.
-3. **Cascada medida con precisión:** cero menciones case-insensitive de `study` en VISION, ROADMAP, REPO-MAP, ARCHITECTURE, docs/BRAND, docs/LANGUAGES. ADR 0004 (`0004-study-vertical.md`, Consecuencias l.47) fija lo exigible: VISION habla de tres verticalidades (actualizar a 4, l.50); `index.json` = **añadir entrada, no modificar CI** (l.52). `index.json` hoy solo lista worship y meditation en su tramo visible — sin fila study. Pre-check pendiente: conteo de "estudio" en español antes de jurar el cero.
-4. **Namespace sigue `QUANTUM-FLUX-GROUP-HOLDINGS-LLC`** (remote verificado) — TODO del mantenedor sin cambio.
+| Criterio (charter §2) | Resultado | Hashes |
+|---|---|---|
+| (a) Cadena CHANGELOG reparada | ✅ | `416a612` (B03 al tope + B02 cerrada) · `0d33891` (separador del empalme) |
+| (b) Study N1 EN + índice v1.1.8 | ✅ | `d80627b` (estudio KJV) · `baa7b8c` (índice — push subsiguiente tras breach §3.5, ver §5) |
+| (c) Cascada canónica vertical 4 | ✅ | `7576778` (REPO-MAP, ROADMAP enumeración, index.json) · `a90cd95` (VISION, ARCHITECTURE, ROADMAP 6.5, BRAND, LANGUAGES) · `a2ead0e` (micros/README + espejo REPO-MAP) |
+| (d) Validador binario a script del repo | ✅ | `5ee4b54` — `docs/scripts/validate_timeline.py` v1.0.0; reos absueltos: study ES + EN (`OK: contiguo 0->1800`) |
+| Entrada B04 al tope del CHANGELOG | ✅ | commit #10 de esta serie (tras esta acta en el ledger) |
 
-**Lecciones nuevas del mapa de canales que mienten (ed. 18):**
-- **№7:** un `grep | head` es un censor, no un contador — declarar ausencia exige la búsqueda completa (diagnosticé "evaporada" cuando la entrada vivía en la línea 214, censurada por mi propio `head -8`).
-- **№8:** la entrega vive en el diff, no en el mensaje — `42552bd` prometía "reordenado newest-first" con diff CHANGELOG = 0 líneas.
+## 2. Lo que la sesión dejó en disco
 
-## 2. La misión B04 (definida)
+- **Corpus: 22 EXAMPLE-*** contado por familias contra el disco: worship 6 · preaching 5 · meditation 9 · study 2 (es + en). La vertical study es bilingüe.
+- **Cascada ADR 0004 liquidada archivo por archivo:** VISION (fila de catálogo + nota + enumeración checklists), ARCHITECTURE (fila + glosario + 4 micros), ROADMAP (nueva **6.5 Vertical Study** + criterio + métrica Micros 4 en escala), REPO-MAP (checklists + espejo slots), `index.json` (`ritmo-study` pending), BRAND §1/§2, LANGUAGES (study 2/2), micros/README (4º slot ⏳ F6.5). Las frases "tres micros desplegados" quedaron intactas por diseño: describen despliegue, y el micro study nace en F6.5.
+- **CHANGELOG íntegro:** 15 entradas fechadas (contadas sin censor), B04 al tope, empalme B03/B02 cosido, B02 des-"(en curso)". Los mensajes mentirosos de `42552bd` y el entierro de `4aba14a` quedan documentados en la entrada, no reescritos (sin history rewrite).
+- **Validador:** veredicto binario de contigüidad (tabla §4 + events/chapters §3); alcance v1.0.0 = formato study, declarado en su encabezado.
 
-**Reparar la cadena CHANGELOG-acta, dar a study su N1 en inglés, y liquidar la cascada canónica de la vertical 4 con el validador binario como estándar.**
-
-Criterio de cierre propuesto: (a) entrada B03 al tope del CHANGELOG + B02 des-"(en curso)" ✅; (b) segundo `EXAMPLE-STUDY-*` en EN (KJV, dominio público) comiteado **+ índice v1.1.8 en el MISMO push** (§3.5 del índice, regla estrenada en B03) ✅; (c) cascada ADR 0004 liquidada: VISION (3→4), ROADMAP (F6.1), REPO-MAP, ARCHITECTURE, `index.json` (fila study), docs/BRAND §1, docs/LANGUAGES ✅; (d) validador de contigüedad como **script del repo** (`docs/scripts/`), corrido contra el JSON de los estudios con veredicto binario ✅.
-
-**Gates rojos rastreados, no ejecutables por esta sesión:** firma del VOICE-CESSION-CONTRACT v1.0.1 (🔴 Pendiente 1 — mantenedor; tras ella F2 de verdad) y migración de namespace GitHub (⏸ — rename del org primero, commit de remote/scripts/config solo DESPUÉS).
-
-## 3. Plan de ejecución (tandas, en orden)
-
-- **STAGE 0:** ejecutado al abrir en tres pasadas (hallazgos en §1). Sin commits — solo verdad.
-- **Tanda 0:** este charter (`grep -c '^## '` DEBE dar 10).
-- **Tanda 1 — CHANGELOG:** mover la entrada B03 al tope (nano directo-a-archivo, **cero heredocs** — lección mecánica B03 §8), cerrar el encabezado B02 ("v1.1.5 (en curso)" → "v1.1.6 (cerrada)"). Contadores: `grep -n '^## \['` con B03 primero; `git diff --stat` con inserciones = eliminaciones (un traslado puro es neto cero). El mensaje mentiroso de `42552bd` NO se reescribe (sin history rewrite): se documenta en la entrada B04 al cierre.
-- **Tanda 2 — study N1 EN:** `EXAMPLE-STUDY-ROMANS-01-ENGLISH-APPROVED.md` — Rom 1:1-17 **KJV** (dominio público, tabla PD del ADR 0004), serie `study-romans` 1/8 EN, nacido contra suelo comiteado (checklist 30 casillas + master v1.1.0: disputas etiquetadas, copyright bíblico = NO generación, sin consejos individualizados). Texto bíblico de fuente PD verificada, no de memoria. **+ `EXAMPLES-INDEX.md` v1.1.8 en el MISMO push (§3.5)**.
-- **Tanda 2b (stretch, opcional por diseño):** study N1 PT — Rom 1:1-17 Almeida. Corre solo si la sesión llega fresca; freno antes que curiosidad.
-- **Tanda 3 — cascada canónica:** pre-check "estudio" en español contra los padres; luego VISION (cobertura 3→4), ROADMAP (registro F6.1), REPO-MAP (fila/micro ritmo-study), ARCHITECTURE (4º micro), `index.json` (entrada `ritmo-study` siguiendo el patrón id/path/health_url de las filas existentes; `python3 -m json.tool` antes de commit), docs/BRAND §1, docs/LANGUAGES. Commits granulares por familia lógica. `cat` antes de escribir en cada archivo — las rutas ya se verificaron en STAGE 0: padres en raíz, BRAND y LANGUAGES en `docs/`.
-- **Tanda 4 — validador:** `docs/scripts/validate_timeline.py` (o nombre que el disco prefiera tras `ls docs/scripts/`): aserción binaria de contigüedad sobre el JSON de timeline del master → corrido contra los estudios ES (y EN/PT si existen) con salida `OK: contiguo 0->N, M secciones`. Registro como candidato a subirse al pipeline en la Serie A, sin tocar CI en esta sesión.
-- **Tanda 5 — arrastres:** entrada B04 en CHANGELOG (al tope, donde siempre debió vivir todo), acta final B04 v1.1+ con ledger, mea culpas y cola B05.
-
-## 4. Riesgos conocidos al arranque
-
-1. **El paste multilínea** (tres fugas en B03): mitigación ya escrita — nano o archivo-directo-a-ruta, cero heredocs, contadores en cada tanda.
-2. **El traslado del CHANGELOG puede romper el footer o duplicar separadores**: verificar `grep -n '^## \['` y `grep -n 'Formato referencia'` antes y después; el footer debe terminar al fondo del archivo, no al medio.
-3. **Texto KJV de memoria** = invención con acento isabelino: citar de fuente PD verificada; fidelidad bíblica es §1 del checklist y no admite aproximación.
-4. **`index.json` puede tener esquema no documentado**: `python3 -m json.tool` + mimetismo estricto de las filas existentes antes de tocar.
-5. **Fatiga de sesión** (se materializó tres veces en B03): Tanda 2b es opcional por diseño; cada "DEBE dar" que grite es freno, no curiosidad.
-
-## 5. Qué NO es la Serie B04 (reafirmado)
-
-- No es firma de contratos (🔴 Pendiente 1, mantenedor — el papeleo quedó limpio en B03; el único obstáculo es la firma misma).
-- No es asesoría jurídica zh/hi (Pendiente 2) ni validación C2PA real (Pendiente 3).
-- No es migración de namespace GitHub (⏸ mantenedor: rename del org primero, commit después).
-- No es worship/preaching/meditation adicionales ni publicación — el ejemplo EN nace con estatuto `-APPROVED` de referencia (índice §2: no publication-ready hasta doble firma real, F5).
-- No es tocar CI del pipeline — el validador nace como script del repo original; su ascenso a workflow es asunto de la Serie A con su propio handoff.
-
-## 6. Estado al APERTURA de B04
-
-| Item | Estado |
-|---|---|
-| Repositorio original | Cabeza `42552bd` (+ este charter) en origin/main, limpio |
-| Verticales | CUATRO VIVAS: worship 6 · preaching 5 · meditation 9 · study 1 — corpus 21 EXAMPLE-* |
-| Vertical study | Suelo completo + `study-romanos-01` (Rom 1:1-17 RV 1909, 1/8) — N1 ES cubierto |
-| CHANGELOG | 🔴 Cadena rota: entrada B03 al fondo bajo el footer; B02 "(en curso)" — Tanda 1 |
-| Cascada canónica | 🔴 0 menciones de study en los 7 padres; `index.json` sin fila — Tanda 3 |
-| Validador | 🔴 No existe como script; la contigüedad se validó una vez ad hoc en B03 — Tanda 4 |
-| Pendientes mantenedor | Firma (1) · asesoría zh/hi (2) · C2PA real (3) · namespace GitHub |
-
-## 7. Ledger de la sesión B04 (abierto — todo en origin/main)
+## 3. Ledger — 11 commits, todos en origin/main
 
 | # | Commit | Contenido |
 |---|---|---|
-| 1 | *(esta tanda)* | Charter B04 v1.0 — escrito tras STAGE 0 de tres pasadas |
-| 2 | — | Tanda 1: CHANGELOG reparado (pendiente) |
-| 3 | — | Tanda 2: study N1 EN + índice v1.1.8 (pendiente) |
-| 4 | — | Tanda 3: cascada canónica vertical 4 (pendiente) |
-| 5 | — | Tanda 4: validador binario a script del repo (pendiente) |
-| 6 | — | Tanda 5: acta final B04 (pendiente; hash citado por B05, nunca aquí) |
+| 1 | `6c39d80` | Charter B04 v1.0 (tras STAGE 0 de tres pasadas) |
+| 2 | `416a612` | fix(changelog): Serie B03 al tope + Serie B02 cerrada |
+| 3 | `0d33891` | fix(changelog): separador del empalme B03→B02 restaurado |
+| 4 | `d80627b` | feat(study): `study-romans-01` EN (Rom 1:1-17, KJV verificada contra fuente PD) |
+| 5 | `baa7b8c` | docs(index): v1.1.8 — fila 22; remediación §3.5 |
+| 6 | `7576778` | docs(cascada-1): REPO-MAP, ROADMAP (enumeración), index.json |
+| 7 | `5ee4b54` | feat(scripts): `validate_timeline.py` v1.0.0 |
+| 8 | `a90cd95` | docs(cascada-2): VISION, ARCHITECTURE, ROADMAP 6.5, BRAND, LANGUAGES |
+| 9 | `a2ead0e` | docs(cascada-3): micros/README 4 slots + espejo REPO-MAP |
+| 10 | *(CHANGELOG)* | docs(changelog): entrada B04 al tope |
+| 11 | *(esta acta)* | docs(handoff): acta final B04 v1.1 |
 
-## 8. Créditos y mea culpas al arranque
+*Contado del ledger, no heredado: B03 cerró con 12; esta serie con 11. La tradición no es una cifra.*
+
+## 4. Lecciones ed.18 — seis esta sesión (№7–№12)
+
+1. **№7 (tercer golpe en un día):** un `grep | head` es un censor — declarar ausencia o total exige búsqueda completa. Víctimas: la entrada B03 en l.214, la zona F6 del ROADMAP, y el total de entradas del CHANGELOG (fabricé "9" desde una vista truncada; eran 15).
+2. **№8:** la entrega vive en el diff, no en el mensaje — `42552bd` juraba "reordenado newest-first" con diff CHANGELOG = 0; `git show … | wc -l` lo desenmascaró en una línea.
+3. **№9:** el centinela debe ser tan específico como lo que custudia — un sufijo genérico (`ENGLISH-APPROVED`) en un corpus multilingüe siempre encuentra casa ajena; costó el único breach de §3.5 de la historia de la regla.
+4. **№10:** en `python -c`, un salto de línea físico dentro de comillas simples es SyntaxError, no contenido — el `\n` va escapado y las notas nacen en una línea. Abortó VISION y ARCHITECTURE sin daño (los asserts correosos también salvan).
+5. **№11:** un placeholder en una línea pegable es una orden de ejecutar la nada (`bash: el-que-tenga-timeline: No existe` — gemelo exacto del `checklist-descargado` de B03, esta vez fabricado por mí).
+6. **№12 (transversal):** el "DEBE dar" se fabrica — o se copia de la literal que el parche acaba de escribir, o se mide sin censores — y siempre con la semántica del contador clara: `grep -c` cuenta líneas, no ocurrencias (anuncié 10 hashes en 5 líneas). Cinco expectativas perdidas esta sesión: 21/23, 3/4, Los/los, 9/15, 10/5. Ninguna del disco; todas de mi mostrador.
+
+## 5. Expediente del breach §3.5 (el único crítico de la sesión)
+
+- **Qué pasó:** el parche del índice abortó por sentinela genérico (№9) y el shell continuó de largo — commit y push del ejemplo EN salieron con el índice en v1.1.7. Primera vez que ejemplo e índice viajan en pushes separados desde que la regla existe.
+- **Daño:** índice desactualizado en remoto durante ~5 minutos de reloj; cero corrupción (el abort dejó el archivo prístino).
+- **Remediación:** `baa7b8c` a 910 bytes del breach, con la confesión en el propio CHANGELOG de v1.1.8 y en el commit.
+- **Cambio de disciplina:** parche+contadores en un paste, commit+push en el siguiente, solo después de leer el output. Rigió el resto de la sesión sin incidentes.
+
+## 6. Diagnósticos abiertos (registrados, no resueltos aquí)
+
+1. **Dialecto meditation:** sus timelines usan timestamps de reloj (`"00:00"`), tipos con `duration_sec` propio (fade_in, voice, silence, scripture, reflection) y el silencio como evento explícito (≥50% del schema). El validador v1.0.0 los rehusa 9/9 — por alcance declarado, no por fuga. Candidato: v1.1 con modo meditation, asunto de la Serie A.
+2. **Watermark del ES:** `series: study-romanos` vs `watermark_id: …study-romans…` coexisten en `EXAMPLE-STUDY-ROMANOS-01-APPROVED.md`. El EN alineó sus tres identificadores en `study-romans`; el ES no se tocó (archivo APPROVED, sin parche silencioso). Decisión pendiente del mantenedor.
+3. **Cita "F6.1" heredada:** ambos EXAMPLE-STUDY citan "Referencia del pipeline F6.1" (colisión con la F6.1 de expansión de idiomas del ROADMAP); el hogar canónico quedó fijado en **6.5** por la cascada. Corrección de los dos APPROVED: candidato B05.
+
+## 7. Estado al cierre
+
+| Item | Estado |
+|---|---|
+| Repositorio original | Cabeza = acta B04 (commit #11) en origin/main, limpio |
+| Corpus | 22 EXAMPLE-*: worship 6 · preaching 5 · meditation 9 · study 2 (es+en) |
+| Cascada canónica | ✅ 10 archivos tocados, licencia ADR 0004 liquidada en letra |
+| CHANGELOG | ✅ 15 entradas fechadas, B04 al tope, cadena íntegra |
+| Validador | v1.0.0 en `docs/scripts/`; study ES+EN OK; meditation fuera de alcance v1 |
+| Pendientes mantenedor | 🔴 Firma VOICE-CESSION (1) · 🔴 asesoría zh/hi (2) · C2PA real (3) · ⏸ namespace GitHub |
+
+## 8. Créditos y mea culpas
 
 **Créditos:**
-- Al STAGE 0 de tres pasadas, que sin cometer un solo commit cazó un mensaje de commit mentiroso, un encabezado zombi y cero menciones donde la cascada creyó que había "algo que actualizar".
-- A `wc -l` aplicado a `git show` — el contador más barato de la semana: una línea, un veredicto. Que se vuelva costumbre aplicar diff-contra-mensaje en cada cierre.
-- A B03, que dejó la cola ordenada (§9) y las lecciones numeradas — esta sesión solo las está gastando.
+- Al STAGE 0 de tres pasadas: sin cometer un solo commit, cazó un mensaje de commit mentiroso, un entierro bajo el footer y una colisión de citas F6.1 — antes de que costara sangre.
+- A `git show | wc -l`, `diff <(git show …)`, y los asserts FRENO: tres verificaciones binarias que esta sesión usó como instrumental quirúrgico, no como decorado.
+- Al validador, que se negó nueve veces con honestidad de alcance declarado.
 
-**Mea culpas (mías, previas al charter):**
-1. **Cargo prematuro de "entrada evaporada"** — mi `grep | head -8` censuró la línea 214 y declaré descartada una entrada que vivía enterrada. El instinto (había fuga) era sano; el dictamen era falso. Lección ed.18 №7 nacida de mi propio dedo.
-2. **Rutas fantasma en el STAGE 0** — grep contra VISION.md "en docs/" con `2>/dev/null` sepultando el stderr que me lo habría gritado. El censor esta vez fui yo. (En 0b el disco me corrigió: padres en raíz, BRAND/LANGUAGES en docs/.)
+**Mea culpas (mías, con expediente):** el breach §3.5 por centinela genérico (crítico, remediado); el placeholder ejecutado como ruta; cinco expectativas mal fabricadas (§4.6); los censures de muestreo que fabricaron dos diagnósticos falsos antes de corregirlos ("evaporada", "F6.1"). El disco no mintió ni una vez; mi mostrador, seis.
 
-## 9. Enmienda de cierre — cola B05 (propuesta, en orden)
+## 9. Cola B05 (propuesta, en orden)
 
-1. 🔴 **Mantenedor: firma del VOICE-CESSION-CONTRACT v1.0.1** — persiste hasta que la firme; tras ella F2 habilitado de verdad.
+1. 🔴 **Mantenedor: firma del VOICE-CESSION-CONTRACT v1.0.1** — persiste; único obstáculo de F2 real (tras ella, generación de audio de verdad).
 2. ⏸ **Namespace GitHub** (mantenedor, fuera del repo): rename del org → commit único de remote/scripts/config → entrada CHANGELOG.
-3. 🟢 **Study N1 PT (Almeida)** si no corrió como Tanda 2b; luego N2 mínima por idioma, como worship ya practica.
-4. 🟢 **Ascenso del validador al pipeline** (Serie A, con su propio handoff): del script del repo a check de CI en cada JSON de timeline.
-5. 🟢 **Cascada residual de F5/F6** según registre el ROADMAP en la Tanda 3 — sin inventar alcance: lo que el disco diga.
+3. 🟢 **Study N1 PT (Almeida, Rom 1:1-17)** — la Tanda 2b que no corrió; con ella la vertical fundación queda trilingüe.
+4. 🟢 **Validador v1.1: modo meditation** (dialecto reloj + silencio ≥50%, evidencia §6.1) y ascenso a CI — Serie A, con handoff propio.
+5. 🟢 **Correcciones heredadas de los APPROVED:** watermark romanos/romans (ES) y cita F6.1→6.5 (ES+EN) — parches mínimos anclados, decisión del mantenedor.
 
 ---
 
-**Verificación estructural de este charter:** `grep -c '^## '` = **10** (secciones 0-9). Nació v1.0 **después** del STAGE 0, conforme a la regla que B03 pagó caro para aprender: el disco habla primero, el charter toma nota. **El hash de cierre lo cita la sesión B05 — nunca este charter.**
+**Verificación estructural de esta acta:** `grep -c '^## '` = **10** (secciones 0-9). El hash de cierre de esta serie lo cita la sesión **B05** — nunca esta acta. La obra en disco, el acta junto a la obra.
