@@ -2,9 +2,9 @@
 ## Ritmo Fuego Celestial AI
 
 **Versión:** 1.1.7
-**Última actualización:** 2026-12-05
+**Última actualización:** 2026-12-06
 **Uso:** Referencia canónica del pipeline de generación, revisión y publicación. Cada ejemplo aquí listado APRUEBA de verdad sus propios filtros (los v1.0.0 de la conversación previa violaban sus tablas — fueron reemplazados).
-**Cambios v1.1.7:** cuarta vertical ABIERTA — §1.4 Vertical Study (1): primer ejemplo `study-romanos-01` (Rom 1:1-17, RV 1909), nacido contra suelo comiteado el mismo día (checklist study-v1 + PROMPT-STUDY-MASTER). Corrección de cifra heredada: el corpus total es 21 EXAMPLE-* (B03 §1b lo fijó en 20 antes de este ejemplo — los totales se cuentan por familias contra el disco). Mapa §5 con fila Study. En el MISMO push que el ejemplo (§3.5 cumplida).
+**Cambios v1.1.8:** N1 EN de la vertical study — §1.4 Vertical Study (2): `study-romans-01` (Rom 1:1-17, KJV), primer ejemplo en inglés, KJV verificada contra fuente PD antes de escribir. Remediación §3.5: el parche original abortó por centinela genérico (ed.18 №9) y el push salió sin índice — breach de mismo-push registrado en el acta B04. Corpus total: 22 EXAMPLE-* contado por familias contra el disco. Identificadores alineados en `study-romans` (pregunta del watermark del ES registrada para el acta B04).
 
 ---
 
@@ -49,11 +49,12 @@
 
 > Diversidad worship conforme a la regla x1/x2 (**formalizada en LYRICS-GUIDELINES §7, v1.3.0**): seis tracks, seis géneros, seis fundaciones bíblicas distintas, tres idiomas con N2 mínima cubierta. Cero repetición temática en cualquier idioma.
 
-### 1.4 Vertical Study (1)
+### 1.4 Vertical Study (2)
 
 | # | Archivo | Idioma | Nivel | Serie | Duración | Nota |
 |---|---|---|---|---|---|---|
 | 21 | `docs/examples/EXAMPLE-STUDY-ROMANOS-01-APPROVED.md` | es | N1* | `study-romanos` 1/8 | 30 min | "El Evangelio Como Potencia de Dios" — Rom 1:1-17 (RV 1909); primer ejemplo de la vertical; disputas etiquetadas (Rom 1:17); disclaimer extendido; nace contra suelo comiteado el mismo día |
+| 22 | `docs/examples/EXAMPLE-STUDY-ROMANS-01-ENGLISH-APPROVED.md` | en | N1* | `study-romans` 1/8 | 30 min | "The Gospel as the Power of God" — Rom 1:1-17 (KJV); primer ejemplo en inglés de la vertical; disputas etiquetadas (Rom 1:17); disclaimer extendido; timeline contiguo 0->1800 |
 
 > *Nivel de revisión: study exige **N2 mínimo — N3 PROHIBIDO** (ADR 0004 §5, checklist study-v1 §5). La metadata del ejemplo documenta la condición de publicación como ejemplo de referencia (hasta F5).
 
