@@ -1,0 +1,289 @@
+#!/usr/bin/env python3
+# test_validate_timeline.py — Tests de contrato del validador v1.1.0 (Serie B07, item 4)
+## Ritmo Fuego Celestial AI
+#
+# Versión: 1.0.0 · Última actualización: 2026-12-06
+# Hogar: docs/scripts/test_validate_timeline.py
+# Contrato bajo prueba: docs/scripts/validate_timeline.py v1.1.0
+# Especificación: docs/scripts/VALIDATOR-V1.1-MEDITATION-EVIDENCE.md (criterios 1-7)
+#
+# Ejecutar: python3 docs/scripts/test_validate_timeline.py
+#           (o: python3 -m unittest discover -s docs/scripts -p "test_*.py")
+#
+# Batería negativa comiteada — el validador vivía verde contra el corpus pero
+# sin tests negativos que demostraran que los FAIL fallan (cola B06 §8 item 4).
+
+import re
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+SCRIPT = Path(__file__).resolve().parent / "validate_timeline.py"
+REPO = Path(__file__).resolve().parents[2]
+EXAMPLES = REPO / "docs" / "examples"
+
+# ── Fixture meditation: el dialecto base (0:00→05:00, quiet=229, ratio 0.76) ──
+# Derivado de EXAMPLE-MEDITATION-APPROVED.md tras los parches B07 de ratio.
+
+TL_EVENTS = [
+    ("00:00", "fade_in", None, 5),
+    ("00:05", "voice", "Respira profundo.", 8),
+    ("00:13", "voice", "Hoy vamos a descansar.", 5),
+    ("00:18", "silence", None, 5),
+    ("00:23", "scripture", "Salmo 4:8.", 15),
+    ("00:38", "silence", None, 30),
+    ("01:08", "reflection", "¿Qué te quita la paz?", 5),
+    ("01:13", "silence", None, 10),
+    ("01:23", "voice", "Suéltalo.", 5),
+    ("01:28", "silence", None, 40),
+    ("02:08", "scripture", "Isaías 41:10.", 15),
+    ("02:23", "silence", None, 40),
+    ("03:03", "reflection", "Descansa.", 5),
+    ("03:08", "silence", None, 10),
+    ("03:18", "voice", "No estás solo.", 3),
+    ("03:21", "silence", None, 60),
+    ("04:21", "voice", "Duerme en paz.", 5),
+    ("04:26", "silence", None, 24),
+    ("04:50", "fade_out", None, 10),
+    ("05:00", "end", None, None),
+]
+
+CHAPTERS = [
+    ("Intro", "00:00"),
+    ("Versículo 1", "00:23"),
+    ("Reflexión 1", "01:08"),
+    ("Versículo 2", "02:08"),
+    ("Reflexión 2", "03:03"),
+    ("Cierre", "04:21"),
+]
+
+
+def ev_line(ts, typ, text, dur=None):
+    parts = ['"timestamp": "%s"' % ts, '"type": "%s"' % typ]
+    if text is not None:
+        parts.append('"text": "%s"' % text)
+    if dur is not None:
+        parts.append('"duration_sec": %d' % dur)
+    return "        { %s }" % ", ".join(parts)
+
+
+def meditation_md(duration_sec=300, silence_ratio=0.76, events=None,
+                  chapters=None, trailing_newline=True):
+    """Documento meditation sintético conforme al dialecto del corpus."""
+    evs = list(TL_EVENTS) if events is None else events
+    chs = list(CHAPTERS) if chapters is None else chapters
+    lines = [
+        "# SYNTHETIC-MEDITATION.md",
+        "## Ritmo Fuego Celestial AI",
+        "",
+        "    {",
+        '      "meditation_id": "synthetic-001",',
+        '      "duration_sec": %d,' % duration_sec,
+        '      "silence_ratio": %s,' % silence_ratio,
+        '      "fade_out_sec": 10,',
+        '      "timeline": [',
+    ]
+    lines += [ev_line(*e) for e in evs]
+    lines += [
+        "      ],",
+        '      "chapters": [',
+    ]
+    for title, ts in chs:
+        lines.append('        { "title": "%s", "timestamp": "%s" }' % (title, ts))
+    lines += ["      ]", "    }", ""]
+    if not trailing_newline:
+        lines = lines[:-1]
+    return "\n".join(lines)
+
+
+def run_validator(tmp, content, mode="meditation"):
+    p = Path(tmp) / "synthetic.md"
+    p.write_text(content, encoding="utf-8")
+    cmd = [sys.executable, str(SCRIPT), str(p)]
+    if mode:
+        cmd += ["--mode", mode]
+    return subprocess.run(cmd, capture_output=True, text=True)
+
+
+class MeditationPositives(unittest.TestCase):
+
+    def test_canonical_ok(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            r = run_validator(tmp, meditation_md())
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            self.assertIn("OK: meditation contiguo 0:00->05:00 (20 eventos, 6 capítulos)", r.stdout)
+
+    def test_auto_detect_sin_mode(self):
+        """timeline[] de reloj => meditation, sin --mode explícito (criterio 1)."""
+        with tempfile.TemporaryDirectory() as tmp:
+            r = run_validator(tmp, meditation_md(), mode=None)
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            self.assertIn("OK: meditation", r.stdout)
+
+
+class MeditationNegatives(unittest.TestCase):
+    """Los tres casos de la cola B06 §8 item 4 + bordes del contrato."""
+
+    def _fail(self, content, needle):
+        with tempfile.TemporaryDirectory() as tmp:
+            r = run_validator(tmp, content)
+            self.assertEqual(r.returncode, 1, "esperaba FAIL, obtuve exit 0: %s" % r.stdout)
+            self.assertIn(needle, r.stdout)
+
+    def test_sin_terminador_end(self):
+        """El último evento debe ser `end` — reemplazo por fade_out prolongado."""
+        evs = [e for e in TL_EVENTS if e[1] != "end"]
+        evs[-1] = ("04:50", "fade_out", None, 10)
+        self._fail(meditation_md(events=evs), "el último evento no es el terminador")
+
+    def test_hueco_de_reloj(self):
+        """Reloj no contiguo: hueco entre eventos."""
+        evs = []
+        for e in TL_EVENTS:
+            evs.append(("00:00", "fade_in", None, 5) if e[1] == "fade_in" else e)
+        # desplazo el segundo evento 5 s hacia adelante: hueco en evento 1
+        evs[1] = ("00:10", "voice", "Respira profundo.", 8)
+        self._fail(meditation_md(events=evs), "hueco en evento 1")
+
+    def test_solape(self):
+        """Reloj no contiguo: solape entre eventos."""
+        evs = list(TL_EVENTS)
+        evs[1] = ("00:03", "voice", "Respira profundo.", 8)
+        self._fail(meditation_md(events=evs), "solape en evento 1")
+
+    def test_end_no_cierra_en_duration_sec(self):
+        """end cierra en 305 pero duration_sec es 300."""
+        evs = list(TL_EVENTS)
+        evs[-1] = ("05:05", "end", None, None)
+        self._fail(meditation_md(events=evs), 'el "end" cierra en 305')
+
+    def test_silencio_menor_50_del_tiempo(self):
+        """Regla dura del schema: silencio+fade_out < 50% del TIEMPO real."""
+        loud = [
+            ("00:00", "fade_in", None, 5),
+            ("00:05", "voice", "Habla casi todo el track.", 290),
+            ("04:55", "fade_out", None, 5),
+            ("05:00", "end", None, None),
+        ]
+        self._fail(meditation_md(events=loud, silence_ratio=0.2), "< 50%")
+
+    def test_duracion_intermedia_faltante(self):
+        """Evento con text pero sin duration_sec en mitad del timeline."""
+        evs = list(TL_EVENTS)
+        evs[1] = ("00:05", "voice", "Sin duración.")
+        self._fail(meditation_md(events=evs), "sin duration_sec y no es el terminador")
+
+    def test_reloj_invalido(self):
+        """MM:SS estricto: '00:60' no es un segundo válido."""
+        evs = list(TL_EVENTS)
+        evs[3] = ("00:60", "silence", None, 5)
+        self._fail(meditation_md(events=evs), "timestamp de reloj inválido")
+
+    def test_capitulo_no_coincide_con_evento(self):
+        """Chapter cuyo timestamp no es inicio de ningún evento."""
+        chs = list(CHAPTERS)
+        chs[1] = ("Versículo 1", "00:25")
+        self._fail(meditation_md(chapters=chs), "no coincide con el inicio de ningún evento")
+
+
+class MeditationNotasPorDecreto(unittest.TestCase):
+
+    def test_ratio_mentiroso_es_nota_no_fail(self):
+        """Decreto B06 §1(d): ratio declarado divergente => NOTA, exit 0.
+
+        La autoridad es el tiempo real del timeline, no la metadata declarativa.
+        El validador NO debe bloquear el ejemplo por un ratio aproximado.
+        """
+        with tempfile.TemporaryDirectory() as tmp:
+            r = run_validator(tmp, meditation_md(silence_ratio=0.6))
+            self.assertEqual(r.returncode, 0, "ratio mentiroso NO debe bloquear (decreto B06): %s" % r.stdout)
+            self.assertIn("NOTA: silence_ratio declarado 0.6", r.stdout)
+
+    def test_ratio_exacto_sin_nota(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            r = run_validator(tmp, meditation_md(silence_ratio=0.76))
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            self.assertNotIn("NOTA", r.stdout)
+
+
+class CorpusRealRegression(unittest.TestCase):
+    """Locks de regresión: el corpus comiteado debe seguir verde.
+
+    Lista EXPLÍCITA incluyendo al base sin sufijo — el glob
+    MEDITATION-*-APPROVED lo excluye y esa trampa ya costó un "8/9" erróneo
+    en el acta B06 (errata confesada en B07).
+    """
+
+    MEDITATION_FILES = [
+        "EXAMPLE-MEDITATION-APPROVED.md",
+        "EXAMPLE-MEDITATION-ARABIC-APPROVED.md",
+        "EXAMPLE-MEDITATION-CHILDREN-APPROVED.md",
+        "EXAMPLE-MEDITATION-ENGLISH-APPROVED.md",
+        "EXAMPLE-MEDITATION-HINDI-APPROVED.md",
+        "EXAMPLE-MEDITATION-MANDARIN-APPROVED.md",
+        "EXAMPLE-MEDITATION-MORNING-APPROVED.md",
+        "EXAMPLE-MEDITATION-PORTUGUESE-APPROVED.md",
+        "EXAMPLE-MEDITATION-TEEN-APPROVED.md",
+    ]
+
+    def test_corpus_meditation_9_de_9_sin_nota(self):
+        for name in self.MEDITATION_FILES:
+            with self.subTest(name):
+                r = subprocess.run(
+                    [sys.executable, str(SCRIPT), str(EXAMPLES / name)],
+                    capture_output=True, text=True)
+                self.assertEqual(r.returncode, 0, "%s: %s" % (name, r.stdout + r.stderr))
+                self.assertIn("OK: meditation", r.stdout)
+                self.assertNotIn("NOTA", r.stdout, "%s: la NOTA de ratio debía estar extinta tras B07" % name)
+
+    def test_corpus_study_3_de_3(self):
+        studies = sorted(EXAMPLES.glob("EXAMPLE-STUDY-*-APPROVED.md"))
+        self.assertEqual(len(studies), 3, "corpus study esperaba 3 archivos, hay %d" % len(studies))
+        for p in studies:
+            with self.subTest(p.name):
+                r = subprocess.run([sys.executable, str(SCRIPT), str(p)],
+                                   capture_output=True, text=True)
+                self.assertEqual(r.returncode, 0, "%s: %s" % (p.name, r.stdout + r.stderr))
+
+
+class StudyNegatives(unittest.TestCase):
+
+    STUDY_MD = """# SYNTHETIC-STUDY.md
+## Ritmo Fuego Celestial AI
+
+## Secciones
+
+| Sección | inicio | fin | duración |
+|---|---|---|---|
+| Intro | 0 | 60 | 60 |
+| Desarrollo | 70 | 600 | 530 |
+| Cierre | 600 | 900 | 300 |
+
+## Timeline JSON
+
+    {
+      "duration_sec": 900,
+      "events": [
+        { "timestamp": 0, "type": "section", "text": "Intro" },
+        { "timestamp": 70, "type": "section", "text": "Desarrollo" },
+        { "timestamp": 600, "type": "section", "text": "Cierre" }
+      ],
+      "chapters": [
+        { "timestamp": 0, "text": "Cap 1" },
+        { "timestamp": 70, "text": "Cap 2" }
+      ]
+    }
+"""
+
+    def test_hueco_entre_secciones(self):
+        """Tabla study con hueco 60→70: FAIL binario."""
+        with tempfile.TemporaryDirectory() as tmp:
+            r = run_validator(tmp, self.STUDY_MD, mode="study")
+            self.assertEqual(r.returncode, 1, "esperaba FAIL, obtuve exit 0: %s" % r.stdout)
+            self.assertIn("hueco entre secciones 1-2", r.stdout)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
