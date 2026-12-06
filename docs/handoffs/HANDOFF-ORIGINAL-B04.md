@@ -3,7 +3,7 @@
 ## Ritmo Fuego Celestial AI
 
 **Fecha:** 2026-12-06
-**Versión:** 1.1 (acta final — el charter v1.0 vive íntegro en `6c39d80`; este documento lo reemplaza en disco conforme a la tradición B03)
+**Versión:** 1.2 (acta final — el charter v1.0 vive íntegro en `6c39d80`; este documento lo reemplaza en disco conforme a la tradición B03)
 **Tipo:** Acta de cierre (Serie B — frente de contenido del repositorio original)
 **Antecedente:** HANDOFF-ORIGINAL-B03.md v1.2 (`42552bd` — citado aquí por esta sesión, conforme al patrón: el hash de cierre lo cita la sesión siguiente, nunca el acta que cierra)
 
@@ -47,7 +47,7 @@
 | 7 | `5ee4b54` | feat(scripts): `validate_timeline.py` v1.0.0 |
 | 8 | `a90cd95` | docs(cascada-2): VISION, ARCHITECTURE, ROADMAP 6.5, BRAND, LANGUAGES |
 | 9 | `a2ead0e` | docs(cascada-3): micros/README 4 slots + espejo REPO-MAP |
-| 10 | *(CHANGELOG)* | docs(changelog): entrada B04 al tope |
+| 10 | `69f6992` | docs(changelog): entrada B04 al tope | docs(changelog): entrada B04 al tope |
 | 11 | *(esta acta)* | docs(handoff): acta final B04 v1.1 |
 
 *Contado del ledger, no heredado: B03 cerró con 12; esta serie con 11. La tradición no es una cifra.*
@@ -104,4 +104,4 @@
 
 ---
 
-**Verificación estructural de esta acta:** `grep -c '^## '` = **10** (secciones 0-9). El hash de cierre de esta serie lo cita la sesión **B05** — nunca esta acta. La obra en disco, el acta junto a la obra.
+**Verificación estructural de esta acta:** `grep -c '^## '` = **11** (10 secciones 0-9 + subtítulo de casa) — corregida en v1.2: v1.1 afirmaba 10 y el propio contador la desmintió (lección №12, golpe final). El hash de cierre de esta serie lo cita la sesión **B05** — nunca esta acta. La obra en disco, el acta junto a la obra.
