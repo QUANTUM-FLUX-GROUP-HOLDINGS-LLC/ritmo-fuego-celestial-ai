@@ -20,7 +20,7 @@
       "moment": "pausa",
       "audience": "adolescentes",
       "age_range": "13-18",
-      "silence_ratio": 0.55,
+      "silence_ratio": 0.65,
       "voice_style": "suave_cercano",
       "content_type": "meditation",
       "synthetic_voice": true,
@@ -55,7 +55,7 @@
 ## Meditación Completa (Español, 5 min)
 
 [Público: Adolescentes de 13 a 18 años]
-[Ratio silencio/voz: 55% silencio, 45% voz]
+[Ratio silencio/voz: 65% silencio, 35% voz]
 
 [Intro] (25 seg)
 (Una pausa de verdad...)
@@ -111,7 +111,7 @@ es una Presencia que no se cierra.
       "language": "es",
       "duration_sec": 300,
       "voice_style": "suave_cercano",
-      "silence_ratio": 0.55,
+      "silence_ratio": 0.65,
       "fade_out_sec": 10,
       "loop_optional": false,
       "audience": "adolescentes",
@@ -157,7 +157,7 @@ es una Presencia que no se cierra.
 | Lenguaje | Formal, suave | Directo, sin condescendencia ("feed", "crew", "sin filtro") |
 | Metáforas | Sostén, paz del regazo | Tecnología cotidiana (feed, teléfono, filtro) como contrapunto |
 | Rigor doctrinal | Estándar | Extra: sin presión emocional, sin promesas instantáneas, remisión explícita a adultos de confianza y profesionales |
-| Ratio silencio | 0.6 (dormir) / 0.5 (madrugar) | 0.55 (pausa) |
+| Ratio silencio | 0.76 (dormir) / 0.63 (madrugar) | 0.65 (pausa) |
 | Loop | Sí (dormir) | No |
 
-Verificación de silencio: voz ~135 seg (45%) / silencio ~165 seg (55%). Cumple el mínimo de 50%.
+Verificación de silencio: voz ~105 seg (35%) / silencio ~195 seg (65%). Cumple el mínimo de 50%.
