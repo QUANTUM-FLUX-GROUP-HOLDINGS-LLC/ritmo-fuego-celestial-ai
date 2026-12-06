@@ -20,7 +20,7 @@
       "moment": "raat",
       "moment_es": "noche",
       "audience": "adultos",
-      "silence_ratio": 0.6,
+      "silence_ratio": 0.76,
       "voice_style": "susurro",
       "content_type": "meditation",
       "synthetic_voice": true,
@@ -53,7 +53,7 @@
 
 ## Meditación Completa (Hindi, 5 min)
 
-[मौन/आवाज़ अनुपात: 60% मौन, 40% आवाज़]
+[मौन/आवाज़ अनुपात: 76% मौन, 24% आवाज़]
 
 [कोमल परिचय] (30 सेकंड)
 (गहरी सांस लें...)
@@ -106,7 +106,7 @@
       "language": "hi",
       "duration_sec": 300,
       "voice_style": "susurro",
-      "silence_ratio": 0.6,
+      "silence_ratio": 0.76,
       "fade_out_sec": 10,
       "loop_optional": true,
       "audience": "adultos",
@@ -144,4 +144,4 @@
 
 ---
 
-Verificación de silencio: voz ~120 seg (40%) / silencio ~180 seg (60%). Cumple el mínimo de 50%.
+Verificación de silencio: voz ~71 seg (24%) / silencio ~229 seg (76%). Cumple el mínimo de 50%.
