@@ -4,7 +4,7 @@
 **Versión:** 1.1.1
 **Última actualización:** 2026-11-23
 **Aplica a:** ritmo-meditation — 4 min, español, adultos, madrugar
-**Uso:** Referencia de variación de timeline (momento: madrugar — sin loop, tono esperanzado, silence_ratio 0.5).
+**Uso:** Referencia de variación de timeline (momento: madrugar — sin loop, tono esperanzado, silence_ratio 0.63).
 
 ---
 
@@ -18,7 +18,7 @@
       "text_base": "Lamentaciones 3:22-23",
       "moment": "madrugar",
       "audience": "adultos",
-      "silence_ratio": 0.5,
+      "silence_ratio": 0.63,
       "voice_style": "suave",
       "content_type": "meditation",
       "synthetic_voice": true,
@@ -51,7 +51,7 @@
 
 ## Meditación Completa (Español, 4 min)
 
-[Ratio silencio/voz: 50% silencio, 50% voz]
+[Ratio silencio/voz: 63% silencio, 37% voz]
 
 [Intro Suave] (20 seg)
 (Buenos días...)
@@ -108,7 +108,7 @@ Sal hoy con esperanza.
       "language": "es",
       "duration_sec": 240,
       "voice_style": "suave",
-      "silence_ratio": 0.5,
+      "silence_ratio": 0.63,
       "fade_out_sec": 10,
       "loop_optional": false,
       "audience": "adultos",
@@ -153,10 +153,10 @@ Sal hoy con esperanza.
 | Momento | Noche | Mañana |
 | Tono | Descanso, paz | Esperanza, acción de gracias |
 | Duración | 5 min | 4 min |
-| Ratio silencio/voz | 60% | 50% |
+| Ratio silencio/voz | 76% | 63% |
 | Versículo 1 | Salmo 4:8 (descanso) | Lamentaciones 3:22-23 (misericordia nueva) |
 | Versículo 2 | Isaías 41:10 (no temas) | Salmo 5:3 (por la mañana) |
 | Cierre | "Duerme en paz." | "Sal hoy con esperanza." |
 | Loop opcional | true | **false** (no aplica en madrugar, por diseño) |
 
-Verificación de silencio: voz ~120 seg (50%) / silencio ~120 seg (50%). Cumple el mínimo de 50%.
+Verificación de silencio: voz ~88 seg (37%) / silencio ~152 seg (63%). Cumple el mínimo de 50%.
