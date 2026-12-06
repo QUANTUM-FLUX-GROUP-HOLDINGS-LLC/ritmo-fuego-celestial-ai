@@ -5,6 +5,18 @@ Formato: Keep a Changelog · Versionado: la versión del proyecto sigue a VISION
 
 ---
 
+## [2026-12-06] — Serie B06: validador v1.1.0 modo meditation + erratas de disco (LANGUAGES, CHILDREN)
+
+- **feat(scripts):** `validate_timeline.py` **v1.1.0** — modo meditation (auto-detect por firma de timeline + `--mode` explícito; parseo reloj MM:SS; contigüidad dura `ts[i+1]==ts[i]+dur[i]`; terminador `end` obligatorio cerrando en `duration_sec`; regla de silencio ≥50% **del tiempo real** con NOTA para el ratio declarado divergente) — implementado en su hogar del repo original contra los criterios del paquete de evidencia de B05 (`9539876`). Corpus meditation **9/9 OK**; regresión study 3/3 OK; worship/preaching rehusados por alcance declarado (`f5994d4`).
+- **fix(meditation):** `EXAMPLE-MEDITATION-CHILDREN-APPROVED.md` `duration_sec` **180→190** — el validador descubrió 10 s de deuda real (timeline contiguo hasta 190 contra metadata que decía 180); parche visible por decreto del mantenedor, mismo commit que el validador que lo cazó.
+- **Hallazgo mayor del validador:** **8/9 ejemplos meditation declaran un `silence_ratio` que no cuadra con el silencio real de sus propios eventos** (p.ej. base: declarado 0.6→180 s, real 229 s; MORNING: declarado 120 s, real 152 s) — errata de documentación del corpus, reportada como NOTA por decreto (la regla dura es el ≥50% del tiempo real del `timeline.schema.json`, cumplida 9/9). Corrección de los 8 APPROVED: candidato B07.
+- **docs(languages):** errata — preaching pt figuraba "pendiente" estando comiteado desde el 11-24; pendientes reales: zh/hi por asesoría legal (Pendiente 2); 3/5 N1 con es/en/pt ✓ (`eddd4fe`).
+- **Errata del propio B06 vs su propio diagnóstico:** la primera pasada informó "timelines no contiguos 9/9" — falso; era un bug de mostrador del análisis improvisado (comparaba contra la duración del evento equivocado). La contigüidad interna de los 9/9 es impecable; las fallas reales son las dos documentadas arriba. La entrega del veredicto es del validador, no del diagnóstico a ojo.
+
+**Estado:** ver entrada final de esta serie en `docs/handoffs/HANDOFF-ORIGINAL-B06.md` (acta).
+
+---
+
 ## [2026-12-06] — Serie B05: fundación trilingüe study + parches heredados + paquete validador v1.1
 
 - **feat(study):** `study-romans-01` PT (Rom 1:1-17, Almeida rev. 1911 verificada contra fuente de dominio público antes de escribir — bibliaalmeida.com; ediciones modernas derivadas con reclamos de copyright NO usadas); triple identificador alineado desde el nacimiento; timeline contiguo 0->1800 validado binariamente (`ce45625`). Con ella la vertical study queda **trilingüe en su fundación** (es/en/pt).
