@@ -2,24 +2,19 @@
 # validate_timeline.py — Validador binario de contigüidad de timelines
 ## Ritmo Fuego Celestial AI
 #
-# Versión: 1.1.0 · Última actualización: 2026-12-06
+# Versión: 1.2.0 · Última actualización: 2026-12-07
 # Hogar: docs/scripts/validate_timeline.py
 # Origen: verificación ad hoc de la Serie B03 (Tanda 3, commit 956c15a) y de la
 #         Serie B04 Tanda 2b; este script la convierte en estándar del repo.
 # Uso:    python3 docs/scripts/validate_timeline.py <archivo.md>
-#         python3 docs/scripts/validate_timeline.py <archivo.md> --mode meditation
-# Salida: modo study (default): "OK: contiguo 0-><fin>, <N> secciones, eventos y capítulos coinciden" (exit 0)
-#         modo meditation: "OK: meditation contiguo 0:00->MM:SS (<N> eventos, <M> capítulos)" (exit 0)
-#         o lista de discrepancias (exit 1 — veredicto binario, no ojo cansado).
-# Alcance v1.1.0: archivos EXAMPLE-* con tabla de duración (§4) + timeline JSON
-#         (§3) conforme a PROMPT-STUDY-MASTER §1 SALIDA B (modo study);
-#         dialecto meditation de los EXAMPLE-MEDITATION-* (modo meditation):
-#         reloj MM:SS, eventos con duration_sec propio, terminador `end`,
-#         silence_ratio contra timeline.schema.json (silencio >= 50% del TIEMPO,
-#         no del conteo de eventos). Especificación contractual y censo 9/9 en
-#         docs/scripts/VALIDATOR-V1.1-MEDITATION-EVIDENCE.md (commits 9539876,
-#         86f9f82). FUERA de alcance v1.1.0: worship y preaching (rehusados).
-# Candidato a ascenso al pipeline (workflow CI) con su propio handoff en la Serie A.
+#         python3 docs/scripts/validate_timeline.py <archivo.md> --mode worship
+# Alcance v1.2.0: study (default) + meditation (--mode) + worship (--mode):
+#         sections[] start_sec/end_sec contiguas 0->duration_sec, enum de
+#         LYRICS-GUIDELINES §3, rango 2-5 min (checklist worship-v1 §5), text
+#         poblado en secciones cantadas. Censo worship 6/6 y criterios W1-W5
+#         en docs/scripts/VALIDATOR-V1.2-WORSHIP-EVIDENCE.md (Serie B08).
+# FUERA de alcance v1.2.0: preaching — schema existe pero población de
+#         ejemplares timeline = 0 en el corpus (censo B08); candidato B09.
 
 import argparse
 import re
@@ -93,10 +88,6 @@ def validate_meditation(s):
         errors.append('más de un evento sin duration_sec (solo "end" puede omitirlo)')
 
     # ── 5. Silencio: regla dura del schema = >= 50% del TIEMPO real ──
-    # La errata del ratio DECLARADO (aproximación que no cuadra con los eventos,
-    # hallada en 8/9 del corpus por este validador — decreto del mantenedor en
-    # B06) se reporta como NOTA, no bloquea: la autoridad es el tiempo real del
-    # timeline, no la metadata declarativa.
     sr = re.search(r'"silence_ratio":\s*([\d.]+)', s)
     quiet = sum(d for _, ty, d in parsed if ty in ("silence", "fade_out") and d)
     notes = []
@@ -138,6 +129,73 @@ def validate_meditation(s):
     print("OK: meditation contiguo 0:00->%02d:%02d (%d eventos, %d capítulos)"
           % (total // 60, total % 60, len(parsed), ch_n))
     return [], notes
+
+
+WORSHIP_TYPES = ("intro", "verse", "pre-chorus", "chorus", "bridge", "outro")
+WORSHIP_SUNG = ("verse", "pre-chorus", "chorus", "bridge")
+
+
+def validate_worship(s):
+    errors = []
+
+    # ── 1. duration_sec: presente y consistente entre bloques JSON ──
+    durs = [int(x) for x in re.findall(r'"duration_sec":\s*(\d+)', s)]
+    if not durs:
+        return ['"duration_sec" no encontrado (¿dialecto worship ausente?)'], []
+    total = durs[0]
+    if len(set(durs)) > 1:
+        errors.append('duration_sec inconsistente entre bloques JSON: %s' % sorted(set(durs)))
+
+    # ── 2. Bloque sections[] (shape LYRICS-GUIDELINES §3) ──
+    sec = re.search(r'"sections":\s*\[(.*?)\n      \]', s, re.S)
+    if not sec:
+        return errors + ['bloque "sections" no encontrado'], []
+    block = sec.group(1)
+    objs = list(re.finditer(
+        r'\{\s*"type":\s*"([^"]+)",\s*"start_sec":\s*(\d+),\s*"end_sec":\s*(\d+),\s*"text":\s*("(?:[^"\\]|\\.)*")',
+        block))
+    if not objs:
+        return errors + ['sections[] sin secciones parseables'], []
+    parsed = [(m.group(1), int(m.group(2)), int(m.group(3)), m.group(4)) for m in objs]
+
+    # ── W3. Enum de types (LYRICS-GUIDELINES §3) ──
+    for i, (typ, _, _, _) in enumerate(parsed):
+        if typ not in WORSHIP_TYPES:
+            errors.append('sección %d: type "%s" fuera del enum (intro/verse/pre-chorus/chorus/bridge/outro)'
+                          % (i + 1, typ))
+
+    # ── W1. Contigüidad: start[0]=0 y start[i+1]=end[i] ──
+    if parsed[0][1] != 0:
+        errors.append('la primera sección no arranca en 0 (arranca en %d)' % parsed[0][1])
+    for i in range(len(parsed) - 1):
+        fin, ini = parsed[i][2], parsed[i + 1][1]
+        if fin != ini:
+            if fin < ini:
+                errors.append('hueco entre secciones %d-%d: termina en %d, la siguiente empieza en %d'
+                              % (i + 1, i + 2, fin, ini))
+            else:
+                errors.append('solape entre secciones %d-%d: termina en %d, la siguiente empieza en %d'
+                              % (i + 1, i + 2, fin, ini))
+
+    # ── W2. Cierre: la última sección termina en duration_sec ──
+    if parsed[-1][2] != total:
+        errors.append('la última sección cierra en %d pero duration_sec es %d'
+                      % (parsed[-1][2], total))
+
+    # ── W4. Rango 2-5 min (checklist worship-v1 §5) ──
+    if not 120 <= total <= 300:
+        errors.append('duration_sec %d fuera del rango 2-5 min del checklist worship-v1 §5 (120-300 s)'
+                      % total)
+
+    # ── W5. text poblado en secciones cantadas (vacío permitido en intro/outro) ──
+    for i, (typ, _, _, text) in enumerate(parsed):
+        if typ in WORSHIP_SUNG and text == '""':
+            errors.append('sección %d ("%s") cantada pero con text vacío' % (i + 1, typ))
+
+    if errors:
+        return errors, []
+    print("OK: worship contiguo 0->%d, %d secciones" % (total, len(parsed)))
+    return [], []
 
 
 def validate_study(s):
@@ -197,9 +255,10 @@ def validate_study(s):
 def main():
     ap = argparse.ArgumentParser(description="Validación binaria de contigüidad de timeline (0->duración, sin huecos ni solapes).")
     ap.add_argument("file", help="Archivo .md del ejemplo (tabla de duración + timeline JSON)")
-    ap.add_argument("--mode", choices=["study", "meditation"], default=None,
+    ap.add_argument("--mode", choices=["study", "meditation", "worship"], default=None,
                     help="study: tabla §4 + events/chapters numéricos (default auto). "
-                         "meditation: timeline reloj MM:SS + duration_sec por evento + terminador end + silence_ratio.")
+                         "meditation: timeline reloj MM:SS + duration_sec por evento + terminador end + silence_ratio. "
+                         "worship: sections[] start_sec/end_sec contiguas 0->duration_sec, enum §3, rango 2-5 min.")
     args = ap.parse_args()
 
     try:
@@ -207,16 +266,21 @@ def main():
     except OSError as e:
         fail(["no puedo abrir %s: %s" % (args.file, e)])
 
-    # auto-detección: timeline[] de reloj => meditation; events[] numérico => study
+    # auto-detección: timeline[] de reloj => meditation; sections[] con type =>
+    # worship; events[] numérico => study
     mode = args.mode
     if mode is None:
         if re.search(r'"timeline":\s*\[\s*\{\s*"timestamp":\s*"\d', s):
             mode = "meditation"
+        elif re.search(r'"sections":\s*\[\s*\{\s*"type"', s):
+            mode = "worship"
         else:
             mode = "study"
 
     if mode == "meditation":
         errors, notes = validate_meditation(s)
+    elif mode == "worship":
+        errors, notes = validate_worship(s)
     else:
         errors = validate_study(s)
         notes = []
