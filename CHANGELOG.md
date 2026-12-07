@@ -5,6 +5,14 @@ Formato: Keep a Changelog · Versionado: la versión del proyecto sigue a VISION
 
 ---
 
+## [2026-12-07] — Serie B10: sentencia errata de cuna + expediente ARABIC cerrado — preaching 5/5
+
+- **fix(examples):** errata de cuna sentenciada — `job-fe-001-es` → `daniel3-fuego-001-es` por patrón de familia medido en disco (texto predica Daniel 3); 3 cuerdas en 1 fichero, album `fe-vol-1` intacto; prerrequisito C2PA demolido por censo (un fichero, cero cripto encima — y cada paso hacia C2PA endureceria la errata) (`6abad18`).
+- **feat(examples):** ARABIC timeline fronterista nacido — transcripcion de su propia prosa (25 min = 3+7+7+5+2+1, techo 1500 s, 7 checkpoints con outro marcador por juicio B10); la afirmacion superviviente de B08/B09 ('sin reloj') muere por recenso; el reloj del master nunca hizo falta (`35ad120`).
+- **test(scripts):** expediente ARABIC convertido, no eliminado — `assertNotEqual` a `assertEqual` (el contrato invirtio su sentido, ahora custodia la reapertura); `PR_FILES` 4 a 5; lock de corpus preaching **5/5**; bateria 35/35 con subtests 22 a 23 (`6636e1d`).
+- **feat(ci):** runner 22 a 23 — ARABIC en lista explicita, encabezado '18' a 23 corregido; regresion sagrada intacta: meditation 9/9, study 3/3, worship 6/6 (`6bf2f28`).
+- **docs:** cierre `c13f5fa` — acta B10 v1.1 + evidencia anotada; errata de su propio mensaje corregida aqui: el CHANGELOG no viajo en aquel commit (parche abortado por ancla mal construida; cadaver 7 de la serie con vacuna: anclas literales, jamas replace de guiones).
+
 ## [2026-12-07] — Serie B09: población preaching 4/5 + validador v1.3 (preaching) en CI
 
 - **fix(examples):** `EXAMPLE-PREACHING-PORTUGUESE-APPROVED.md` — timeline embebido con `section` fuera del enum del schema (`ponto_*`→`punto_*` ×3); su línea 131 reclamaba validación que nunca había corrido (`650b7c9`).
