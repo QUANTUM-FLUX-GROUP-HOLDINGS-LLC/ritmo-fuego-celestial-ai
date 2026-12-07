@@ -42,6 +42,7 @@ Fronterista: un evento por frontera de sección certificada en prosa; relojes ac
 
 - **Id `job-fe-001-es` (BASE):** errata de cuna (nació en `f224f41`, texto dice Daniel 3) — **deferida**: acoplada a `watermark_id: ritmo-preaching:fe-vol-1:job-fe-001:es:1.1.1`; radio de explosión = 2 techos, ambos en el mismo fichero. Sentencia requiere decreto con los manifests C2PA pendientes.
 - **ARABIC:** candidato B10 — requiere reloj del master aportado como dato externo verificado o su propia anotación.
+- **Cierre B10 (2026-12-07):** ARABIC cerrado — reloj hallado en su propia prosa (25 min = 3+7+7+5+2+1, techo 1500 s, `35ad120`); la linea de arriba muere por recenso, anotada sin borrar. Errata `job-fe-001-es` sentenciada a `daniel3-fuego-001-es` (`6abad18`), prerrequisito C2PA demolido (0/5 en ADR 0003). Bateria 35/35 · runner 23/23 · preaching 5/5 por primera vez en la casa.
 - **Cargos del mantenedor heredados:** asesoría zh/hi (bloqueo real de N1 a 5/5), C2PA real, namespace GitHub, escaneo del PDF de firma.
 
 ## 7. Corridas
