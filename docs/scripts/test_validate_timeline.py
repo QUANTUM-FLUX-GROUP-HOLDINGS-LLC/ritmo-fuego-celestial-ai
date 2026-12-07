@@ -526,16 +526,17 @@ class PreachingNegatives(unittest.TestCase):
             self.assertIn("pattern", r.stdout + r.stderr)
 
 class PreachingCorpusLock(unittest.TestCase):
-    """Lock de regresión: censo nominal 4/5 (ARABIC con expediente, no en el censo)."""
+    """Lock de regresión: censo 5/5 (ARABIC dentro: expediente B09 cerrado en B10, reloj hallado en su propia prosa)."""
 
     PR_FILES = [
         "EXAMPLE-PREACHING-JOB-40MIN-APPROVED.md",
         "EXAMPLE-PREACHING-PORTUGUESE-APPROVED.md",
         "EXAMPLE-PREACHING-APPROVED.md",
         "EXAMPLE-PREACHING-CHILDREN-ENGLISH-APPROVED.md",
+        "EXAMPLE-PREACHING-ARABIC-APPROVED.md",
     ]
 
-    def test_corpus_preaching_4_de_5(self):
+    def test_corpus_preaching_5_de_5(self):
         for name in self.PR_FILES:
             with self.subTest(name):
                 r = subprocess.run(
@@ -544,14 +545,14 @@ class PreachingCorpusLock(unittest.TestCase):
                 self.assertEqual(r.returncode, 0, "%s: %s" % (name, r.stdout + r.stderr))
                 self.assertIn("OK: preaching", r.stdout)
 
-    def test_arabic_expediente_esperado_fail(self):
-        """ARABIC sin reloj: el expediente B09 convertido en contrato en pie."""
+    def test_arabic_expediente_cerrado(self):
+        """ARABIC con reloj propio (recenso B10): expediente cerrado, censo 5/5."""
         r = subprocess.run(
             [sys.executable, str(SCRIPT),
              str(EXAMPLES / "EXAMPLE-PREACHING-ARABIC-APPROVED.md"), "--mode", "preaching"],
             capture_output=True, text=True)
-        self.assertNotEqual(r.returncode, 0, "ARABIC pobló su timeline: cerrar el expediente y actualizar este lock")
-        self.assertIn("bloque timeline preaching no encontrado", r.stdout + r.stderr)
+        self.assertEqual(r.returncode, 0, "ARABIC con timeline invalido: reabrir el expediente")
+        self.assertIn("OK: preaching", r.stdout)
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
