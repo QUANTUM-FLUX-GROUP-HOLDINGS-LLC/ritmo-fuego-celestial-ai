@@ -1,6 +1,6 @@
-# Valida timelines de los EXAMPLE-* modificados y corre la batería de tests de contrato.
-# El validador vive en docs/scripts/validate_timeline.py v1.1.0 (Serie B07, ascenso a CI);
-# sus tests en docs/scripts/test_validate_timeline.py — 15/15 verdes al momento del ascenso.
+# Valida el corpus EXAMPLE-* susceptible (18: study+meditation+worship) y corre la batería de tests de contrato (25/25).
+# El validador vive en docs/scripts/validate_timeline.py v1.2.0 (Serie B08, dialecto worship);
+# sus tests en docs/scripts/test_validate_timeline.py — 25/25 verdes al cierre de B08.
 name: validate-timeline
 on:
   pull_request:

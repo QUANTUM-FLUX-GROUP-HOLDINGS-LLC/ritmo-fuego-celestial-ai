@@ -1,17 +1,18 @@
 #!/usr/bin/env bash
-# validate-timeline-ci.sh — valida timelines de los EXAMPLE-* del repo (Serie B07, ascenso a CI)
+# validate-timeline-ci.sh — valida timelines de los EXAMPLE-* del repo (Serie B07/B08)
 ## Ritmo Fuego Celestial AI
 #
-# El validador: docs/scripts/validate_timeline.py v1.1.0 (study + meditation;
-# worship/preaching fuera de alcance declarado). Los tests de contrato:
-# docs/scripts/test_validate_timeline.py (batería negativa comiteada B07).
+# El validador: docs/scripts/validate_timeline.py v1.2.0 (study + meditation +
+# worship; preaching fuera de alcance declarado — schema sin ejemplares, B08 §4).
+# Los tests de contrato: docs/scripts/test_validate_timeline.py (batería 25/25).
 #
-# Este runner valida TODO el corpus susceptible — 12 EXAMPLE-* de study+meditation —
-# no solo los modificados en el PR: en CI el checkout es barato y un parche en un
-# archivo puede romper a otro (los ratios comparativos de las tablas ya lo hicieron
-# una vez, B06 §7.1). La lista de meditation es EXPLÍCITA porque el glob
-# MEDITATION-*-APPROVED excluye al base sin sufijo — trampa que costó el "8/9"
-# erróneo del acta B06 (errata confesada B07).
+# Este runner valida TODO el corpus susceptible — 18 EXAMPLE-* — no solo los
+# modificados en el PR: en CI el checkout es barato y un parche en un archivo
+# puede romper a otro (los ratios comparativos de las tablas ya lo hicieron una
+# vez, B06 §7.1). TODAS las listas son EXPLÍCITAS: el glob MEDITATION-*-APPROVED
+# excluye al base sin sufijo y costó el "8/9" erróneo del acta B06 (errata
+# confesada B07); el glob de study funcionaba por suerte, no por derecho —
+# abolido en B08 con el mismo decreto.
 set -euo pipefail
 
 cd "$(dirname "$0")/../.."
@@ -49,8 +50,24 @@ do
   [[ -f "$f" ]] && check "$f"
 done
 
-echo "── Timelines study (3) ──"
-for f in docs/examples/EXAMPLE-STUDY-*-APPROVED.md; do
+echo "── Timelines study (3, lista explícita — glob abolido B08) ──"
+for f in \
+  docs/examples/EXAMPLE-STUDY-ROMANOS-01-APPROVED.md \
+  docs/examples/EXAMPLE-STUDY-ROMANS-01-ENGLISH-APPROVED.md \
+  docs/examples/EXAMPLE-STUDY-ROMANS-01-PORTUGUESE-APPROVED.md
+do
+  [[ -f "$f" ]] && check "$f"
+done
+
+echo "── Timelines worship (6, lista explícita — base incluido, modo auto) ──"
+for f in \
+  docs/examples/EXAMPLE-WORSHIP-APPROVED.md \
+  docs/examples/EXAMPLE-WORSHIP-ENGLISH-POP-APPROVED.md \
+  docs/examples/EXAMPLE-WORSHIP-ENGLISH-ROCK-APPROVED.md \
+  docs/examples/EXAMPLE-WORSHIP-PORTUGUESE-GOSPEL-APPROVED.md \
+  docs/examples/EXAMPLE-WORSHIP-PORTUGUESE-REVERENTE-APPROVED.md \
+  docs/examples/EXAMPLE-WORSHIP-SPANISH-BALADA-APPROVED.md
+do
   [[ -f "$f" ]] && check "$f"
 done
 
