@@ -5,6 +5,16 @@ Formato: Keep a Changelog · Versionado: la versión del proyecto sigue a VISION
 
 ---
 
+## [2026-12-07] — Serie B08: validador v1.2 (worship) en CI + glob abolido + preaching con expediente
+
+- **feat(scripts):** `validate_timeline.py` **v1.2.0 — dialecto worship** (criterios W1-W6): `sections[]` contigua 0→`duration_sec`, enum LYRICS-GUIDELINES §3, rango 2-5 min (worship-v1 §5), `text` poblado en secciones cantadas, `duration_sec` consistente entre bloques JSON; auto-detección de tres modos (timeline de reloj ⇒ meditation · sections[] ⇒ worship · resto ⇒ study); study/meditation intactos (`6e9da0f`).
+- **test(scripts):** batería de contrato **15→25** — 2 positivos (auto-detect + `--mode worship`), 7 negativos W1-W6 (hueco, solape, cierre≠duration_sec, type fuera de enum, rango <120 s, text vacío en cantada, duration_sec inconsistente), lock de regresión 6/6 con lista explícita anti-glob; guard `unittest.main()` movido al cierre — los 10 tests nacidos tras el guard eran invisibles para el descubridor (mea culpa cazado por el conteo esperado: pedimos 25, llegaron 15) (`f34fc17`).
+- **docs(scripts):** `VALIDATOR-V1.2-WORSHIP-EVIDENCE.md` — censo worship 6/6 contra disco (STAGE 0 anti-glob desde el primer comando), criterios W1-W6, corrida 25/25, **expediente preaching**: schema formal en `shared/contracts/` con **0/5 ejemplares de timeline** y ARABIC sin reloj ni en prosa — candidato B09 con decreto previo del mantenedor (`bb96383`).
+- **feat(ci):** runner `validate-timeline-ci.sh` **12→18** — worship sumado, **listas explícitas en las tres familias: el glob de study queda abolido** (funcionaba por suerte, no por derecho — mismo decreto anti-trampa-de-glob de B07); workflow al día (`2388935`).
+- **Erratas del acta B07 registradas, sin parchar el acta cerrada:** §2 redacta el patrón de la casa como si validador (`docs/scripts/`) y runner (`shared/tooling/`) compartieran techo; §6 certificó un push que aún no había viajado — despertado como primer acto de B08 (`6580178` en origin/main).
+- **chore:** `.gitignore` para `__pycache__/` — los `.pyc` de las corridas locales no viajan a git.
+- **docs(handoffs):** `docs/handoffs/HANDOFF-ORIGINAL-B08.md` v1.1 — cuarta sesión con decreto por tarjeta (tercer uso consecutivo del protocolo), **tanda de parches vacía**: el censo estructural dio 6/6 sin erratas, primera sesión de la serie que no parchea nada porque no hay nada que parchear.
+
 ## [2026-12-06] — Serie B07: firma decretada + 9 silence_ratio corregidos + tests de contrato + validador en CI
 
 - **legal(contracts):** `VOICE-CESSION-CONTRACT` v1.0.1 **FIRMADO por decreto del mantenedor — 2026-12-06**; estado 🔴→🟢, escaneo del PDF a `legal/contracts/signatures/` queda como cargo física. El pendiente rojo de cinco actas consecutivas (B03→B07) queda liquidado; F2 desbloqueado (`ace610c`).
