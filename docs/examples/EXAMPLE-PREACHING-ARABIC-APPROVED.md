@@ -96,3 +96,88 @@
 [إشعار لاهوتي: هذه الخطبة تأمل مبني على الكتاب المقدس؛ لا يحل محل سلطة الراعي المحلي.]
 [CTA: شارك هذه الخطبة مع من يمر بجوفرة. زوروا ritmofuegocelestialai.com؛ إذا بارَككم المشروع، فكروا في تبرع اختياري.]
 [Ritmo Fuego Celestial AI]
+
+---
+
+## Timeline JSON para el Engine
+
+Timeline fronterista transcrito de la prosa de 'Predicación Completa' (25 min = 3+7+7+5+2+1).
+Validado contra `shared/contracts/preaching-timeline.schema.json` (1500 s dentro de 600-2700; enums type/section; pattern MM:SS).
+
+```json
+{
+  "preaching_id": "amana-001-ar",
+  "title": "الأمانة في الزمن الصعب",
+  "language": "ar",
+  "duration_sec": 1500,
+  "audience": "familias",
+  "text_base": "دانيال 3",
+  "timeline": [
+    {
+      "timestamp": "00:00",
+      "type": "voice",
+      "section": "intro",
+      "text": "الخطاف: ثلاثة شباب دخلوا النار حرفيًا وخرجوا دون رائحة دخان. السياق: بابل، تمثال بتسعين ذراعًا، اعبدوه أو احترقوا."
+    },
+    {
+      "timestamp": "03:00",
+      "type": "voice",
+      "section": "punto_1",
+      "text": "دانيال 3: 16-18 — \"وإن لم يكن\": قناعة غير مشروطة، أمانة بلا مقايضة؛ النار ليست دليلًا على أن الله تركك."
+    },
+    {
+      "timestamp": "10:00",
+      "type": "voice",
+      "section": "punto_2",
+      "text": "دانيال 3: 24-25 — عدا ثلاثة فرأى أربعة؛ المعجز لم يكن تجنب النار بل الحضور داخلها؛ السؤال \"من معي؟\" لا \"متى أخرج؟\"."
+    },
+    {
+      "timestamp": "17:00",
+      "type": "voice",
+      "section": "punto_3",
+      "text": "دانيال 3: 27 — النار أكلت القيود لا أنفسهم؛ النار كثيرة لا تغير الظروف بل تحل القيود؛ عملية لا عقوبة."
+    },
+    {
+      "timestamp": "22:00",
+      "type": "application",
+      "section": "application",
+      "text": "مهام: حدد \"جوفرَك\" هذا الأسبوع واكتب فوقه دانيال 3: 25؛ صلِ يوميًا أن تراه معك في النار؛ كن حضورًا مرئيًا للمسيح لمن في ناره."
+    },
+    {
+      "timestamp": "24:00",
+      "type": "prayer",
+      "section": "conclusion",
+      "text": "الصلوة: \"أبانا، شكرًا لأنك لم تَعِدنا بغياب النار، بل بحضورك داخلها. طهِّر ما يقيّدنا. باسم يسوع، آمين.\""
+    },
+    {
+      "timestamp": "25:00",
+      "type": "cta",
+      "section": "outro",
+      "text": "إشعارات الذكاء الاصطناعي واللاهوت + CTA: شارك الخطبة مع من يمر بناره؛ الموقع والتبرع الاختياري."
+    }
+  ],
+  "chapters": [
+    {
+      "title": "المقدمة",
+      "timestamp": "00:00"
+    },
+    {
+      "title": "النقطة 1: الأمانة لا تمنع النار (دانيال 3)",
+      "timestamp": "03:00"
+    },
+    {
+      "title": "النقطة 2: المسيح في وسط النار (دانيال 3)",
+      "timestamp": "10:00"
+    },
+    {
+      "title": "النقطة 3: النار أكلت القيود (دانيال 3)",
+      "timestamp": "17:00"
+    },
+    {
+      "title": "الخاتمة",
+      "timestamp": "24:00"
+    }
+  ]
+}
+
+```
