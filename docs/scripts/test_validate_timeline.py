@@ -285,5 +285,137 @@ class StudyNegatives(unittest.TestCase):
             self.assertIn("hueco entre secciones 1-2", r.stdout)
 
 
+
+
+# ════════════════════════════════════════════════════════════════
+# Serie B08 — dialecto worship (criterios W1-W5, VALIDATOR-V1.2-WORSHIP-EVIDENCE.md)
+# ════════════════════════════════════════════════════════════════
+
+W_SECTIONS = [
+    ("intro", 0, 8, ""),
+    ("verse", 8, 40, "Letra del verso."),
+    ("chorus", 40, 72, "Coro con texto."),
+    ("outro", 72, 180, "Fade."),
+]
+
+
+def sec_line(typ, start, end, text):
+    return ('        {\n          "type": "%s",\n          "start_sec": %d,\n'
+            '          "end_sec": %d,\n          "text": "%s"\n        }'
+            % (typ, start, end, text))
+
+
+def worship_md(sections=None, meta_duration=180, tl_duration=180):
+    """Documento worship sintético conforme al dialecto del corpus (§3 worship)."""
+    secs = list(W_SECTIONS) if sections is None else sections
+    lines = [
+        "# SYNTHETIC-WORSHIP.md",
+        "## Ritmo Fuego Celestial AI",
+        "",
+        "    {",
+        '      "track_id": "synthetic-001",',
+        '      "duration_sec": %d,' % meta_duration,
+        '      "sections": [',
+    ]
+    lines += [sec_line(*s) for s in secs]
+    lines += ["      ],", '      "duration_sec": %d' % tl_duration, "    }", ""]
+    return "\n".join(lines)
+
+
+class WorshipPositives(unittest.TestCase):
+
+    def test_canonical_ok_auto_detect(self):
+        """sections[] con type => worship, sin --mode explícito."""
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "synthetic.md"
+            p.write_text(worship_md(), encoding="utf-8")
+            r = subprocess.run([sys.executable, str(SCRIPT), str(p)],
+                               capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            self.assertIn("OK: worship contiguo 0->180, 4 secciones", r.stdout)
+
+    def test_explicit_mode_ok(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            r = run_validator(tmp, worship_md(), mode="worship")
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            self.assertIn("OK: worship contiguo 0->180", r.stdout)
+
+
+class WorshipNegatives(unittest.TestCase):
+
+    def _fail(self, content, needle):
+        with tempfile.TemporaryDirectory() as tmp:
+            r = run_validator(tmp, content, mode="worship")
+            self.assertEqual(r.returncode, 1, "esperaba FAIL, obtuve exit 0: %s" % r.stdout)
+            self.assertIn(needle, r.stdout)
+
+    def test_hueco_entre_secciones(self):
+        """W1: intro termina en 8, el verso arranca en 10."""
+        secs = [("intro", 0, 8, ""), ("verse", 10, 40, "Letra del verso."),
+                ("chorus", 40, 72, "Coro con texto."), ("outro", 72, 180, "Fade.")]
+        self._fail(worship_md(sections=secs), "hueco entre secciones 1-2")
+
+    def test_solape_entre_secciones(self):
+        """W1: el verso arranca en 6 pisando al intro."""
+        secs = [("intro", 0, 8, ""), ("verse", 6, 40, "Letra del verso."),
+                ("chorus", 40, 72, "Coro con texto."), ("outro", 72, 180, "Fade.")]
+        self._fail(worship_md(sections=secs), "solape entre secciones 1-2")
+
+    def test_cierre_no_cierra_en_duration_sec(self):
+        """W2: contiguo pero el outro termina en 170 y duration_sec es 180."""
+        secs = [("intro", 0, 8, ""), ("verse", 8, 40, "Letra del verso."),
+                ("chorus", 40, 72, "Coro con texto."), ("outro", 72, 170, "Fade.")]
+        self._fail(worship_md(sections=secs), "la última sección cierra en 170")
+
+    def test_type_fuera_del_enum(self):
+        """W3: 'drop' no es tipo de LYRICS-GUIDELINES §3."""
+        secs = [("intro", 0, 8, ""), ("drop", 8, 40, "No existe."),
+                ("chorus", 40, 72, "Coro con texto."), ("outro", 72, 180, "Fade.")]
+        self._fail(worship_md(sections=secs), 'fuera del enum')
+
+    def test_rango_fuera_2_5_min(self):
+        """W4: 100 s rompe el piso de 120 s del checklist worship-v1 §5."""
+        secs = [("intro", 0, 8, ""), ("verse", 8, 40, "Letra del verso."),
+                ("outro", 40, 100, "Fade.")]
+        self._fail(worship_md(sections=secs, meta_duration=100, tl_duration=100),
+                    "fuera del rango 2-5 min")
+
+    def test_text_vacio_en_seccion_cantada(self):
+        """W5: verse sin letra — sección cantada con text vacío."""
+        secs = [("intro", 0, 8, ""), ("verse", 8, 40, ""),
+                ("chorus", 40, 72, "Coro con texto."), ("outro", 72, 180, "Fade.")]
+        self._fail(worship_md(sections=secs), "cantada pero con text vacío")
+
+    def test_duration_sec_inconsistente(self):
+        """duration_sec distinto entre metadata (180) y timeline (190)."""
+        self._fail(worship_md(tl_duration=190), "inconsistente entre bloques JSON")
+
+
+class CorpusWorshipRegression(unittest.TestCase):
+    """Lock de regresión: el corpus worship comiteado sigue verde.
+
+    Lista EXPLÍCITA — vacuna anti-trampa-de-glob (errata B06, lección B07):
+    ningún patrón de shell cuenta el corpus de esta casa.
+    """
+
+    WORSHIP_FILES = [
+        "EXAMPLE-WORSHIP-APPROVED.md",
+        "EXAMPLE-WORSHIP-ENGLISH-POP-APPROVED.md",
+        "EXAMPLE-WORSHIP-ENGLISH-ROCK-APPROVED.md",
+        "EXAMPLE-WORSHIP-PORTUGUESE-GOSPEL-APPROVED.md",
+        "EXAMPLE-WORSHIP-PORTUGUESE-REVERENTE-APPROVED.md",
+        "EXAMPLE-WORSHIP-SPANISH-BALADA-APPROVED.md",
+    ]
+
+    def test_corpus_worship_6_de_6(self):
+        for name in self.WORSHIP_FILES:
+            with self.subTest(name):
+                r = subprocess.run(
+                    [sys.executable, str(SCRIPT), str(EXAMPLES / name), "--mode", "worship"],
+                    capture_output=True, text=True)
+                self.assertEqual(r.returncode, 0, "%s: %s" % (name, r.stdout + r.stderr))
+                self.assertIn("OK: worship contiguo", r.stdout)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
