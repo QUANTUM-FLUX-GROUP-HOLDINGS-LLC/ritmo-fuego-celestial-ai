@@ -5,6 +5,17 @@ Formato: Keep a Changelog · Versionado: la versión del proyecto sigue a VISION
 
 ---
 
+## [2026-12-07] — Serie B09: población preaching 4/5 + validador v1.3 (preaching) en CI
+
+- **fix(examples):** `EXAMPLE-PREACHING-PORTUGUESE-APPROVED.md` — timeline embebido con `section` fuera del enum del schema (`ponto_*`→`punto_*` ×3); su línea 131 reclamaba validación que nunca había corrido (`650b7c9`).
+- **feat(examples) ×2, un commit por archivo bajo decreto:** timelines fronteristas nacidos por transcripción desde prosa con relojes acumulados contra las sumas del propio ejemplar — `EXAMPLE-PREACHING-APPROVED.md` (30 min → 1800 s, Daniel 3; id `job-fe-001-es` intacto: errata de cuna deferida por acoplamiento a watermark_id) y `EXAMPLE-PREACHING-CHILDREN-ENGLISH-APPROVED.md` (12 min → 720 s, textos en inglés, Noé infantil) (`4167db1`, `1de98c6`). Doctrina de transcripción: solo minutos que la prosa certifica.
+- **feat(scripts):** `validate_timeline.py` **v1.3.0 — dialecto preaching** (criterios P1-P6): bloque ` ```json ` único con `preaching_id`+`timeline`, relojes MM:SS estrictamente crecientes desde `00:00` con cierre ≤ `duration_sec` (los eventos son *checkpoints*, no *duraciones*: monotonía y techo, no contigüidad dura), enums type/section del schema, rango 600-2700 s, capítulos alineados con inicio de evento, patterns de identidad. **Colisión de firmas resuelta por orden:** `preaching_id` discrimina ANTES del regex de meditation; study/meditation/worship intactos (`2939b92`).
+- **test(scripts):** batería de contrato **25→35** — 2 positivos (auto-detect por `preaching_id` + `--mode preaching`), 6 negativos P1-P6 (la lesión `ponto_1` reencarna como centinela del enum), lock corpus 4/5 con lista explícita, **expediente ARABIC como contrato de fail esperado** con diagnóstico exacto en la aserción (`69ddede`). Conteo 35 gritado antes del vuelo, aterrizó exacto — la lección del guard de B08 aplicada por diseño.
+- **feat(ci):** runner `validate-timeline-ci.sh` **18→22** — preaching 4/5 en lista explícita (ARABIC fuera, expediente en banda); la cláusula B08 §4 del encabezado corregida por recenso (`e9f0de0`).
+- **docs(scripts):** `VALIDATOR-V1.3-PREACHING-EVIDENCE.md` — recenso que corrige el expediente B08: su métrica contó minutos en prosa y jamás bloques JSON embebidos (**JOB-40MIN y PORTUGUESE ya traían timeline que B08 no vio**; diagnóstico: métrica equivocada, no descuido); censo final con estados y hashes, doctrina fronterista, cuatro cadáveres embalsamados, errata de id deferida con radio medido (`f8ac640`).
+- **Erratas del expediente B08 registradas, sin parchar el acta cerrada:** "0/5 ejemplares de timeline" era falso para 2/5 (embebidos, no censados); ARABIC sin reloj ratificado — única afirmación que sobrevive el recenso.
+- **docs(handoffs):** `docs/handoffs/HANDOFF-ORIGINAL-B09.md` v1.1 — quinta sesión con decreto por tarjeta (cuarto uso consecutivo), decreto enmendado en la misma acta que lo firmó tras el recenso del piloto.
+
 ## [2026-12-07] — Serie B08: validador v1.2 (worship) en CI + glob abolido + preaching con expediente
 
 - **feat(scripts):** `validate_timeline.py` **v1.2.0 — dialecto worship** (criterios W1-W6): `sections[]` contigua 0→`duration_sec`, enum LYRICS-GUIDELINES §3, rango 2-5 min (worship-v1 §5), `text` poblado en secciones cantadas, `duration_sec` consistente entre bloques JSON; auto-detección de tres modos (timeline de reloj ⇒ meditation · sections[] ⇒ worship · resto ⇒ study); study/meditation intactos (`6e9da0f`).
