@@ -12,7 +12,7 @@
 
 ```json
 {
-  "preaching_id": "job-fe-001-es",
+  "preaching_id": "daniel3-fuego-001-es",
   "title": "Fuego que no consume",
   "language": "es",
   "duration_min": 30,
@@ -22,7 +22,7 @@
   "synthetic_voice": true,
   "ai_disclosure": "100% AI-generated",
   "source_voice_owner": "Ritmo Fuego Celestial AI LLC",
-  "watermark_id": "ritmo-preaching:fe-vol-1:job-fe-001:es:1.1.1",
+  "watermark_id": "ritmo-preaching:fe-vol-1:daniel3-fuego-001:es:1.1.1",
   "linguistic_review": {
     "reviewer_id": "reviewer-es-001",
     "review_date": "2026-11-23",
@@ -118,7 +118,7 @@ Validado contra `shared/contracts/preaching-timeline.schema.json` (1800 s dentro
 
 ```json
 {
-  "preaching_id": "job-fe-001-es",
+  "preaching_id": "daniel3-fuego-001-es",
   "title": "Fuego que no consume",
   "language": "es",
   "duration_sec": 1800,
