@@ -108,3 +108,87 @@
 [Disclaimer teológico: Esta predicación es una reflexión basada en la Escritura; no reemplaza la autoridad pastoral local.]
 [CTA: Comparte esta predicación con quien esté atravesando un horno. Visita ritmofuegocelestialai.com; si el proyecto te bendice, considera una donación voluntaria.]
 [Ritmo Fuego Celestial AI]
+
+---
+
+## Timeline JSON para el Engine
+
+Timeline fronterista transcrito de la prosa de 'Predicación Completa' (30 min = 3+7+7+6+3+4).
+Validado contra `shared/contracts/preaching-timeline.schema.json` (1800 s dentro de 600-2700; enums type/section; pattern MM:SS).
+
+```json
+{
+  "preaching_id": "job-fe-001-es",
+  "title": "Fuego que no consume",
+  "language": "es",
+  "duration_sec": 1800,
+  "audience": "adultos",
+  "text_base": "Daniel 3:1-30",
+  "timeline": [
+    {
+      "timestamp": "00:00",
+      "type": "voice",
+      "section": "intro",
+      "text": "Gancho: tres jóvenes caminaron dentro del fuego y salieron sin olor a humo. Contexto: Babilonia, estatua de noventa pies, adorarla o arder. Propósito: el fuego no los cambió; la presencia fue con ellos; la fidelidad garantiza compañía, no ausencia del fuego."
+    },
+    {
+      "timestamp": "03:00",
+      "type": "voice",
+      "section": "punto_1",
+      "text": "Daniel 3:16-18 — el 'y si no': convicción incondicional, fidelidad sin intercambio; ilustración del voto 'en salud y enfermedad'; el fuego no es evidencia de abandono."
+    },
+    {
+      "timestamp": "10:00",
+      "type": "voice",
+      "section": "punto_2",
+      "text": "Daniel 3:24-25 — contó tres, vio cuatro; la cuarta figura apunta a Cristo; ilustración del papá junto a la cama del niño con fiebre; '¿quién está conmigo?', no '¿cuándo salgo?'."
+    },
+    {
+      "timestamp": "17:00",
+      "type": "voice",
+      "section": "punto_3",
+      "text": "Daniel 3:27 — ni el cabello, ni olor a fuego: lo quemado fue lo que ataba; ilustración del oro purificado dentro del calor; el fuego como proceso, no castigo."
+    },
+    {
+      "timestamp": "23:00",
+      "type": "application",
+      "section": "application",
+      "text": "Tareas: identificar tu 'horno' y escribir Daniel 3:25 sobre él; orar pidiendo verlo conmigo dentro; ser presencia visible de Cristo para alguien en su horno."
+    },
+    {
+      "timestamp": "26:00",
+      "type": "voice",
+      "section": "conclusion",
+      "text": "Resumen y llamado: el cuarto hombre sigue entrando en hornos. Oración: presencia dentro del fuego, no ausencia de él."
+    },
+    {
+      "timestamp": "29:00",
+      "type": "cta",
+      "section": "outro",
+      "text": "Disclaimers IA y teológico + CTA: compartir con quien atraviesa un horno; sitio y donación voluntaria."
+    }
+  ],
+  "chapters": [
+    {
+      "title": "Introducción",
+      "timestamp": "00:00"
+    },
+    {
+      "title": "Punto 1: La fidelidad no evita el fuego (Daniel 3)",
+      "timestamp": "03:00"
+    },
+    {
+      "title": "Punto 2: Cristo en medio del fuego (Daniel 3)",
+      "timestamp": "10:00"
+    },
+    {
+      "title": "Punto 3: El fuego consumió las ataduras (Daniel 3)",
+      "timestamp": "17:00"
+    },
+    {
+      "title": "Conclusión",
+      "timestamp": "26:00"
+    }
+  ]
+}
+```
