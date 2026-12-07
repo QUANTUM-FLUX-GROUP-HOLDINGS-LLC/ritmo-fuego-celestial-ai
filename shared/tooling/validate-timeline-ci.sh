@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
-# validate-timeline-ci.sh — valida timelines de los EXAMPLE-* del repo (Serie B07/B08)
+# validate-timeline-ci.sh — valida timelines de los EXAMPLE-* del repo (Serie B07→B09)
 ## Ritmo Fuego Celestial AI
 #
-# El validador: docs/scripts/validate_timeline.py v1.2.0 (study + meditation +
-# worship; preaching fuera de alcance declarado — schema sin ejemplares, B08 §4).
-# Los tests de contrato: docs/scripts/test_validate_timeline.py (batería 25/25).
+# El validador: docs/scripts/validate_timeline.py v1.3.0 (study + meditation +
+# worship + preaching; el '0 ejemplares' de B08 §4 era métrica de prosa, no de bloques
+# embebidos — recenso B09: 2 existían y cuadraban tras normalizar, 2 nacieron aquí).
+# Los tests de contrato: docs/scripts/test_validate_timeline.py (batería 35/35).
 #
 # Este runner valida TODO el corpus susceptible — 18 EXAMPLE-* — no solo los
 # modificados en el PR: en CI el checkout es barato y un parche en un archivo
@@ -67,6 +68,16 @@ for f in \
   docs/examples/EXAMPLE-WORSHIP-PORTUGUESE-GOSPEL-APPROVED.md \
   docs/examples/EXAMPLE-WORSHIP-PORTUGUESE-REVERENTE-APPROVED.md \
   docs/examples/EXAMPLE-WORSHIP-SPANISH-BALADA-APPROVED.md
+do
+  [[ -f "$f" ]] && check "$f"
+done
+
+echo "── Timelines preaching (4 de 5, lista explícita — ARABIC fuera con expediente B09: sin reloj en ningún instrumento) ──"
+for f in \
+  docs/examples/EXAMPLE-PREACHING-JOB-40MIN-APPROVED.md \
+  docs/examples/EXAMPLE-PREACHING-PORTUGUESE-APPROVED.md \
+  docs/examples/EXAMPLE-PREACHING-APPROVED.md \
+  docs/examples/EXAMPLE-PREACHING-CHILDREN-ENGLISH-APPROVED.md
 do
   [[ -f "$f" ]] && check "$f"
 done
