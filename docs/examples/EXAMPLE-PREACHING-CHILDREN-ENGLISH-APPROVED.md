@@ -106,3 +106,88 @@
 [Theological Disclaimer: This message is a reflection based on Scripture; it does not replace local pastoral authority.]
 [CTA: Share this message with a friend. Visit ritmofuegocelestialai.com; if this project blesses you, consider a voluntary donation.]
 [Ritmo Fuego Celestial AI]
+
+---
+
+## Timeline JSON para el Engine
+
+Timeline fronterista transcrito de la prosa de 'Predicación Completa' (12 min = 2+3+3+2+1+1).
+Validado contra `shared/contracts/preaching-timeline.schema.json` (720 s dentro de 600-2700; enums type/section; pattern MM:SS).
+
+```json
+{
+  "preaching_id": "noah-001-children-en",
+  "title": "Noah and the Big Boat: God Keeps His Promises",
+  "language": "en",
+  "duration_sec": 720,
+  "audience": "children",
+  "age_range": "6-10",
+  "text_base": "Genesis 6:9-22; 9:13",
+  "timeline": [
+    {
+      "timestamp": "00:00",
+      "type": "voice",
+      "section": "intro",
+      "text": "Hook: building something HUGE — a boat bigger than a house or a school. Context: Noah, the ark, the coming flood, God's plan to save his family. Purpose: God keeps His promises. Always. No matter what."
+    },
+    {
+      "timestamp": "02:00",
+      "type": "voice",
+      "section": "punto_1",
+      "text": "Genesis 6:14 — God gives Noah a special job; illustration: trusting your parents with the Lego castle even when you don't know why; application: you can trust God — He knows what He's doing."
+    },
+    {
+      "timestamp": "05:00",
+      "type": "voice",
+      "section": "punto_2",
+      "text": "Genesis 6:22 — Noah didn't just listen, he obeyed; illustration: cleaning up your toys right away, not 'later'; application: obey right away — obedience shows you trust Him."
+    },
+    {
+      "timestamp": "08:00",
+      "type": "voice",
+      "section": "punto_3",
+      "text": "Genesis 9:13 — the rainbow as God's signature in the sky; illustration: every rainbow is a reminder; application: thank God when you see one — He keeps His promises."
+    },
+    {
+      "timestamp": "10:00",
+      "type": "application",
+      "section": "application",
+      "text": "Tasks: say 'God keeps His promises' when you see a rainbow; draw Noah's ark and write it on the picture; tell someone what the rainbow means."
+    },
+    {
+      "timestamp": "11:00",
+      "type": "voice",
+      "section": "conclusion",
+      "text": "Summary: God told Noah, Noah obeyed, God kept His promise — He still does today. Prayer: thank You for keeping Your promises; help me trust and obey like Noah."
+    },
+    {
+      "timestamp": "11:30",
+      "type": "cta",
+      "section": "outro",
+      "text": "AI disclaimer + theological disclaimer + CTA: share with a friend; website and voluntary donation."
+    }
+  ],
+  "chapters": [
+    {
+      "title": "Introduction",
+      "timestamp": "00:00"
+    },
+    {
+      "title": "Point 1: God told Noah to build the ark",
+      "timestamp": "02:00"
+    },
+    {
+      "title": "Point 2: Noah obeyed God",
+      "timestamp": "05:00"
+    },
+    {
+      "title": "Point 3: God kept His promise",
+      "timestamp": "08:00"
+    },
+    {
+      "title": "Conclusion",
+      "timestamp": "11:00"
+    }
+  ]
+}
+```
