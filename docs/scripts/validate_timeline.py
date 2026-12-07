@@ -2,7 +2,7 @@
 # validate_timeline.py — Validador binario de contigüidad de timelines
 ## Ritmo Fuego Celestial AI
 #
-# Versión: 1.2.0 · Última actualización: 2026-12-07
+# Versión: 1.3.0 · Última actualización: 2026-12-07
 # Hogar: docs/scripts/validate_timeline.py
 # Origen: verificación ad hoc de la Serie B03 (Tanda 3, commit 956c15a) y de la
 #         Serie B04 Tanda 2b; este script la convierte en estándar del repo.
@@ -13,10 +13,14 @@
 #         LYRICS-GUIDELINES §3, rango 2-5 min (checklist worship-v1 §5), text
 #         poblado en secciones cantadas. Censo worship 6/6 y criterios W1-W5
 #         en docs/scripts/VALIDATOR-V1.2-WORSHIP-EVIDENCE.md (Serie B08).
-# FUERA de alcance v1.2.0: preaching — schema existe pero población de
-#         ejemplares timeline = 0 en el corpus (censo B08); candidato B09.
+# Alcance v1.3.0 (+ preaching): timeline[] de checkpoints con reloj MM:SS
+#         estrictamente creciente, 00:00 primero, cierre <= duration_sec;
+#         enums type/section y rango 600-2700 s del schema; chapters alineados
+#         con inicios de evento. Población 4/5 (ARABIC sin reloj: expediente
+#         abierto en B09 hacia B10).
 
 import argparse
+import json
 import re
 import sys
 
@@ -198,6 +202,125 @@ def validate_worship(s):
     return [], []
 
 
+PREACHING_SECTIONS = ("intro", "punto_1", "punto_2", "punto_3", "application", "conclusion", "outro")
+PREACHING_TYPES = ("voice", "illustration", "application", "prayer", "cta")
+
+
+def validate_preaching(s):
+    errors = []
+    notes = []
+
+    # ── P1. Bloque timeline: exactamente un ```json con preaching_id + timeline, y JSON válido ──
+    candidatos = []
+    for i, b in enumerate(re.findall(r"```json\s*\n(.*?)\n```", s, re.S)):
+        try:
+            d = json.loads(b)
+        except ValueError:
+            if '"timeline"' in b:
+                errors.append('bloque json #%d menciona "timeline" pero no compila como JSON' % (i + 1))
+            continue
+        if isinstance(d, dict) and "preaching_id" in d and "timeline" in d:
+            candidatos.append(d)
+    if not candidatos:
+        return errors + ['bloque timeline preaching no encontrado (```json con "preaching_id" y "timeline")'], []
+    if len(candidatos) > 1:
+        errors.append('esperaba 1 bloque timeline preaching, hay %d' % len(candidatos))
+    doc = candidatos[0]
+
+    for campo in ("preaching_id", "title", "language", "duration_sec", "timeline"):
+        if campo not in doc:
+            errors.append('campo requerido "%s" ausente (schema preaching-timeline)' % campo)
+    total = doc.get("duration_sec")
+    if not isinstance(total, int):
+        errors.append('duration_sec no es entero: %r' % total)
+        total = 0
+    if errors:
+        return errors, []
+
+    # ── P2. Relojes: MM:SS estrictamente crecientes, 00:00 primero, cierre <= duration_sec ──
+    eventos = doc["timeline"]
+    if not isinstance(eventos, list) or len(eventos) < 2:
+        errors.append('timeline debe ser lista de >= 2 eventos (schema minItems 2)')
+        eventos = []
+    relojes = []
+    for i, ev in enumerate(eventos):
+        if not isinstance(ev, dict):
+            errors.append('evento %d no es objeto' % (i + 1))
+            continue
+        for campo in ("timestamp", "type", "section"):
+            if campo not in ev:
+                errors.append('evento %d sin campo requerido "%s"' % (i + 1, campo))
+        try:
+            t = parse_clock(ev.get("timestamp", ""))
+        except ValueError as e:
+            errors.append('evento %d: %s' % (i + 1, e))
+            continue
+        relojes.append((t, ev))
+    if relojes:
+        if relojes[0][0] != 0:
+            errors.append('el primer evento no arranca en 00:00 (arranca en %d s)' % relojes[0][0])
+        for i in range(len(relojes) - 1):
+            if relojes[i + 1][0] <= relojes[i][0]:
+                errors.append('reloj no creciente en evento %d: %d s no supera %d s'
+                              % (i + 2, relojes[i + 1][0], relojes[i][0]))
+        if relojes[-1][0] > total:
+            errors.append('el último evento (%d s) excede duration_sec (%d s)' % (relojes[-1][0], total))
+
+    # ── P3. Enums type/section del schema ──
+    for i, ev in enumerate(eventos):
+        if not isinstance(ev, dict):
+            continue
+        if ev.get("type") not in PREACHING_TYPES:
+            errors.append('evento %d: type "%s" fuera del enum (voice/illustration/application/prayer/cta)' % (i + 1, ev.get("type")))
+        if ev.get("section") not in PREACHING_SECTIONS:
+            errors.append('evento %d: section "%s" fuera del enum (intro/punto_1/punto_2/punto_3/application/conclusion/outro)' % (i + 1, ev.get("section")))
+        txt = ev.get("text")
+        if txt is not None and len(txt) > 1000:
+            errors.append('evento %d: text excede maxLength 1000 (%d)' % (i + 1, len(txt)))
+
+    # ── P4. Rango 600-2700 s del schema (20-40 min; infantil 12 min admitido) ──
+    if not 600 <= total <= 2700:
+        errors.append('duration_sec %d fuera del rango 600-2700 del schema' % total)
+
+    # ── P5. Capítulos: reloj válido, dentro de rango, coincide con inicio de evento ──
+    ch_n = 0
+    capitulos = doc.get("chapters", [])
+    if not isinstance(capitulos, list):
+        errors.append('"chapters" debe ser lista')
+        capitulos = []
+    ev_ts = [t for t, _ in relojes]
+    for i, ch in enumerate(capitulos):
+        if not isinstance(ch, dict) or "title" not in ch or "timestamp" not in ch:
+            errors.append('capítulo %d sin campos requeridos title/timestamp' % (i + 1))
+            continue
+        if not str(ch["title"]).strip():
+            errors.append('capítulo %d con title vacío' % (i + 1))
+        try:
+            ct = parse_clock(ch["timestamp"])
+        except ValueError as e:
+            errors.append('capítulo %d: %s' % (i + 1, e))
+            continue
+        ch_n += 1
+        if ct > total:
+            errors.append('capítulo %d ("%s") fuera de rango (%d s > %d s)' % (i + 1, ch["title"], ct, total))
+        if ct not in ev_ts:
+            errors.append('capítulo %d ("%s", %d s) no coincide con el inicio de ningún evento' % (i + 1, ch["title"], ct))
+
+    # ── P6. Patrones de identidad (schema) ──
+    if not re.fullmatch(r"[a-z0-9-]+", str(doc["preaching_id"])):
+        errors.append('preaching_id "%s" viola el pattern ^[a-z0-9-]+$' % doc["preaching_id"])
+    if not re.fullmatch(r"[a-z]{2}", str(doc["language"])):
+        errors.append('language "%s" viola el pattern ^[a-z]{2}$' % doc["language"])
+    if len(str(doc["title"])) > 200:
+        errors.append('title excede maxLength 200 (%d)' % len(str(doc["title"])))
+
+    if errors:
+        return errors, notes
+    print("OK: preaching %d checkpoints 00:00->%02d:%02d (techo %d s), %d capítulos"
+          % (len(eventos), relojes[-1][0] // 60, relojes[-1][0] % 60, total, ch_n))
+    return [], notes
+
+
 def validate_study(s):
     errors = []
 
@@ -255,10 +378,11 @@ def validate_study(s):
 def main():
     ap = argparse.ArgumentParser(description="Validación binaria de contigüidad de timeline (0->duración, sin huecos ni solapes).")
     ap.add_argument("file", help="Archivo .md del ejemplo (tabla de duración + timeline JSON)")
-    ap.add_argument("--mode", choices=["study", "meditation", "worship"], default=None,
+    ap.add_argument("--mode", choices=["study", "meditation", "worship", "preaching"], default=None,
                     help="study: tabla §4 + events/chapters numéricos (default auto). "
                          "meditation: timeline reloj MM:SS + duration_sec por evento + terminador end + silence_ratio. "
-                         "worship: sections[] start_sec/end_sec contiguas 0->duration_sec, enum §3, rango 2-5 min.")
+                         "worship: sections[] start_sec/end_sec contiguas 0->duration_sec, enum §3, rango 2-5 min. "
+                         "preaching: timeline[] checkpoints MM:SS estrictamente crecientes, enum del schema, 600-2700 s, chapters alineados.")
     args = ap.parse_args()
 
     try:
@@ -270,7 +394,9 @@ def main():
     # worship; events[] numérico => study
     mode = args.mode
     if mode is None:
-        if re.search(r'"timeline":\s*\[\s*\{\s*"timestamp":\s*"\d', s):
+        if '"preaching_id"' in s:
+            mode = "preaching"  # firma de reloj idéntica a meditation: discriminar antes del regex
+        elif re.search(r'"timeline":\s*\[\s*\{\s*"timestamp":\s*"\d', s):
             mode = "meditation"
         elif re.search(r'"sections":\s*\[\s*\{\s*"type"', s):
             mode = "worship"
@@ -281,6 +407,8 @@ def main():
         errors, notes = validate_meditation(s)
     elif mode == "worship":
         errors, notes = validate_worship(s)
+    elif mode == "preaching":
+        errors, notes = validate_preaching(s)
     else:
         errors = validate_study(s)
         notes = []
