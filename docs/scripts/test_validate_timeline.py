@@ -4,7 +4,7 @@
 #
 # Versión: 1.0.0 · Última actualización: 2026-12-06
 # Hogar: docs/scripts/test_validate_timeline.py
-# Contrato bajo prueba: docs/scripts/validate_timeline.py v1.1.0
+# Contrato bajo prueba: docs/scripts/validate_timeline.py v1.3.0
 # Especificación: docs/scripts/VALIDATOR-V1.1-MEDITATION-EVIDENCE.md (criterios 1-7)
 #
 # Ejecutar: python3 docs/scripts/test_validate_timeline.py
@@ -416,6 +416,142 @@ class CorpusWorshipRegression(unittest.TestCase):
                 self.assertEqual(r.returncode, 0, "%s: %s" % (name, r.stdout + r.stderr))
                 self.assertIn("OK: worship contiguo", r.stdout)
 
+
+
+
+# ── Fixtures y tests del dialecto preaching (v1.3.0) — Serie B09 ──
+
+PR_EVENTS = [
+    ("00:00", "voice", "intro", "Gancho y propósito."),
+    ("02:00", "voice", "punto_1", "Texto base."),
+    ("05:00", "illustration", "punto_1", "Ilustración."),
+    ("08:00", "voice", "punto_2", "Segundo punto."),
+    ("11:00", "application", "punto_2", "Aplicación."),
+    ("13:00", "voice", "conclusion", "Resumen y oración."),
+    ("14:30", "cta", "outro", "Disclaimers y CTA."),
+]
+
+PR_CHAPTERS = [
+    ("Introducción", "00:00"),
+    ("Punto 1", "02:00"),
+    ("Conclusión", "13:00"),
+]
+
+def pr_ev(ts, typ, sec, txt="Texto."):
+    return '{ "timestamp": "%s", "type": "%s", "section": "%s", "text": "%s" }' % (ts, typ, sec, txt)
+
+def preaching_md(events=None, chapters=None, duration_sec=900,
+                 pid="synthetic-preaching-001", language="es",
+                 title="Sermón sintético", wrap_json=True):
+    """Documento preaching sintético conforme al dialecto del corpus (B09)."""
+    evs = list(PR_EVENTS) if events is None else events
+    chs = list(PR_CHAPTERS) if chapters is None else chapters
+    doc = [
+        "```json",
+        "{",
+        '  "preaching_id": "%s",' % pid,
+        '  "title": "%s",' % title,
+        '  "language": "%s",' % language,
+        '  "duration_sec": %d,' % duration_sec,
+        '  "timeline": [',
+    ]
+    doc += ["    " + pr_ev(*e) + "," for e in evs[:-1]]
+    doc += ["    " + pr_ev(*evs[-1])]
+    doc += ["  ],", '  "chapters": [']
+    doc += ['    { "title": "%s", "timestamp": "%s" },' % (t, c) for t, c in chs[:-1]]
+    doc += ['    { "title": "%s", "timestamp": "%s" }' % chs[-1]]
+    doc += ["  ]", "}", "```", ""]
+    if not wrap_json:  # P1: documento sin bloque timeline
+        return "# SYNTHETIC-PREACHING.md\n## Ritmo Fuego Celestial AI\n\nProsa sin timeline.\n"
+    return "# SYNTHETIC-PREACHING.md\n## Ritmo Fuego Celestial AI\n\n" + "\n".join(doc)
+
+class PreachingPositives(unittest.TestCase):
+    """Preaching: auto-detección por preaching_id y modo explícito."""
+
+    def test_auto_detect_preaching_id(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            r = run_validator(tmp, preaching_md(), mode=None)
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            self.assertIn("OK: preaching", r.stdout)
+
+    def test_mode_explicito_preaching(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            r = run_validator(tmp, preaching_md(), mode="preaching")
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            self.assertIn("OK: preaching", r.stdout)
+
+class PreachingNegatives(unittest.TestCase):
+    """Preaching: un negativo por criterio P1-P6 del dialecto."""
+
+    def test_P1_sin_bloque_timeline(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            r = run_validator(tmp, preaching_md(wrap_json=False), mode="preaching")
+            self.assertNotEqual(r.returncode, 0)
+            self.assertIn("bloque timeline preaching no encontrado", r.stdout + r.stderr)
+
+    def test_P2_reloj_no_creciente(self):
+        evs = list(PR_EVENTS)
+        evs[3] = ("01:00", "voice", "punto_2", "Regresa el reloj.")
+        with tempfile.TemporaryDirectory() as tmp:
+            r = run_validator(tmp, preaching_md(events=evs), mode="preaching")
+            self.assertNotEqual(r.returncode, 0)
+            self.assertIn("no creciente", r.stdout + r.stderr)
+
+    def test_P3_section_fuera_de_enum(self):
+        evs = list(PR_EVENTS)
+        evs[3] = ("08:00", "voice", "ponto_1", "La lesión portuguesa como centinela.")
+        with tempfile.TemporaryDirectory() as tmp:
+            r = run_validator(tmp, preaching_md(events=evs), mode="preaching")
+            self.assertNotEqual(r.returncode, 0)
+            self.assertIn('section "ponto_1" fuera del enum', r.stdout + r.stderr)
+
+    def test_P4_duracion_fuera_de_rango(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            r = run_validator(tmp, preaching_md(duration_sec=500), mode="preaching")
+            self.assertNotEqual(r.returncode, 0)
+            self.assertIn("fuera del rango 600-2700", r.stdout + r.stderr)
+
+    def test_P5_capitulo_desalineado(self):
+        chs = [("Introducción", "00:00"), ("Punto 1", "02:30")]
+        with tempfile.TemporaryDirectory() as tmp:
+            r = run_validator(tmp, preaching_md(chapters=chs), mode="preaching")
+            self.assertNotEqual(r.returncode, 0)
+            self.assertIn("no coincide con el inicio de ningún evento", r.stdout + r.stderr)
+
+    def test_P6_id_viola_pattern(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            r = run_validator(tmp, preaching_md(pid="Synthetic_001"), mode="preaching")
+            self.assertNotEqual(r.returncode, 0)
+            self.assertIn("preaching_id", r.stdout + r.stderr)
+            self.assertIn("pattern", r.stdout + r.stderr)
+
+class PreachingCorpusLock(unittest.TestCase):
+    """Lock de regresión: censo nominal 4/5 (ARABIC con expediente, no en el censo)."""
+
+    PR_FILES = [
+        "EXAMPLE-PREACHING-JOB-40MIN-APPROVED.md",
+        "EXAMPLE-PREACHING-PORTUGUESE-APPROVED.md",
+        "EXAMPLE-PREACHING-APPROVED.md",
+        "EXAMPLE-PREACHING-CHILDREN-ENGLISH-APPROVED.md",
+    ]
+
+    def test_corpus_preaching_4_de_5(self):
+        for name in self.PR_FILES:
+            with self.subTest(name):
+                r = subprocess.run(
+                    [sys.executable, str(SCRIPT), str(EXAMPLES / name), "--mode", "preaching"],
+                    capture_output=True, text=True)
+                self.assertEqual(r.returncode, 0, "%s: %s" % (name, r.stdout + r.stderr))
+                self.assertIn("OK: preaching", r.stdout)
+
+    def test_arabic_expediente_esperado_fail(self):
+        """ARABIC sin reloj: el expediente B09 convertido en contrato en pie."""
+        r = subprocess.run(
+            [sys.executable, str(SCRIPT),
+             str(EXAMPLES / "EXAMPLE-PREACHING-ARABIC-APPROVED.md"), "--mode", "preaching"],
+            capture_output=True, text=True)
+        self.assertNotEqual(r.returncode, 0, "ARABIC pobló su timeline: cerrar el expediente y actualizar este lock")
+        self.assertIn("bloque timeline preaching no encontrado", r.stdout + r.stderr)
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
