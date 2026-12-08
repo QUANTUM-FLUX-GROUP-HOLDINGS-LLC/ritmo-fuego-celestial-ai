@@ -119,7 +119,7 @@ Todos los ejemplos de este índice comparten plantilla v1.1.x, que garantiza:
 Preaching    30+40  12min  25min  ⏳¹    ⏳¹    25min
 Meditation   5x4²   5min   5min   5min   5min   5min
 Worship      3+3³   3+3³   3+3³   ⏳¹    ⏳¹    ⏳
-Study        30min³ 30min³ 30min³ ⏳¹    ⏳¹    ⏳
+Study        30min³ 30min³ 30min³ 30min³    30min³    ⏳
 ```
 ¹ Bloqueado por Pendiente 2 (asesoría legal zh/hi).
 ² Español tiene 4 variantes de meditación: base, madrugar, niños, teen.
