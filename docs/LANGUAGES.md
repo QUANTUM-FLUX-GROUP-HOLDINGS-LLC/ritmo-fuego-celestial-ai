@@ -2,7 +2,7 @@
 ## Ritmo Fuego Celestial AI
 
 **Versión:** 1.0.0
-**Última actualización:** 2026-12-06
+**Última actualización:** 2026-12-08
 **Aplica a:** todo el proyecto (30 idiomas).
 **Fuente canónica:** este documento; `pipeline/config/languages.json` se genera desde aquí.
 
@@ -25,10 +25,10 @@
 | Español | es | SPANISH-APPENDIX v1.1.1 | No requerida (fuente) |
 | Inglés | en | ENGLISH-APPENDIX v1.1.0 | Recomendada |
 | Portugués | pt | PORTUGUESE-APPENDIX v1.1.0 | Recomendada (BR/PT) |
-| Chino mandarín | zh | CHINESE-APPENDIX v1.1.0 | 🔴 **Obligatoria** (Pendiente 2) |
-| Hindi | hi | HINDI-APPENDIX v1.1.0 | 🔴 **Obligatoria** (Pendiente 2) |
+| Chino mandarín | zh | CHINESE-APPENDIX v1.1.1 | 🔴 **Obligatoria** (Pendiente 2) |
+| Hindi | hi | HINDI-APPENDIX v1.1.1 | 🔴 **Obligatoria** (Pendiente 2) |
 
-Estado: 5 anexos redactados; 2 bloqueados por asesoría legal (zh, hi). Ejemplos de contenido: meditation 5/5 ✓ · preaching 3/5 N1 (es, en, pt ✓; zh, hi pendientes por asesoría legal — errata v anterior: contaba pt como pendiente cuando está comiteado desde el 11-24) · study 3/3 (es, en, pt ✓ — fundación trilingüe B05).
+Estado: 5 anexos redactados; 2 bloqueados por asesoría legal (zh, hi). Ejemplos de contenido: meditation 5/5 ✓ · preaching 3/5 N1 (es, en, pt ✓; zh, hi pendientes por asesoría legal — errata v anterior: contaba pt como pendiente cuando está comiteado desde el 11-24) · study 5/5 (es, en, pt, zh, hi ✓ — doble línea N1 completa, series B05-B11; zh/hi ejemplos de referencia, publicación gated tras asesoría legal — Pendiente 2).
 
 ## 3. Nivel 2 — Voluntarios (5) — Fase 6
 

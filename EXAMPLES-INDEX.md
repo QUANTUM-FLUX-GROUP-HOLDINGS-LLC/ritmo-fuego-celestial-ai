@@ -1,9 +1,10 @@
 # EXAMPLES-INDEX.md — Índice de Ejemplos Aprobados
 ## Ritmo Fuego Celestial AI
 
-**Versión:** 1.1.9
-**Última actualización:** 2026-12-06
+**Versión:** 1.1.10
+**Última actualización:** 2026-12-08
 **Uso:** Referencia canónica del pipeline de generación, revisión y publicación. Cada ejemplo aquí listado APRUEBA de verdad sus propios filtros (los v1.0.0 de la conversación previa violaban sus tablas — fueron reemplazados).
+**Cambios v1.1.10:** N1 ZH+HI de la vertical study — §1.4 Vertical Study (5): `study-romans-01` ZH (Rom 1:1-17, CUV 1919, verificada contra fuente PD antes de escribir con huella 1919/2010: 希利尼人/以致于信/阻挡 — RCUV excluida) e HI (Rom 1:1-17, Hindi Old Version NT 1874, verificada contra scan primario Princeton NOT_IN_COPYRIGHT antes de escribir; 8 marcas ratificadas por el mantenedor; ortografía de época preservada). Serie B11. Corpus total: 25 EXAMPLE-* contado por familias contra el disco. Study cierra N1 5/5 — doble línea de género completa (preaching 5/5 en B10, study 5/5 en B11); publicación zh/hi gated tras asesoría legal (Pendiente 2).
 **Cambios v1.1.9:** N1 PT de la vertical study — §1.4 Vertical Study (3): `study-romans-01` (Rom 1:1-17, Almeida rev. 1911), primer ejemplo en portugués, verificado contra fuente PD antes de escribir (bibliaalmeida.com; ediciones modernas derivadas con reclamos de copyright NO usadas). Corpus total: 23 EXAMPLE-* contado por familias contra el disco. Errata heredada confesada: el header quedó en v1.1.7 durante la entrada v1.1.8 (`baa7b8c` añadió el contenido de cambios pero no bumpó el número); este bump salta directo a 1.1.9, la secuencia no se reescribe.
 **Cambios v1.1.8:** N1 EN de la vertical study — §1.4 Vertical Study (2): `study-romans-01` (Rom 1:1-17, KJV), primer ejemplo en inglés, KJV verificada contra fuente PD antes de escribir. Remediación §3.5: el parche original abortó por centinela genérico (ed.18 №9) y el push salió sin índice — breach de mismo-push registrado en el acta B04. Corpus total: 22 EXAMPLE-* contado por familias contra el disco. Identificadores alineados en `study-romans` (pregunta del watermark del ES registrada para el acta B04).
 
@@ -50,17 +51,21 @@
 
 > Diversidad worship conforme a la regla x1/x2 (**formalizada en LYRICS-GUIDELINES §7, v1.3.0**): seis tracks, seis géneros, seis fundaciones bíblicas distintas, tres idiomas con N2 mínima cubierta. Cero repetición temática en cualquier idioma.
 
-### 1.4 Vertical Study (3)
+### 1.4 Vertical Study (5)
 
 | # | Archivo | Idioma | Nivel | Serie | Duración | Nota |
 |---|---|---|---|---|---|---|
 | 21 | `docs/examples/EXAMPLE-STUDY-ROMANOS-01-APPROVED.md` | es | N1* | `study-romanos` 1/8 | 30 min | "El Evangelio Como Potencia de Dios" — Rom 1:1-17 (RV 1909); primer ejemplo de la vertical; disputas etiquetadas (Rom 1:17); disclaimer extendido; nace contra suelo comiteado el mismo día |
 | 22 | `docs/examples/EXAMPLE-STUDY-ROMANS-01-ENGLISH-APPROVED.md` | en | N1* | `study-romans` 1/8 | 30 min | "The Gospel as the Power of God" — Rom 1:1-17 (KJV); primer ejemplo en inglés de la vertical; disputas etiquetadas (Rom 1:17); disclaimer extendido; timeline contiguo 0->1800 |
 | 23 | `docs/examples/EXAMPLE-STUDY-ROMANS-01-PORTUGUESE-APPROVED.md` | pt | N1* | `study-romans` 1/8 | 30 min | "O Evangelho Como Poder de Deus" — Rom 1:1-17 (Almeida rev. 1911); primer ejemplo en portugués de la vertical; N1 PT cierra la fundación trilingüe (es/en/pt); triple identificador alineado desde el nacimiento; disputas etiquetadas (Rom 1:17); timeline contiguo 0->1800 |
+| 24 | `docs/examples/EXAMPLE-STUDY-ROMANS-01-MANDARIN-APPROVED.md` | zh | N1* | `study-romans` 1/8 | 30 min | "福音——神的大能" — Rom 1:1-17 (CUV 1919); primer ejemplo en mandarín de la vertical; CUV verificada contra fuente PD antes de escribir con huella 1919/2010 (希利尼人/以致于信/阻挡, RCUV excluida); triple identificador alineado; disputas etiquetadas (Rom 1:17); timeline contiguo 0->1800 |
+| 25 | `docs/examples/EXAMPLE-STUDY-ROMANS-01-HINDI-APPROVED.md` | hi | N1* | `study-romans` 1/8 | 30 min | "सुसमाचार — परमेश्वर की सामर्थ्य" — Rom 1:1-17 (Hindi Old Version NT 1874, Mission Press Allahabad); primer ejemplo en hindi de la vertical; OV 1874 verificada contra scan primario (Princeton NOT_IN_COPYRIGHT, archive.org/details/newtestamentinhi00alla) antes de escribir — 8 marcas ratificadas, ortografía de época preservada; N1 ZH+HI cierran la doble línea 5/5; publicación gated tras asesoría legal (Pendiente 2); timeline contiguo 0->1800 |
 
 > *Nivel de revisión: study exige **N2 mínimo — N3 PROHIBIDO** (ADR 0004 §5, checklist study-v1 §5). La metadata del ejemplo documenta la condición de publicación como ejemplo de referencia (hasta F5).
 
 **Fundación trilingüe cerrada:** study cubre es/en/pt 1/8 en la serie fundación — la vertical queda trilingüe en su N1 (Romanos 1:1-17 en RV 1909, KJV y Almeida rev. 1911).
+
+**Doble línea N1 completa (Serie B11):** study cubre es/en/pt/zh/hi 1/8 — la vertical queda pentalingüe en su N1 (Rom 1:1-17 en RV 1909, KJV, Almeida rev. 1911, CUV 1919 y Hindi OV 1874). Preaching cerró 5/5 en B10; study cierra 5/5 aquí — ambas verticales N1 completas.
 
 ---
 
