@@ -1,4 +1,13 @@
 # CHANGELOG.md — Historial de Versiones del Repo
+
+## [2026-12-08] Serie B11 — población study zh/hi → study 5/5 — doble línea N1 completa
+
+- **feat(study):** `study-romans-01` ZH (Rom 1:1-17, CUV 1919 con huella 1919/2010: 希利尼人/以致于信/阻挡 — RCUV excluida) (`99e02a7`) e HI (Rom 1:1-17, Hindi Old Version NT 1874 verificada contra scan primario Princeton NOT_IN_COPYRIGHT; 8 marcas ratificadas por el mantenedor; ortografía de época preservada) (`385bde3`).
+- **docs(adr):** primera enmienda de ADR de la casa — 0004 §4 hindi: de "sin traducción PD consolidada" a OV 1874 verificada; gate de asesoría legal (Pendiente 2) conservado (`99297ed`).
+- **docs(index):** índice v1.1.10 (filas 24/25) + LANGUAGES study 5/5 + errata anexos zh/hi v1.1.1 (`086c26d`) — remediación §3.5 por push subsiguiente (cadáver №6, segunda violación de la historia, confesada en sesión).
+- **test(scripts)+ci:** lock corpus study 3→5 y runner 23→25 (`8498136`); fix backslash de continuación (`afb9c81`) — cadáveres №7 (pipe no gatea commit) y №4 (verde por eco) con vacunas.
+- Batería 35/35 · runner 25/25 · regresión sagrada intacta · ocho cadáveres con vacuna.
+
 ## Ritmo Fuego Celestial AI
 
 Formato: Keep a Changelog · Versionado: la versión del proyecto sigue a VISION.md; los commits son granulares.
