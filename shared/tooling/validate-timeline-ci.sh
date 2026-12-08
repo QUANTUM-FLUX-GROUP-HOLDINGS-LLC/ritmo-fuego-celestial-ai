@@ -55,8 +55,8 @@ echo "── Timelines study (3, lista explícita — glob abolido B08) ──"
 for f in \
   docs/examples/EXAMPLE-STUDY-ROMANOS-01-APPROVED.md \
   docs/examples/EXAMPLE-STUDY-ROMANS-01-ENGLISH-APPROVED.md \
-  docs/examples/EXAMPLE-STUDY-ROMANS-01-PORTUGUESE-APPROVED.md
-  docs/examples/EXAMPLE-STUDY-ROMANS-01-MANDARIN-APPROVED.md
+  docs/examples/EXAMPLE-STUDY-ROMANS-01-PORTUGUESE-APPROVED.md \
+  docs/examples/EXAMPLE-STUDY-ROMANS-01-MANDARIN-APPROVED.md \
   docs/examples/EXAMPLE-STUDY-ROMANS-01-HINDI-APPROVED.md
 do
   [[ -f "$f" ]] && check "$f"
