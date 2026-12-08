@@ -1,5 +1,11 @@
 # CHANGELOG.md — Historial de Versiones del Repo
 
+## [2026-12-08] Serie B13 — profundidad study-romanos 3/8
+
+- **feat(study):** `study-romanos-03` ES (Rom 2:1-16, RV 1909 verificada contra fuentes PD ANTES de escribir en sesión — Wikisource ed. RV 1909 vv1-16 completos + cruce saintebible.com y bibliaportugues.com/rvr, familia BibleHub RVR 1909; 0 disenso sustantivo sobre la pericopa; variante menor de transmisión v12 «todos lo que/todos los que» registrada; huella de época: cuaquiera que juzgas/inexcusable/enojo é ira/el Judío primeramente; pasaje disputado etiquetado; puente a Rom 3 sin citar texto no verificado) (`30bab68`). Segundo avance de profundidad de la vertical study (serie 2→3 de 8).
+- **docs(index)+test+ci:** índice v1.1.11→v1.1.12 (fila 27, §1.4 a 7 filas, línea de cobertura de serie: parte 1 5/5 · parte 2 1/5 · parte 3 1/5) + LANGUAGES profundidad parte 3 + lock corpus study 6→7 (`test_corpus_study_7_de_7`) + runner lista explícita 6→7 con cabecera de corpus 25→27 (`769a8c0` — instrumentos corridos con exit real capturado antes del commit: batería 35/35 verde, runner 27/27 verde).
+- **docs(handoffs):** acta B13 — tres cadáveres con vacuna, verificados por grep contra el acta antes del commit de cierre (tradición B12 de dos generaciones): la verificación narrada antes de correrse (segunda generación de la estirpe madre — cantó «revelación» donde la fuente trae «manifestación», texto fabricado contra memoria, cazado por confesión antes de contaminar el ejemplar), la huella deformada por el copista («cualera» por «cuaquiera», cazada por grep en vivo), el fantasma de duplicación en LANGUAGES (dirimido contra git diff). Variante heredada Rom 1:17 cerrada por censo sin tocar ejemplar. Session abierta por decreto directo sobre cola B12 §6, octava verificación consecutiva del push previo (rev-parse de hash completo, `aca9b96` en ambos árboles).
+
 ## [2026-12-08] Serie B12 — profundidad study-romanos 2/8 + censo C2PA F0.4
 
 - **feat(study):** `study-romanos-02` ES (Rom 1:18-32, RV 1909 verificada contra fuente PD antes de escribir en sesión — Wikisource, edición Reina-Valera 1909; huella de época: impiedad é injusticia/fué entenebrecido/se hicieron fatuos; pasaje disputado etiquetado; puente a Rom 2 sin citar texto no verificado) (`176e56a`). Primer avance de profundidad de la vertical study (serie 1→2 de 8).
