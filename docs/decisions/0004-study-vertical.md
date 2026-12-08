@@ -27,7 +27,7 @@ El catálogo original definió 3 verticales (worship, preaching, meditation). El
    | Portugués | Almeida (original) | Bajo |
    | Chino mandarín | 和合本 CUV (1919) | Bajo |
    | Árabe | Van Dyck | Bajo |
-   | Hindi | ⚠️ Sin traducción PD consolidada identificada | **Alto — resolver con asesoría legal antes de publicar** |
+   | Hindi | Hindi Old Version — NT 1874 (Mission Press, Allahabad; from the Baptist Mission Press edition w/ alterations; North India Bible Society) — PD por antigüedad, verificado contra scan primario (Princeton Theological Seminary, NOT_IN_COPYRIGHT, archive.org/details/newtestamentinhi00alla) | Bajo (texto PD); **publicación gated tras asesoría legal (Pendiente 2)** |
    | Francés | Louis Segond (1874) | Bajo |
    | Resto N3 | Definir por idioma en F6 | Verificar caso por caso |
 
@@ -65,5 +65,7 @@ El catálogo original definió 3 verticales (worship, preaching, meditation). El
 - [ ] F6.1: build del micro + tabla PD por los 30 idiomas
 
 ---
+
+> **Enmienda (2026-12-08, Serie B11):** fila hindi de la tabla §4 resuelta por censo: la traducción PD consolidada SÍ existe — Hindi Old Version, NT 1874 (linaje Kellogg/Baptist Mission Press), verificada contra scan primario antes de escribir (protocolo B05; marcas ratificadas por el mantenedor: पावल/अलग किया गया/दाउद/ईश्वर/नहिन लजाता/विशवाससे विशवास/धर्मी जन जीयेगा/क्रोध). El gate de publicación por asesoría legal (Pendiente 2) SE CONSERVA — la verificación documenta la traducción, no sustituye a la asesoría.
 
 > **Enmienda (2026-12-05):** las menciones de Quantum Flux Group Holdings LLC como decisor/titular en este ADR se conservan como registro histórico. La titularidad y contraparte vigente es **Ritmo Fuego Celestial AI LLC** (Delaware) — ver ADR 0003, Enmienda 2, y CHANGELOG [2026-12-05].

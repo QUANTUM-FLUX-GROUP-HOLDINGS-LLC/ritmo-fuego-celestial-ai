@@ -82,7 +82,7 @@ REGLAS (más estrictas que study, porque no hay enseñanza que mitigue):
 | {TEXTO_BASE} | ej: "Romanos 8:1-17" | Pasaje de ESTA parte |
 | {SERIE} | ej: `study-romanos` | Numeración `study-{libro}-{nn}` (ADR 0004 §2) |
 | {PARTE_N}/{TOTAL_PARTES} | ej: 2/8 | Cada parte se sostiene sola Y remite a la serie |
-| {TRADUCCION_PD} | RV 1909 (es) · KJV (en) · Almeida (pt) · CUV 1919 (zh) · Van Dyck (ar) · Segond 1874 (fr) | Tabla ADR 0004 §4; hi SIN traducción PD — bloqueado |
+| {TRADUCCION_PD} | RV 1909 (es) · KJV (en) · Almeida (pt) · CUV 1919 (zh) · Van Dyck (ar) · Segond 1874 (fr) · Hindi OV 1874 (hi) | Tabla ADR 0004 §4; hi Hindi OV 1874 verificado contra scan (Serie B11) — publicación gated tras asesoría legal (Pendiente 2) |
 
 ## 2b. Variables exclusivas del modo audio-bible
 
