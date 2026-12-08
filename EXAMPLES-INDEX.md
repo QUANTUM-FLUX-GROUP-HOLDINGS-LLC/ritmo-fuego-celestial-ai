@@ -1,9 +1,10 @@
 # EXAMPLES-INDEX.md — Índice de Ejemplos Aprobados
 ## Ritmo Fuego Celestial AI
 
-**Versión:** 1.1.11
+**Versión:** 1.1.12
 **Última actualización:** 2026-12-08
 **Uso:** Referencia canónica del pipeline de generación, revisión y publicación. Cada ejemplo aquí listado APRUEBA de verdad sus propios filtros (los v1.0.0 de la conversación previa violaban sus tablas — fueron reemplazados).
+**Cambios v1.1.12:** segundo avance de profundidad de la vertical study — §1.4 Vertical Study (7): `study-romanos-03` (Rom 2:1-16, RV 1909), segundo ejemplo de avance de serie (2→3 de 8), verificado contra fuentes PD antes de escribir (Wikisource, edición Reina-Valera 1909; cruzado con saintebible.com y bibliaportugues.com/rvr, familia BibleHub RVR 1909 — 0 disenso sustantivo sobre la pericopa; variante menor de transmisión v12 «todos lo que/todos los que» registrada en el acta; huella de época: cuaquiera que juzgas/inexcusable/enojo é ira/el Judío primeramente). Serie B13. Corpus total: 27 EXAMPLE-* contado por familias contra el disco. Pasaje disputado etiquetado; timeline contiguo 0->1800 espejo N1; puente a Rom 3 sin citar texto no verificado.
 **Cambios v1.1.11:** primer avance de profundidad de la vertical study — §1.4 Vertical Study (6): `study-romanos-02` (Rom 1:18-32, RV 1909), primer ejemplo de avance de serie (1→2 de 8), verificado contra fuente PD antes de escribir (Wikisource, edición Reina-Valera 1909; huella de época: impiedad é injusticia/fué entenebrecido/se hicieron fatuos). Serie B12. Corpus total: 26 EXAMPLE-* contado por familias contra el disco. Pasaje disputado etiquetado; timeline contiguo 0->1800 espejo N1; puente a Rom 2 sin citar texto no verificado.
 **Cambios v1.1.10:** N1 ZH+HI de la vertical study — §1.4 Vertical Study (5): `study-romans-01` ZH (Rom 1:1-17, CUV 1919, verificada contra fuente PD antes de escribir con huella 1919/2010: 希利尼人/以致于信/阻挡 — RCUV excluida) e HI (Rom 1:1-17, Hindi Old Version NT 1874, verificada contra scan primario Princeton NOT_IN_COPYRIGHT antes de escribir; 8 marcas ratificadas por el mantenedor; ortografía de época preservada). Serie B11. Corpus total: 25 EXAMPLE-* contado por familias contra el disco. Study cierra N1 5/5 — doble línea de género completa (preaching 5/5 en B10, study 5/5 en B11); publicación zh/hi gated tras asesoría legal (Pendiente 2).
 **Cambios v1.1.9:** N1 PT de la vertical study — §1.4 Vertical Study (3): `study-romans-01` (Rom 1:1-17, Almeida rev. 1911), primer ejemplo en portugués, verificado contra fuente PD antes de escribir (bibliaalmeida.com; ediciones modernas derivadas con reclamos de copyright NO usadas). Corpus total: 23 EXAMPLE-* contado por familias contra el disco. Errata heredada confesada: el header quedó en v1.1.7 durante la entrada v1.1.8 (`baa7b8c` añadió el contenido de cambios pero no bumpó el número); este bump salta directo a 1.1.9, la secuencia no se reescribe.
@@ -52,7 +53,7 @@
 
 > Diversidad worship conforme a la regla x1/x2 (**formalizada en LYRICS-GUIDELINES §7, v1.3.0**): seis tracks, seis géneros, seis fundaciones bíblicas distintas, tres idiomas con N2 mínima cubierta. Cero repetición temática en cualquier idioma.
 
-### 1.4 Vertical Study (6)
+### 1.4 Vertical Study (7)
 
 | # | Archivo | Idioma | Nivel | Serie | Duración | Nota |
 |---|---|---|---|---|---|---|
@@ -62,10 +63,11 @@
 | 24 | `docs/examples/EXAMPLE-STUDY-ROMANS-01-MANDARIN-APPROVED.md` | zh | N1* | `study-romans` 1/8 | 30 min | "福音——神的大能" — Rom 1:1-17 (CUV 1919); primer ejemplo en mandarín de la vertical; CUV verificada contra fuente PD antes de escribir con huella 1919/2010 (希利尼人/以致于信/阻挡, RCUV excluida); triple identificador alineado; disputas etiquetadas (Rom 1:17); timeline contiguo 0->1800 |
 | 25 | `docs/examples/EXAMPLE-STUDY-ROMANS-01-HINDI-APPROVED.md` | hi | N1* | `study-romans` 1/8 | 30 min | "सुसमाचार — परमेश्वर की सामर्थ्य" — Rom 1:1-17 (Hindi Old Version NT 1874, Mission Press Allahabad); primer ejemplo en hindi de la vertical; OV 1874 verificada contra scan primario (Princeton NOT_IN_COPYRIGHT, archive.org/details/newtestamentinhi00alla) antes de escribir — 8 marcas ratificadas, ortografía de época preservada; N1 ZH+HI cierran la doble línea 5/5; publicación gated tras asesoría legal (Pendiente 2); timeline contiguo 0->1800 |
 | 26 | `docs/examples/EXAMPLE-STUDY-ROMANOS-02-APPROVED.md` | es | N1* | `study-romanos` 2/8 | 30 min | "La Ira de Dios y la Gloria Trocada" — Rom 1:18-32 (RV 1909); primer avance de profundidad de la vertical (serie 1→2 de 8); RV 1909 verificada contra fuente PD antes de escribir (Wikisource, edición Reina-Valera 1909; huella de época: impiedad é injusticia/fué entenebrecido/se hicieron fatuos); pasaje disputado etiquetado; timeline contiguo 0->1800 espejo N1; puente a Rom 2 sin citar texto no verificado |
+| 27 | `docs/examples/EXAMPLE-STUDY-ROMANOS-03-APPROVED.md` | es | N1* | `study-romanos` 3/8 | 30 min | "El Inexcusable se Pone de Pie" — Rom 2:1-16 (RV 1909); segundo avance de profundidad de la vertical (serie 2→3 de 8); RV 1909 verificada contra fuentes PD antes de escribir (Wikisource, edición Reina-Valera 1909, cruzada con saintebible.com y bibliaportugues.com/rvr, familia BibleHub RVR 1909 — 0 disenso sustantivo sobre la pericopa; variante menor de transmisión v12 «todos lo que/todos los que» registrada en el acta; huella de época: cuaquiera que juzgas/inexcusable/enojo é ira/el Judío primeramente); pasaje disputado etiquetado; timeline contiguo 0->1800 espejo N1; puente a Rom 3 sin citar texto no verificado |
 
 > *Nivel de revisión: study exige **N2 mínimo — N3 PROHIBIDO** (ADR 0004 §5, checklist study-v1 §5). La metadata del ejemplo documenta la condición de publicación como ejemplo de referencia (hasta F5).
 
-**Cobertura de serie `study-romanos`/`study-romans`:** parte 1 **5/5 idiomas** N1 (es/en/pt/zh/hi, series B03-B11) · parte 2 **1/5** (es, Serie B12) · partes 3-8 **0** — la profundidad sigue por paridad de idiomas y partes (B05 §7.3).
+**Cobertura de serie `study-romanos`/`study-romans`:** parte 1 **5/5 idiomas** N1 (es/en/pt/zh/hi, series B03-B11) · parte 2 **1/5** (es, Serie B12) · parte 3 **1/5** (es, Serie B13) · partes 4-8 **0** — la profundidad sigue por paridad de idiomas y partes (B05 §7.3).
 
 **Fundación trilingüe cerrada:** study cubre es/en/pt 1/8 en la serie fundación — la vertical queda trilingüe en su N1 (Romanos 1:1-17 en RV 1909, KJV y Almeida rev. 1911).
 

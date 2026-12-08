@@ -7,7 +7,7 @@
 # embebidos — recenso B09: 2 existían y cuadraban tras normalizar, 2 nacieron aquí).
 # Los tests de contrato: docs/scripts/test_validate_timeline.py (batería 35/35).
 #
-# Este runner valida TODO el corpus susceptible — 25 EXAMPLE-* — no solo los
+# Este runner valida TODO el corpus susceptible — 27 EXAMPLE-* — no solo los
 # modificados en el PR: en CI el checkout es barato y un parche en un archivo
 # puede romper a otro (los ratios comparativos de las tablas ya lo hicieron una
 # vez, B06 §7.1). TODAS las listas son EXPLÍCITAS: el glob MEDITATION-*-APPROVED
@@ -51,14 +51,15 @@ do
   [[ -f "$f" ]] && check "$f"
 done
 
-echo "── Timelines study (6 de 6, lista explícita — glob abolido B08; Serie B12: +es study-romanos-02) ──"
+echo "── Timelines study (7 de 7, lista explícita — glob abolido B08; Serie B13: +es study-romanos-03) ──"
 for f in \
   docs/examples/EXAMPLE-STUDY-ROMANOS-01-APPROVED.md \
   docs/examples/EXAMPLE-STUDY-ROMANS-01-ENGLISH-APPROVED.md \
   docs/examples/EXAMPLE-STUDY-ROMANS-01-PORTUGUESE-APPROVED.md \
   docs/examples/EXAMPLE-STUDY-ROMANS-01-MANDARIN-APPROVED.md \
   docs/examples/EXAMPLE-STUDY-ROMANS-01-HINDI-APPROVED.md \
-  docs/examples/EXAMPLE-STUDY-ROMANOS-02-APPROVED.md
+  docs/examples/EXAMPLE-STUDY-ROMANOS-02-APPROVED.md \
+  docs/examples/EXAMPLE-STUDY-ROMANOS-03-APPROVED.md
 do
   [[ -f "$f" ]] && check "$f"
 done
