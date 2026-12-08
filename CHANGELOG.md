@@ -1,5 +1,13 @@
 # CHANGELOG.md — Historial de Versiones del Repo
 
+## [2026-12-08] Serie B12 — profundidad study-romanos 2/8 + censo C2PA F0.4
+
+- **feat(study):** `study-romanos-02` ES (Rom 1:18-32, RV 1909 verificada contra fuente PD antes de escribir en sesión — Wikisource, edición Reina-Valera 1909; huella de época: impiedad é injusticia/fué entenebrecido/se hicieron fatuos; pasaje disputado etiquetado; puente a Rom 2 sin citar texto no verificado) (`176e56a`). Primer avance de profundidad de la vertical study (serie 1→2 de 8).
+- **docs(index)+test+ci:** índice v1.1.10→v1.1.11 (fila 26, §1.4 a 6 filas, línea de cobertura de serie) + LANGUAGES profundidad + lock corpus study 5→6 (`test_corpus_study_6_de_6`) + runner lista explícita 5→6 con cabecera reparada (errata heredada: cantaba "study (3)") (`7753833` — amend confesado del commit eco `f51a26e`, que cantó instrumentos "en vivo" sin correrlos; el eco nunca llegó a origin).
+- **docs(handoffs):** esqueleto B12 v0.1 con Stage 0 corrido en apertura (`5a404ea` — séptima verificación consecutiva del push previo) + censo C2PA F0.4 (ADR 0003 §4): partición repo-ejecutable (casillas 4 plena, 1 prueba-local, 5 decisión formal) vs bloqueado-por-pipeline (casillas 2-3, pilar 2 vivo); evidencia corrida: test_c2pa.py 16 passed 1 skipped en el repo pipeline (`bc12715`).
+- **docs(handoffs):** errata de cierre B11 registrada en apertura: el commit `c11a116` canta 9 cadáveres, el acta B11 lista 8 — el noveno existe solo en el mensaje; vacuna estructural estrenada: grep del conteo contra el acta antes de cada commit de cierre.
+- Batería 35/35 · runner 26/26 · regresión sagrada intacta · cuatro cadáveres con vacuna, verificados por grep contra el acta.
+
 ## [2026-12-08] Serie B11 — población study zh/hi → study 5/5 — doble línea N1 completa
 
 - **feat(study):** `study-romans-01` ZH (Rom 1:1-17, CUV 1919 con huella 1919/2010: 希利尼人/以致于信/阻挡 — RCUV excluida) (`99e02a7`) e HI (Rom 1:1-17, Hindi Old Version NT 1874 verificada contra scan primario Princeton NOT_IN_COPYRIGHT; 8 marcas ratificadas por el mantenedor; ortografía de época preservada) (`385bde3`).
