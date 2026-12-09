@@ -28,7 +28,7 @@
 | Chino mandarín | zh | CHINESE-APPENDIX v1.1.1 | 🔴 **Obligatoria** (Pendiente 2) |
 | Hindi | hi | HINDI-APPENDIX v1.1.1 | 🔴 **Obligatoria** (Pendiente 2) |
 
-Estado: 5 anexos redactados; 2 bloqueados por asesoría legal (zh, hi). Ejemplos de contenido: meditation 5/5 ✓ · preaching 3/5 N1 (es, en, pt ✓; zh, hi pendientes por asesoría legal — errata v anterior: contaba pt como pendiente cuando está comiteado desde el 11-24) · study 5/5 N1 (es, en, pt, zh, hi ✓ — doble línea N1 completa, series B05-B11; zh/hi ejemplos de referencia, publicación gated tras asesoría legal — Pendiente 2) · profundidad: `study-romanos` parte 5 es ✓ (serie 5/8 — Serie B15).
+Estado: 5 anexos redactados; 2 bloqueados por asesoría legal (zh, hi). Ejemplos de contenido: meditation 5/5 ✓ · preaching 3/5 N1 (es, en, pt ✓; zh, hi pendientes por asesoría legal — errata v anterior: contaba pt como pendiente cuando está comiteado desde el 11-24) · study 5/5 N1 (es, en, pt, zh, hi ✓ — doble línea N1 completa, series B05-B11; zh/hi ejemplos de referencia, publicación gated tras asesoría legal — Pendiente 2) · profundidad: `study-romanos` parte 6 es ✓ (serie 6/8 — Serie B16).
 
 ## 3. Nivel 2 — Voluntarios (5) — Fase 6
 
