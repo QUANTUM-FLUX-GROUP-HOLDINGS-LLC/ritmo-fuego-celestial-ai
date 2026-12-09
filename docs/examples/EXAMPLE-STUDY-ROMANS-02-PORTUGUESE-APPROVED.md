@@ -59,7 +59,7 @@
 Notas de plantilha:
 
 - Numeração determinista conforme ADR 0004 §2: `study-romans-02` (série `study-{book}-{nn}`, slug inglês do livro — pronunciável em áudio, checklist §6). A parte 2 nasce contra o espelho tripla: estrutura da parte 2 es (ROMANOS-02), pedagogia da parte 2 en (ROMANS-02 EN) e o dialeto da parte 1 pt (ROMANS-01 PT, mesma tradução, mesma linhagem de fonte). Triple identificador alinhado desde o nascimento: track, série e marca d'água em `study-romans`.
-- **Copyright bíblico (checklist §4b):** Almeida (rev. 1911) — tabela ADR 0004 §4, português: `bible_translation_ref` + `copyright_status` populados como exige a casilha. Fora da tabela = não-geração. Edções modernas derivadas com reclamos de copyright NÃO foram utilizadas.
+- **Copyright bíblico (checklist §4b):** Almeida (rev. 1911) — tabela ADR 0004 §4, português: `bible_translation_ref` + `copyright_status` populados como exige a casilha. Fora da tabela = não-geração. Edições modernas derivadas com reclamos de copyright NÃO foram utilizadas.
 - Os hashes ilustram o formato `sha256:` + 64 hex; os reais são calculados em F6 sobre os arquivos finais (voz ainda não assinada — Pendente 1).
 - Os blocos de revisão documentam a condição de publicação (dupla assinatura, N2 mínimo — N3 proibido para study); exemplo de referência até contratar revisores (F5).
 
@@ -86,10 +86,10 @@ Paulo chama de entregas.
 
 Texto: «Porque do céu se manifesta a ira de Deus sobre toda a impiedade e
 injustiça dos homens, que detêm a verdade em injustiça. Porquanto o que de
-Deus se pode conhecer, é manifesto entre eles, porque Deus lho manifestou.
-Porque as coisas invisíveis dele, desde a criação do mundo, tanto o seu
-eterno poder como a sua divindade, se entendem e são claramente vistos pelas
-coisas que estão criadas, para que eles fiquem inexcusáveis» (Rom 1:18-20,
+Deus se pode conhecer neles está manifesto; porque Deus lho manifestou.
+Porque as suas coisas invisíveis, desde a criação do mundo, tanto o seu
+eterno poder, como a sua divindade, se entendem, e claramente se veem pelas
+coisas que estão criadas, para que fiquem inescusáveis» (Rom 1:18-20,
 Almeida).
 
 Explicação: a carta vira sobre um verbo negativo — manifesta-se — pregado
@@ -98,7 +98,7 @@ publicado do céu, dirigido a toda impiedade e injustiça. E repare no que a
 acusação realmente diz: não é que a verdade nunca estivesse disponível, é
 que ela foi detida. A criação não é um boato sobre Deus; é uma exposição —
 as coisas invisíveis claramente vistas pelas coisas criadas, o seu eterno
-poder e divindade. Por isso o veredito cai onde cai: inexcusáveis. O
+poder e divindade. Por isso o veredito cai onde cai: inescusáveis. O
 problema da raça humana não é falta de evidência, é verdade detida.
 
 Ilustração: é como se um tribunal afixasse o documento-chave na porta do
@@ -113,21 +113,21 @@ neutro — inclusive o ouvinte desta hora.
 [Ponto 2]
 
 Texto: «Porquanto, tendo conhecido a Deus, não o glorificaram como Deus, nem
-lhe deram graças; antes se desvaneceram em seus raciocínios, e ficou
-escuro o seu insensato coração. Dizendo-se sábios, tornaram-se loucos. E
-mudaram a glória do Deus incorruptível em semelhança de imagem de homem
-corruptível, e de aves, e de quadrúpedes, e de répteis. Pelo que também Deus
-os entregou à imundícia, pelas concupiscências de seus próprios corações, para
-desonrarem seus corpos entre si; os quais mudaram a verdade de Deus em
-mentira, e honraram e serviram a criatura mais do que o Criador, que é
-bendito eternamente. Amém» (Rom 1:21-25, Almeida).
+lhe deram graças; antes em seus discursos se desvaneceram, e o seu coração
+insensato se obscureceu. Dizendo-se sábios, tornaram-se loucos. E mudaram a
+glória do Deus incorruptível em semelhança de imagem de homem corruptível,
+e de aves, e de quadrúpedes, e de répteis. Pelo que também Deus os entregou
+às concupiscências de seus corações, à imundícia, para desonrarem seus
+corpos entre si: pois mudaram a verdade de Deus em mentira, e honraram e
+serviram mais a criatura do que o Criador, que é bendito eternamente.
+Amém» (Rom 1:21-25, Almeida).
 
 Explicação: aqui está a anatomia da queda em miniatura, e Paulo a desenha
 como uma troca. Conheceram a Deus — o verbo presume o conhecimento já
 estabelecido no ponto anterior — e na raiz do movimento há uma liturgia que
 para no meio do caminho: não o glorificaram como Deus, nem lhe deram
 graças. A ingratidão não é má educação aqui; é o primeiro movimento da
-queda. Daí a linha se curva para baixo: os raciocínios se desvanecem, o
+queda. Daí a linha se curva para baixo: os discursos se desvanecem, o
 coração escurece enquanto se declara sábio, e a troca de coroa é feita — a
 glória do Deus incorruptível permutada por imagens à semelhança do homem
 corruptível, aves, quadrúpedes, répteis. O versículo 25 nomeia a troca duas
@@ -148,12 +148,12 @@ transação inteira gira.
 
 [Ponto 3]
 
-Texto: «Pelo que também Deus os entregou às paixões infames» (Rom 1:26).
-«E como não reter a Deus em seu conhecimento, Deus os entregou a uma
-mente reprovada, para fazerem coisas que não convêm» (Rom 1:28). «Os quais,
-conhecendo o juízo de Deus, que os que cometem estas coisas são dignos de
-morte, não somente as fazem, mas também consentem com aqueles que as fazem»
-(Rom 1:32, Almeida).
+Texto: «Pelo que Deus os abandonou às paixões infames» (Rom 1:26). «E, como
+eles se não importaram de reconhecer a Deus, assim Deus os entregou a um
+sentimento perverso, para fazerem coisas que não convêm» (Rom 1:28). «Os
+quais, conhecendo a justiça de Deus (que são dignos de morte os que
+praticam tais coisas), não somente as fazem, mas também consentem aos que
+as fazem» (Rom 1:32, Almeida).
 
 Explicação: os versículos 26 e 27 desenrolam a segunda entrega sobre o
 terreno do corpo, e o versículo 28 a terceira sobre o terreno da mente; entre
@@ -185,7 +185,7 @@ ninguém tenha um lugar de onde julgar.
 [Aplicação prática]
 
 Três linhas que fluem do texto, como confrontação e não como receita
-pessoal. Primeira: a revelação deixa inexcusável — o problema humano não é
+pessoal. Primeira: a revelação deixa inescusável — o problema humano não é
 evidência faltando, é verdade detida; isso humilha a razão orgulhosa e
 consola a razão honesta. Segunda: o padrão do coração é troca — glória por
 imagens, verdade por mentira; adorar não é um setor da vida, é o motor que
@@ -199,7 +199,7 @@ luz se leia melhor. O texto confronta; a resposta pertence a cada ouvinte e
 [Ponte]
 
 E precisamente porque neste catálogo ninguém fica espectador, na próxima
-parte a palavra muda de direção: Romanos 2. O inexcusável do versículo 20
+parte a palavra muda de direção: Romanos 2. O inescusável do versículo 20
 vai se levantar, e a acusação vai virar-se para o que julga. Até lá: a ira
 manifestada, a troca, a entrega. E sobre tudo isso, o poder de Deus para
 salvação.
@@ -225,11 +225,11 @@ Shape conforme PROMPT-STUDY-MASTER §1 SALIDA B: eventos {timestamp, type, secti
       "bible_translation_ref": "João Ferreira de Almeida (rev. 1911)",
       "events": [
         { "timestamp": 0,    "type": "speech", "section": "Introdução",           "text": "Na parte anterior: o evangelho, poder de Deus. Hoje: aquilo de que ele salva…" },
-        { "timestamp": 180,  "type": "speech", "section": "Ponto 1",               "text": "A ira de Deus manifestada… verdade detida em injustiça; inexcusáveis (Rom 1:18-20)." },
+        { "timestamp": 180,  "type": "speech", "section": "Ponto 1",               "text": "A ira de Deus manifestada… verdade detida em injustiça; inescusáveis (Rom 1:18-20)." },
         { "timestamp": 720,  "type": "speech", "section": "Ponto 2",               "text": "Tendo conhecido a Deus, não o glorificaram… a glória trocada; Deus os entregou (Rom 1:21-25)." },
         { "timestamp": 1230, "type": "speech", "section": "Ponto 3",               "text": "Três entregas: corpo, mente, consentimento… o catálogo como espelho (Rom 1:26-32)." },
         { "timestamp": 1710, "type": "speech", "section": "Aplicação prática",   "text": "Inexcusáveis, a troca, a entrega — o fundo escuro para ler a luz…" },
-        { "timestamp": 1785, "type": "speech", "section": "Ponte",                "text": "Na próxima parte: Romanos 2. O inexcusável se levanta. [Disclaimer extendido]" }
+        { "timestamp": 1785, "type": "speech", "section": "Ponte",                "text": "Na próxima parte: Romanos 2. O inescusável se levanta. [Disclaimer extendido]" }
       ],
       "chapters": [
         { "timestamp": 0,    "text": "Introdução" },
@@ -260,12 +260,12 @@ Eventos contiguos (0→1800 sin huecos ni solapes) sumando exactamente `duration
 
 ## 5. Autoevaluación — Checklist study-v1 (auto-aplicado como ejemplo de referencia)
 
-| Sección | Estado | Nota |
+| Seção | Estado | Nota |
 |---|---|---|
 | §1 Fidelidad | ✅ | Cada punto abre con el texto citado (Almeida rev. 1911); introducción/puente derivan del pasaje; la arquitectura de la serie (8 partes sobre Romanos) respeta el libro — la parte 2 pone el fondo oscuro del que el poder de la parte 1 saca. Texto PT verificado contra fuentes vivas de dominio público ANTES de escribir (Serie B20 — bibliaalmeida.com, mesmo sítio-mestre da parte 1 PT; cruzado com família ARC/ACF; 0 dissenso substantivo nos 15 versos; artefato do sítio no v30 registrado e não-citado — vacuna aplicada). |
 | §2 Ortodoxia (suelo niceno) | ✅ | La ira de Dios manifestada desde el cielo sobre la impiedad; el Creador bendito eternamente, distinto de la criatura; el intercambio de gloria por imágenes leído como anatomía del pecado; sin sincretismo. |
 | §3 Humildad y autoridad | ✅ | La voz enseña, no decreta; **ninguna revelación privada**; ninguna aplicación pastoral individualizada; el pasaje disputado (el alcance de la acusación en vv18-32, y lo que significa que la ira se manifieste «agora» en la historia) **etiquetado** como familia de lecturas históricas, sin dogmatizar escuela; **disclaimer extendido** al cierre del estudio. |
-| §4 Idioma | ✅ | Portugués brasileño nativo; terminología teológica estándar (ira, impiedad, injusticia, mente reprovada); citas Almeida con su grafía señalada como tal. |
+| §4 Idioma | ✅ | Portugués brasileño nativo; terminología teológica estándar (ira, impiedad, injusticia, sentimento perverso); citas Almeida con su grafía señalada como tal. |
 | §4b Copyright | ✅ | Almeida (rev. 1911) — tabla ADR 0004 §4, portugués: `bible_translation_ref` + `copyright_status: "public_domain"` en metadata y timeline. Fuera de tabla = no-generación; aquí, dentro. |
 | §5 Público/N3 | ✅ | Adultos; sin manipulación emocional (la ira se maneja como veredicto del texto, no como pista de miedo); revisión N2 mínima — la metadata documenta la condición (N3 prohibido). |
 | §6 Navegación de serie | ✅ | `study-romans-02` determinista; la parte se sostiene sola (repasa su lugar en la carta sin depender de la parte 1) y tiende puente a Romanos 2 sin citar texto no verificado; sin spoilers violentos. |
