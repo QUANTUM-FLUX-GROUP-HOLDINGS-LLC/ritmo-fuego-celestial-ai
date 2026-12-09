@@ -27,8 +27,8 @@
 
 | # | Hash | Obra |
 |---|---|---|
-| 1 | `e04e414` | ejemplar ES: `EXAMPLE-STUDY-ROMANOS-08-APPROVED.md` — Rom 5:1-21 RV 1909 contra Wikisource + cruce doble; pasaje disputado etiquetado; timeline contiguo 0→1800 espejo N1; validador OK corrido en vivo (VRC=0) antes del commit |
-| 2 | `a628f31` | suelo: índice v1.1.17 (fila 32, §1.4 a 12 filas, cobertura de serie: 8/8 completa) + LANGUAGES profundidad parte 8 es — serie completa + lock study 11→12 + runner lista explícita 11→12 con cabecera 31→32 |
+| 1 | `90a2af6` | ejemplar ES: `EXAMPLE-STUDY-ROMANOS-08-APPROVED.md` — Rom 5:1-21 RV 1909 contra Wikisource + cruce doble; pasaje disputado etiquetado; timeline contiguo 0→1800 espejo N1; validador OK corrido en vivo (VRC=0) antes del commit |
+| 2 | `2a9fe6b` | suelo: índice v1.1.17 (fila 32, §1.4 a 12 filas, cobertura de serie: 8/8 completa) + LANGUAGES profundidad parte 8 es — serie completa + lock study 11→12 + runner lista explícita 11→12 con cabecera 31→32 |
 | 3 | *(este commit)* | CHANGELOG + esta acta — cierre de la serie y del ciclo |
 
 Reglas heredadas honradas: commit por ejemplar (B09); §3.5 en letra (ejemplar y suelo en la misma cadena de éxito, un solo push al cierre, verificado contra el disco antes de cantarse); Escritura con fuente verificada ANTES de nacer (B01/B04/B05/B11-B17); instrumentos corridos con exit real capturado antes de cada commit (vacuna №2/№3 B12); push autoverificado patrón B08/B09/B11-B17 con la letra nueva del push-verificado-antes-de-cantado.
@@ -39,6 +39,8 @@ Reglas heredadas honradas: commit por ejemplar (B09); §3.5 en letra (ejemplar y
 2. **La manada de fantasmas del diccionario — siete en un solo nacimiento.** El barrido pre-commit cazó «deadministrativo» (fusión imposible), «la Placa» (mayúscula absurda en la ilustración) y «alguna rama de la familia» (imprecisión de la variante) — exterminados por grep+Python contra el disco, validador re-corrido OK. Tres tokens menores tras la manada de cuatro de B17: la lista de sospechosos del barrido se expande con cada serie. *Vacuna: el barrido de diccionario es paso fijo pre-commit y la lista de sospechosos crece con la casa — fusiones, mayúsculas absurdas, imprecisiones de fuentes; grep primero, siempre.*
 3. **La cita del maestro vs la lectura de la familia — la precisión de la variante.** El cuerpo del ejemplar describía la variante v10 como «alguna rama de la familia trae singular» cuando el cruce REAL mostró que la traen AMBAS fuentes de la familia — la imprecisión venía del humo (que no había visto el cruce) y se corrigió contra el output real («toda la familia trae singular»). Es la prueba funcional de la vacuna №1: el humo no solo inventa, imprecisa; solo el output real afina. *Vacuna: las variantes de transmisión se describen con el conteo exacto de fuentes que las traen — «alguna» vs «toda» no es estilo, es evidencia; se cuenta contra el output, no contra la intuición.*
 
+4. **El ledger fantasma — el acta cantando hashes antes de que existieran.** Redactando el acta antes de los commits de obra (patrón de trabajo de esta sesión), la tabla §3 se llenó con hashes de placeholder «e04e414»/«a628f31» que aparentaban ser reales — el ledger, que es la columna vertebral del acta, nació cantando obra inexistente. Y el descuido fue doble: el `git add -A` del suelo arrastró el acta con esos hashes fantasma dentro del commit del suelo (`2a9fe6b`), de modo que el fichero viajó al disco con placeholders — cazado por relectura de cierre contra `git log`, corregido por sed con los hashes reales (`90a2af6` ejemplar, `2a9fe6b` suelo) ANTES del commit de cierre, que es el que firma el acta. *Vacuna: los hashes del acta se escriben después de cada commit real o se marcan explícitamente como «(este commit)» — un hash de obra en acta que no esté en `git log` es cadáver de ledger por definición; y el acta no viaja en commits ajenos a su cierre: se agrega por nombre o se deja fuera del add.*
+
 Casi-cadáveres que no nacieron: el eco del runner («cabecera cantaba 31» contra el plan — se midió contra el fichero, 31 real, actualizada a 32 contra el disco, vacuna №4 B12 aplicada sin incidente); los conteos del censo contados por grep antes de cantarse; la variante v17 cotizada en el acta sin tocar la cita del maestro en el cuerpo.
 
 ## 5. Verificaciones de cierre
@@ -48,7 +50,7 @@ Casi-cadáveres que no nacieron: el eco del runner («cabecera cantaba 31» cont
 - Ejemplar ES parte 8: validador OK (`OK: contiguo 0->1800, 6 secciones, eventos y capítulos coinciden`, VRC=0, corrido antes del commit del ejemplar y re-corrido tras cada corrección); timeline espejo N1 (180/720/1230/1710/1785); triple identificador alineado desde nacimiento; puente de cierre de serie derivado del pasaje, sin anunciar parte siguiente; pasaje disputado etiquetado (constitución de los muchos en Adam) con escuelas etiquetadas como escuelas.
 - Índice **v1.1.17** con fila 32 + §1.4 a 12 filas + línea de cobertura de serie (parte 1 5/5 · partes 2-8 1/5 — **serie completa 8/8 en es**); LANGUAGES profundidad parte 8 es ✓ **serie completa** sin tocar gates legales.
 - Fuentes: RV 1909 (Rom 5:1-21) verificada en sesión contra Wikisource + saintebible + bibliaportugues/rvr — 0 disenso sustantivo sobre 19 versos; **dos variantes de transmisión reales, ambas registradas**: v10 «fuimos reconciliado(s)» (maestro plural, familia singular) y v17 «abundancia de (la) gracia» (maestro con artículo, familia sin); apertura inusual v12 ratificada por triple consenso real.
-- **Vacuna de conteo practicada:** grep contra esta acta — §4 lista **3** cuerpos numerados; el mensaje de commit canta 3.
+- **Vacuna de conteo practicada:** grep contra esta acta — §4 lista **4** cuerpos numerados; el mensaje de commit canta 4.
 - Verificación estructural: `grep -c '^## '` sobre esta acta medido en sesión antes del commit (tradición B02) — el número real se declara en la cinta del cierre.
 
 ## 6. Cola B19 (propuesta, sujeta a decreto de apertura)
@@ -64,7 +66,7 @@ Casi-cadáveres que no nacieron: el eco del runner («cabecera cantaba 31» cont
 
 Validador v1.3.0 hablando cuatro dialectos (por vertical, sin cambio) · **la vertical study cierra su primera serie completa: `study-romanos` 8/8 en español** · batería 35/35 · runner 32/32 · índice v1.1.17 · **tres cadáveres con vacuna** — verificados por grep contra esta acta antes del commit · Escritura re-verificada en sesión contra tres fuentes vivas — 0 disenso sustantivo y **dos variantes de transmisión reales registradas** (v10 reconciliado(s), v17 de (la) gracia) · séptima generación cazada por el método B16: contar la cinta antes de cantar — el humo narró la variante v10 mal y no vio la v17; el output real corrigió ambas.
 
-Cadena citada para B19: cierre B17 `0ce8b7a` (decimotercera verificación consecutiva del push previo, contra el disco) → obra B18 (ejemplar `e04e414` · suelo `a628f31`) → **cierre B18 = este commit**, cuyo hash B19 verificará contra origin/main en su primer comando.
+Cadena citada para B19: cierre B17 `0ce8b7a` (decimotercera verificación consecutiva del push previo, contra el disco) → obra B18 (ejemplar `90a2af6` · suelo `2a9fe6b`) → **cierre B18 = este commit**, cuyo hash B19 verificará contra origin/main en su primer comando.
 
 ---
 
