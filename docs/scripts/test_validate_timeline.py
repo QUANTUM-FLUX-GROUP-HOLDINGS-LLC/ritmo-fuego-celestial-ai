@@ -238,9 +238,9 @@ class CorpusRealRegression(unittest.TestCase):
                 self.assertIn("OK: meditation", r.stdout)
                 self.assertNotIn("NOTA", r.stdout, "%s: la NOTA de ratio debía estar extinta tras B07" % name)
 
-    def test_corpus_study_11_de_11(self):
+    def test_corpus_study_12_de_12(self):
         studies = sorted(EXAMPLES.glob("EXAMPLE-STUDY-*-APPROVED.md"))
-        self.assertEqual(len(studies), 11, "corpus study esperaba 11 archivos (Serie B17: +es study-romanos-07), hay %d" % len(studies))
+        self.assertEqual(len(studies), 12, "corpus study esperaba 12 archivos (Serie B18: +es study-romanos-08), hay %d" % len(studies))
         for p in studies:
             with self.subTest(p.name):
                 r = subprocess.run([sys.executable, str(SCRIPT), str(p)],
