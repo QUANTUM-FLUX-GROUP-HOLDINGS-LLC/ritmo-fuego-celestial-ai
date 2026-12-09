@@ -51,7 +51,7 @@ do
   [[ -f "$f" ]] && check "$f"
 done
 
-echo "── Timelines study (12 de 12, lista explícita — glob abolido B08; Serie B18: +es study-romanos-08) ──"
+echo "── Timelines study (13 de 13, lista explícita — glob abolido B08; Serie B19: +en study-romans-02) ──"
 for f in \
   docs/examples/EXAMPLE-STUDY-ROMANOS-01-APPROVED.md \
   docs/examples/EXAMPLE-STUDY-ROMANS-01-ENGLISH-APPROVED.md \
@@ -59,6 +59,7 @@ for f in \
   docs/examples/EXAMPLE-STUDY-ROMANS-01-MANDARIN-APPROVED.md \
   docs/examples/EXAMPLE-STUDY-ROMANS-01-HINDI-APPROVED.md \
   docs/examples/EXAMPLE-STUDY-ROMANOS-02-APPROVED.md \
+  docs/examples/EXAMPLE-STUDY-ROMANS-02-ENGLISH-APPROVED.md \
   docs/examples/EXAMPLE-STUDY-ROMANOS-03-APPROVED.md \
   docs/examples/EXAMPLE-STUDY-ROMANOS-04-APPROVED.md \
   docs/examples/EXAMPLE-STUDY-ROMANOS-05-APPROVED.md \
