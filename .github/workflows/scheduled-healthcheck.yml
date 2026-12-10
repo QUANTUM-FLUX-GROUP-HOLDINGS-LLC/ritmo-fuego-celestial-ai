@@ -28,11 +28,13 @@ jobs:
               except Exception as e:
                   return (u, f'DOWN: {e}')
           with concurrent.futures.ThreadPoolExecutor() as ex:
-              for u, s in ex.map(ping, urls):
-                  mark = '✅' if s == 200 else '⚠️'
-                  print(f'{mark} {u} -> {s}')
-          downs = [1 for _, s in [(u, s) for u, s in map(ping, urls)] if s != 200]
-          downs = sum(1 for u, s in map(ping, urls) if s != 200)
+              results = list(ex.map(ping, urls))
+          downs = 0
+          for u, s in results:
+              mark = '✅' if s == 200 else '⚠️'
+              print(f'{mark} {u} -> {s}')
+              if s != 200:
+                  downs += 1
           sys.exit(0 if downs == 0 else 1)
           PY
       - name: Recordatorio
