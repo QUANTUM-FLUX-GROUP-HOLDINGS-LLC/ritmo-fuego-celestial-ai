@@ -14,10 +14,39 @@
       return;
     }
     engine.boot().then(function () {
+      App.applyHeader();
       window.RFCWorshipRouter.listen(App.route);
     }).catch(function (err) {
       console.error('[worship-app] boot falló:', err);
       App.showError('No pudimos cargar el catálogo. Reintentando…');
+    });
+  };
+
+  // Encabezado/estáticos traducibles (Serie S07): se repintan al cambiar de idioma.
+  App.applyHeader = function () {
+    var engine = window.RFCWorshipEngine;
+    var map = [
+      ['tagline', 'header.tagline'],
+      ['ai-badge', 'header.badge_ai'],
+      ['now-playing', 'header.select_track'],
+      ['loading-note', 'header.loading']
+    ];
+    for (var i = 0; i < map.length; i++) {
+      var el = document.getElementById(map[i][0]);
+      if (el) { el.textContent = engine.t(map[i][1]); }
+    }
+    var nav = document.getElementById('genre-nav');
+    if (nav) { nav.setAttribute('aria-label', engine.t('header.genre_nav')); }
+  };
+
+  // Cambio de idioma UI (Serie S07, molde S05): re-resuelve i18n + re-render.
+  // Devuelve la promesa de setForceLang; idioma inválido se rechaza sin romper la vista.
+  App.setLang = function (lang) {
+    var engine = window.RFCWorshipEngine;
+    return engine.setForceLang(lang).then(function (ok) {
+      App.applyHeader();
+      App.route(window.RFCWorshipRouter.parse(window.location.hash));
+      return ok;
     });
   };
 
@@ -47,11 +76,12 @@
   };
 
   App.renderHome = function () {
+    var engine = window.RFCWorshipEngine;
     var root = document.getElementById('view');
     var cat = window.RFCWorshipEngine.state.catalog;
     root.innerHTML = '';
     var h = document.createElement('h2');
-    h.textContent = 'Álbumes';
+    h.textContent = engine.t('ui.albums');
     root.appendChild(h);
 
     var grid = document.createElement('div');
@@ -75,13 +105,14 @@
   };
 
   App.renderAlbum = function (album) {
+    var engine = window.RFCWorshipEngine;
     var root = document.getElementById('view');
     root.innerHTML = '';
 
     var back = document.createElement('a');
     back.href = '#/';
     back.className = 'back-link';
-    back.textContent = '← Álbumes';
+    back.textContent = '← ' + engine.t('ui.albums');
     root.appendChild(back);
 
     var h = document.createElement('h2');
@@ -97,6 +128,7 @@
   };
 
   App.renderGenre = function (genre) {
+    var engine = window.RFCWorshipEngine;
     var root = document.getElementById('view');
     var cat = window.RFCWorshipEngine.state.catalog;
     root.innerHTML = '';
@@ -104,11 +136,11 @@
     var back = document.createElement('a');
     back.href = '#/';
     back.className = 'back-link';
-    back.textContent = '← Álbumes';
+    back.textContent = '← ' + engine.t('ui.albums');
     root.appendChild(back);
 
     var h = document.createElement('h2');
-    h.textContent = 'Género: ' + genre;
+    h.textContent = engine.t('ui.genre_label') + genre;
     root.appendChild(h);
 
     var list = document.createElement('ul');
@@ -126,7 +158,7 @@
     if (count === 0) {
       var empty = document.createElement('p');
       empty.className = 'empty';
-      empty.textContent = 'Sin tracks en este género aún.';
+      empty.textContent = engine.t('ui.empty_genre');
       root.appendChild(empty);
     }
     root.appendChild(list);

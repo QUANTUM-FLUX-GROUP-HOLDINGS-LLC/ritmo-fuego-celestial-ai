@@ -1,0 +1,16 @@
+{
+  "_comment": "i18n del micro ritmo-worship (VISION 2.6.3): el micro navega sus propias traducciones. Serie S07.",
+  "ui": {
+    "albums": "Albums",
+    "genre_label": "Genre: ",
+    "empty_genre": "No tracks in this genre yet.",
+    "load_failed": "We couldn't load the catalog. Retrying…"
+  },
+  "header": {
+    "tagline": "100% AI worship music · 52 genres",
+    "badge_ai": "100% AI content",
+    "select_track": "Select a track",
+    "loading": "Loading catalog…",
+    "genre_nav": "Genres"
+  }
+}

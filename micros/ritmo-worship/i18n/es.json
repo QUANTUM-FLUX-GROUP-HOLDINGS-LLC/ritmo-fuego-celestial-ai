@@ -1,0 +1,16 @@
+{
+  "_comment": "i18n del micro ritmo-worship (VISION 2.6.3): el micro navega sus propias traducciones. Serie S07.",
+  "ui": {
+    "albums": "Álbumes",
+    "genre_label": "Género: ",
+    "empty_genre": "Sin tracks en este género aún.",
+    "load_failed": "No pudimos cargar el catálogo. Reintentando…"
+  },
+  "header": {
+    "tagline": "Música de adoración 100% IA · 52 géneros",
+    "badge_ai": "Contenido 100% IA",
+    "select_track": "Selecciona un track",
+    "loading": "Cargando catálogo…",
+    "genre_nav": "Géneros"
+  }
+}

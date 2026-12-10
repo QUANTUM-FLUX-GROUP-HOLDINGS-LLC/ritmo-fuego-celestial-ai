@@ -10,7 +10,34 @@
   Engine.state = {
     config: null,
     catalog: null,   // data/index.json
-    current: null    // track en reproducción
+    current: null,   // track en reproducción
+    lang: null,      // idioma UI resuelto (es|en)
+    dict: null       // i18n/<lang>.json
+  };
+
+  Engine.SUPPORTED = { es: true, en: true };
+
+  // Idioma UI del micro (Serie S07): prioridad explícita del shell (RFC_SHELL_FORCE_LANG) > ya forzado > localStorage > navegador > default_language del config.
+  Engine.resolveLang = function () {
+    var supported = Object.keys(Engine.SUPPORTED);
+    if (typeof window.RFC_SHELL_FORCE_LANG === 'string'
+        && Engine.SUPPORTED[window.RFC_SHELL_FORCE_LANG]) {
+      return window.RFC_SHELL_FORCE_LANG;
+    }
+    if (Engine.state.lang && Engine.SUPPORTED[Engine.state.lang]) {
+      return Engine.state.lang; // ya forzado
+    }
+    var saved = null;
+    try { saved = window.localStorage.getItem('RFC_MICRO_LANG'); } catch (e) { saved = null; }
+    if (saved && Engine.SUPPORTED[saved]) { return saved; }
+    var nav = (window.navigator && (window.navigator.userLanguage || window.navigator.language)) || '';
+    var nav2 = String(nav).toLowerCase().split('-')[0];
+    if (Engine.SUPPORTED[nav2]) { return nav2; }
+    if (Engine.state.config && Engine.state.config.default_language) {
+      var def = String(Engine.state.config.default_language).toLowerCase();
+      if (Engine.SUPPORTED[def]) { return def; }
+    }
+    return supported[0];
   };
 
   Engine.log = function () {
@@ -37,8 +64,14 @@
     ]).then(function (pair) {
       Engine.state.config = pair[0];
       Engine.state.catalog = pair[1];
-      Engine.log('boot OK —', countTracks(pair[1]), 'tracks');
-      return Engine.state.catalog;
+      // i18n (Serie S07): cargar el diccionario del idioma resuelto
+      var lang = Engine.resolveLang();
+      return Engine.fetchJSON('i18n/' + lang + '.json').then(function (dict) {
+        Engine.state.lang = lang;
+        Engine.state.dict = dict;
+        Engine.log('boot OK —', countTracks(pair[1]), 'tracks, lang', lang);
+        return Engine.state.catalog;
+      });
     });
 
     function countTracks(cat) {
@@ -47,6 +80,33 @@
       for (var i = 0; i < albums.length; i++) { n += albums[i].tracks.length; }
       return n;
     }
+  };
+
+  // Cambio de idioma UI (Serie S07): fuerza idioma soportado, persiste, recarga diccionario.
+  Engine.setForceLang = function (lang) {
+    var norm = String(lang || '').toLowerCase().split('-')[0];
+    if (!Engine.SUPPORTED[norm]) {
+      return Promise.reject(new Error('unsupported language: ' + lang));
+    }
+    Engine.state.lang = norm;
+    try { window.localStorage.setItem('RFC_MICRO_LANG', norm); } catch (e) { /* storage puede faltar */ }
+    return Engine.fetchJSON('i18n/' + norm + '.json').then(function (dict) {
+      Engine.state.dict = dict;
+      return norm;
+    });
+  };
+
+  // Traducción de claves UI (Serie S07): 'ui.albums', 'header.tagline', …
+  Engine.t = function (key) {
+    var d = Engine.state.dict;
+    if (!d) { return key; }
+    var parts = String(key).split('.');
+    var cur = d;
+    for (var i = 0; i < parts.length; i++) {
+      if (cur == null || typeof cur !== 'object') { return key; }
+      cur = cur[parts[i]];
+    }
+    return (typeof cur === 'string') ? cur : key;
   };
 
   // URL absoluta de audio: content_store_base + album_id + '/' + track.audio_url
@@ -64,7 +124,11 @@
     boot: Engine.boot,
     state: Engine.state,
     audioURL: Engine.audioURL,
-    setPlaying: Engine.setPlaying
+    setPlaying: Engine.setPlaying,
+    setForceLang: Engine.setForceLang,
+    t: Engine.t,
+    resolveLang: Engine.resolveLang,
+    SUPPORTED: Engine.SUPPORTED
   };
 
 })();

@@ -36,6 +36,7 @@ global.document = {
   addEventListener() {}
 };
 global.window = global;
+global.RFC_SHELL_FORCE_LANG = 'es';      // shell canta es — escenario determinista del smoke (Serie S07)
 global.addEventListener = () => {};           // window.addEventListener (hashchange)
 global.location = { hash: '#/' };             // location.hash del router
 global.console.log = () => {};
@@ -50,8 +51,10 @@ global.fetch = (url) => new Promise((resolve, reject) => {
     return;
   }
   const local = u.replace(/^\.\//, '');
+  // Archivos propios del micro que el stub sirve (Serie S07: i18n/<lang>.json también):
   const candidates = ['config.json', 'data/index.json'];
-  if (candidates.includes(local) && fs.existsSync(path.join(MICRO, local))) {
+  const isI18n = /^i18n\/(es|en)\.json$/.test(local);
+  if ((candidates.includes(local) || isI18n) && fs.existsSync(path.join(MICRO, local))) {
     resolve({ ok: true, json: () => Promise.resolve(JSON.parse(rd(local))) });
   } else {
     reject(new Error('fetch failed (stub): ' + u));
@@ -68,7 +71,7 @@ const out = [];
 const say = s => { out.push(s); realLog(s); };
 let rc = 1;
 
-setTimeout(() => {
+setTimeout(async () => {
   // TEST 1: boot in isolation — catalog loaded, 6 tracks counted
   const t1 = !!RFCWorshipEngine.state.catalog && out2count();
   function out2count() {
@@ -111,9 +114,34 @@ setTimeout(() => {
   const t6 = r.name === 'home';
   say('TEST 6 (hash desconocido → home, sin error): ' + (t6 ? 'PASS' : 'FAIL'));
 
+  // TEST 7 (Serie S07): setLang('en') re-resuelve i18n, re-renderiza home traducido y now-playing
+  await RFCWorshipApp.setLang('en');
+  const flat7 = JSON.stringify(elements.view.children);
+  const t7 = flat7.includes('Albums')
+    && !flat7.includes('\u00c1lbumes')
+    && flat7.includes('fuego-vol-1')
+    && elements['now-playing'].textContent === 'Select a track'
+    && elements['genre-nav'].attrs['aria-label'] === 'Genres';
+  say('TEST 7 (setLang en re-renderiza home + now-playing traducidos): ' + (t7 ? 'PASS' : 'FAIL'));
+
+  // TEST 8 (Serie S07): idioma no soportado se rechaza y el render en curso no se rompe
+  let rejected = false;
+  try {
+    await RFCWorshipApp.setLang('zh');
+  } catch (e) {
+    rejected = true;
+  }
+  RFCWorshipApp.route({ name: 'genre', genre: 'rock' });
+  const flat8 = JSON.stringify(elements.view.children);
+  const t8 = rejected
+    && flat8.includes('Genre: rock')
+    && flat8.includes('Still My Soul')
+    && elements['genre-nav'].attrs['aria-label'] === 'Genres';
+  say('TEST 8 (idioma no soportado rechazado sin romper render): ' + (t8 ? 'PASS' : 'FAIL'));
+
   const passes = out.filter(l => /^TEST \d .*PASS$/.test(l.trim())).length;
   const fails = out.filter(l => /^TEST \d .*FAIL$/.test(l.trim())).length;
-  const verdict = (fails === 0 && passes === 6);
-  say('SMOKE: ' + (verdict ? 'OK 6/6' : 'FAIL (' + passes + ' PASS / ' + fails + ' FAIL)'));
+  const verdict = (fails === 0 && passes === 8);
+  say('SMOKE: ' + (verdict ? 'OK 8/8' : 'FAIL (' + passes + ' PASS / ' + fails + ' FAIL)'));
   process.exit(verdict ? 0 : 1);
 }, 400);
