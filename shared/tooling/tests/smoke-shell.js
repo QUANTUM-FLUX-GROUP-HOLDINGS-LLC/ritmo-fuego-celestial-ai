@@ -74,8 +74,9 @@ setTimeout(()=>{
       say('TEST 4 (boot roto → load_failed + reintento): ' + (failOk ? 'PASS' : 'FAIL'));
       var passes = out.filter(function(l){return /^TEST \d .*PASS$/.test(l.trim());}).length;
       var fails  = out.filter(function(l){return /^TEST \d .*FAIL$/.test(l.trim());}).length;
-      say('SMOKE: ' + (fails === 0 && passes === 4 ? 'OK 4/4' : 'FAIL (' + passes + ' PASS / ' + fails + ' FAIL)'));
-      process.exit(0);
+      var verdict = (fails === 0 && passes === 4);
+      say('SMOKE: ' + (verdict ? 'OK 4/4' : 'FAIL (' + passes + ' PASS / ' + fails + ' FAIL)'));
+      process.exit(verdict ? 0 : 1);
     }, 200);
   }, 300);
 }, 400);

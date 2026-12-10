@@ -1,5 +1,7 @@
 # Public repo CI: always runs on push/PR to main.
 # Validates CODE and CONTRACTS. Availability is checked by scheduled-healthcheck.yml.
+# Serie S02: smoke del shell + runner de timelines + bateria integrados —
+# un CI que no corre la verificacion viva de la casa es decoracion.
 name: ci-global
 on: [push, pull_request]
 jobs:
@@ -7,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - name: Validate JSON contracts and shell
+      - name: Validate JSON contracts (sintaxis)
         run: |
           python3 - <<'PY'
           import json, glob, sys
@@ -19,4 +21,14 @@ jobs:
                   ok = False; print(f'Invalid JSON: {f}: {e}')
           sys.exit(0 if ok else 1)
           PY
+      - name: Runner de timelines (43 ejemplares, exit real)
+        run: bash shared/tooling/validate-timeline-ci.sh
+      - name: Bateria de validador (35 def test, exit real)
+        run: python3 docs/scripts/test_validate_timeline.py
+      # Smoke del shell: requiere Node (eval DOM/fetch stubs) — serie S01
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+      - name: Smoke del shell (4 criterios §2.6.4, exit real)
+        run: node shared/tooling/tests/smoke-shell.js
       # TODO(F1/F3): ajv against schemas · eslint · stylelint · depcruise · validate-micro.sh
