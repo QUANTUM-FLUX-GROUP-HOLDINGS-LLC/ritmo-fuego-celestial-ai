@@ -13,7 +13,11 @@ global.document = {
   addEventListener(){}
 };
 global.window = global;
-global.navigator = { languages: ['es-ES'], language: 'es-ES' };
+// Locale determinista (S03): el smoke fuerza el idioma por variable inyectable
+// del engine — JAMAS por el locale del runner (bug cazado en remoto: verde en
+// es-ES local, rojo en el runner en-US porque el engine cargaba en.json).
+global.RFC_SHELL_FORCE_LANG = 'es';
+try { Object.defineProperty(globalThis, 'navigator', { value: { languages: ['es-ES'], language: 'es-ES' }, configurable: true }); } catch (e) {}
 global.console.log = () => {};
 
 const serve = u => ({

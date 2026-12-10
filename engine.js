@@ -73,9 +73,15 @@
     });
   };
 
-  // ── Detección de idioma: es default; navigator.languages; claves de i18n/ ──
+  // ── Detección de idioma: RFC_SHELL_FORCE_LANG inyectable > navigator.languages ──
+  // La variable inyectable hace al shell determinista en tests (S03) y es la
+  // semilla del selector manual de idioma — el entorno NO decide la prueba.
   Engine.detectLang = function () {
     var supported = ['es', 'en'];
+    if (typeof window.RFC_SHELL_FORCE_LANG === 'string'
+        && supported.indexOf(window.RFC_SHELL_FORCE_LANG) !== -1) {
+      return window.RFC_SHELL_FORCE_LANG;
+    }
     var navLangs = (navigator.languages && navigator.languages.length)
       ? navigator.languages
       : [navigator.language || 'es'];
