@@ -168,6 +168,7 @@
       box.appendChild(p1); box.appendChild(p2);
       root.appendChild(box);
       Engine._setBadge(0);
+      Engine._renderLangToggle();
       return;
     }
 
@@ -188,6 +189,7 @@
     }
 
     Engine._setBadge(alive.length);
+    Engine._renderLangToggle();
   };
 
   Engine._renderMicroCard = function (micro) {
@@ -226,6 +228,45 @@
     badge.title = aliveCount + '/' + ((Engine.state.index && Engine.state.index.micros.length) || 0);
   };
 
+  // ── Selector manual de idioma (S05): escribe la variable inyectable y re-boota ──
+  // La UI escribe, el engine re-resuelve i18n + render. Sin localStorage por
+  // decreto de minimalismo: el navegador ya habla su idioma; el toggle es
+  // override de sesión, no preferencia persistida.
+  Engine.setForceLang = function (lang) {
+    var supported = ['es', 'en'];
+    if (supported.indexOf(lang) === -1) {
+      Engine.log('setForceLang: idioma no soportado:', lang);
+      return Promise.resolve(false);
+    }
+    window.RFC_SHELL_FORCE_LANG = lang;
+    return Engine.loadMessages(lang).then(function (msgs) {
+      Engine.state.lang = lang;
+      Engine.state.messages = msgs;
+      Engine.render();
+      Engine._renderLangToggle();
+      return true;
+    });
+  };
+
+  // ── Render del toggle: dos botones, el activo marcado ──
+  Engine._renderLangToggle = function () {
+    var holder = document.getElementById('lang-toggle');
+    if (!holder) { return; }
+    holder.innerHTML = '';
+    var langs = [['es', 'ES'], ['en', 'EN']];
+    for (var i = 0; i < langs.length; i++) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'lang-btn' + (Engine.state.lang === langs[i][0] ? ' lang-btn-active' : '');
+      btn.setAttribute('lang', langs[i][0]);
+      btn.textContent = langs[i][1];
+      btn.addEventListener('click', function () {
+        window.RFCShellEngine.setForceLang(this.getAttribute('lang'));
+      });
+      holder.appendChild(btn);
+    }
+  };
+
   // ── Exportar solo la superficie pública ──
   window.RFCShellEngine = {
     boot: Engine.boot,
@@ -233,7 +274,8 @@
     state: Engine.state,
     render: Engine.render,
     detectLang: Engine.detectLang,
-    loadMessages: Engine.loadMessages
+    loadMessages: Engine.loadMessages,
+    setForceLang: Engine.setForceLang
   };
 
 })();

@@ -1,8 +1,24 @@
 const fs = require('fs');
 const rd = f => fs.readFileSync(f, 'utf8');
+// Stub de nodos con FIDELIDAD de DOM: innerHTML='' LIMPIA children (vacuna S05 —
+// el stub de propiedad plana acumulaba hijos y hacia fallar tests con motor sano).
+function mkNode() {
+  const node = {
+    children: [],
+    setAttribute(){}, appendChild(c){ this.children.push(c); },
+    textContent: '', title: '', className: '', href: '', tagName: '', attrs: {},
+    addEventListener(){}
+  };
+  Object.defineProperty(node, 'innerHTML', {
+    get(){ return this._ih || ''; },
+    set(v){ this._ih = v; if (v === '') { this.children.length = 0; } }
+  });
+  return node;
+}
 const elements = {
-  'micro-list': { innerHTML: '', children: [], setAttribute(){}, appendChild(c){this.children.push(c);}, textContent:'' },
-  'ai-badge': { textContent: '', title: '' }
+  'micro-list': mkNode(),
+  'ai-badge': mkNode(),
+  'lang-toggle': mkNode()
 };
 const mkEl = (tag) => ({ tagName: tag, className:'', href:'', textContent:'', title:'', children:[], attrs:{},
   setAttribute(k,v){this.attrs[k]=v;}, appendChild(c){this.children.push(c);}, addEventListener(){} });
@@ -76,11 +92,46 @@ setTimeout(()=>{
       const flat3 = JSON.stringify(elements['micro-list'].children);
       const failOk = flat3.includes('Reintentar') && flat3.includes('cargar la lista');
       say('TEST 4 (boot roto → load_failed + reintento): ' + (failOk ? 'PASS' : 'FAIL'));
-      var passes = out.filter(function(l){return /^TEST \d .*PASS$/.test(l.trim());}).length;
-      var fails  = out.filter(function(l){return /^TEST \d .*FAIL$/.test(l.trim());}).length;
-      var verdict = (fails === 0 && passes === 4);
-      say('SMOKE: ' + (verdict ? 'OK 4/4' : 'FAIL (' + passes + ' PASS / ' + fails + ' FAIL)'));
-      process.exit(verdict ? 0 : 1);
+
+      // ── TEST 5 (S05): el toggle de idioma re-renderiza traducido ──
+      // Boot de nuevo con red viva (locales OK, health caídos) → mensaje en es;
+      // clic en EN → i18n recargado → mensaje en en.
+      elements['micro-list'].children = [];
+      global.fetch = (url)=>new Promise((res,rej)=>{
+        const u=String(url);
+        if (serve(u)) res({ok:true,json:()=>Promise.resolve(serve(u)())});
+        else rej(new Error('down'));
+      });
+      RFCShellEngine.state.config=null; RFCShellEngine.state.index=null; RFCShellEngine.state.health={}; RFCShellEngine.state.messages=null;
+      RFCShellApp.boot();
+      setTimeout(()=>{
+        const before = JSON.stringify(elements['micro-list'].children);
+        const esOk = before.includes('mantenimiento');
+        RFCShellEngine.setForceLang('en').then((changed)=>{
+          setTimeout(()=>{
+            const after = JSON.stringify(elements['micro-list'].children);
+            const toggleRendered = elements['lang-toggle'].children.length === 2;
+            const activeBtn = elements['lang-toggle'].children.find(b => (b.className||'').includes('lang-btn-active'));
+            const enOk = after.includes('maintenance') && !after.includes('mantenimiento');
+            const t5 = esOk && changed === true && toggleRendered && activeBtn && (activeBtn.textContent === 'EN') && enOk;
+            say('TEST 5 (toggle es→en re-renderiza traducido + botón activo): ' + (t5 ? 'PASS' : 'FAIL'));
+            if (!t5) { say('  debug: esOk=' + esOk + ' changed=' + changed + ' toggle=' + toggleRendered + ' active=' + (activeBtn && activeBtn.textContent) + ' enOk=' + enOk); }
+
+            // ── TEST 6 (S05): idioma inválido rechazado, sin re-render ──
+            RFCShellEngine.setForceLang('fr').then((rejected)=>{
+              const stillEn = JSON.stringify(elements['micro-list'].children).includes('maintenance');
+              const t6 = (rejected === false) && stillEn;
+              say('TEST 6 (idioma no soportado rechazado sin romper render): ' + (t6 ? 'PASS' : 'FAIL'));
+
+              var passes = out.filter(function(l){return /^TEST \d .*PASS$/.test(l.trim());}).length;
+              var fails  = out.filter(function(l){return /^TEST \d .*FAIL$/.test(l.trim());}).length;
+              var verdict = (fails === 0 && passes === 6);
+              say('SMOKE: ' + (verdict ? 'OK 6/6' : 'FAIL (' + passes + ' PASS / ' + fails + ' FAIL)'));
+              process.exit(verdict ? 0 : 1);
+            });
+          }, 250);
+        });
+      }, 300);
     }, 200);
   }, 300);
 }, 400);

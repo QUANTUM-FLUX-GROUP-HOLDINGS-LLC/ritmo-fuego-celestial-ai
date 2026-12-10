@@ -64,6 +64,38 @@ body {
   white-space: nowrap;
 }
 
+/* ── Selector de idioma (S05) ── */
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  flex-shrink: 0;
+}
+
+.lang-toggle {
+  display: flex;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.lang-btn {
+  padding: 0.3rem 0.75rem;
+  background: transparent;
+  border: none;
+  color: var(--fg-muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.lang-btn + .lang-btn { border-left: 1px solid var(--border); }
+
+.lang-btn-active {
+  background: var(--accent);
+  color: #fff;
+}
+
 /* ── Main ── */
 .shell-main {
   flex: 1;
