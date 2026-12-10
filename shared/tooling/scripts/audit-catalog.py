@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
 # audit-catalog.py — Auditoría de fidelidad catálogo ↔ ejemplos aprobados del disco
 # Serie S08 (item 4 de la cola S07), instaurado como juez en S09.
+# Serie S13 (item 2 de la cola S12 §6.2): registro de favoritos — el juez ahora
+# CONOCE los ids que los corazones pueden pedir al motor (attr del DOM + id_key
+# del catálogo + FAV_KEY de storage propio) y canta los HUERFANOS como WARNING,
+# no fail: un favorito huérfano es obsolescencia (la entrada salió del catálogo),
+# no corrupción.
 # Para cada micro: TODO ejemplo aprobado del disco vive en el catálogo con TODOS
 # sus campos exactos, y NINGUNA entrada del catálogo canta contenido que el disco
 # no tiene. Bijección, no promesa.
@@ -23,6 +28,8 @@ WATERMARK_RE = re.compile(
 # Los ejemplos llevan la metadata DUPLICADA en el cuerpo (bloque benchmark) y el
 # original anida un nivel — por eso un solo match por campo y la serie deriva
 # del watermark: ritmo-<vertical>:<serie>:<id>:<lang>:<ver>.
+# S13: fav_dom_attr = attr con el que el corazón marca el id en el DOM;
+# fav_key = storage propio del motor («dos micros nunca comparten storage», S12 §2).
 CONTRACTS = {
     'ritmo-worship': {
         'glob': 'docs/examples/EXAMPLE-WORSHIP-*APPROVED.md',
@@ -33,6 +40,8 @@ CONTRACTS = {
         'numeric': {'duration_sec': 'duration_sec'},
         'collection': 'albums',
         'owner_key': 'album_id',
+        'fav_dom_attr': 'data-track-id',
+        'fav_key': 'RFC_WORSHIP_FAVORITES',
     },
     'ritmo-preaching': {
         'glob': 'docs/examples/EXAMPLE-PREACHING-*APPROVED.md',
@@ -44,6 +53,8 @@ CONTRACTS = {
         'numeric': {'duration_min': 'duration_min'},
         'collection': 'series',
         'owner_key': 'series_id',
+        'fav_dom_attr': 'data-sermon-id',
+        'fav_key': 'RFC_PREACHING_FAVORITES',
     },
     'ritmo-meditation': {
         'glob': 'docs/examples/EXAMPLE-MEDITATION-*APPROVED.md',
@@ -54,6 +65,8 @@ CONTRACTS = {
         'numeric': {'duration_min': 'duration_min'},
         'collection': 'series',
         'owner_key': 'series_id',
+        'fav_dom_attr': 'data-meditation-id',
+        'fav_key': 'RFC_MEDITATION_FAVORITES',
     },
 }
 
@@ -97,6 +110,80 @@ def census_catalog(micro, contract):
         for item in owner[contract['items']]:
             entries[item[cid]] = dict(item, __owner__=owner[contract['owner_key']])
     return entries
+
+
+# ── Registro de favoritos (Serie S13, item 2 de la cola S12 §6.2) ──
+# El corazón pide al motor expresiones con la id_key del catálogo y marca el id
+# en el DOM con su attr propio. Juez PASIVO (vacuna S12 §4.3): no fabrica
+# escenarios de usuario — censa del script.js contra el disco los ids que el
+# micro PUEDE pedir, y contrasta la llave con el catálogo ya censado. Cero
+# corazones = silencio delator (warning propio), no ceguera. Los favoritos
+# guardados viven solo en el localStorage del usuario (incógnito por diseño):
+# este juez audita la LLAVE de lo que puede quedar huérfano; un huérfano real
+# (entrada retirada del catálogo tras el toggle) se canta como warning, no fail.
+FAV_CALL_RE = re.compile(
+    r"\.(?:toggle|is)Favorite\(\s*([A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)*)\s*\)")
+FAV_KEY_RE = re.compile(r"Engine\.FAV_KEY\s*=\s*'([A-Za-z_]+)'")
+FAV_ATTR_RES = {}
+
+
+def census_engine_favkeys():
+    keys = {}
+    for f in sorted(glob.glob('micros/*/engine.js')):
+        m = FAV_KEY_RE.search(open(f).read())
+        if m:
+            keys[f] = m.group(1)
+    return keys
+
+
+def audit_favorites(micro, contract, entries):
+    id_key = contract.get('catalog_id_key', contract['id_key'])
+    attr_re = FAV_ATTR_RES.setdefault(
+        contract['fav_dom_attr'],
+        re.compile(r"setAttribute\(\s*['\"]%s['\"]\s*,\s*"
+                   r"([A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)*)\s*\)"
+                   % re.escape(contract['fav_dom_attr'])))
+    try:
+        script = open('micros/%s/script.js' % micro).read()
+    except FileNotFoundError as e:
+        print('  ⚠ %s: sin script.js (%s) — favoritos no auditados' % (micro, e))
+        return 0  # warning por contexto; la bijección sigue su juicio
+    dom = {m.group(1) for m in attr_re.finditer(script)}
+    calls = {m.group(1) for m in FAV_CALL_RE.finditer(script)}
+    dom_ok = {e for e in dom if e.endswith('.' + id_key)}
+    call_ok = {e for e in calls if e.endswith('.' + id_key)}
+    stray = (dom | calls) - (dom_ok | call_ok)
+
+    if not dom_ok and not call_ok:
+        print('  ⚠ %s: cero corazones con %s/Favorite(*.%s) en script.js — '
+              'un favorito huérfano pasaría ciego'
+              % (micro, contract['fav_dom_attr'], id_key))
+    if dom_ok and not call_ok:
+        print('  ⚠ %s: %s fijado en el DOM pero sin llamada toggle/isFavorite — '
+              'el corazón no cantaría al motor' % (micro, contract['fav_dom_attr']))
+    if call_ok and not dom_ok:
+        print('  ⚠ %s: Favorite() llamado pero sin setAttribute(%s) — el id no queda marcado'
+              % (micro, contract['fav_dom_attr']))
+    if stray:
+        print('  ⚠ %s: expresiones de favorito fuera del contrato (sufijo != .%s): %s'
+              % (micro, id_key, ', '.join(sorted(stray))))
+
+    # Storage propio: el motor canta la FAV_KEY del contrato, y dos micros jamás
+    # comparten storage — colisiones entre engines se cantan aqui.
+    engine_keys = census_engine_favkeys()
+    mine = engine_keys.get('micros/%s/engine.js' % micro)
+    if not mine:
+        print('  ⚠ %s: engine.js no canta Engine.FAV_KEY — storage propio sin definir' % micro)
+    elif mine != contract['fav_key']:
+        print('  ⚠ %s: FAV_KEY %r != contrato %r' % (micro, mine, contract['fav_key']))
+    dupes = [k for k in set(engine_keys.values()) if list(engine_keys.values()).count(k) > 1]
+    if dupes:
+        print('  ⚠ micros compartiendo storage: FAV_KEY duplicada %s' % ', '.join(sorted(dupes)))
+
+    print('  favoritos: %s ↔ %d ids del catálogo · %d corazón(es) DOM + %d llamada(s) al motor · llave %s'
+          % (contract['fav_dom_attr'], len(entries), len(dom_ok), len(call_ok),
+             mine if mine else '???'))
+    return 0  # huérfanos → warning por diseño (S13), no fail
 
 
 def audit(micro):
@@ -149,6 +236,9 @@ def audit(micro):
             if declared_lang and parts[3] != declared_lang:
                 problems.append('%s: watermark canta lang %r pero la entrada declara %r'
                                 % (mid, parts[3], declared_lang))
+
+    # S13: el juez conoce y registra el canal de favoritos (huérfanos → warning).
+    audit_favorites(micro, contract, entries)
 
     print('  disco: %d · catálogo: %d' % (len(disk), len(entries)))
     if problems:
