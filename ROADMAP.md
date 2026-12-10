@@ -79,7 +79,7 @@ Configurar los 4 repos, ramas, permisos y estructura base — incluida la infrae
 - [x] Estructura de carpetas (`micros/`, `shared/`, `legal/`, `docs/`, `i18n/`).
 - [x] `README.md` público.
 - [x] CI de validación (`ci-global.yml`).
-- [ ] `index.json` del shell poblado con micros reales (F3).
+- [x] `index.json` del shell poblado con micros reales (F3). → S01 lo pobló con los 4 slots; F3 les puso contenido (worship S06, preaching S07, meditation S08)
 
 #### 1.2 Content Store (Cloudflare R2)
 - [ ] Crear bucket R2 con estructura `{micro}/{categoría}/{álbum}/{idioma}/{track_id}/`.

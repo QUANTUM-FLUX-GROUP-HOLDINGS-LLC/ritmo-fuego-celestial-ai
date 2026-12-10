@@ -37,6 +37,13 @@ global.document = {
 };
 global.window = global;
 global.RFC_SHELL_FORCE_LANG = 'es';      // shell canta es — escenario determinista del smoke (Serie S07)
+// localStorage stub (Serie S08, item 3): storage real de memoria para favoritos — fidelidad del navegador
+var __store = {};
+global.localStorage = {
+  getItem: function (k) { return (k in __store) ? __store[k] : null; },
+  setItem: function (k, v) { __store[k] = String(v); },
+  removeItem: function (k) { delete __store[k]; }
+};
 global.addEventListener = () => {};           // window.addEventListener (hashchange)
 global.location = { hash: '#/' };             // location.hash del router
 global.console.log = () => {};
@@ -146,9 +153,28 @@ setTimeout(async () => {
     && flat9.includes('#/genre/gospel') && elements['genre-nav'].children.length === 6;
   say('TEST 9 (nav pinta 6 chips de género con links #/genre/:g): ' + (t9 ? 'PASS' : 'FAIL'));
 
+  // TEST 10 (Serie S08, item 3): favoritos persisten en localStorage y el corazón refleja el estado
+  const cat10 = RFCWorshipEngine.state.catalog;
+  const track10 = cat10.albums[0].tracks[0];
+  RFCWorshipApp.route({ name: 'album', album_id: 'fuego-vol-1' });
+  // Contrato público auditado: toggleFavorite ↔ storage ↔ isFavorite ↔ render (♥ en el DOM)
+  const before = RFCWorshipEngine.isFavorite(track10.track_id);
+  const after = RFCWorshipEngine.toggleFavorite(track10.track_id);
+  const stored = JSON.parse(global.localStorage.getItem('RFC_WORSHIP_FAVORITES'));
+  const persistedOk = stored[0] === track10.track_id && RFCWorshipEngine.getFavorites().length === 1;
+  // El render marca el corazón activo para el track favorito
+  RFCWorshipApp.route({ name: 'album', album_id: 'fuego-vol-1' });
+  const flat10 = JSON.stringify(elements.view.children);
+  const heartRendered = flat10.includes('♥') && flat10.includes('fav-btn active');
+  // Cleanup: revertir y verificar el estado vacío
+  RFCWorshipEngine.toggleFavorite(track10.track_id);
+  const removed = RFCWorshipEngine.getFavorites().length === 0;
+  const t10 = before === false && after === true && persistedOk && heartRendered && removed;
+  say('TEST 10 (favoritos: toggle persiste en localStorage, render pinta ♥, reversión limpia): ' + (t10 ? 'PASS' : 'FAIL'));
+
   const passes = out.filter(l => /^TEST \d+ .*PASS$/.test(l.trim())).length;
   const fails = out.filter(l => /^TEST \d+ .*FAIL$/.test(l.trim())).length;
-  const verdict = (fails === 0 && passes === 9);
-  say('SMOKE: ' + (verdict ? 'OK 9/9' : 'FAIL (' + passes + ' PASS / ' + fails + ' FAIL)'));
+  const verdict = (fails === 0 && passes === 10);
+  say('SMOKE: ' + (verdict ? 'OK 10/10' : 'FAIL (' + passes + ' PASS / ' + fails + ' FAIL)'));
   process.exit(verdict ? 0 : 1);
 }, 400);

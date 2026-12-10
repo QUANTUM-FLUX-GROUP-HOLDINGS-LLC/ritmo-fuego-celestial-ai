@@ -198,6 +198,20 @@
     });
     li.appendChild(btn);
 
+    // Favorito (Serie S08, item 3): corazón en cada track, estado real del storage
+    var fav = document.createElement('button');
+    fav.type = 'button';
+    fav.className = 'fav-btn' + (engine.isFavorite(track.track_id) ? ' active' : '');
+    fav.textContent = engine.isFavorite(track.track_id) ? '♥' : '♡';
+    fav.setAttribute('aria-label', engine.t('ui.favorite_toggle'));
+    fav.setAttribute('data-track-id', track.track_id);
+    fav.addEventListener('click', function () {
+      var on = engine.toggleFavorite(track.track_id);
+      fav.textContent = on ? '♥' : '♡';
+      fav.className = 'fav-btn' + (on ? ' active' : '');
+    });
+    li.appendChild(fav);
+
     var meta = document.createElement('span');
     meta.className = 'track-meta';
     meta.textContent = ' · ' + track.language + ' · ' + Math.round(track.duration_sec / 60) + ' min · ' + track.genre;

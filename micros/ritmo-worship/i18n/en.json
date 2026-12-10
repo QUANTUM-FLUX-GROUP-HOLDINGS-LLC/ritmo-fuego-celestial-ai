@@ -4,7 +4,8 @@
     "albums": "Albums",
     "genre_label": "Genre: ",
     "empty_genre": "No tracks in this genre yet.",
-    "load_failed": "We couldn't load the catalog. Retrying…"
+    "load_failed": "We couldn't load the catalog. Retrying…",
+    "favorite_toggle": "Mark as favorite"
   },
   "header": {
     "tagline": "100% AI worship music · 52 genres",

@@ -120,6 +120,34 @@
     Engine.state.current = { album: album, track: track };
   };
 
+  // ── Favoritos (Serie S08, item 3): localStorage propio del micro ──
+  // La clave vive bajo el id del micro — dos micros nunca comparten storage.
+  Engine.FAV_KEY = 'RFC_WORSHIP_FAVORITES';
+
+  Engine.getFavorites = function () {
+    try {
+      var raw = window.localStorage.getItem(Engine.FAV_KEY);
+      var list = raw ? JSON.parse(raw) : [];
+      return Array.isArray(list) ? list : [];
+    } catch (e) { return []; }
+  };
+
+  Engine.isFavorite = function (trackId) {
+    return Engine.getFavorites().indexOf(trackId) !== -1;
+  };
+
+  Engine.toggleFavorite = function (trackId) {
+    var list = Engine.getFavorites();
+    var i = list.indexOf(trackId);
+    if (i !== -1) {
+      list.splice(i, 1);
+    } else {
+      list.push(trackId);
+    }
+    try { window.localStorage.setItem(Engine.FAV_KEY, JSON.stringify(list)); } catch (e) { /* storage puede faltar */ }
+    return Engine.isFavorite(trackId);
+  };
+
   window.RFCWorshipEngine = {
     boot: Engine.boot,
     state: Engine.state,
@@ -128,7 +156,10 @@
     setForceLang: Engine.setForceLang,
     t: Engine.t,
     resolveLang: Engine.resolveLang,
-    SUPPORTED: Engine.SUPPORTED
+    SUPPORTED: Engine.SUPPORTED,
+    getFavorites: Engine.getFavorites,
+    isFavorite: Engine.isFavorite,
+    toggleFavorite: Engine.toggleFavorite
   };
 
 })();
