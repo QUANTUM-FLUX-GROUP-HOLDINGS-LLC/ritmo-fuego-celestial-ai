@@ -1,10 +1,10 @@
-# micros/ — Los Micros (2 de 4 slots vivos)
+# micros/ — Los Micros (3 de 4 slots vivos)
 ## Ritmo Fuego Celestial AI
 
-**Versión:** 1.1.0
+**Versión:** 1.2.0
 **Última actualización:** 2026-12-10
 
-> Dos micros viven ya (Series S06/S07): **ritmo-worship** y **ritmo-preaching** — estructura viva, catálogos derivados de los ejemplos aprobados, audio esperando al pipeline F2.1 (placeholders declarados, no fabricados).
+> Tres micros viven ya (Series S06/S07/S08): **ritmo-worship**, **ritmo-preaching** y **ritmo-meditation** — estructura viva, catálogos derivados de los ejemplos aprobados, audio esperando al pipeline F2.1 (placeholders declarados, no fabricados).
 
 ---
 
@@ -12,9 +12,9 @@
 
 | Slot | Vertical | Estado |
 |---|---|---|
-| `ritmo-worship/` | Música de adoración, 52 géneros, 2-5 min, video | ✅ **vivo** (S06) — 6 tracks, i18n es/en, smoke 8/8 |
+| `ritmo-worship/` | Música de adoración, 52 géneros, 2-5 min, video | ✅ **vivo** (S06) — 6 tracks, i18n es/en, chips de género, smoke 9/9 |
 | `ritmo-preaching/` | Predicaciones 20-40 min, transcripción + capítulos | ✅ **vivo** (S07) — 5 sermones, transcript-engine, smoke 9/9 |
-| `ritmo-meditation/` | Meditaciones 3-7 min, timer/loop/fade | ⏳ F3 |
+| `ritmo-meditation/` | Meditaciones 3-7 min, timer/loop/fade | ✅ **vivo** (S08) — 9 meditaciones (es×4, ar, en, hi, zh, pt), loop/fade-out, smoke 10/10 |
 | `ritmo-study/` | Estudio expositivo en series + audio bíblico PD, 15-35 min/parte | ⏳ F6.5 |
 
 ## El contrato que el CI verificará (VISION §2.6.2)
@@ -44,4 +44,4 @@ Micro ──✕──▶ código del shell o de otro micro
 
 ---
 
-**Versión:** 1.1.0
+**Versión:** 1.2.0

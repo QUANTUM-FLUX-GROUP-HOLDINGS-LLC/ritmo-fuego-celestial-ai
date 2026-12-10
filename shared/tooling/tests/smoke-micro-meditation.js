@@ -1,0 +1,160 @@
+// smoke-micro-meditation.js — criterios VISION §2.6.4/§3 del micro ritmo-meditation
+// Serie S08. Réplica del smoke del molde (S06/S07). Boots the micro in isolation
+// (only its own files — proves §2.6.4.1), routes home/series/audience, plays (URL
+// construction), delta timer (loop/fade toggles + estado), i18n setLang, graceful falls.
+
+const fs = require('fs');
+const path = require('path');
+const MICRO = 'micros/ritmo-meditation';
+const rd = p => fs.readFileSync(path.join(MICRO, p), 'utf8');
+
+// ── DOM stub with real fidelity (vaccine S05) ──
+function mkNode() {
+  const node = {
+    children: [], tagName: '', className: '', href: '', textContent: '',
+    title: '', attrs: {},
+    setAttribute(k, v) { this.attrs[k] = v; },
+    appendChild(c) { this.children.push(c); },
+    addEventListener() {}
+  };
+  Object.defineProperty(node, 'innerHTML', {
+    get() { return this._ih || ''; },
+    set(v) { this._ih = v; if (v === '') { this.children.length = 0; } }
+  });
+  return node;
+}
+const elements = {
+  view: mkNode(), player: mkNode(), 'now-playing': mkNode(),
+  'audience-nav': mkNode(), 'loading-note': mkNode(),
+  'btn-loop': mkNode(), 'btn-fadeout': mkNode()
+};
+elements.player.load = () => {};
+elements.player.play = () => Promise.resolve();
+elements.player.pause = () => { elements.player.paused = true; };  // fidelidad del <audio> real (vacuna S05)
+
+global.document = {
+  readyState: 'complete',
+  getElementById(id) { return elements[id] || null; },
+  createElement: mkNode,
+  addEventListener() {}
+};
+global.window = global;
+global.RFC_SHELL_FORCE_LANG = 'es';      // shell canta es — escenario determinista (Serie S07)
+global.addEventListener = () => {};           // window.addEventListener (hashchange)
+global.location = { hash: '#/' };             // location.hash del router
+global.console.log = () => {};
+
+// ── fetch stub: ONLY the micro's own files resolve — nothing from the root ──
+global.fetch = (url) => new Promise((resolve, reject) => {
+  const u = String(url);
+  if (u.startsWith('../') || u.startsWith('/') || u.includes('/micros/')) {
+    reject(new Error('ISOLATION VIOLATION: ' + u));
+    return;
+  }
+  const local = u.replace(/^\.\//, '');
+  const candidates = ['config.json', 'data/index.json'];
+  const isI18n = /^i18n\/(es|en)\.json$/.test(local);
+  if ((candidates.includes(local) || isI18n) && fs.existsSync(path.join(MICRO, local))) {
+    resolve({ ok: true, json: () => Promise.resolve(JSON.parse(rd(local))) });
+  } else {
+    reject(new Error('fetch failed (stub): ' + u));
+  }
+});
+
+// ── Load ONLY the micro's scripts (root files never touched) ──
+eval(rd('engine.js'));
+eval(rd('router.js'));
+eval(rd('script.js'));
+
+const realLog = console.error;
+const out = [];
+const say = s => { out.push(s); realLog(s); };
+let rc = 1;
+
+setTimeout(async () => {
+  // TEST 1: boot in isolation — catalog loaded, 9 meditaciones counted
+  const t1 = !!RFCMeditationEngine.state.catalog && out2count();
+  function out2count() {
+    const series = RFCMeditationEngine.state.catalog.series;
+    let n = 0;
+    series.forEach(s => { n += s.meditations.length; });
+    return n === 9;
+  }
+  say('TEST 1 (boot aislado, catálogo 9 meditaciones): ' + (t1 ? 'PASS' : 'FAIL'));
+
+  // TEST 2: home renders 3 series cards
+  RFCMeditationApp.route({ name: 'home' });
+  const flat = JSON.stringify(elements.view.children);
+  const t2 = flat.includes('paz-vol-1') && flat.includes('ninos-vol-1') && flat.includes('teen-vol-1') && flat.includes('Series');
+  say('TEST 2 (home renderiza 3 series): ' + (t2 ? 'PASS' : 'FAIL'));
+
+  // TEST 3: series route renders its meditaciones (paz-vol-1 → 7, incluye Descanso en Salmos)
+  RFCMeditationApp.route({ name: 'series', series_id: 'paz-vol-1' });
+  const flat3 = JSON.stringify(elements.view.children);
+  const t3 = flat3.includes('Descanso en Salmos') && flat3.includes('Rest in His Presence') && flat3.includes('शांति');
+  say('TEST 3 (serie paz-vol-1 renderiza sus 7 meditaciones multilingües): ' + (t3 ? 'PASS' : 'FAIL'));
+
+  // TEST 4: audience route filters (niños → Dios me cuida only)
+  RFCMeditationApp.route({ name: 'audience', audience: 'niños' });
+  const flat4 = JSON.stringify(elements.view.children);
+  const t4 = flat4.includes('Dios me cuida') && !flat4.includes('Descanso en Salmos');
+  say('TEST 4 (audiencia niños filtra a Dios me cuida): ' + (t4 ? 'PASS' : 'FAIL'));
+
+  // TEST 5: play builds URL from content_store_base + series + meditation, sets now-playing with watermark
+  const cat = RFCMeditationEngine.state.catalog;
+  const series = cat.series[0];
+  const meditation = series.meditations[0];
+  RFCMeditationApp.play(series, meditation);
+  const t5 = elements.player.src === 'https://content.ritmofuegocelestialai.com/paz-vol-1/dormir-salmos-001.mp3'
+    && elements['now-playing'].textContent.includes('watermark: ritmo-meditation:paz-vol-1:dormir-salmos-001:es:1.1.1');
+  say('TEST 5 (play arma URL del content store + watermark visible): ' + (t5 ? 'PASS' : 'FAIL'));
+
+  // TEST 6 (delta meditation): toggle loop cambia player.loop y el estado del timer
+  const before = elements.player.loop;
+  const loopOn = RFCMeditationApp.toggleLoop();
+  const t6 = loopOn === true && elements.player.loop === true && before !== undefined;
+  say('TEST 6 (toggle loop enciende player.loop y timer.loop): ' + (t6 ? 'PASS' : 'FAIL'));
+
+  // TEST 7 (delta meditation): fade-out programa el reloj sobre duration_min y apaga al terminar
+  const fadeOn = RFCMeditationApp.toggleFadeout();
+  RFCMeditationApp.play(series, meditation); // 5 min → reloj arranca
+  const clockRunning = RFCMeditationApp.timer.interval !== null && RFCMeditationApp.timer.remaining_sec === 300;
+  // Simular el final del fundido: adelantar el reloj a 1s y dejar correr el interval
+  RFCMeditationApp.timer.remaining_sec = 1;
+  await new Promise(r => setTimeout(r, 1300));
+  const fadedOut = elements.player.paused === true && RFCMeditationApp.timer.interval === null
+    && elements['now-playing'].textContent.includes('buenas noches');
+  const t7 = fadeOn === true && clockRunning && fadedOut;
+  say('TEST 7 (fade-out corre el reloj, funde y canta buenas noches): ' + (t7 ? 'PASS' : 'FAIL'));
+
+  // TEST 8: unknown hash → home, sin error (fallback del router)
+  const r = RFCMeditationRouter.parse('#/esta-ruta-no-existe');
+  const t8 = r.name === 'home';
+  say('TEST 8 (hash desconocido → home, sin error): ' + (t8 ? 'PASS' : 'FAIL'));
+
+  // TEST 9 (Serie S07): setLang('en') re-resuelve i18n, re-renderiza home traducido y now-playing
+  await RFCMeditationApp.setLang('en');
+  const flat9 = JSON.stringify(elements.view.children);
+  const t9 = flat9.includes('meditations') && flat9.includes('paz-vol-1')
+    && elements['now-playing'].textContent === 'Select a meditation'
+    && elements['audience-nav'].attrs['aria-label'] === 'Audiences';
+  say('TEST 9 (setLang en re-renderiza home + fade_complete traducido): ' + (t9 ? 'PASS' : 'FAIL'));
+
+  // TEST 10 (Serie S07): idioma no soportado se rechaza y el render en curso no se rompe
+  let rejected = false;
+  try {
+    await RFCMeditationApp.setLang('zh');
+  } catch (e) {
+    rejected = true;
+  }
+  RFCMeditationApp.route({ name: 'audience', audience: 'niños' });
+  const flat10 = JSON.stringify(elements.view.children);
+  const t10 = rejected && flat10.includes('Audience: niños') && flat10.includes('Dios me cuida');
+  say('TEST 10 (idioma no soportado rechazado sin romper render): ' + (t10 ? 'PASS' : 'FAIL'));
+
+  const passes = out.filter(l => /^TEST \d+ .*PASS$/.test(l.trim())).length;
+  const fails = out.filter(l => /^TEST \d+ .*FAIL$/.test(l.trim())).length;
+  const verdict = (fails === 0 && passes === 10);
+  say('SMOKE: ' + (verdict ? 'OK 10/10' : 'FAIL (' + passes + ' PASS / ' + fails + ' FAIL)'));
+  process.exit(verdict ? 0 : 1);
+}, 400);

@@ -1,0 +1,10 @@
+{
+  "micro": "ritmo-meditation",
+  "version": "0.1.0",
+  "release_date": "2026-12-10",
+  "status": "in-development",
+  "note": "Micro en build (Serie S08, ROADMAP F3.3, molde worship/preaching S06-S07). Sin audio publicado: hashes y audio_url llegan con el pipeline F2.1 (watermark fail-closed, ADR 0002). Este archivo describe el BUILD, no contenido publicado.",
+  "changelog": [
+    { "version": "0.1.0", "date": "2026-12-10", "description": "Nacimiento del micro (Serie S08): réplica del molde + delta timer/loop/fade; catálogo de 9 meditaciones derivado de los 9 ejemplos aprobados por fórmula build_catalog; player con loop y fade-out; router por hash; i18n es/en; aislamiento verificado." }
+  ]
+}

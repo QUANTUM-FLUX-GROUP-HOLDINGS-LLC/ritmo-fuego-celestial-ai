@@ -1,0 +1,149 @@
+{
+  "version": "0.1.0",
+  "generated": "2026-12-10",
+  "micro": "ritmo-meditation",
+  "note": "Catalogo derivado de los 9 ejemplos meditation aprobados (docs/examples/EXAMPLE-MEDITATION-*.md, Serie S08). sha256/audio_url son placeholders hasta que el pipeline publique audio real con watermark (F2.1) — el manifest apunta al content store; sin audio no se fabrican hashes.",
+  "series": [
+    {
+      "series_id": "paz-vol-1",
+      "title": "Paz Vol. 1",
+      "language": "multi",
+      "cover_url": null,
+      "meditations": [
+        {
+          "meditation_id": "dormir-salmos-001",
+          "title": "Descanso en Salmos",
+          "language": "es",
+          "audience": "adultos",
+          "duration_min": 5,
+          "text_base": "Salmo 4:8",
+          "audio_url": "dormir-salmos-001.mp3",
+          "sha256": "sha256:PLACEHOLDER-UNTIL-PIPELINE-F2-1",
+          "watermark_id": "ritmo-meditation:paz-vol-1:dormir-salmos-001:es:1.1.1",
+          "ai_disclosure": "100% AI-generated",
+          "synthetic_voice": true
+        },
+        {
+          "meditation_id": "salam-001-ar",
+          "title": "السلام في حضن الله",
+          "language": "ar",
+          "audience": "adultos",
+          "duration_min": 5,
+          "text_base": "مزمور 4: 8",
+          "audio_url": "salam-001-ar.mp3",
+          "sha256": "sha256:PLACEHOLDER-UNTIL-PIPELINE-F2-1",
+          "watermark_id": "ritmo-meditation:paz-vol-1:salam-001:ar:1.1.1",
+          "ai_disclosure": "100% AI-generated",
+          "synthetic_voice": true
+        },
+        {
+          "meditation_id": "rest-001-en",
+          "title": "Rest in His Presence",
+          "language": "en",
+          "audience": "adultos",
+          "duration_min": 5,
+          "text_base": "Psalm 46:10",
+          "audio_url": "rest-001-en.mp3",
+          "sha256": "sha256:PLACEHOLDER-UNTIL-PIPELINE-F2-1",
+          "watermark_id": "ritmo-meditation:paz-vol-1:rest-001:en:1.1.1",
+          "ai_disclosure": "100% AI-generated",
+          "synthetic_voice": true
+        },
+        {
+          "meditation_id": "shanti-001-hi",
+          "title": "परमेश्वर की शांति में विश्राम",
+          "language": "hi",
+          "audience": "adultos",
+          "duration_min": 5,
+          "text_base": "भजन संहिता 4:8",
+          "audio_url": "shanti-001-hi.mp3",
+          "sha256": "sha256:PLACEHOLDER-UNTIL-PIPELINE-F2-1",
+          "watermark_id": "ritmo-meditation:paz-vol-1:shanti-001:hi:1.1.1",
+          "ai_disclosure": "100% AI-generated",
+          "synthetic_voice": true
+        },
+        {
+          "meditation_id": "peace-001-zh",
+          "title": "在祂里面的平安",
+          "language": "zh",
+          "audience": "adultos",
+          "duration_min": 5,
+          "text_base": "约翰福音 14:27",
+          "audio_url": "peace-001-zh.mp3",
+          "sha256": "sha256:PLACEHOLDER-UNTIL-PIPELINE-F2-1",
+          "watermark_id": "ritmo-meditation:paz-vol-1:peace-001:zh:1.1.1",
+          "ai_disclosure": "100% AI-generated",
+          "synthetic_voice": true
+        },
+        {
+          "meditation_id": "madrugar-esperanza-001",
+          "title": "Esperanza al amanecer",
+          "language": "es",
+          "audience": "adultos",
+          "duration_min": 4,
+          "text_base": "Lamentaciones 3:22-23",
+          "audio_url": "madrugar-esperanza-001.mp3",
+          "sha256": "sha256:PLACEHOLDER-UNTIL-PIPELINE-F2-1",
+          "watermark_id": "ritmo-meditation:paz-vol-1:madrugar-esperanza-001:es:1.1.1",
+          "ai_disclosure": "100% AI-generated",
+          "synthetic_voice": true
+        },
+        {
+          "meditation_id": "descanso-001-pt",
+          "title": "Descanso na Presença Dele",
+          "language": "pt",
+          "audience": "adultos",
+          "duration_min": 5,
+          "text_base": "Salmo 4:8",
+          "audio_url": "descanso-001-pt.mp3",
+          "sha256": "sha256:PLACEHOLDER-UNTIL-PIPELINE-F2-1",
+          "watermark_id": "ritmo-meditation:paz-vol-1:descanso-001:pt:1.1.1",
+          "ai_disclosure": "100% AI-generated",
+          "synthetic_voice": true
+        }
+      ]
+    },
+    {
+      "series_id": "ninos-vol-1",
+      "title": "Niños Vol. 1",
+      "language": "es",
+      "cover_url": null,
+      "meditations": [
+        {
+          "meditation_id": "dios-me-cuida-001-ninos",
+          "title": "Dios me cuida",
+          "language": "es",
+          "audience": "niños",
+          "duration_min": 3,
+          "text_base": "Salmo 121:1-2",
+          "audio_url": "dios-me-cuida-001-ninos.mp3",
+          "sha256": "sha256:PLACEHOLDER-UNTIL-PIPELINE-F2-1",
+          "watermark_id": "ritmo-meditation:ninos-vol-1:dios-me-cuida-001:es:1.1.1",
+          "ai_disclosure": "100% AI-generated",
+          "synthetic_voice": true
+        }
+      ]
+    },
+    {
+      "series_id": "teen-vol-1",
+      "title": "Adolescentes Vol. 1",
+      "language": "es",
+      "cover_url": null,
+      "meditations": [
+        {
+          "meditation_id": "mente-enfocada-001-teen",
+          "title": "Mente enfocada, corazón en paz",
+          "language": "es",
+          "audience": "adolescentes",
+          "duration_min": 5,
+          "text_base": "Filipenses 4:8",
+          "audio_url": "mente-enfocada-001-teen.mp3",
+          "sha256": "sha256:PLACEHOLDER-UNTIL-PIPELINE-F2-1",
+          "watermark_id": "ritmo-meditation:teen-vol-1:mente-enfocada-001:es:1.1.1",
+          "ai_disclosure": "100% AI-generated",
+          "synthetic_voice": true
+        }
+      ]
+    }
+  ]
+}

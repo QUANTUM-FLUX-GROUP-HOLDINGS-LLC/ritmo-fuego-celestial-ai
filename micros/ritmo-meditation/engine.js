@@ -1,0 +1,134 @@
+// engine.js — Motor del micro ritmo-meditation (VISION §3: carpeta autónoma)
+// Serie S08. Réplica del molde worship/preaching (S06/S07): carga data/index.json
+// por fetch, URLs de audio desde config, i18n propio. CERO referencias a la raíz (VISION 2.6.4).
+
+(function () {
+  'use strict';
+
+  var Engine = {};
+
+  Engine.state = {
+    config: null,
+    catalog: null,   // data/index.json (series/meditaciones)
+    current: null,   // meditación en reproducción
+    lang: null,      // idioma UI resuelto (es|en)
+    dict: null       // i18n/<lang>.json
+  };
+
+  Engine.SUPPORTED = { es: true, en: true };
+
+  // Idioma UI del micro (Serie S07): prioridad explícita del shell (RFC_SHELL_FORCE_LANG) > ya forzado > localStorage > navegador > default_language del config.
+  Engine.resolveLang = function () {
+    var supported = Object.keys(Engine.SUPPORTED);
+    if (typeof window.RFC_SHELL_FORCE_LANG === 'string'
+        && Engine.SUPPORTED[window.RFC_SHELL_FORCE_LANG]) {
+      return window.RFC_SHELL_FORCE_LANG;
+    }
+    if (Engine.state.lang && Engine.SUPPORTED[Engine.state.lang]) {
+      return Engine.state.lang; // ya forzado
+    }
+    var saved = null;
+    try { saved = window.localStorage.getItem('RFC_MICRO_LANG'); } catch (e) { saved = null; }
+    if (saved && Engine.SUPPORTED[saved]) { return saved; }
+    var nav = (window.navigator && (window.navigator.userLanguage || window.navigator.language)) || '';
+    var nav2 = String(nav).toLowerCase().split('-')[0];
+    if (Engine.SUPPORTED[nav2]) { return nav2; }
+    if (Engine.state.config && Engine.state.config.default_language) {
+      var def = String(Engine.state.config.default_language).toLowerCase();
+      if (Engine.SUPPORTED[def]) { return def; }
+    }
+    return supported[0];
+  };
+
+  Engine.log = function () {
+    if (window.console && console.log) {
+      console.log.apply(console, ['[meditation-engine]'].concat([].slice.call(arguments)));
+    }
+  };
+
+  Engine.fetchJSON = function (url) {
+    return fetch(url, {
+      method: 'GET',
+      headers: { 'Accept': 'application/json' },
+      cache: 'no-store'
+    }).then(function (res) {
+      if (!res.ok) { throw new Error('HTTP ' + res.status); }
+      return res.json();
+    });
+  };
+
+  Engine.boot = function () {
+    return Promise.all([
+      Engine.fetchJSON('config.json'),
+      Engine.fetchJSON('data/index.json')
+    ]).then(function (pair) {
+      Engine.state.config = pair[0];
+      Engine.state.catalog = pair[1];
+      // i18n (Serie S07): cargar el diccionario del idioma resuelto
+      var lang = Engine.resolveLang();
+      return Engine.fetchJSON('i18n/' + lang + '.json').then(function (dict) {
+        Engine.state.lang = lang;
+        Engine.state.dict = dict;
+        Engine.log('boot OK —', countMeditations(pair[1]), 'meditaciones, lang', lang);
+        return Engine.state.catalog;
+      });
+    });
+
+    function countMeditations(cat) {
+      var n = 0;
+      var series = (cat && cat.series) || [];
+      for (var i = 0; i < series.length; i++) { n += series[i].meditations.length; }
+      return n;
+    }
+  };
+
+  // Cambio de idioma UI (Serie S07): fuerza idioma soportado, persiste, recarga diccionario.
+  Engine.setForceLang = function (lang) {
+    var norm = String(lang || '').toLowerCase().split('-')[0];
+    if (!Engine.SUPPORTED[norm]) {
+      return Promise.reject(new Error('unsupported language: ' + lang));
+    }
+    Engine.state.lang = norm;
+    try { window.localStorage.setItem('RFC_MICRO_LANG', norm); } catch (e) { /* storage puede faltar */ }
+    return Engine.fetchJSON('i18n/' + norm + '.json').then(function (dict) {
+      Engine.state.dict = dict;
+      return norm;
+    });
+  };
+
+  // Traducción de claves UI (Serie S07): 'ui.series', 'header.tagline', …
+  Engine.t = function (key) {
+    var d = Engine.state.dict;
+    if (!d) { return key; }
+    var parts = String(key).split('.');
+    var cur = d;
+    for (var i = 0; i < parts.length; i++) {
+      if (cur == null || typeof cur !== 'object') { return key; }
+      cur = cur[parts[i]];
+    }
+    return (typeof cur === 'string') ? cur : key;
+  };
+
+  // URL absoluta de audio: content_store_base + series_id + '/' + meditation.audio_url
+  Engine.audioURL = function (series, meditation) {
+    var base = (Engine.state.config && Engine.state.config.content_store_base) || '';
+    var ser = series && series.series_id ? series.series_id + '/' : '';
+    return base + ser + meditation.audio_url;
+  };
+
+  Engine.setPlaying = function (series, meditation) {
+    Engine.state.current = { series: series, meditation: meditation };
+  };
+
+  window.RFCMeditationEngine = {
+    boot: Engine.boot,
+    state: Engine.state,
+    audioURL: Engine.audioURL,
+    setPlaying: Engine.setPlaying,
+    setForceLang: Engine.setForceLang,
+    t: Engine.t,
+    resolveLang: Engine.resolveLang,
+    SUPPORTED: Engine.SUPPORTED
+  };
+
+})();

@@ -38,6 +38,9 @@ jobs:
       - name: Smoke micro preaching (exit real, aislamiento)
         run: node shared/tooling/tests/smoke-micro-preaching.js
 
+      - name: Smoke micro meditation (exit real, aislamiento)
+        run: node shared/tooling/tests/smoke-micro-meditation.js
+
       - name: validate-micro (frontera shell↔micros, archivos obligatorios)
         run: bash shared/tooling/validate-micro.sh
       # TODO(F1/F3): ajv against schemas · eslint · stylelint · depcruise

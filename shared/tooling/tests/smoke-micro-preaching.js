@@ -143,8 +143,8 @@ setTimeout(async () => {
   const t9 = rejected && flat9.includes('Audience: children') && flat9.includes('Noah');
   say('TEST 9 (idioma no soportado rechazado sin romper render): ' + (t9 ? 'PASS' : 'FAIL'));
 
-  const passes = out.filter(l => /^TEST \d .*PASS$/.test(l.trim())).length;
-  const fails = out.filter(l => /^TEST \d .*FAIL$/.test(l.trim())).length;
+  const passes = out.filter(l => /^TEST \d+ .*PASS$/.test(l.trim())).length;
+  const fails = out.filter(l => /^TEST \d+ .*FAIL$/.test(l.trim())).length;
   const verdict = (fails === 0 && passes === 9);
   say('SMOKE: ' + (verdict ? 'OK 9/9' : 'FAIL (' + passes + ' PASS / ' + fails + ' FAIL)'));
   process.exit(verdict ? 0 : 1);

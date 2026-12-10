@@ -146,8 +146,8 @@ setTimeout(async () => {
     && flat9.includes('#/genre/gospel') && elements['genre-nav'].children.length === 6;
   say('TEST 9 (nav pinta 6 chips de género con links #/genre/:g): ' + (t9 ? 'PASS' : 'FAIL'));
 
-  const passes = out.filter(l => /^TEST \d .*PASS$/.test(l.trim())).length;
-  const fails = out.filter(l => /^TEST \d .*FAIL$/.test(l.trim())).length;
+  const passes = out.filter(l => /^TEST \d+ .*PASS$/.test(l.trim())).length;
+  const fails = out.filter(l => /^TEST \d+ .*FAIL$/.test(l.trim())).length;
   const verdict = (fails === 0 && passes === 9);
   say('SMOKE: ' + (verdict ? 'OK 9/9' : 'FAIL (' + passes + ' PASS / ' + fails + ' FAIL)'));
   process.exit(verdict ? 0 : 1);

@@ -1,0 +1,18 @@
+{
+  "_comment": "i18n del micro ritmo-meditation (VISION 2.6.3): el micro navega sus propias traducciones. Serie S08.",
+  "ui": {
+    "series": "Series",
+    "meditations_unit": "meditaciones",
+    "audience_label": "Audiencia: ",
+    "empty_audience": "Sin meditaciones para esta audiencia aún.",
+    "load_failed": "No pudimos cargar el catálogo. Reintentando…",
+    "fade_complete": "Fundido completado — buenas noches."
+  },
+  "header": {
+    "tagline": "Meditaciones 100% IA · 30 idiomas · 3-7 min",
+    "badge_ai": "Contenido 100% IA",
+    "select_meditation": "Selecciona una meditación",
+    "loading": "Cargando catálogo…",
+    "audience_nav": "Audiencias"
+  }
+}
