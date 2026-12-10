@@ -152,7 +152,7 @@
       title.textContent = ser.title;
       var meta = document.createElement('span');
       meta.className = 'series-meta';
-      meta.textContent = ser.meditations.length + ' ' + engine.t('ui.meditations_unit') + ' · ' + ser.language;
+      meta.textContent = ser.meditations.length + ' ' + engine.t(ser.meditations.length === 1 ? 'ui.meditations_unit_one' : 'ui.meditations_unit_many') + ' · ' + ser.language;
       card.appendChild(title);
       card.appendChild(meta);
       grid.appendChild(card);

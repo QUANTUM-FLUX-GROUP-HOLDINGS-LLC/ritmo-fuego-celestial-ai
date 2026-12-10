@@ -7,7 +7,9 @@
     "empty_audience": "No meditations for this audience yet.",
     "load_failed": "We couldn't load the catalog. Retrying…",
     "fade_complete": "Fade-out complete — good night.",
-    "favorite_toggle": "Mark as favorite"
+    "favorite_toggle": "Mark as favorite",
+    "meditations_unit_one": "meditation",
+    "meditations_unit_many": "meditations"
   },
   "header": {
     "tagline": "100% AI meditations · 30 languages · 3-7 min",

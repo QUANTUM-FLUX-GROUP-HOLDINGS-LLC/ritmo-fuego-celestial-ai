@@ -8,7 +8,9 @@
     "load_failed": "No pudimos cargar el catálogo. Reintentando…",
     "transcript_loading": "Cargando transcripción…",
     "transcript_unavailable": "Transcripción aún no publicada — llega con el pipeline F2.1.",
-    "favorite_toggle": "Marcar como favorito"
+    "favorite_toggle": "Marcar como favorito",
+    "sermons_unit_one": "predicación",
+    "sermons_unit_many": "predicaciones"
   },
   "header": {
     "tagline": "Predicaciones 100% IA · 30 idiomas · 20-40 min",

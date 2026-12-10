@@ -116,7 +116,7 @@
       title.textContent = alb.title;
       var meta = document.createElement('span');
       meta.className = 'album-meta';
-      meta.textContent = alb.tracks.length + ' tracks · ' + alb.language;
+      meta.textContent = alb.tracks.length + ' ' + engine.t(alb.tracks.length === 1 ? 'ui.tracks_unit_one' : 'ui.tracks_unit_many') + ' · ' + alb.language;
       card.appendChild(title);
       card.appendChild(meta);
       grid.appendChild(card);

@@ -132,7 +132,7 @@ setTimeout(async () => {
   // TEST 8 (Serie S07): setLang('en') re-resuelve i18n, re-renderiza home traducido y now-playing
   await RFCPreachingApp.setLang('en');
   const flat8 = JSON.stringify(elements.view.children);
-  const t8 = flat8.includes('sermons') && flat8.includes('fe-vol-1')
+  const t8 = flat8.includes('1 sermon · ') && flat8.includes('fe-vol-1')
     && elements['now-playing'].textContent === 'Select a sermon'
     && elements['audience-nav'].attrs['aria-label'] === 'Audiences';
   say('TEST 8 (setLang en re-renderiza home + now-playing traducidos): ' + (t8 ? 'PASS' : 'FAIL'));

@@ -5,7 +5,9 @@
     "genre_label": "Género: ",
     "empty_genre": "Sin tracks en este género aún.",
     "load_failed": "No pudimos cargar el catálogo. Reintentando…",
-    "favorite_toggle": "Marcar como favorito"
+    "favorite_toggle": "Marcar como favorito",
+    "tracks_unit_one": "track",
+    "tracks_unit_many": "tracks"
   },
   "header": {
     "tagline": "Música de adoración 100% IA · 52 géneros",

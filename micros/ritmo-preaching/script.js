@@ -131,7 +131,7 @@
       title.textContent = ser.title;
       var meta = document.createElement('span');
       meta.className = 'series-meta';
-      meta.textContent = ser.sermons.length + ' ' + engine.t('ui.sermons_unit') + ' · ' + ser.language;
+      meta.textContent = ser.sermons.length + ' ' + engine.t(ser.sermons.length === 1 ? 'ui.sermons_unit_one' : 'ui.sermons_unit_many') + ' · ' + ser.language;
       card.appendChild(title);
       card.appendChild(meta);
       grid.appendChild(card);
