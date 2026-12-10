@@ -70,34 +70,34 @@ Notas de plantilha:
 ```
 [Introdução]
 
-Sete partes percorremos desta carta, e hoje Abraham entra na sala
+Sete partes percorremos desta carta, e hoje Abraão entra na sala
 como testemunha fundadora. A quinta fechou o tribunal com o mundo
 inteiro de pé, a boca tapada; a sexta abriu a porta do «mas agora»
 — a justiça de Deus pela fé, sem a lei. E agora o apóstolo faz o
 que um bom advogado faz com um precedente: chama a testemunha mais
-antiga da causa. «Que diremos, pois, ter achado Abraham nosso pai
-segundo a carne?» Se Abraham foi justificado pelas obras, ele tem
+antiga da causa. «Que diremos pois ter achado Abraão, nosso pai
+segundo a carne?» Se Abraão foi justificado pelas obras, ele tem
 de que se gloriar — mas não diante de Deus. E a pergunta que abre o
 capítulo é a mesma que abre cada coração diante deste texto: o que
-diz a Escritura? «Creu Abraham a Deus, e isso lhe foi imputado como
-justiça.» Três movimentos: o caso de Abraham, o selo do precedente,
+diz a Escritura? «Creu Abraão a Deus, e isso lhe foi imputado como
+justiça.» Três movimentos: o caso de Abraão, o selo do precedente,
 e a esperança contra esperança.
 
 [Ponto 1]
 
-Texto: «Que diremos, pois, ter achado Abraham nosso pai segundo a
-carne? Porque, se Abraham foi justificado pelas obras, tem de que
-se gloriar, mas não diante de Deus. Porque, que diz a Escritura?
-Creu Abraham a Deus, e isso lhe foi imputado como justiça. Ora, ao
-que trabalha, o prêmio não é imputado como dádiva, mas como dívida;
-mas ao que não trabalha, mas crê naquele que justifica o ímpio, a
-sua fé lhe é imputada como justiça. Como também Davi declara a
-bem-aventurança do homem a quem Deus imputa a justiça sem as obras,
-dizendo: Bem-aventurados aqueles cujas iniqüidades são perdoadas, e
-cujos pecados são cobertos. Bem-aventurado o homem a quem o Senhor
-não imputará o pecado» (Rom 4:1-8, Almeida rev. 1911).
+Texto: «Que diremos pois ter achado Abraão, nosso pai segundo a
+carne? Porque, se Abraão foi justificado pelas obras, tem de que se
+gloriar, mas não diante de Deus. Pois, que diz a Escritura? Creu
+Abraão a Deus, e isso lhe foi imputado como justiça. Ora aquele
+que obra não lhe é imputado o galardão segundo a graça, mas segundo
+a dívida. Porém aquele que não obra, mas crê naquele que justifica
+o ímpio, a sua fé lhe é imputada como justiça. Como também Davi
+declara bem-aventurado o homem a quem Deus imputa a justiça sem as
+obras, dizendo: Bem-aventurados aqueles cujas maldades são
+perdoadas, e cujos pecados são cobertos: Bem-aventurado o homem a
+quem o Senhor não imputa o pecado» (Rom 4:1-8, Almeida rev. 1911).
 
-Explicação: o caso de Abraham é apresentado como processo. A
+Explicação: o caso de Abraão é apresentado como processo. A
 pergunta é forense: ter achado algo «segundo a carne» — merecimento
 que o tribunal humano reconheceria. E o texto nega: se justificação
 fosse salário, seria dívida, não dom; o «mas não diante de Deus»
@@ -126,26 +126,26 @@ justiça imputada para quem crê.
 
 [Ponto 2]
 
-Texto: «Vem, pois, esta bem-aventurança sobre a circuncisão
-somente, ou também sobre a incircuncisão? Porque dizemos que a fé
-lhe foi imputada como justiça. Como lhe foi, pois, imputada? Estando
-na circuncisão ou na incircuncisão? Não na circuncisão, mas na
+Texto: «Vem pois esta bem-aventurança sobre a circuncisão só, ou
+também sobre a incircuncisão? Porque dizemos que a fé foi imputada
+como justiça a Abraão. Como lhe foi pois imputada? Estando na
+circuncisão ou na incircuncisão? Não na circuncisão, mas na
 incircuncisão. E recebeu o sinal da circuncisão, selo da justiça da
-fé que teve quando ainda não era circuncidado, para que fosse pai
-de todos os que crêem, estando eles na incircuncisão, a fim de que
-também a eles a justiça fosse imputada; e fosse pai dos
-circuncidados, dos que não são da circuncisão somente, mas que
-também andam nas pisadas da fé daquele nosso pai Abraham, que teve
-quando ainda na incircuncisão. Porque a promessa de que havia de ser
-herdeiro do mundo não foi feita a Abraham, ou à sua descendência,
-pela lei, mas pela justiça da fé» (Rom 4:9-13, Almeida rev. 1911).
+fé que teve na incircuncisão, para que fosse pai de todos os que
+creem, estando na incircuncisão; a fim de que também a justiça lhes
+seja imputada: E fosse pai da circuncisão, daqueles que não
+somente são da circuncisão, mas que também andam nas pisadas da fé
+de nosso pai Abraão, que tivera na incircuncisão. Porque a promessa
+de que havia de ser herdeiro do mundo não foi feita pela lei a
+Abraão, ou à sua posteridade, mas pela justiça da fé» (Rom 4:9-13,
+Almeida rev. 1911).
 
 Explicação: a pergunta é cronológica e o texto a trata como prova
 pericial. Quando a fé lhe foi imputada como justiça — antes ou
 depois da circuncisão? A ordem dos fatos decide o caso: a
 circuncisão veio depois, como «sinal» e «selo» da justiça da fé
 que já existia. O selo certifica; não compra. E a consequência é
-genealógica: Abraham é pai de todos os que crêem — dos
+genealógica: Abraão é pai de todos os que crêem — dos
 incircuncisos pela fé direta, dos circuncidados que andam nas
 pisadas daquela fé. A promessa — herdeiro do mundo — não veio pela
 lei, senão a fé seria vã e a promessa aniquilada. O precedente não
@@ -166,33 +166,33 @@ sem documento.
 
 [Ponto 3]
 
-Texto: «(Como está escrito: Por pai de muitas nações te constitui,)
+Texto: «(Como está escrito: Por pai de muitas nações te constitui)
 perante aquele no qual creu, a saber, Deus, o qual vivifica os
-mortos, e chama as coisas que não são como se já fossem; o qual,
-em esperança, creu contra a esperança, para que se tornasse pai de
-muitas nações, conforme o que lhe fora dito: Assim será a tua
-descendência. E, não estando enfermo na fé, não atentou para o seu
-próprio corpo, já amortecido, pois tinha quase cem anos, nem tampouco
-para o amortecimento do ventre de Sara. E não duvidou da promessa de
-Deus por incredulidade, antes se fortaleceu na fé, dando glória a
-Deus, e estando certíssimo de que o que ele tinha prometido também
-era poderoso para fazer. Por isso também isso lhe foi imputado como
+mortos, e chama as coisas que não são como se já fossem. O qual,
+em esperança, creu contra a esperança, que seria feito pai de muitas
+nações, conforme o que lhe fora dito: Assim será a tua descendência.
+E não enfraqueceu na fé, nem atentou para o seu próprio corpo já
+amortecido, pois era já de quase cem anos, nem tão pouco para o
+amortecimento do ventre de Sara. E não duvidou da promessa de Deus
+por desconfiança, mas foi fortificado na fé, dando glória a Deus; E
+estando certíssimo de que o que ele tinha prometido também era
+poderoso para o fazer. Pelo que isso lhe foi também imputado como
 justiça» (Rom 4:17-22, Almeida rev. 1911).
 
 Uma nota honesta, porque este estudo rotula o que disputa: como
 entender a seqüência dos versículos 23-25 — se a imputação de
-Gênesis 15:6 é o ato único da conversão de Abraham ou o veredito
+Gênesis 15:6 é o ato único da conversão de Abraão ou o veredito
 reiterado sobre uma vida inteira de fé, e o que exatamente «lhe foi
 imputado» cobre — é lido com ênfases distintas entre as famílias
 cristãs, e as escolas discutem o detalhe há séculos. Este estudo
 ensina o texto no seu lugar no arco: o precedente de fé imputada,
-registrado por causa do leitor — «mas também por nós, a quem será
-imputada, se crermos naquele que dos mortos ressuscitou a Jesus
-nosso Senhor, o qual por nossos pecados foi entregue, e ressuscitou
-por nossa justificação» — e deixa as escolas rotuladas como escolas.
+registrado por causa do leitor — «Mas também por nós, a quem será
+imputado, os que cremos naquele que dos mortos ressuscitou a Jesus
+nosso Senhor; O qual por nossos pecados foi entregue, e ressuscitou
+para nossa justificação» — e deixa as escolas rotuladas como escolas.
 
 Explicação: o movimento final põe a fé sob a luz mais forte
-possível: contra a esperança. Abraham creu no Deus que «vivifica os
+possível: contra a esperança. Abraão creu no Deus que «vivifica os
 mortos, e chama as coisas que não são como se já fossem» — a
 matemática do corpo amortecido e do ventre estéril dizia não, e a
 promessa dizia sim. E o texto diz o que a fé fez e o que não fez:
@@ -201,7 +201,7 @@ fortaleceu na fé, deu glória a Deus, esteve certíssimo. E a conta
 fecha onde abriu: «lhe foi imputado como justiça». Mas o registro
 não é só biografia — «não foi escrito por causa dele somente», mas
 «por nós, a quem será imputada, se crermos naquele que dos mortos
-ressuscitou a Jesus» — o precedente de Abraham é o caso anotado
+ressuscitou a Jesus» — o precedente de Abraão é o caso anotado
 para o arquivo do leitor: entregue por nossos pecados, ressuscitado
 por nossa justificação.
 
@@ -215,7 +215,7 @@ como receita pessoal. Primeira: a fé tem objeto — não é força de
 vontade, é crédito naquele que vivifica os mortos. Segunda: a
 esperança contra esperança não é otimismo; é certeza da promessa
 quando o corpo e o deserto cantam o contrário. Terceira: o registro
-foi escrito para o leitor — a imputação que Abraham recebeu é o
+foi escrito para o leitor — a imputação que Abraão recebeu é o
 modelo da que se recebe crendo naquele que ressuscitou a Jesus;
 o caso está anotado com o nome do arquivo de quem lê.
 
@@ -226,7 +226,7 @@ receita. Primeira: a conta se lê no livro de Deus, não no currículo
 humano — salário é dívida, dom é imputação; a bem-aventurança de
 Davi continua cantando no ouvido do leitor. Segunda: o selo
 certifica, não compra — os sinais dados por Deus acompanham a fé
-que já foi imputada, na ordem dos fatos de Abraham. Terceira: a
+que já foi imputada, na ordem dos fatos de Abraão. Terceira: a
 esperança contra esperança é a direção da casa — contra o corpo
 amortecido e o ventre estéril, a promessa de Deus se cumpre; e o
 registro está no arquivo do leitor: entregue por nossos pecados,
@@ -304,7 +304,7 @@ Eventos contíguos (0→1800) somando exatamente `duration_sec: 1800` = 30 min, 
 | §1 Fidelidade | ✅ | Cada ponto abre com o texto citado (Almeida rev. 1911); introdução/ponte derivam da passagem; a parte 7 exposifica o que a carta exposifica no precedente de Abraão. Texto PT verificado contra fontes vivas de domínio público ANTES de escrever (Série B29 — bibliaalmeida.com/romanos/4 **maestro VIVO**: tanda 1 integral 25/25 versos em output; tanda 2 da cinta dupla: v1-16 + v22-25, com v17-21 não capturados nesta tanda — sem captura, sem reclamo, em fita pela tanda 1 do maestro; cruz ARC (bibliaonline.com.br/arc/romanos/4) v1-20, v21-25 não capturados — 0 dissenso substantivo nos tramos cobertos por ambos; diferenças de família de revisão registradas contra output real: v1, v3, v5, v11, v12, v14, v15, v17, v18, v19, v20; ARC carrega copyright (SBB) e serve só de cruz — nenhum verso citado sai dele). |
 | §2 Ortodoxia (solo niceno) | ✅ | O Deus que vivifica os mortos; a fé imputada como justiça; Jesus entregue por nossos pecados e ressuscitado por nossa justificação; sem sincretismo. |
 | §3 Humildade e autoridade | ✅ | A voz ensina, não decreta; **nenhuma revelação privada**; nenhuma aplicação pastoral individualizada; o trecho disputado (a seqüência de 4:23-25 e o alcance da imputação) **rotulado** como família de leituras históricas, sem dogmatizar escola; **disclaimer extendido** ao fechamento. |
-| §4 Idioma | ✅ | Português brasileiro nativo; terminologia teológica padrão (imputada, justificação, herdeiro); citações Almeida com sua grafia do sítio-mestre cantada como tal («Creu Abraham a Deus», «lhe foi imputado como justiça», «creu contra a esperança», «ventre de Sara», «nem tão pouco»). |
+| §4 Idioma | ✅ | Português brasileiro nativo; terminologia teológica padrão (imputada, justificação, herdeiro); citações Almeida com sua grafia do sítio-mestre cantada como tal («Creu Abraão a Deus», «lhe foi imputado como justiça», «creu contra a esperança», «ventre de Sara», «nem tão pouco»). |
 | §4b Copyright | ✅ | Almeida (rev. 1911) — tabela ADR 0004 §4, português: `bible_translation_ref` + `copyright_status: "public_domain"` em metadata e timeline. Cruz ARC apenas conferência de família, sem citação. |
 | §5 Público/N3 | ✅ | Adultos; sem manipulação emocional; revisão N2 mínima — a metadata documenta a condição (N3 proibido). |
 | §6 Navegação de série | ✅ | `study-romans-07` determinístico; a parte se sustenta sozinha (recapitula seu lugar na carta sem depender das partes 1-6); a ponte aponta para a parte 8 pt («a paz com Deus», «a esperança que não confunde») sem citar texto não verificado, e não promete além do que o disco canta (a parte 8 pt já existe — Serie B27). |
