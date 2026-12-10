@@ -1,8 +1,8 @@
 # REPO-MAP.md — Árbol del Repositorio Público Comentado
 ## Ritmo Fuego Celestial AI
 
-**Versión:** 1.1.0
-**Última actualización:** 2026-11-23
+**Versión:** 1.2.0
+**Última actualización:** 2026-12-10
 **Titular:** Ritmo Fuego Celestial AI LLC (Delaware, EE. UU.)
 
 > Este archivo es el mapa del repo público. La regla de canonicidad es VISION.md v1.2.1 (§6.11): una sola versión vigente por documento; las versiones muertas van a `docs/history/` con sufijo `-ARCHIVED`.
@@ -34,7 +34,7 @@ ritmo-fuego-celestial-ai/
 │    No es producto. Jamás importa código de micros/ (frontera: solo fetch JSON).
 │
 ├── config.json                      ← Shell: SOLO repo_base + content_store_base [V§2.6.3]
-├── index.json                       ← Registro global: 3 micros + health_url (status: pending hasta F3)
+├── index.json                       ← Registro global: 4 slots (worship/preaching/meditation: built S06-S08; study: pending F6.5)
 ├── index.html                       ← Shell mínimo: enruta, no renderiza producto
 ├── styles.css                       ← Estilos SOLO del shell (neutral)
 ├── script.js                        ← Routing + render de lista de micros
@@ -44,10 +44,12 @@ ritmo-fuego-celestial-ai/
 │   ├── es.json                      ← título, error global, msg de mantenimiento
 │   └── en.json
 │
-├── micros/                          ← PLACEHOLDER hasta Fase 3. NO crear aún los micros.
-│   └── README.md                    ← Explica los 4 slots futuros (ritmo-worship/ ·
-│                                      ritmo-preaching/ · ritmo-meditation/ · ritmo-study/), el contrato
-│                                      §2.6.2 y los criterios §2.6.4 que el CI verificará
+├── micros/                          ← Fase 3 VIVA: 3 de 4 slots construidos (S06-S08).
+│   ├── README.md                    ← Estado de los 4 slots + contrato §2.6.2 + criterios §2.6.4
+│   ├── ritmo-worship/               ← S06: 6 tracks, i18n es/en, chips de género, favoritos
+│   ├── ritmo-preaching/             ← S07: 5 sermones, transcript-engine.js (delta)
+│   ├── ritmo-meditation/            ← S08: 9 meditaciones (es×4,ar,en,hi,zh,pt), loop/fade (delta)
+│   └── (ritmo-study/                ← F6.5: aún no nace)
 │
 ├── legal/                           ← Contratos y firmas [V§6.5, R-F0.1]
 │   ├── contracts/
@@ -87,27 +89,40 @@ ritmo-fuego-celestial-ai/
 │       ├── .stylelintrc.json        ← sin @import externo; vars CSS con prefijo
 │       ├── dependency-cruiser.cjs   ← aislamiento entre espacios
 │       ├── validate-micro.sh
-│       └── validate-manifest.sh
+│       ├── validate-manifest.sh
+│       ├── validate-timeline-ci.sh
+│       └── tests/                   ← Smokes de exit real (CI steps)
+│           ├── smoke-shell.js       ← 6/6: degradación, toggle, idempotencia
+│           ├── smoke-micro-worship.js       ← 10/10: boot aislado, i18n, chips, favoritos
+│           ├── smoke-micro-preaching.js      ← 9/9: + delta transcript fail-graceful
+│           └── smoke-micro-meditation.js     ← 10/10: + delta loop/fade con reloj
 │
 ├── docs/
 │   ├── repo-map.md → MOVIDO a la raíz como REPO-MAP.md (canonicidad)
-│   ├── GENRES.md · LANGUAGES.md · STAGING.md · TRANSLATION.md
+│   ├── BACKUP.md · DEPLOYMENT.md · DONATIONS.md · MONITORING.md · FAQ.md
+│   ├── PIPELINE-OPS.md · STAGING.md · TRANSLATION.md
+│   ├── GENRES.md · LANGUAGES.md · BRAND.md · PROMO.md
 │   ├── THEOLOGICAL-REVIEW.md       ← 5 filtros + doble firma (VISION §9.5)
-│   ├── DEPLOYMENT.md · MONITORING.md · BACKUP.md · DONATIONS.md
-│   ├── FAQ.md · BRAND.md · PROMO.md
 │   ├── runbook.md                  ← 8 procedimientos: caída R2, health, leak de
 │   │                                 secret, workflow colgado + auditoría watermark
 │   ├── README-DOWNLOAD-template.txt ← Art. 50: etiquetado perceptible por descarga
+│   ├── scripts/                    ← Validadores de timelines (batería + runner)
+│   │   ├── validate_timeline.py · test_validate_timeline.py
+│   │   └── VALIDATOR-V1.{1,2,3}-*-EVIDENCE.md
 │   ├── decisions/                  ← ADRs
 │   │   ├── 0001-micros-por-vertical.md   ← 3 verticales + shell (§2.6)
 │   │   ├── 0002-audioseal-python.md     ← Watermark fail-closed, paso Python
-│   │   └── 0003-c2pa-content-credentials.md ← C2PA fail-open + checklist F0.4
+│   │   ├── 0003-c2pa-content-credentials.md ← C2PA fail-open + checklist F0.4
+│   │   ├── 0004-study-vertical.md       ← Suelo niceno, disputas etiquetadas, PD
+│   │   └── 0005-multi-repo-i18n-governance.md ← Gobernanza multi-repo de i18n
 │   ├── history/                    ← Versiones muertas, sufijo -ARCHIVED (V§6.11)
+│   ├── handoffs/                   ← Actas de sesión (Series B01-B29, S01-S08): la cadena de verificación de la casa
 │   ├── prompts/                    ← Prompts maestros del pipeline
 │   │   ├── LYRICS-GUIDELINES.md    ← 5 filtros + géneros; ejemplos CUMPLEN sus reglas
 │   │   ├── PROMPT-LYRICS-MASTER.md
 │   │   ├── PROMPT-PREACHING-MASTER.md    ← convención PREACHING
-│   │   └── PROMPT-MEDITATION-MASTER.md
+│   │   ├── PROMPT-MEDITATION-MASTER.md
+│   │   └── PROMPT-STUDY-MASTER.md        ← ADR 0004: estudio expositivo
 │   └── examples/                   ← Ejemplos aprobados (referencia del pipeline)
 │       ├── EXAMPLE-PREACHING-APPROVED.md
 │       ├── EXAMPLE-PREACHING-ARABIC-APPROVED.md      ← Nivel 2
@@ -122,6 +137,7 @@ ritmo-fuego-celestial-ai/
     ├── workflows/                   ← SOLO VALIDACIÓN/MONITOREO del repo público.
     │   │                               Los publish-*.yml viven en el repo PIPELINE.
     │   ├── ci-global.yml           ← push/PR: lint, JSON, ajv schemas, aislamiento
+    │   ├── validate-timeline.yml   ← Batería + runner de timelines (43 ejemplares)
     │   ├── scheduled-healthcheck.yml ← CRON 45 min: health_url de micros + shell
     │   ├── validate-manifests.yml  ← Manifiestos modificados en el PR
     │   ├── validate-legal-i18n.yml ← _meta completo: doble firma + contract_ref
@@ -141,7 +157,7 @@ ritmo-fuego-celestial-ai/
 
 ---
 
-**Versión:** 1.1.0
-**Última actualización:** 2026-11-23
+**Versión:** 1.2.0
+**Última actualización:** 2026-12-10
 **Licencia del código:** MIT
 **Licencia del contenido:** CC BY-NC-ND 4.0 + addendum anti-voz
