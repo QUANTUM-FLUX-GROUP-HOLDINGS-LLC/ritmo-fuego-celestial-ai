@@ -29,6 +29,12 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: '24'
-      - name: Smoke del shell (4 criterios §2.6.4, exit real)
+      - name: Smoke del shell (exit real)
         run: node shared/tooling/tests/smoke-shell.js
-      # TODO(F1/F3): ajv against schemas · eslint · stylelint · depcruise · validate-micro.sh
+
+      - name: Smoke micro worship (exit real, aislamiento)
+        run: node shared/tooling/tests/smoke-micro-worship.js
+
+      - name: validate-micro (frontera shell↔micros, archivos obligatorios)
+        run: bash shared/tooling/validate-micro.sh
+      # TODO(F1/F3): ajv against schemas · eslint · stylelint · depcruise

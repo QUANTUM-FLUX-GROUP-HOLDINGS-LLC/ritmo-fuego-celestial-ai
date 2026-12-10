@@ -1,0 +1,9 @@
+{
+  "micro": "ritmo-worship",
+  "repo_base": "https://github.com/QUANTUM-FLUX-GROUP-HOLDINGS-LLC/ritmo-fuego-celestial-ai/",
+  "site_base": "https://ritmofuegocelestialai.com/",
+  "content_store_base": "https://content.ritmofuegocelestialai.com/",
+  "genres": ["trap", "pop", "rock", "gospel", "balada", "reverente"],
+  "default_language": "es",
+  "note": "Micro autonomo (VISION 2.6.4): copiar su carpeta y funciona solo. Todas las URLs se construyen desde este archivo."
+}

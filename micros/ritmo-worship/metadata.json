@@ -1,0 +1,10 @@
+{
+  "micro": "ritmo-worship",
+  "version": "0.1.0",
+  "release_date": "2026-12-10",
+  "status": "in-development",
+  "note": "Micro en build (Serie S06, ROADMAP F3.1). Sin audio publicado: hashes y audio_url llegan con el pipeline F2.1 (watermark fail-closed, ADR 0002). Este archivo describe el BUILD, no contenido publicado.",
+  "changelog": [
+    { "version": "0.1.0", "date": "2026-12-10", "description": "Nacimiento del micro (Serie S06): 11 archivos obligatorios, catalogo de 6 tracks derivado de los ejemplos aprobados, player, router por hash, aislamiento verificado." }
+  ]
+}

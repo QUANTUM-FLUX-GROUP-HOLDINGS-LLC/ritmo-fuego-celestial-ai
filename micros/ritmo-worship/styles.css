@@ -1,0 +1,180 @@
+/* styles.css — ritmo-worship (VISION §3, BRAND.md)
+   Dark theme, acentos fuego (naranjas/rojos) — energy. Hex finals: F3 decree. */
+
+:root {
+  --bg: #0f1115;
+  --bg-elev: #161a21;
+  --fg: #e8e6e1;
+  --fg-muted: #9aa0ab;
+  --fire: #ff6a2b;
+  --fire-deep: #d84a1a;
+  --border: #262b36;
+  --radius: 12px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.worship-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.5rem clamp(1rem, 4vw, 3rem);
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-elev);
+}
+
+.brand-title {
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.brand-title::first-letter { color: var(--fire); }
+
+.brand-tagline { color: var(--fg-muted); font-size: 0.95rem; }
+
+.ai-badge {
+  flex-shrink: 0;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--fire);
+  color: var(--fire);
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.genre-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.9rem clamp(1rem, 4vw, 3rem);
+  border-bottom: 1px solid var(--border);
+}
+
+.genre-chip {
+  padding: 0.25rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--fg-muted);
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+.genre-chip:hover { border-color: var(--fire); color: var(--fire); }
+
+.worship-main {
+  flex: 1;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem clamp(1rem, 4vw, 3rem) 7rem;
+}
+
+.loading, .empty { color: var(--fg-muted); }
+
+.album-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  margin-top: 1rem;
+}
+
+.album-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 1.2rem;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.album-card:hover { border-color: var(--fire); transform: translateY(-2px); }
+
+.album-title { font-weight: 700; }
+.album-meta { color: var(--fg-muted); font-size: 0.85rem; }
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 1rem;
+  color: var(--fg-muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+.back-link:hover { color: var(--fire); }
+
+.track-list { list-style: none; margin-top: 1rem; display: grid; gap: 0.6rem; }
+
+.track-item {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0.8rem 1rem;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.play-btn {
+  padding: 0.4rem 1rem;
+  background: var(--fire);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  font-weight: 700;
+  cursor: pointer;
+}
+.play-btn:hover { background: var(--fire-deep); }
+
+.track-meta { color: var(--fg-muted); font-size: 0.85rem; }
+
+.player-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.8rem clamp(1rem, 4vw, 3rem);
+  background: var(--bg-elev);
+  border-top: 1px solid var(--border);
+  z-index: 10;
+}
+
+.now-playing {
+  flex: 1;
+  font-size: 0.85rem;
+  color: var(--fg-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#player { width: min(420px, 60vw); }
+
+.load-failed {
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--fire-deep);
+  background: var(--bg-elev);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  max-width: 520px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

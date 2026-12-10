@@ -1,0 +1,110 @@
+{
+  "version": "0.1.0",
+  "generated": "2026-12-10",
+  "micro": "ritmo-worship",
+  "note": "Catalogo derivado de los 6 ejemplos worship aprobados (docs/examples/EXAMPLE-WORSHIP-*.md, Serie S06). sha256 y audio_url son placeholders hasta que el pipeline publique audio real con watermark (F2.1) — el manifest apunta al content store; sin audio no se fabrican hashes.",
+  "albums": [
+    {
+      "album_id": "fuego-vol-1",
+      "title": "Fuego Vol. 1",
+      "language": "multi",
+      "cover_url": null,
+      "tracks": [
+        {
+          "track_id": "trap-vol-1-001-es",
+          "title": "Fuego Que No Consume",
+          "language": "es",
+          "genre": "trap",
+          "duration_sec": 180,
+          "audio_url": "trap/trap-vol-1-001-es.mp3",
+          "lyrics_url": "trap/trap-vol-1-001-es.lyrics.json",
+          "sha256": "sha256:PLACEHOLDER-UNTIL-PIPELINE-F2-1",
+          "watermark_id": "ritmo-worship:fuego-vol-1:trap-vol-1-001-es:es:0.1.0",
+          "ai_disclosure": "100% AI-generated",
+          "synthetic_voice": true
+        },
+        {
+          "track_id": "balada-vol-1-001-es",
+          "title": "Cada Mañana",
+          "language": "es",
+          "genre": "balada",
+          "duration_sec": 180,
+          "audio_url": "balada/balada-vol-1-001-es.mp3",
+          "lyrics_url": "balada/balada-vol-1-001-es.lyrics.json",
+          "sha256": "sha256:PLACEHOLDER-UNTIL-PIPELINE-F2-1",
+          "watermark_id": "ritmo-worship:fuego-vol-1:balada-vol-1-001-es:es:0.1.0",
+          "ai_disclosure": "100% AI-generated",
+          "synthetic_voice": true
+        },
+        {
+          "track_id": "pop-vol-1-001-en",
+          "title": "Lift My Eyes",
+          "language": "en",
+          "genre": "pop",
+          "duration_sec": 180,
+          "audio_url": "pop/pop-vol-1-001-en.mp3",
+          "lyrics_url": "pop/pop-vol-1-001-en.lyrics.json",
+          "sha256": "sha256:PLACEHOLDER-UNTIL-PIPELINE-F2-1",
+          "watermark_id": "ritmo-worship:fuego-vol-1:pop-vol-1-001-en:en:0.1.0",
+          "ai_disclosure": "100% AI-generated",
+          "synthetic_voice": true
+        },
+        {
+          "track_id": "hino-vol-1-001-pt",
+          "title": "Bondade e Misericórdia",
+          "language": "pt",
+          "genre": "reverente",
+          "duration_sec": 180,
+          "audio_url": "reverente/hino-vol-1-001-pt.mp3",
+          "lyrics_url": "reverente/hino-vol-1-001-pt.lyrics.json",
+          "sha256": "sha256:PLACEHOLDER-UNTIL-PIPELINE-F2-1",
+          "watermark_id": "ritmo-worship:fuego-vol-1:hino-vol-1-001-pt:pt:0.1.0",
+          "ai_disclosure": "100% AI-generated",
+          "synthetic_voice": true
+        }
+      ]
+    },
+    {
+      "album_id": "still-vol-1",
+      "title": "Still Vol. 1",
+      "language": "en",
+      "cover_url": null,
+      "tracks": [
+        {
+          "track_id": "rock-vol-1-001-en",
+          "title": "Still My Soul",
+          "language": "en",
+          "genre": "rock",
+          "duration_sec": 180,
+          "audio_url": "rock/rock-vol-1-001-en.mp3",
+          "lyrics_url": "rock/rock-vol-1-001-en.lyrics.json",
+          "sha256": "sha256:PLACEHOLDER-UNTIL-PIPELINE-F2-1",
+          "watermark_id": "ritmo-worship:still-vol-1:rock-vol-1-001-en:en:0.1.0",
+          "ai_disclosure": "100% AI-generated",
+          "synthetic_voice": true
+        }
+      ]
+    },
+    {
+      "album_id": "aleluia-vol-1",
+      "title": "Aleluia Vol. 1",
+      "language": "pt",
+      "cover_url": null,
+      "tracks": [
+        {
+          "track_id": "gospel-vol-1-001-pt",
+          "title": "Aleluia do Redentor",
+          "language": "pt",
+          "genre": "gospel",
+          "duration_sec": 180,
+          "audio_url": "gospel/gospel-vol-1-001-pt.mp3",
+          "lyrics_url": "gospel/gospel-vol-1-001-pt.lyrics.json",
+          "sha256": "sha256:PLACEHOLDER-UNTIL-PIPELINE-F2-1",
+          "watermark_id": "ritmo-worship:aleluia-vol-1:gospel-vol-1-001-pt:pt:0.1.0",
+          "ai_disclosure": "100% AI-generated",
+          "synthetic_voice": true
+        }
+      ]
+    }
+  ]
+}
