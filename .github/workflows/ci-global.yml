@@ -43,4 +43,7 @@ jobs:
 
       - name: validate-micro (frontera shell↔micros, archivos obligatorios)
         run: bash shared/tooling/validate-micro.sh
+
+      - name: audit-catalog (bijección disco↔catálogo, exit real)
+        run: python3 shared/tooling/scripts/audit-catalog.py
       # TODO(F1/F3): ajv against schemas · eslint · stylelint · depcruise

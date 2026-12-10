@@ -113,7 +113,7 @@ setTimeout(async () => {
   const track = album.tracks[0];
   RFCWorshipApp.play(album, track);
   const t5 = elements.player.src === 'https://content.ritmofuegocelestialai.com/fuego-vol-1/trap/trap-vol-1-001-es.mp3'
-    && elements['now-playing'].textContent.includes('watermark: ritmo-worship:fuego-vol-1:trap-vol-1-001-es:es:0.1.0');
+    && elements['now-playing'].textContent.includes('watermark: ritmo-worship:fuego-vol-1:trap-vol-1-001:es:1.1.1');
   say('TEST 5 (play arma URL del content store + watermark visible): ' + (t5 ? 'PASS' : 'FAIL'));
 
   // TEST 6: unknown hash → home, sin error (fallback del router)

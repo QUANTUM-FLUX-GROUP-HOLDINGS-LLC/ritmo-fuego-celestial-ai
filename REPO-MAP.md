@@ -91,6 +91,8 @@ ritmo-fuego-celestial-ai/
 │       ├── validate-micro.sh
 │       ├── validate-manifest.sh
 │       ├── validate-timeline-ci.sh
+│       ├── scripts/
+│       │   └── audit-catalog.py    ← Bijection disco↔catalogo por micro (juez S09)
 │       └── tests/                   ← Smokes de exit real (CI steps)
 │           ├── smoke-shell.js       ← 6/6: degradación, toggle, idempotencia
 │           ├── smoke-micro-worship.js       ← 10/10: boot aislado, i18n, chips, favoritos

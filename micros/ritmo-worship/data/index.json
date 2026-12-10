@@ -19,7 +19,7 @@
           "audio_url": "trap/trap-vol-1-001-es.mp3",
           "lyrics_url": "trap/trap-vol-1-001-es.lyrics.json",
           "sha256": "sha256:PLACEHOLDER-UNTIL-PIPELINE-F2-1",
-          "watermark_id": "ritmo-worship:fuego-vol-1:trap-vol-1-001-es:es:0.1.0",
+          "watermark_id": "ritmo-worship:fuego-vol-1:trap-vol-1-001:es:1.1.1",
           "ai_disclosure": "100% AI-generated",
           "synthetic_voice": true
         },
@@ -32,7 +32,7 @@
           "audio_url": "balada/balada-vol-1-001-es.mp3",
           "lyrics_url": "balada/balada-vol-1-001-es.lyrics.json",
           "sha256": "sha256:PLACEHOLDER-UNTIL-PIPELINE-F2-1",
-          "watermark_id": "ritmo-worship:fuego-vol-1:balada-vol-1-001-es:es:0.1.0",
+          "watermark_id": "ritmo-worship:fuego-vol-1:balada-vol-1-001:es:1.1.1",
           "ai_disclosure": "100% AI-generated",
           "synthetic_voice": true
         },
@@ -45,7 +45,7 @@
           "audio_url": "pop/pop-vol-1-001-en.mp3",
           "lyrics_url": "pop/pop-vol-1-001-en.lyrics.json",
           "sha256": "sha256:PLACEHOLDER-UNTIL-PIPELINE-F2-1",
-          "watermark_id": "ritmo-worship:fuego-vol-1:pop-vol-1-001-en:en:0.1.0",
+          "watermark_id": "ritmo-worship:fuego-vol-1:pop-vol-1-001:en:1.1.1",
           "ai_disclosure": "100% AI-generated",
           "synthetic_voice": true
         },
@@ -58,7 +58,7 @@
           "audio_url": "reverente/hino-vol-1-001-pt.mp3",
           "lyrics_url": "reverente/hino-vol-1-001-pt.lyrics.json",
           "sha256": "sha256:PLACEHOLDER-UNTIL-PIPELINE-F2-1",
-          "watermark_id": "ritmo-worship:fuego-vol-1:hino-vol-1-001-pt:pt:0.1.0",
+          "watermark_id": "ritmo-worship:fuego-vol-1:hino-vol-1-001:pt:1.1.1",
           "ai_disclosure": "100% AI-generated",
           "synthetic_voice": true
         }
@@ -79,7 +79,7 @@
           "audio_url": "rock/rock-vol-1-001-en.mp3",
           "lyrics_url": "rock/rock-vol-1-001-en.lyrics.json",
           "sha256": "sha256:PLACEHOLDER-UNTIL-PIPELINE-F2-1",
-          "watermark_id": "ritmo-worship:still-vol-1:rock-vol-1-001-en:en:0.1.0",
+          "watermark_id": "ritmo-worship:still-vol-1:rock-vol-1-001:en:1.1.1",
           "ai_disclosure": "100% AI-generated",
           "synthetic_voice": true
         }
@@ -100,7 +100,7 @@
           "audio_url": "gospel/gospel-vol-1-001-pt.mp3",
           "lyrics_url": "gospel/gospel-vol-1-001-pt.lyrics.json",
           "sha256": "sha256:PLACEHOLDER-UNTIL-PIPELINE-F2-1",
-          "watermark_id": "ritmo-worship:aleluia-vol-1:gospel-vol-1-001-pt:pt:0.1.0",
+          "watermark_id": "ritmo-worship:aleluia-vol-1:gospel-vol-1-001:pt:1.1.1",
           "ai_disclosure": "100% AI-generated",
           "synthetic_voice": true
         }
