@@ -12,6 +12,13 @@ import re
 import sys
 import glob
 
+# Patrón determinista del watermark (ADR 0002): {micro}:{album_id}:{track_id}:{language}:{version}
+# Copiado de los schemas (metadata/manifest): misma autoridad, cero fe en el ejemplo.
+WATERMARK_RE = re.compile(
+    r'^(ritmo-worship|ritmo-preaching|ritmo-meditation):'
+    r'[a-z0-9-]+:[a-z0-9-]+:[a-z]{2}:\d+\.\d+\.\d+$'
+)
+
 # Contrato por micro: tipo de ejemplo, clave id, campo items, campos auditados.
 # Los ejemplos llevan la metadata DUPLICADA en el cuerpo (bloque benchmark) y el
 # original anida un nivel — por eso un solo match por campo y la serie deriva
@@ -127,6 +134,21 @@ def audit(micro):
     for mid in entries:
         if mid not in disk:
             problems.append('en catálogo pero no en el disco: %s — contenido inventado' % mid)
+        # Patrón ADR 0002 (deuda S09 §6.2): el ejemplo también podría mentir —
+        # el watermark debe cumplir el patrón de los schemas por sí mismo.
+        wm_cat = entries[mid].get('watermark_id')
+        if not wm_cat or not WATERMARK_RE.match(wm_cat):
+            problems.append('%s: watermark_id del catálogo VIOLA el patrón ADR 0002: %r' % (mid, wm_cat))
+        else:
+            # Consistencia interna del patrón: micro y language del watermark
+            # deben coincidir con los campos declarados de la entrada.
+            parts = wm_cat.split(':')
+            if parts[0] != micro:
+                problems.append('%s: watermark canta micro %r pero vive en %s' % (mid, parts[0], micro))
+            declared_lang = entries[mid].get('language')
+            if declared_lang and parts[3] != declared_lang:
+                problems.append('%s: watermark canta lang %r pero la entrada declara %r'
+                                % (mid, parts[3], declared_lang))
 
     print('  disco: %d · catálogo: %d' % (len(disk), len(entries)))
     if problems:
