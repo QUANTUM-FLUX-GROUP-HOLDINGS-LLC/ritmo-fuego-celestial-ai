@@ -15,11 +15,30 @@
     }
     engine.boot().then(function () {
       App.applyHeader();
+      App.renderGenreNav();
       window.RFCWorshipRouter.listen(App.route);
     }).catch(function (err) {
       console.error('[worship-app] boot falló:', err);
       App.showError('No pudimos cargar el catálogo. Reintentando…');
     });
+  };
+
+  // Chips de género navegables (Serie S07, item 4 de la cola): del config.genres
+  // al DOM — antes la nav existía pero nadie la pintaba. Links reales a #/genre/:g.
+  App.renderGenreNav = function () {
+    var engine = window.RFCWorshipEngine;
+    var nav = document.getElementById('genre-nav');
+    if (!nav) { return; }
+    var genres = (engine.state.config && engine.state.config.genres) || [];
+    nav.innerHTML = '';
+    if (genres.length === 0) { return; }
+    for (var i = 0; i < genres.length; i++) {
+      var chip = document.createElement('a');
+      chip.className = 'genre-chip';
+      chip.href = '#/genre/' + encodeURIComponent(genres[i]);
+      chip.textContent = genres[i];
+      nav.appendChild(chip);
+    }
   };
 
   // Encabezado/estáticos traducibles (Serie S07): se repintan al cambiar de idioma.
@@ -45,6 +64,7 @@
     var engine = window.RFCWorshipEngine;
     return engine.setForceLang(lang).then(function (ok) {
       App.applyHeader();
+      App.renderGenreNav();
       App.route(window.RFCWorshipRouter.parse(window.location.hash));
       return ok;
     });
