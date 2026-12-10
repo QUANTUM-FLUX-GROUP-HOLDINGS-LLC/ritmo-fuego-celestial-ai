@@ -13,7 +13,7 @@
 ## 1. Censo de arranque
 
 - `validate-micro.sh` censado antes de nacer: exige 11 archivos obligatorios + frontera (cero `../`, cero refs a la raíz) + config JSON válido. El micro nació CONTRA ese contrato, no contra el recuerdo del contrato.
-- 6 ejemplos worship aprobados censados del disco (`docs/examples/EXAMPLE-WORSHIP-*.md`): 6 tracks reales (es×3, en×2, pt×2 → 6 en total: trap/es, balada/es, pop/en, rock/en, gospel/pt, reverente/pt), 3 álbumes (`fuego-vol-1`, `still-vol-1`, `aleluia-vol-1`).
+- 6 ejemplos worship aprobados censados del disco (`docs/examples/EXAMPLE-WORSHIP-*.md`): 6 tracks reales (es×2, en×2, pt×2 → 6 en total: trap/es, balada/es, pop/en, rock/en, gospel/pt, reverente/pt), 3 álbumes (`fuego-vol-1`, `still-vol-1`, `aleluia-vol-1`).
 - Schemas censados: `metadata.schema.json` exige `watermark_id` con patrón determinista ADR 0002; `manifest.schema.json` exige `sha256` + `watermark_id` en 100% de tracks. **Sin audio publicado, los hashes y URLs son placeholders declarados como tales — no se fabrican.**
 
 ## 2. Los censos que sostuvieron el decreto
@@ -34,6 +34,7 @@
 2. **El stub incompleto otra vez** — sin `addEventListener` ni `location.hash`, el `Router.listen` reventaba y el boot del micro moría. Cura: fidelidad de window completa (vacuna S05 aplicada al micro).
 3. **Los dos checks miopes del smoke** — `Albumes` sin tilde cuando la app canta `Álbumes`, y clave `now_playing` cuando el DOM real pide `now-playing`. El disco cantó QUÉ miente (el check, no el motor) antes de tocar una sola cuerda del micro. *Vacuna reforzada: el test audita al motor CON SU MISMO NIVEL DE FIDELIDAD — tildes, guiones, claves — y el juez también se sospecha.*
 4. **El typo `lylights_url`** cazado por grep antes de commitear el catálogo.
+5. **El censo inflado de S06** — el acta cantaba `es×3, en×2, pt×2 → 6 en total`, y 3+2+2 son 7, no 6. El disco (catálogo real `data/index.json`) cantó la verdad: es×2 (trap, balada), en×2 (pop, rock), pt×2 (reverente, gospel). Corregido en la letra del acta antes de que S07 heredara un censo falso. *Vacuna: todo conteo declarado se audita contra el disco Y contra su propia aritmética — un censo que no suma se canta humo aunque nadie pregunte.*
 
 ## 5. Verificaciones de cierre
 
@@ -41,7 +42,7 @@
 - **Smoke del micro: 6/6 PASS, SMRC=0** — fallable (sabotaje `n === 999` → RC=1 verificado).
 - **Aislamiento empírico:** micro copiado a `/tmp` y servido por su propio HTTP — index.html, config.json, data/index.json: 3×HTTP 200 sin la raíz del repo.
 - **CI:** `ci-global.yml` ahora corre smoke-shell + smoke-micro-worship + validate-micro (todos exit real); batería 35/35 y runner 43/43 no tocados; remoto pendiente de censo en el cierre del push.
-- **Vacuna de conteo:** grep contra esta acta — §4 lista **4** cuerpos numerados; el mensaje de commit canta 4.
+- **Vacuna de conteo:** grep contra esta acta — §4 lista **5** cuerpos numerados; el mensaje de commit canta 5.
 - **Verificación estructural:** `grep -c '^## '` sobre esta acta: el número real se declara en la cinta del cierre del commit.
 
 ## 6. Cola S07 (propuesta, sujeta a decreto de apertura)
