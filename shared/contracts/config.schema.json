@@ -5,7 +5,7 @@
   "type": "object",
   "required": ["micro", "repo_base", "content_store_base", "shared_i18n_base"],
   "properties": {
-    "micro": { "type": "string", "enum": ["ritmo-worship", "ritmo-preaching", "ritmo-meditation", "shell"] },
+    "micro": { "type": "string", "enum": ["ritmo-worship", "ritmo-preaching", "ritmo-meditation", "ritmo-study", "shell"] },
     "repo_base": { "type": "string", "format": "uri" },
     "content_store_base": { "type": "string", "format": "uri" },
     "shared_i18n_base": { "type": "string", "format": "uri" },
