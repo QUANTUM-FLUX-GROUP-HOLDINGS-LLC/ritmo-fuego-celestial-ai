@@ -54,7 +54,7 @@ body {
   white-space: nowrap;
 }
 
-.genre-nav {
+.audience-nav {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
@@ -82,14 +82,14 @@ body {
 
 .loading, .empty { color: var(--fg-muted); }
 
-.album-grid {
+.series-grid {
   display: grid;
   gap: 1rem;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   margin-top: 1rem;
 }
 
-.album-card {
+.series-card {
   display: flex;
   flex-direction: column;
   gap: 0.3rem;
@@ -101,10 +101,10 @@ body {
   text-decoration: none;
   transition: border-color 0.2s ease, transform 0.2s ease;
 }
-.album-card:hover { border-color: var(--fire); transform: translateY(-2px); }
+.series-card:hover { border-color: var(--fire); transform: translateY(-2px); }
 
-.album-title { font-weight: 700; }
-.album-meta { color: var(--fg-muted); font-size: 0.85rem; }
+.series-title { font-weight: 700; }
+.series-meta { color: var(--fg-muted); font-size: 0.85rem; }
 
 .back-link {
   display: inline-block;
@@ -115,9 +115,9 @@ body {
 }
 .back-link:hover { color: var(--fire); }
 
-.track-list { list-style: none; margin-top: 1rem; display: grid; gap: 0.6rem; }
+.meditation-list { list-style: none; margin-top: 1rem; display: grid; gap: 0.6rem; }
 
-.track-item {
+.meditation-item {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -139,7 +139,7 @@ body {
 }
 .play-btn:hover { background: var(--fire-deep); }
 
-.track-meta { color: var(--fg-muted); font-size: 0.85rem; }
+.meditation-meta { color: var(--fg-muted); font-size: 0.85rem; }
 
 .player-bar {
   position: fixed;
