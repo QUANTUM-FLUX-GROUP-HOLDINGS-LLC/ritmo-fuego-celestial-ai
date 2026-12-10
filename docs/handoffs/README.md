@@ -1,13 +1,43 @@
-# Handoffs — ARCHIVO HISTÓRICO
-
-La serie de actas CONTINÚA en el repo pipeline: ritmo-fuego-celestial-ai-pipeline/docs/handoffs/ (desde la sesión 16).
-Las actas 1-15 quedan aquí como archivo de la era del repo unificado. Actas nuevas: NO van aquí.
-PIPELINE-OPS.md: la versión canónica vive ahora en el repo pipeline (docs/PIPELINE-OPS.md).
-# docs/handoffs/ — Archivo Histórico de Sesiones
+# docs/handoffs/ — Archivo de Sesiones de Este Repo
 ## Ritmo Fuego Celestial AI
 
-**Convención:** un archivo por sesión de trabajo significativa, con fecha ISO en el nombre:
-`SESSION-YYYY-MM-DD.md` (si hay varias sesiones el mismo día: `SESSION-YYYY-MM-DD-02.md`).
+**Convención de este repo (corregida por errata, Serie B29+):** TODO handoff de este repo nace y vive en `docs/handoffs/` — jamás en la raíz del repo y jamás en una segunda carpeta. Una sola carpeta, prefijo por obra en el nombre, numeración independiente por serie:
+
+| Prefijo | Serie | Numeración |
+|---|---|---|
+| `HANDOFF-ORIGINAL-B##` | sesiones de corpus/contenido | B01-B29 (la serie madre, cadena de hashes propia) |
+| `HANDOFF-SHELL-S##` | shell global (ROADMAP F3.4) | S01, S02... numeración propia |
+| `HANDOFF-MICRO-WORSHIP-##` | micro ritmo-worship (F3.1) | W01... |
+| `HANDOFF-MICRO-PREACHING-##` | micro ritmo-preaching (F3.2) | P01... |
+| `HANDOFF-MICRO-MEDITATION-##` | micro ritmo-meditation (F3.3) | M01... |
+| `HANDOFF-MICRO-STUDY-##` | micro ritmo-study (F6.5) | ST01... |
+| `SESSION-YYYY-MM-DD[-NN]` | sesiones de la era del repo unificado | archivo histórico |
+
+**Errata embalsamada (no se reescribe, se registra):** este README cantó desde la sesión 16 que «la serie de actas continúa en el repo pipeline; actas nuevas NO van aquí» — mientras las series B16-B26 nacían aquí y las B27-B29 nacían extraviadas en la raíz del repo. La práctica real de la casa decidió: las actas de contenido de ESTE repo viven en ESTA carpeta. Las actas de SESIONES del repo pipeline viven en el repo pipeline (convención `SESSION-YYYY-MM-DD`), con su propia numeración y su propio índice — dos archivos históricos hermanos, no una serie migrada.
+
+PIPELINE-OPS.md: la versión canónica vive ahora en el repo pipeline (docs/PIPELINE-OPS.md).
+
+**Qué va en cada acta:** estado del repo al cierre (commits, archivos pendientes), decisiones tomadas, errores encontrados/corregidos, pendientes oficiales y hoja de ruta de continuación — ver `HANDOFF-ORIGINAL-B29.md` como plantilla de referencia de la serie madre.
+
+**Reglas:**
+1. Nunca sobreescribir un acta existente — la historia es append-only.
+2. Cada handoff nuevo se escribe al CIERRE de la sesión y se commitea con su propio commit.
+3. El handoff más reciente de cada serie es el punto de entrada de la siguiente sesión de esa serie; leer primero el más reciente de la propia serie.
+4. Lo que ya está en VISION/ROADMAP/REVIEW-CHECKLIST no se duplica — cada acta referencia, no copia.
+5. El grep-verify de cada serie canta contra SU carpeta única: contar cadáveres, secciones `##` y hashes SOLO contra `docs/handoffs/` de este repo.
+
+## Índice de la serie madre (más reciente primero)
+
+| Acta | Sesión | Resumen |
+|---|---|---|
+| B29 | 2026-12-10 | study-romans-07 PT + reconstrucción integral: la decimoséptima generación (el primer humo comiteado dos días) — parte 7 existe en es+en+pt |
+| B28 | 2026-12-09 | study-romans-08 EN — EL HITO: serie completa 8/8 en es+en+pt; generaciones 15 y 16 (cinta fantasma + confesión-humo) |
+| B27 | 2026-12-09 | study-romans-08 PT — cierre de serie 8/8 en pt; decimocuarta generación; ventana del maestro tomada |
+| B26 | 2026-12-09 | study-romans-07 EN; decimotercera generación (cinta de memoria con llamadas fantasma) |
+
+*(Índice completo de la serie madre en las propias actas — cada una cita su cierre y su cola siguiente. Las SESSION-* de la era unificada conservan su índice abajo.)*
+
+## Índice SESSION-* (era del repo unificado, más reciente primero)
 
 **Qué va en cada SESSION-*.md:** estado del repo al cierre (commits, archivos pendientes), decisiones tomadas, errores encontrados/corregidos, pendientes oficiales y hoja de ruta de continuación — ver `SESSION-2026-11-24.md` como plantilla de referencia.
 
