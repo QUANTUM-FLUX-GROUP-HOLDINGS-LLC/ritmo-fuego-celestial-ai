@@ -39,6 +39,12 @@ global.document = {
 };
 global.window = global;
 global.RFC_SHELL_FORCE_LANG = 'es';      // shell canta es — escenario determinista del smoke (Serie S07)
+// localStorage stub (Serie S12, item 3a): réplica del molde worship — favoritos en storage de memoria real
+var __store = {};
+global.localStorage = {
+  getItem: function (k) { return (k in __store) ? __store[k] : null; },
+  setItem: function (k, v) { __store[k] = String(v); }
+};
 global.addEventListener = () => {};           // window.addEventListener (hashchange)
 global.location = { hash: '#/' };             // location.hash del router
 global.console.log = () => {};
@@ -143,9 +149,38 @@ setTimeout(async () => {
   const t9 = rejected && flat9.includes('Audience: children') && flat9.includes('Noah');
   say('TEST 9 (idioma no soportado rechazado sin romper render): ' + (t9 ? 'PASS' : 'FAIL'));
 
+  // TEST 10 (Serie S12, item 3a): favoritos persisten en localStorage y el corazón refleja el estado
+  const cat10 = RFCPreachingEngine.state.catalog;
+  const sermon10 = cat10.series[0].sermons[0];
+  RFCPreachingApp.route({ name: 'series', series_id: sermon10.series_id || 'fe-vol-1' });
+  // Contrato público auditado: toggleFavorite ↔ storage ↔ isFavorite ↔ render (♥ en el DOM)
+  const before10 = RFCPreachingEngine.isFavorite(sermon10.sermon_id);
+  const after10 = RFCPreachingEngine.toggleFavorite(sermon10.sermon_id);
+  const stored10 = JSON.parse(global.localStorage.getItem('RFC_PREACHING_FAVORITES'));
+  const persisted10 = stored10[0] === sermon10.sermon_id && RFCPreachingEngine.getFavorites().length === 1;
+  // El render marca el corazón activo para el sermon favorito
+  RFCPreachingApp.route({ name: 'series', series_id: sermon10.series_id || 'fe-vol-1' });
+  const flat10 = JSON.stringify(elements.view.children);
+  const heart10 = flat10.includes('♥') && flat10.includes('fav-btn active');
+  // Cleanup: revertir y verificar el estado vacío
+  RFCPreachingEngine.toggleFavorite(sermon10.sermon_id);
+  const removed10 = RFCPreachingEngine.getFavorites().length === 0;
+  const t10 = before10 === false && after10 === true && persisted10 && heart10 && removed10;
+  say('TEST 10 (favoritos: toggle persiste en localStorage, render pinta ♥, reversión limpia): ' + (t10 ? 'PASS' : 'FAIL'));
+
+  // TEST 11 (Serie S12, item 3b): chips de audiencia pintados del catálogo con links reales
+  const nav11 = elements['audience-nav'];
+  const navFlat11 = JSON.stringify(nav11.children);
+  const adults11 = navFlat11.includes('"adultos"') && navFlat11.includes('#/audience/adultos');
+  const fam11 = navFlat11.includes('"familias"') && navFlat11.includes('#/audience/familias');
+  const children11 = navFlat11.includes('"children"') && navFlat11.includes('#/audience/children');
+  const count11 = nav11.children.length;
+  const t11 = count11 === 3 && adults11 && fam11 && children11;
+  say('TEST 11 (nav pinta 3 chips de audiencia con links #/audience/:a): ' + (t11 ? 'PASS' : 'FAIL'));
+
   const passes = out.filter(l => /^TEST \d+ .*PASS$/.test(l.trim())).length;
   const fails = out.filter(l => /^TEST \d+ .*FAIL$/.test(l.trim())).length;
-  const verdict = (fails === 0 && passes === 9);
-  say('SMOKE: ' + (verdict ? 'OK 9/9' : 'FAIL (' + passes + ' PASS / ' + fails + ' FAIL)'));
+  const verdict = (fails === 0 && passes === 11);
+  say('SMOKE: ' + (verdict ? 'OK 11/11' : 'FAIL (' + passes + ' PASS / ' + fails + ' FAIL)'));
   process.exit(verdict ? 0 : 1);
 }, 400);

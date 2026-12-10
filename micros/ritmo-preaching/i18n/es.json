@@ -7,7 +7,8 @@
     "empty_audience": "Sin predicaciones para esta audiencia aún.",
     "load_failed": "No pudimos cargar el catálogo. Reintentando…",
     "transcript_loading": "Cargando transcripción…",
-    "transcript_unavailable": "Transcripción aún no publicada — llega con el pipeline F2.1."
+    "transcript_unavailable": "Transcripción aún no publicada — llega con el pipeline F2.1.",
+    "favorite_toggle": "Marcar como favorito"
   },
   "header": {
     "tagline": "Predicaciones 100% IA · 30 idiomas · 20-40 min",

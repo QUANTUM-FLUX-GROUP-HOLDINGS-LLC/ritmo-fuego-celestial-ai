@@ -120,6 +120,34 @@
     Engine.state.current = { series: series, meditation: meditation };
   };
 
+  // ── Favoritos (Serie S12, item 3a): réplica del molde worship (S08), storage propio ──
+  // La clave vive bajo el id del micro — dos micros nunca comparten storage.
+  Engine.FAV_KEY = 'RFC_MEDITATION_FAVORITES';
+
+  Engine.getFavorites = function () {
+    try {
+      var raw = window.localStorage.getItem(Engine.FAV_KEY);
+      var list = raw ? JSON.parse(raw) : [];
+      return Array.isArray(list) ? list : [];
+    } catch (e) { return []; }
+  };
+
+  Engine.isFavorite = function (meditationId) {
+    return Engine.getFavorites().indexOf(meditationId) !== -1;
+  };
+
+  Engine.toggleFavorite = function (meditationId) {
+    var list = Engine.getFavorites();
+    var i = list.indexOf(meditationId);
+    if (i !== -1) {
+      list.splice(i, 1);
+    } else {
+      list.push(meditationId);
+    }
+    try { window.localStorage.setItem(Engine.FAV_KEY, JSON.stringify(list)); } catch (e) { /* storage puede faltar */ }
+    return Engine.isFavorite(meditationId);
+  };
+
   window.RFCMeditationEngine = {
     boot: Engine.boot,
     state: Engine.state,
@@ -128,7 +156,10 @@
     setForceLang: Engine.setForceLang,
     t: Engine.t,
     resolveLang: Engine.resolveLang,
-    SUPPORTED: Engine.SUPPORTED
+    SUPPORTED: Engine.SUPPORTED,
+    getFavorites: Engine.getFavorites,
+    isFavorite: Engine.isFavorite,
+    toggleFavorite: Engine.toggleFavorite
   };
 
 })();

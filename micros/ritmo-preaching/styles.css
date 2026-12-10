@@ -192,3 +192,14 @@ body {
   line-height: 1.6;
   white-space: pre-wrap;
 }
+
+/* ── Favoritos (Serie S12, item 3a): réplica del molde worship ── */
+.fav-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 1.05rem;
+  color: rgba(255, 255, 255, 0.55);
+  padding: 0 0.35rem;
+}
+.fav-btn.active { color: var(--fire); }

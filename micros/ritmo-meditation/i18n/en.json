@@ -6,7 +6,8 @@
     "audience_label": "Audience: ",
     "empty_audience": "No meditations for this audience yet.",
     "load_failed": "We couldn't load the catalog. Retrying…",
-    "fade_complete": "Fade-out complete — good night."
+    "fade_complete": "Fade-out complete — good night.",
+    "favorite_toggle": "Mark as favorite"
   },
   "header": {
     "tagline": "100% AI meditations · 30 languages · 3-7 min",

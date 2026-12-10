@@ -16,12 +16,44 @@
     }
     engine.boot().then(function () {
       App.applyHeader();
+      App.renderAudienceNav();
       App.wireTimerControls();
       window.RFCMeditationRouter.listen(App.route);
     }).catch(function (err) {
       console.error('[meditation-app] boot falló:', err);
       App.showError(engine.t('ui.load_failed'));
     });
+  };
+
+  // Chips de audiencia navegables (Serie S12, item 3b): réplica del molde worship (S07 chips).
+  // Del catálogo al DOM — la taxonomía vive en el contenido, no duplicada en config.
+  App.renderAudienceNav = function () {
+    var engine = window.RFCMeditationEngine;
+    var nav = document.getElementById('audience-nav');
+    if (!nav) { return; }
+    var seen = {};
+    var order = [];
+    var cat = engine.state && engine.state.catalog;
+    if (!cat) { return; }
+    for (var i = 0; i < cat.series.length; i++) {
+      var meditations = cat.series[i].meditations || [];
+      for (var j = 0; j < meditations.length; j++) {
+        var a = meditations[j].audience;
+        if (a && !seen[a]) {
+          seen[a] = true;
+          order.push(a);
+        }
+      }
+    }
+    nav.innerHTML = '';
+    if (order.length === 0) { return; }
+    for (var k = 0; k < order.length; k++) {
+      var chip = document.createElement('a');
+      chip.className = 'genre-chip';
+      chip.href = '#/audience/' + encodeURIComponent(order[k]);
+      chip.textContent = order[k];
+      nav.appendChild(chip);
+    }
   };
 
   // Botones loop/fade-out (delta S08): cableados al estado del timer, con texto
@@ -201,6 +233,20 @@
       App.play(series, meditation);
     });
     li.appendChild(btn);
+
+    // Favorito (Serie S12, item 3a): réplica del molde worship — corazón, storage propio
+    var fav = document.createElement('button');
+    fav.type = 'button';
+    fav.className = 'fav-btn' + (engine.isFavorite(meditation.meditation_id) ? ' active' : '');
+    fav.textContent = engine.isFavorite(meditation.meditation_id) ? '♥' : '♡';
+    fav.setAttribute('aria-label', engine.t('ui.favorite_toggle'));
+    fav.setAttribute('data-meditation-id', meditation.meditation_id);
+    fav.addEventListener('click', function () {
+      var on = engine.toggleFavorite(meditation.meditation_id);
+      fav.textContent = on ? '♥' : '♡';
+      fav.className = 'fav-btn' + (on ? ' active' : '');
+    });
+    li.appendChild(fav);
 
     var meta = document.createElement('span');
     meta.className = 'meditation-meta';

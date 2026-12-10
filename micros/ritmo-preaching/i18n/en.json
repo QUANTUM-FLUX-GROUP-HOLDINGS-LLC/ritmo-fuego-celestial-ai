@@ -7,7 +7,8 @@
     "empty_audience": "No sermons for this audience yet.",
     "load_failed": "We couldn't load the catalog. Retrying…",
     "transcript_loading": "Loading transcript…",
-    "transcript_unavailable": "Transcript not yet published — arrives with pipeline F2.1."
+    "transcript_unavailable": "Transcript not yet published — arrives with pipeline F2.1.",
+    "favorite_toggle": "Mark as favorite"
   },
   "header": {
     "tagline": "100% AI sermons · 30 languages · 20-40 min",

@@ -120,6 +120,34 @@
     Engine.state.current = { series: series, sermon: sermon };
   };
 
+  // ── Favoritos (Serie S12, item 3a): réplica del molde worship (S08), storage propio ──
+  // La clave vive bajo el id del micro — dos micros nunca comparten storage.
+  Engine.FAV_KEY = 'RFC_PREACHING_FAVORITES';
+
+  Engine.getFavorites = function () {
+    try {
+      var raw = window.localStorage.getItem(Engine.FAV_KEY);
+      var list = raw ? JSON.parse(raw) : [];
+      return Array.isArray(list) ? list : [];
+    } catch (e) { return []; }
+  };
+
+  Engine.isFavorite = function (sermonId) {
+    return Engine.getFavorites().indexOf(sermonId) !== -1;
+  };
+
+  Engine.toggleFavorite = function (sermonId) {
+    var list = Engine.getFavorites();
+    var i = list.indexOf(sermonId);
+    if (i !== -1) {
+      list.splice(i, 1);
+    } else {
+      list.push(sermonId);
+    }
+    try { window.localStorage.setItem(Engine.FAV_KEY, JSON.stringify(list)); } catch (e) { /* storage puede faltar */ }
+    return Engine.isFavorite(sermonId);
+  };
+
   window.RFCPreachingEngine = {
     boot: Engine.boot,
     state: Engine.state,
@@ -128,7 +156,10 @@
     setForceLang: Engine.setForceLang,
     t: Engine.t,
     resolveLang: Engine.resolveLang,
-    SUPPORTED: Engine.SUPPORTED
+    SUPPORTED: Engine.SUPPORTED,
+    getFavorites: Engine.getFavorites,
+    isFavorite: Engine.isFavorite,
+    toggleFavorite: Engine.toggleFavorite
   };
 
 })();
