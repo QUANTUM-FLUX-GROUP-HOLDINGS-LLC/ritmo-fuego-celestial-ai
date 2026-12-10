@@ -91,7 +91,8 @@ setTimeout(async () => {
   // TEST 2: home renders 3 series cards
   RFCMeditationApp.route({ name: 'home' });
   const flat = JSON.stringify(elements.view.children);
-  const t2 = flat.includes('paz-vol-1') && flat.includes('ninos-vol-1') && flat.includes('teen-vol-1') && flat.includes('Series');
+  const t2 = flat.includes('paz-vol-1') && flat.includes('ninos-vol-1') && flat.includes('teen-vol-1') && flat.includes('Series')
+    && flat.includes('7 meditaciones · ') && flat.includes('1 meditación · ');
   say('TEST 2 (home renderiza 3 series): ' + (t2 ? 'PASS' : 'FAIL'));
 
   // TEST 3: series route renders its meditaciones (paz-vol-1 → 7, incluye Descanso en Salmos)

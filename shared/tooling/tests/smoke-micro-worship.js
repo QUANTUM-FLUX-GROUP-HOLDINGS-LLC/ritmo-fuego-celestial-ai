@@ -92,7 +92,8 @@ setTimeout(async () => {
   // TEST 2: home renders 3 album cards
   RFCWorshipApp.route({ name: 'home' });
   const flat = JSON.stringify(elements.view.children);
-  const t2 = flat.includes('fuego-vol-1') && flat.includes('still-vol-1') && flat.includes('aleluia-vol-1') && flat.includes('\u00c1lbumes');
+  const t2 = flat.includes('fuego-vol-1') && flat.includes('still-vol-1') && flat.includes('aleluia-vol-1') && flat.includes('\u00c1lbumes')
+    && flat.includes('4 tracks · ') && flat.includes('1 track · ');
   say('TEST 2 (home renderiza 3 álbumes): ' + (t2 ? 'PASS' : 'FAIL'));
 
   // TEST 3: album route renders its tracks

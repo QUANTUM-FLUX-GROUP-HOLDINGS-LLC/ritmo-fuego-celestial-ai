@@ -95,7 +95,8 @@ setTimeout(async () => {
   RFCPreachingApp.route({ name: 'home' });
   const flat = JSON.stringify(elements.view.children);
   const t2 = flat.includes('fe-vol-1') && flat.includes('job-vol-1') && flat.includes('amana-vol-1')
-    && flat.includes('heroes-vol-1') && flat.includes('pastor-vol-1') && flat.includes('Series');
+    && flat.includes('heroes-vol-1') && flat.includes('pastor-vol-1') && flat.includes('Series')
+    && flat.includes('1 predicación · ') && flat.includes('1 predicaciones · ') === false;
   say('TEST 2 (home renderiza 5 series): ' + (t2 ? 'PASS' : 'FAIL'));
 
   // TEST 3: series route renders its sermon (fe-vol-1 → Fuego que no consume)
