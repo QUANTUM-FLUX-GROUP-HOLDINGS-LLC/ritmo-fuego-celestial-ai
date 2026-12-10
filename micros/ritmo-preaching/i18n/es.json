@@ -1,0 +1,19 @@
+{
+  "_comment": "i18n del micro ritmo-preaching (VISION 2.6.3): el micro navega sus propias traducciones. Serie S07.",
+  "ui": {
+    "series": "Series",
+    "sermons_unit": "predicaciones",
+    "audience_label": "Audiencia: ",
+    "empty_audience": "Sin predicaciones para esta audiencia aún.",
+    "load_failed": "No pudimos cargar el catálogo. Reintentando…",
+    "transcript_loading": "Cargando transcripción…",
+    "transcript_unavailable": "Transcripción aún no publicada — llega con el pipeline F2.1."
+  },
+  "header": {
+    "tagline": "Predicaciones 100% IA · 30 idiomas · 20-40 min",
+    "badge_ai": "Contenido 100% IA",
+    "select_sermon": "Selecciona una predicación",
+    "loading": "Cargando catálogo…",
+    "audience_nav": "Audiencias"
+  }
+}

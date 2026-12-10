@@ -1,19 +1,19 @@
-# micros/ — Placeholder de los 3 Micros
+# micros/ — Los Micros (2 de 4 slots vivos)
 ## Ritmo Fuego Celestial AI
 
-**Versión:** 1.0.0
-**Última actualización:** 2026-12-06
+**Versión:** 1.1.0
+**Última actualización:** 2026-12-10
 
-> ⚠️ Esta carpeta está **vacía a propósito hasta la Fase 3** (Semana 9-12, ROADMAP §F3). No crear los micros antes: sin pipeline ni content store, un micro sería una cáscara sin contenido que rompería la promesa de "funciona solo".
+> Dos micros viven ya (Series S06/S07): **ritmo-worship** y **ritmo-preaching** — estructura viva, catálogos derivados de los ejemplos aprobados, audio esperando al pipeline F2.1 (placeholders declarados, no fabricados).
 
 ---
 
-## Los 4 slots futuros
+## Los 4 slots
 
 | Slot | Vertical | Estado |
 |---|---|---|
-| `ritmo-worship/` | Música de adoración, 52 géneros, 2-5 min, video | ⏳ F3 |
-| `ritmo-preaching/` | Predicaciones 20-40 min, transcripción + capítulos | ⏳ F3 |
+| `ritmo-worship/` | Música de adoración, 52 géneros, 2-5 min, video | ✅ **vivo** (S06) — 6 tracks, i18n es/en, smoke 8/8 |
+| `ritmo-preaching/` | Predicaciones 20-40 min, transcripción + capítulos | ✅ **vivo** (S07) — 5 sermones, transcript-engine, smoke 9/9 |
 | `ritmo-meditation/` | Meditaciones 3-7 min, timer/loop/fade | ⏳ F3 |
 | `ritmo-study/` | Estudio expositivo en series + audio bíblico PD, 15-35 min/parte | ⏳ F6.5 |
 
@@ -44,4 +44,4 @@ Micro ──✕──▶ código del shell o de otro micro
 
 ---
 
-**Versión:** 1.0.0
+**Versión:** 1.1.0

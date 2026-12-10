@@ -1,0 +1,10 @@
+{
+  "micro": "ritmo-preaching",
+  "version": "0.1.0",
+  "release_date": "2026-12-10",
+  "status": "in-development",
+  "note": "Micro en build (Serie S07, ROADMAP F3.2, molde worship S06). Sin audio publicado: hashes y audio_url llegan con el pipeline F2.1 (watermark fail-closed, ADR 0002). Este archivo describe el BUILD, no contenido publicado.",
+  "changelog": [
+    { "version": "0.1.0", "date": "2026-12-10", "description": "Nacimiento del micro (Serie S07): réplica del molde worship + delta transcript-engine.js; catálogo de 5 sermones derivado de los 5 ejemplos preaching aprobados; player, transcripción acompañante, router por hash, i18n es/en, aislamiento verificado." }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "version": "0.1.0",
+  "generated": "2026-12-10",
+  "micro": "ritmo-preaching",
+  "note": "Catalogo derivado de los 5 ejemplos preaching aprobados (docs/examples/EXAMPLE-PREACHING-*.md, Serie S07). sha256/audio_url son placeholders hasta que el pipeline publique audio real con watermark (F2.1) — el manifest apunta al content store; sin audio no se fabrican hashes.",
+  "series": [
+    {
+      "series_id": "fe-vol-1",
+      "title": "Fe Vol. 1",
+      "language": "multi",
+      "cover_url": null,
+      "sermons": [
+        {
+          "sermon_id": "daniel3-fuego-001-es",
+          "title": "Fuego que no consume",
+          "language": "es",
+          "audience": "adultos",
+          "duration_min": 30,
+          "text_base": "Daniel 3:1-30",
+          "audio_url": "daniel3-fuego-001-es.mp3",
+          "transcript_url": "daniel3-fuego-001-es.transcript.json",
+          "sha256": "sha256:PLACEHOLDER-UNTIL-PIPELINE-F2-1",
+          "watermark_id": "ritmo-preaching:fe-vol-1:daniel3-fuego-001:es:1.1.1",
+          "ai_disclosure": "100% AI-generated",
+          "synthetic_voice": true
+        }
+      ]
+    },
+    {
+      "series_id": "job-vol-1",
+      "title": "Job Vol. 1",
+      "language": "es",
+      "cover_url": null,
+      "sermons": [
+        {
+          "sermon_id": "job-sufrimiento-001-es",
+          "title": "El sufrimiento del justo y la restauración",
+          "language": "es",
+          "audience": "adultos",
+          "duration_min": 40,
+          "text_base": "Job 1-2, 42",
+          "audio_url": "job-sufrimiento-001-es.mp3",
+          "transcript_url": "job-sufrimiento-001-es.transcript.json",
+          "sha256": "sha256:PLACEHOLDER-UNTIL-PIPELINE-F2-1",
+          "watermark_id": "ritmo-preaching:job-vol-1:job-sufrimiento-001:es:1.1.1",
+          "ai_disclosure": "100% AI-generated",
+          "synthetic_voice": true
+        }
+      ]
+    },
+    {
+      "series_id": "amana-vol-1",
+      "title": "Amana Vol. 1",
+      "language": "ar",
+      "cover_url": null,
+      "sermons": [
+        {
+          "sermon_id": "amana-001-ar",
+          "title": "الأمانة في الزمن الصعب",
+          "language": "ar",
+          "audience": "familias",
+          "duration_min": 25,
+          "text_base": "دانيال 3",
+          "audio_url": "amana-001-ar.mp3",
+          "transcript_url": "amana-001-ar.transcript.json",
+          "sha256": "sha256:PLACEHOLDER-UNTIL-PIPELINE-F2-1",
+          "watermark_id": "ritmo-preaching:amana-vol-1:amana-001:ar:1.1.1",
+          "ai_disclosure": "100% AI-generated",
+          "synthetic_voice": true
+        }
+      ]
+    },
+    {
+      "series_id": "heroes-vol-1",
+      "title": "Heroes Vol. 1",
+      "language": "en",
+      "cover_url": null,
+      "sermons": [
+        {
+          "sermon_id": "noah-001-children-en",
+          "title": "Noah and the Big Boat: God Keeps His Promises",
+          "language": "en",
+          "audience": "children",
+          "duration_min": 12,
+          "text_base": "Genesis 6:9-22; 9:13",
+          "audio_url": "noah-001-children-en.mp3",
+          "transcript_url": "noah-001-children-en.transcript.json",
+          "sha256": "sha256:PLACEHOLDER-UNTIL-PIPELINE-F2-1",
+          "watermark_id": "ritmo-preaching:heroes-vol-1:noah-001:en:1.1.1",
+          "ai_disclosure": "100% AI-generated",
+          "synthetic_voice": true
+        }
+      ]
+    },
+    {
+      "series_id": "pastor-vol-1",
+      "title": "Pastor Vol. 1",
+      "language": "pt",
+      "cover_url": null,
+      "sermons": [
+        {
+          "sermon_id": "salmo23-pastor-001-pt",
+          "title": "O Pastor que Acompanha",
+          "language": "pt",
+          "audience": "adultos",
+          "duration_min": 25,
+          "text_base": "Salmo 23",
+          "audio_url": "salmo23-pastor-001-pt.mp3",
+          "transcript_url": "salmo23-pastor-001-pt.transcript.json",
+          "sha256": "sha256:PLACEHOLDER-UNTIL-PIPELINE-F2-1",
+          "watermark_id": "ritmo-preaching:pastor-vol-1:salmo23-pastor-001:pt:1.1.1",
+          "ai_disclosure": "100% AI-generated",
+          "synthetic_voice": true
+        }
+      ]
+    }
+  ]
+}

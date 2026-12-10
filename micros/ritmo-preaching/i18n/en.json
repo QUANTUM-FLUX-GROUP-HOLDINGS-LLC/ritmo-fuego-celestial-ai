@@ -1,0 +1,19 @@
+{
+  "_comment": "i18n del micro ritmo-preaching (VISION 2.6.3): el micro navega sus propias traducciones. Serie S07.",
+  "ui": {
+    "series": "Series",
+    "sermons_unit": "sermons",
+    "audience_label": "Audience: ",
+    "empty_audience": "No sermons for this audience yet.",
+    "load_failed": "We couldn't load the catalog. Retrying…",
+    "transcript_loading": "Loading transcript…",
+    "transcript_unavailable": "Transcript not yet published — arrives with pipeline F2.1."
+  },
+  "header": {
+    "tagline": "100% AI sermons · 30 languages · 20-40 min",
+    "badge_ai": "100% AI content",
+    "select_sermon": "Select a sermon",
+    "loading": "Loading catalog…",
+    "audience_nav": "Audiences"
+  }
+}
