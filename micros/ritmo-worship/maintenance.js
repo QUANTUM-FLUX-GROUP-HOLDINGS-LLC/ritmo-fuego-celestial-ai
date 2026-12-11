@@ -58,23 +58,46 @@
 
   // Wire del botón de export (S27): despierta solo si el canal existe de
   // verdad (Blob + URL). Sin canal, el botón queda hidden — degradación.
+  // VACUNA ANTI-ENGINE-MUDO (cazada por el ojo del mantenedor): la etiqueta
+  // i18n se aplica cuando el dict YA cargó; si engine.t() aún devuelve la
+  // llave cruda (boot async en vuelo), se reintenta hasta que el diccionario
+  // despierte — y se re-aplica en cada click por si el idioma cambió.
+  var DEFAULT_EXPORT_LABEL = 'Guardar mis favoritos (JSON)';
+
+  Maintenance.applyExportLabel = function () {
+    var btn = window.document.getElementById('btn-export-storage');
+    if (!btn) { return false; }
+    try {
+      var engine = window.RFCWorshipEngine;
+      if (engine && typeof engine.t === 'function') {
+        var label = engine.t('ui.export_button');
+        if (typeof label === 'string' && label !== 'ui.export_button') {
+          btn.textContent = label;
+          return true;
+        }
+      }
+    } catch (e) { /* etiqueta por defecto del HTML */ }
+    return false;
+  };
+
   (function wireExportButton() {
+    var applied = false;
+    function tryLabel(attempt) {
+      if (Maintenance.applyExportLabel()) { applied = true; return; }
+      if (attempt < 20) {  // ~5s máx: si el dict nunca llega, queda el default
+        window.setTimeout(function () { tryLabel(attempt + 1); }, 250);
+      }
+    }
     function arm() {
       var btn = window.document.getElementById('btn-export-storage');
       if (!btn || btn.getAttribute('data-armed') === '1') { return; }
       if (typeof window.Blob !== 'function' || typeof window.URL === 'undefined'
           || typeof window.URL.createObjectURL !== 'function') { return; }
       btn.setAttribute('data-armed', '1');
-      var applyLabel = function () {
-        try {
-          var engine = window.RFCWorshipEngine;
-          if (engine && typeof engine.t === 'function') {
-            btn.textContent = engine.t('ui.export_button');
-          }
-        } catch (e) { /* etiqueta por defecto del HTML */ }
-      };
-      applyLabel();
+      if (btn.textContent === '' ) { btn.textContent = DEFAULT_EXPORT_LABEL; }
+      tryLabel(0);
       btn.addEventListener('click', function () {
+        Maintenance.applyExportLabel();  // re-aplica: el idioma pudo cambiar
         Maintenance.exportStorage();
       });
       btn.hidden = false;

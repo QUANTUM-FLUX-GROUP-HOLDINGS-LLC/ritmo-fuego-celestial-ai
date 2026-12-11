@@ -117,6 +117,25 @@ MICROS.forEach(function (m) {
   var name2 = w2[maintHandle].exportStorage();
   check(micro + ': storage denegado → export sobrevive', typeof name2 === 'string' && name2.indexOf(prefix) === 0);
 
+  // VACUNA ANTI-ENGINE-MUDO (cazada por el ojo del mantenedor): engine.t()
+  // devolviendo la llave cruda NO debe pintarse como etiqueta; el aplicador
+  // devuelve false y el botón conserva su etiqueta por defecto. Cuando el
+  // dict despierta, applyExportLabel() devuelve true y pinta la traducción.
+  var w4 = makeWindow({});
+  loadMicro(w4, dir + '/maintenance.js', engineHandle, favKey);
+  var M4 = w4[maintHandle];
+  check(micro + ': applyExportLabel expuesto', typeof M4.applyExportLabel === 'function');
+  var btn4 = w4.__btn;
+  btn4.textContent = 'Guardar mis favoritos (JSON)';  // default del HTML
+  // Escena 1: dict en vuelo — t() devuelve la llave cruda
+  w4[engineHandle].t = function (k) { return k; };
+  var r1 = M4.applyExportLabel();
+  check(micro + ': engine mudo → false y etiqueta intacta', r1 === false && btn4.textContent === 'Guardar mis favoritos (JSON)');
+  // Escena 2: dict despierta — t() traduce
+  w4[engineHandle].t = function (k) { return k === 'ui.export_button' ? 'Save my favorites (JSON)' : k; };
+  var r2 = M4.applyExportLabel();
+  check(micro + ': dict despierto → true y etiqueta traducida', r2 === true && btn4.textContent === 'Save my favorites (JSON)');
+
   // Sin Blob: degradación — null y botón sin armar
   var w3 = makeWindow({});
   delete w3.Blob;
