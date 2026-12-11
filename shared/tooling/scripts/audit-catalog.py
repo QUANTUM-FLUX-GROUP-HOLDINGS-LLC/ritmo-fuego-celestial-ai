@@ -9,7 +9,7 @@
 # Para cada micro: TODO ejemplo aprobado del disco vive en el catálogo con TODOS
 # sus campos exactos, y NINGUNA entrada del catálogo canta contenido que el disco
 # no tiene. Bijección, no promesa.
-# Uso: python3 shared/tooling/scripts/audit-catalog.py [micro ...]
+# Uso: python3 shared/tooling/scripts/audit-catalog.py [--exports DIR] [micro ...]
 # Sin argumentos audita todos los micros con contrato conocido.
 
 import json
@@ -249,8 +249,91 @@ def audit(micro):
     return 0
 
 
+
+# -- Orfanato en vivo (Serie S29, item 2 de la cola S28, decreto del
+# mantenedor): cruce de los favoritos EXPORTADOS (canal certificado S27/S28)
+# contra el catalogo vivo. Huérfano = NOTA (obsolescencia, no corrupcion --
+# doctrina S13 aplicada a datos reales); schema deshonesto = FAIL (el canal
+# denuncia, no decora). Default del repo + --exports DIR por decreto (Ambos).
+EXPORT_DEFAULT_DIR = 'shared/audit/exports'
+
+
+def audit_exports(micro, contract, exports_dir):
+    import datetime
+    prefix = 'rfc-%s-storage-' % micro.split('-', 1)[1]
+    files = sorted(glob.glob(exports_dir + '/' + prefix + '*.json'))
+    if not files:
+        print('  WARN sin canal de exports (%s) -- orfanato no juzgado esta ronda' % exports_dir)
+        return 0  # canal vacio: denuncia, no ceguera (juez pasivo por decreto)
+    entries = census_catalog(micro, contract)
+    rc = 0
+    for f in files:
+        short = f.split('/')[-1]
+        try:
+            data = json.load(open(f))
+        except ValueError as e:
+            print('  FAIL %s: JSON ilegible (%s) -- el paquete no miente' % (short, e))
+            rc |= 1
+            continue
+        if not isinstance(data, dict):
+            print('  FAIL %s: el paquete no es un objeto JSON' % short)
+            rc |= 1
+            continue
+        lies = []
+        pm = data.get('micro')
+        if not isinstance(pm, str) or not pm:
+            lies.append('micro ausente o no-string')
+        elif pm != micro:
+            lies.append('payload.micro %r != %s -- el archivo canta otra casa' % (pm, micro))
+        ea = data.get('exported_at')
+        ok_ea = False
+        if isinstance(ea, str) and ea:
+            try:
+                datetime.datetime.fromisoformat(ea.replace('Z', '+00:00'))
+                ok_ea = True
+            except ValueError:
+                pass
+        if not ok_ea:
+            lies.append('exported_at %r no es ISO legitimo' % (ea,))
+        favs = data.get('favorites')
+        if not isinstance(favs, list):
+            lies.append('favorites ausente o no-array')
+        elif not all(isinstance(x, str) for x in favs):
+            lies.append('favorites con items no-string -- ids simulacros')
+        if lies:
+            for l in lies:
+                print('  FAIL %s: %s' % (short, l))
+            rc |= 1
+            continue
+        extra = sorted(set(data) - {'micro', 'exported_at', 'favorites', 'ui_lang'})
+        if extra:
+            print('  WARN %s: claves extra toleradas: %s' % (short, ', '.join(extra)))
+        if not favs:
+            print('  OK %s: vacio denunciado -- favorites [], el canal no fabrica' % short)
+            continue
+        orphans = [x for x in favs if x not in entries]
+        print('  OK %s: %d favorito(s): %d vivos - %d huerfano(s)'
+              % (short, len(favs), len(favs) - len(orphans), len(orphans)))
+        for o in orphans:
+            print('  WARN %s: HUERFANO %r -- salio del catalogo (obsolescencia, no corrupcion)' % (short, o))
+    return rc
+
 def main():
-    args = sys.argv[1:]
+    args = []
+    exports_dir = EXPORT_DEFAULT_DIR
+    _argv = sys.argv[1:]
+    _i = 0
+    while _i < len(_argv):
+        _a = _argv[_i]
+        if _a == '--exports':
+            if _i + 1 >= len(_argv):
+                print('FAIL --exports requiere un directorio')
+                sys.exit(2)
+            exports_dir = _argv[_i + 1]
+            _i += 2
+            continue
+        args.append(_a)
+        _i += 1
     micros = args if args else sorted(CONTRACTS)
     rc = 0
     for micro in micros:
@@ -260,6 +343,7 @@ def main():
             continue
         try:
             rc |= audit(micro)
+            rc |= audit_exports(micro, CONTRACTS[micro], exports_dir)
         except FileNotFoundError as e:
             print('❌ %s: %s' % (micro, e))
             rc |= 1
