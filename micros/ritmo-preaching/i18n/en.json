@@ -10,7 +10,8 @@
     "transcript_unavailable": "Transcript not yet published — arrives with pipeline F2.1.",
     "favorite_toggle": "Mark as favorite",
     "sermons_unit_one": "sermon",
-    "sermons_unit_many": "sermons"
+    "sermons_unit_many": "sermons",
+    "export_button": "Save my favorites (JSON)"
   },
   "header": {
     "tagline": "100% AI sermons · 30 languages · 20-40 min",

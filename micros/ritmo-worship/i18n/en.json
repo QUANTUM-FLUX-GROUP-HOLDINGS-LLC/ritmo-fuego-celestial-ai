@@ -7,7 +7,8 @@
     "load_failed": "We couldn't load the catalog. Retrying…",
     "favorite_toggle": "Mark as favorite",
     "tracks_unit_one": "track",
-    "tracks_unit_many": "tracks"
+    "tracks_unit_many": "tracks",
+    "export_button": "Save my favorites (JSON)"
   },
   "header": {
     "tagline": "100% AI worship music · 52 genres",

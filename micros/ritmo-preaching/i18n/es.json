@@ -10,7 +10,8 @@
     "transcript_unavailable": "Transcripción aún no publicada — llega con el pipeline F2.1.",
     "favorite_toggle": "Marcar como favorito",
     "sermons_unit_one": "predicación",
-    "sermons_unit_many": "predicaciones"
+    "sermons_unit_many": "predicaciones",
+    "export_button": "Guardar mis favoritos (JSON)"
   },
   "header": {
     "tagline": "Predicaciones 100% IA · 30 idiomas · 20-40 min",

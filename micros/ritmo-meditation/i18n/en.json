@@ -9,7 +9,8 @@
     "fade_complete": "Fade-out complete — good night.",
     "favorite_toggle": "Mark as favorite",
     "meditations_unit_one": "meditation",
-    "meditations_unit_many": "meditations"
+    "meditations_unit_many": "meditations",
+    "export_button": "Save my favorites (JSON)"
   },
   "header": {
     "tagline": "100% AI meditations · 30 languages · 3-7 min",

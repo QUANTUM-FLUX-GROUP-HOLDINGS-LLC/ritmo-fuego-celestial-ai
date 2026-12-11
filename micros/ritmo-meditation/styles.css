@@ -219,3 +219,22 @@ body {
   padding: 0 0.35rem;
 }
 .fav-btn.active { color: var(--fire); }
+
+/* Botón de export de storage (S27) — discreto, en la barra del player */
+.btn-export-storage {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--fg-muted);
+  cursor: pointer;
+  font-size: 0.8rem;
+  padding: 0.35rem 0.7rem;
+  white-space: nowrap;
+}
+
+.btn-export-storage:hover {
+  border-color: var(--fire-deep);
+  color: var(--fire-deep);
+}
+
+.btn-export-storage[hidden] { display: none; }

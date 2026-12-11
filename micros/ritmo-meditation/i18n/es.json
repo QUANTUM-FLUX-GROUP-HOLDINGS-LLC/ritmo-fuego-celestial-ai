@@ -9,7 +9,8 @@
     "fade_complete": "Fundido completado — buenas noches.",
     "favorite_toggle": "Marcar como favorito",
     "meditations_unit_one": "meditación",
-    "meditations_unit_many": "meditaciones"
+    "meditations_unit_many": "meditaciones",
+    "export_button": "Guardar mis favoritos (JSON)"
   },
   "header": {
     "tagline": "Meditaciones 100% IA · 30 idiomas · 3-7 min",
