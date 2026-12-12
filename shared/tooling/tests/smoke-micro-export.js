@@ -60,8 +60,17 @@ function makeWindow(opts) {
 function loadMicro(w, scriptPath, engineHandle, favKey) {
   var fs = require('fs');
   global.window = w;
+  // (S39 fix) El mock replica el objeto público REAL del engine: expone
+  // getFavorites() (que lee localStorage por dentro), jamás FAV_KEY — el
+  // mock anterior se regalaba FAV_KEY y tapó el defecto de S27 durante 11 sesiones.
   w[engineHandle] = {
-    FAV_KEY: favKey,
+    getFavorites: function () {
+      try {
+        var raw = w.localStorage.getItem(favKey);
+        var list = raw ? JSON.parse(raw) : [];
+        return Array.isArray(list) ? list : [];
+      } catch (e) { return []; }
+    },
     t: function (k) { return k === 'ui.export_button' ? 'Save my favorites (JSON)' : k; },
     boot: function () { return Promise.resolve({}); }
   };

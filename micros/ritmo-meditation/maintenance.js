@@ -32,14 +32,17 @@
         || typeof window.URL === 'undefined' || typeof window.URL.createObjectURL !== 'function') {
       return null;
     }
-    var favRaw = null;
+    // (S39 fix) FAV_KEY nunca fue expuesto en el objeto público del engine: leerlo
+    // desde maintenance nacía getItem(undefined) → null → favorites: [] eterno.
+    // Remiendo: usar getFavorites() del objeto público — la llave vive adentro.
+    var favList = (engine && typeof engine.getFavorites === 'function')
+      ? engine.getFavorites() : [];
     var langRaw = null;
-    try { favRaw = window.localStorage.getItem(engine.FAV_KEY); } catch (e) { favRaw = null; }
     try { langRaw = window.localStorage.getItem('RFC_MICRO_LANG'); } catch (e) { langRaw = null; }
     var payload = {
       micro: 'ritmo-meditation',
       exported_at: new Date().toISOString(),
-      favorites: favRaw === null ? [] : JSON.parse(favRaw),
+      favorites: favList,
       ui_lang: langRaw
     };
     var blob = new window.Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
