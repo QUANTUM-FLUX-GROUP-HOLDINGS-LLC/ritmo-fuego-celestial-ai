@@ -1,5 +1,31 @@
 # CHANGELOG.md — Historial de Versiones del Repo
 
+## [2026-12-18] Series S14–S105 — la guarda y las obras: entrada retroactiva de 92 sesiones (decimoséptima deuda confesada)
+
+> **Nota de procedencia:** las series S14–S105 no tuvieron entrada de changelog. Esta entrada las consolida en un acto contra el git log real, no contra la memoria, y declara sin adornos la naturaleza del tramo: **una obra de código entre el 10 y el 11 de diciembre (S18–S39), y sesenta y seis sesiones de guardia sin código (S40–S105)**. El tramo se lee entero de `git log`: de los 292 commits desde el 1-dic, los que tocan algo fuera de `docs/handoffs/` son veinte.
+
+### Obra de código (2026-12-10 → 2026-12-11)
+
+- **fix(micros) S18 — la piel de las tarjetas** (`e553cb4`): bijección clase-selector restaurada en preaching y meditation; el JS del molde pisaba las clases del CSS. Primera sesión con obra desde S13, tras cuatro guardias.
+- **fix(micros+tests) S19 — el plural del ojo** (`b74243f`): plural condicional en los tres micros y el juez de smoke-preaching alineado a su contrato.
+- **test(smokes) S20 — cobertura del plural múltiple** (`61bef86`): los TEST 2 de los tres micros.
+- **feat(micros+maintenance+ci) S27 — canal de export de localStorage a archivo** (`9b82866`): `Maintenance.exportStorage()` en los tres micros (paquete JSON versionado y denunciante, descarga client-side vía Blob, archivo `rfc-{micro}-storage-YYYY-MM-DD.json`), botón `#btn-export-storage` con i18n es/en, nuevo instrumento `shared/tooling/tests/smoke-micro-export.js` (39/39) integrado al ci-global.
+- **fix(micros+maintenance+ci) S27-b — la etiqueta del botón y el engine mudo** (`41a73e1`): `Maintenance.applyExportLabel()` espera al diccionario i18n antes de pintar la etiqueta; smoke-export 39→48.
+- **feat(tooling+audit) S29 — el orfanato en vivo** (`4a6aa23`): `audit_exports()` en `audit-catalog.py` juzga los favoritos exportados contra el catálogo vivo (veredicto mezclado: HUÉRFANO = NOTA, schema deshonesto = FAIL); nace `shared/tooling/tests/test_audit_exports.py` (M1–M9).
+- **chore(audit) S30 — el orfanato alimentado** (`f79278d`): tres exports reales adoptados en `shared/audit/exports/` (meditation, worship, worship-B).
+- **fix(export) d999bd1 — el remiendo del canal de export** (S39 fix, 11-dic): `maintenance.js` de los tres micros leía `engine.FAV_KEY`, propiedad que el objeto público del engine nunca expuso → `favorites: []` eterno en todo export real. Reemplazado por `engine.getFavorites()` con degradación a `[]`, comentario de causa raíz en cada archivo; `smoke-micro-export.js` vacunado (el mock imita al objeto real: `getFavorites()`), regla permanente. Cazado por el mantenedor en persona con tres exports reales; addendum `docs/handoffs/ADDENDUM-S39-FIX.md`.
+
+### Guardia sin código (S40–S105, 2026-12-11 → 2026-12-18)
+
+- **66 sesiones guardianas consecutivas**, del 12 al 18 de diciembre: **60 commits, los 60 tocaron solo `docs/handoffs/`**. Cero cambios en `micros/`, `shared/`, `engine.js` o el shell.
+- Su contenido fue el rito: acta diaria, censo de instrumentos (batería 35/35, runner 43/43, cinco smokes, validate-micro, audit-catalog, bonus M1–M9), «reprise del grepeo anclado» sobre «worship-storage» (69 mediciones consecutivas, +3 menciones/+1 archivo por sesión — el acta nueva que se cita a sí misma), farol muerto sin decreto (58 sesiones), remiendo re-certificado, pantry sin segundo clic.
+- La serie de reprises y el cargo del farol **quedan cerrados** por decreto en `HANDOFF-SHELL-S106.md` (duelo del farol; reprise cerrada en 142/77 contra `e9c213d`; cadencia de guardia baja: solo con trabajo decretado).
+
+### Estado vivo a fecha de esta entrada
+
+- Instrumentos: batería 35/35 · runner 43/43 · smokes 12/12·11/11·10/10·48/48·6/6 · validate-micro OK · audit-catalog OK (3/3 bijección fiel) · bonus M1–M9 9/9. CI en vivo sobre `e9c213d`: security 50412514751 y ci-global 50412514873, success.
+- Cargos del mantenedor abiertos: asesoría legal zh/hi (Pendiente 2), namespace GitHub, escaneo del PDF de firma, segundo clic del pantry (`rfc-preaching-*`), y en la cola: deuda de esta misma entrada ya saldada, y `ritmo-study` (ADR 0004, F6.5, `pending` en index.json).
+
 ## [2026-12-10] Serie S13 — el juez conoce los corazones: registro de favoritos en el juez de bijección (huérfanos → warning)
 
 - **feat(tooling) S13:** `audit-catalog.py` gana el registro de favoritos (item 2 de la cola S12 §6.2, deuda destapada por 3a): los contratos conocen `fav_dom_attr` + `fav_key` por micro (worship `data-track-id`/`RFC_WORSHIP_FAVORITES`, preaching `data-sermon-id`/`RFC_PREACHING_FAVORITES`, meditation `data-meditation-id`/`RFC_MEDITATION_FAVORITES`) y `audit_favorites()` censa del `script.js` contra el disco los ids que el corazón puede pedir al motor (`setAttribute` + llamada `toggle/isFavorite`), contrasta la llave con el catálogo ya censado y canta los HUERFANOS como WARNING, no fail — un favorito huérfano es obsolescencia (la entrada salió del catálogo), no corrupción. Silencio delator: cero corazones censados = warning propio, no ceguera. Storage propio verificado: FAV_KEY del engine contra el contrato, colisiones entre micros cantadas («dos micros nunca comparten storage», S12 §2). Juez PASIVO (vacuna S12 §4.3): no fabrica escenarios de usuario — los favoritos guardados viven solo en el localStorage del usuario, incógnito por diseño; este check audita la LLAVE de lo que puede quedar huérfano. Probado primero en espejo `/tmp` por decreto del mantenedor: verde RC=0, luego tres sabotajes con su línea cantada en output vivo — corazón con id inventado («Favorite() llamado pero sin setAttribute»), sufijo fuera de contrato (silencio delator + expresión cantada), FAV_KEY cruzada entre micros (mismatch + duplicada compartida) — RC=0 en los tres POR DISEÑO (warning, no fail). Batería completa verde: shell 6/6, worship 10/10, preaching 11/11, meditation 12/12, validate-micro OK, timeline 43/43, batería 35/35.
