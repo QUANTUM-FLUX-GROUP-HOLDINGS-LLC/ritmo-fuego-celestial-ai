@@ -49,7 +49,7 @@ if len(cl) > 10:
 # tracks de manifest: watermark_id obligatorio en 100% (ADR 0002)
 for t in d.get('tracks', []):
     wid = t.get('watermark_id', '')
-    if not re.fullmatch(r'(ritmo-worship|ritmo-preaching|ritmo-meditation):[a-z0-9-]+:[a-z0-9-]+:[a-z]{2}:\d+\.\d+\.\d+', wid):
+    if not re.fullmatch(r'(ritmo-worship|ritmo-preaching|ritmo-meditation|ritmo-study):[a-z0-9-]+:[a-z0-9-]+:[a-z]{2}:\d+\.\d+\.\d+', wid):
         errors.append(f"track {t.get('track_id','?')}: watermark_id ausente o inválido: '{wid}'")
     if t.get('sha256') and not hash_ok(t['sha256']):
         errors.append(f"track {t.get('track_id','?')}: sha256 inválido")

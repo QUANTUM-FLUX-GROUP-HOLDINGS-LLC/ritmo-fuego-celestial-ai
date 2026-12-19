@@ -1,0 +1,10 @@
+{
+  "micro": "ritmo-study",
+  "version": "0.1.0",
+  "release_date": "2026-12-19",
+  "status": "in-development",
+  "note": "Micro en build (Serie S107, ADR 0004, ROADMAP F6.5, molde worship/preaching/meditation S06-S08). Sin audio publicado: hashes y audio_url llegan con el pipeline F2.1 (watermark fail-closed, ADR 0002). Catalogo derivado por formula de los 23 ejemplos study aprobados. Este archivo describe el BUILD, no contenido publicado.",
+  "changelog": [
+    { "version": "0.1.0", "date": "2026-12-19", "description": "Nacimiento del micro (Serie S107): replica del molde + delta progreso por parte (marcar escuchado); catalogo de 23 estudios derivado por formula de los 23 ejemplos aprobados; player; router por hash; i18n es/en; aislamiento verificado." }
+  ]
+}

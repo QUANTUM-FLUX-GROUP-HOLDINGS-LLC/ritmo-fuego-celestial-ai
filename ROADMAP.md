@@ -345,7 +345,7 @@ Escalar a 30 idiomas x 52 géneros, con 90% coverage y servidor propio si es nec
 
 #### 6.5 Vertical Study (`ritmo-study`)
 
-- [ ] Desplegar micro `ritmo-study` (series con progreso + biblioteca de audio bíblico navegable por libro/capítulo).
+- [x] Micro `ritmo-study` construido (S107): series con progreso por parte + 23 estudios del disco; biblioteca de audio bíblico navegable pendiente de entradas (no se inventan).
 - [ ] Pipeline de study (`pipeline/study/`): series expositivas multi-parte conforme a PROMPT-STUDY-MASTER; workflow resumible.
 - [ ] Audio bíblico: SOLO traducciones PD de la tabla ADR 0004 §4 (regla dura — fuera de tabla, no-generación).
 - [ ] Benchmark propio de peor caso para lectura continua de capítulos largos (sumar al de preaching 40-min).

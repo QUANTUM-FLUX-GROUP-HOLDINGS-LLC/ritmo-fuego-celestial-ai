@@ -20,7 +20,7 @@ import glob
 # Patrón determinista del watermark (ADR 0002): {micro}:{album_id}:{track_id}:{language}:{version}
 # Copiado de los schemas (metadata/manifest): misma autoridad, cero fe en el ejemplo.
 WATERMARK_RE = re.compile(
-    r'^(ritmo-worship|ritmo-preaching|ritmo-meditation):'
+    r'^(ritmo-worship|ritmo-preaching|ritmo-meditation|ritmo-study):'
     r'[a-z0-9-]+:[a-z0-9-]+:[a-z]{2}:\d+\.\d+\.\d+$'
 )
 
@@ -68,6 +68,27 @@ CONTRACTS = {
         'fav_dom_attr': 'data-meditation-id',
         'fav_key': 'RFC_MEDITATION_FAVORITES',
     },
+    # S107 (ADR 0004, F6.5): cuarta vertical. Los ejemplos study repiten
+    # track_id entre idiomas (study-romans-01 en es/en/pt/zh/hi): la identidad
+    # del catalogo es study_id = track_id + '-' + language (id_fields compone
+    # la clave del disco; el catalogo la lleva ya compuesta en id_key).
+    # El ejemplo ES canta "series": "study-romanos" y su watermark
+    # "study-romans": la coleccion manda por el watermark (__owner__).
+    'ritmo-study': {
+        'glob': 'docs/examples/EXAMPLE-STUDY-*APPROVED.md',
+        'id_key': 'study_id',
+        'id_fields': ['track_id', 'language'],
+        'items': 'studies',
+        'fields': {'title': 'title', 'watermark_id': 'watermark_id', 'language': 'language',
+                   'audience': 'audience', 'text_base': 'text_base',
+                   'bible_translation_ref': 'bible_translation_ref',
+                   'copyright_status': 'copyright_status'},
+        'numeric': {'duration_min': 'duration_min', 'part': 'part', 'total_parts': 'total_parts'},
+        'collection': 'series',
+        'owner_key': 'series_id',
+        'fav_dom_attr': 'data-study-id',
+        'fav_key': 'RFC_STUDY_FAVORITES',
+    },
 }
 
 
@@ -90,7 +111,11 @@ def census_disk(contract):
             entry[cat_f] = grep_json_field(md, disk_f)
         for cat_f, disk_f in contract['numeric'].items():
             entry[cat_f] = grep_json_number(md, disk_f)
-        mid = grep_json_field(md, contract['id_key'])
+        if 'id_fields' in contract:
+            parts = [grep_json_field(md, k) for k in contract['id_fields']]
+            mid = '-'.join(p for p in parts if p) if all(parts) else None
+        else:
+            mid = grep_json_field(md, contract['id_key'])
         wm = entry.get('watermark_id')
         if not mid or not wm:
             print(f'  ⚠ {f}: sin {contract["id_key"]} o watermark_id — NO AUDITADO')

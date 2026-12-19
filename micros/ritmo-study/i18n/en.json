@@ -1,0 +1,23 @@
+{
+  "_comment": "i18n del micro ritmo-study (VISION 2.6.3): el micro navega sus propias traducciones. Serie S107 (ADR 0004, F6.5).",
+  "ui": {
+    "series": "Series",
+    "studies_unit": "studies",
+    "audience_label": "Audience: ",
+    "empty_audience": "No studies for this audience yet.",
+    "load_failed": "We couldn't load the catalog. Retrying…",
+    "favorite_toggle": "Mark as favorite",
+    "studies_unit_one": "study",
+    "studies_unit_many": "studies",
+    "export_button": "Save my favorites (JSON)",
+    "part_of": "Part",
+    "progress_label": "Listened"
+  },
+  "header": {
+    "tagline": "100% AI expository studies · 30 languages · 15-35 min",
+    "badge_ai": "100% AI content",
+    "select_study": "Select a study",
+    "loading": "Loading catalog…",
+    "audience_nav": "Audiences"
+  }
+}

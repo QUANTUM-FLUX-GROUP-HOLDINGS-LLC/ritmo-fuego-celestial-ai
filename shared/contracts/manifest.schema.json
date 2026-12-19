@@ -27,7 +27,7 @@
           "watermark_id": {
             "type": "string",
             "description": "Obligatorio en 100% de tracks (ADR 0002, fail-closed).",
-            "pattern": "^(ritmo-worship|ritmo-preaching|ritmo-meditation):[a-z0-9-]+:[a-z0-9-]+:[a-z]{2}:\\d+\\.\\d+\\.\\d+$"
+            "pattern": "^(ritmo-worship|ritmo-preaching|ritmo-meditation|ritmo-study):[a-z0-9-]+:[a-z0-9-]+:[a-z]{2}:\\d+\\.\\d+\\.\\d+$"
           },
           "ai_disclosure": { "const": "100% AI-generated" },
           "synthetic_voice": { "const": true }

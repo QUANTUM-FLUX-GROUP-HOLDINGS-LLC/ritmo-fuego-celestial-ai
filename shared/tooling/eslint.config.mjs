@@ -1,7 +1,7 @@
 // ESLint flat config — aislamiento de espacios (VISION 2.3, 2.6.2)
 // Prohíbe imports cruzados: entre micros, micro→shell, micro→shared, shell→micro.
 // La única frontera permitida shell↔micro es fetch de JSON por HTTP.
-const microNames = ['ritmo-worship', 'ritmo-preaching', 'ritmo-meditation'];
+const microNames = ['ritmo-worship', 'ritmo-preaching', 'ritmo-meditation', 'ritmo-study'];
 
 export default [
   {

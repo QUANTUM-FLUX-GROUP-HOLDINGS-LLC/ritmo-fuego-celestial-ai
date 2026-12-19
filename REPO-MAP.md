@@ -49,7 +49,7 @@ ritmo-fuego-celestial-ai/
 │   ├── ritmo-worship/               ← S06: 6 tracks, i18n es/en, chips de género, favoritos
 │   ├── ritmo-preaching/             ← S07: 5 sermones, transcript-engine.js (delta)
 │   ├── ritmo-meditation/            ← S08: 9 meditaciones (es×4,ar,en,hi,zh,pt), loop/fade (delta)
-│   └── (ritmo-study/                ← F6.5: aún no nace)
+│   └── ritmo-study/                 ← S107 (ADR 0004, F6.5): 4º micro vivo
 │
 ├── legal/                           ← Contratos y firmas [V§6.5, R-F0.1]
 │   ├── contracts/

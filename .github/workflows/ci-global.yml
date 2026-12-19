@@ -40,7 +40,9 @@ jobs:
 
       - name: Smoke micro meditation (exit real, aislamiento)
         run: node shared/tooling/tests/smoke-micro-meditation.js
-      - name: Smoke micro export storage (exit real, tres micros)
+      - name: Smoke micro study (exit real, aislamiento)
+        run: node shared/tooling/tests/smoke-micro-study.js
+      - name: Smoke micro export storage (exit real, cuatro micros)
         run: node shared/tooling/tests/smoke-micro-export.js
 
       - name: validate-micro (frontera shell↔micros, archivos obligatorios)

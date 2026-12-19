@@ -21,7 +21,7 @@ Ritmo Fuego Celestial AI se organiza en **4 piezas** — 3 micros independientes
 | `ritmo-worship` | Música de adoración, 52 géneros | 2-5 min/track | ✅ (music video + lyric video) |
 | `ritmo-preaching` | Predicaciones | 20-40 min | ❌ |
 | `ritmo-meditation` | Meditaciones guiadas | 3-7 min | ❌ (fondo estático) |
-| `ritmo-study` | Estudio expositivo + audio bíblico PD | 15-35 min/parte (series) | ❌ |
+| `ritmo-study` | Estudio expositivo + audio bíblico PD | 15-35 min/parte (series) | ✅ (S107, ADR 0004) |
 
 > Cuarto micro (ADR 0004): `ritmo-study` — vertical de contenido ya abierta; micro desplegable en F6.5. La arquitectura de tres micros desplegados + shell no cambia hasta esa fase.
 

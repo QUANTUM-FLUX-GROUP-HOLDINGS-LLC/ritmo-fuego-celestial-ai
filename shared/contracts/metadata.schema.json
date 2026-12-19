@@ -6,7 +6,7 @@
   "required": ["album_id", "version", "release_date", "hashes"],
   "properties": {
     "album_id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
-    "micro": { "type": "string", "enum": ["ritmo-worship", "ritmo-preaching", "ritmo-meditation"] },
+    "micro": { "type": "string", "enum": ["ritmo-worship", "ritmo-preaching", "ritmo-meditation", "ritmo-study"] },
     "genre": { "type": "string" },
     "language": { "type": "string", "pattern": "^[a-z]{2}$" },
     "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
@@ -25,7 +25,7 @@
     "watermark_id": {
       "type": "string",
       "description": "Determinista: micro + album_id + track_id + language + version (ADR 0002). CI exige presencia en el 100% de los metadata.",
-      "pattern": "^(ritmo-worship|ritmo-preaching|ritmo-meditation):[a-z0-9-]+:[a-z0-9-]+:[a-z]{2}:\\d+\\.\\d+\\.\\d+$"
+      "pattern": "^(ritmo-worship|ritmo-preaching|ritmo-meditation|ritmo-study):[a-z0-9-]+:[a-z0-9-]+:[a-z]{2}:\\d+\\.\\d+\\.\\d+$"
     },
     "changelog": {
       "type": "array",

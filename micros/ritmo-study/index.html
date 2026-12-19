@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ritmo-study — Ritmo Fuego Celestial AI</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Micro autónomo (VISION §3): funciona solo, sin la raíz del repo -->
+  <header class="worship-header">
+    <div class="brand-block">
+      <h1 class="brand-title">ritmo-study</h1>
+      <p class="brand-tagline" id="tagline">Estudios expositivos 100% IA · 30 idiomas · 15-35 min</p>
+    </div>
+    <div class="ai-badge" id="ai-badge">Contenido 100% IA</div>
+  </header>
+
+  <nav class="audience-nav" id="audience-nav" aria-label="Audiencias"></nav>
+
+  <main class="worship-main">
+    <section id="view" class="view" aria-live="polite">
+      <p class="loading" id="loading-note">Cargando catálogo…</p>
+    </section>
+  </main>
+
+  <!-- Player fijo: siempre visible, cero estado de UI perdido -->
+  <footer class="player-bar">
+    <p id="now-playing" class="now-playing">Selecciona un estudio</p>
+    <audio id="player" controls preload="none"></audio>
+    <button type="button" id="btn-export-storage" class="btn-export-storage" hidden>Guardar mis favoritos (JSON)</button>
+  </footer>
+
+  <script src="engine.js"></script>
+  <script src="router.js"></script>
+  <script src="script.js"></script>
+  <script src="maintenance.js"></script>
+</body>
+</html>

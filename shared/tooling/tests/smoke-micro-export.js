@@ -1,7 +1,7 @@
 // smoke-micro-export.js — SMOKE del canal de export de localStorage a archivo (Serie S27)
 // Ritmo Fuego Celestial AI
 //
-// Prueba Maintenance.exportStorage() en los TRES micros reales (no espejos):
+// Prueba Maintenance.exportStorage() en los CUATRO micros reales (no espejos):
 // nombre de archivo denunciante por micro, integridad del payload JSON
 // (micro + favoritos + idioma UI), armado del botón con degradación elegante,
 // y supervivencia ante storage denegado (modo privado). Exit real.
@@ -84,7 +84,8 @@ function loadMicro(w, scriptPath, engineHandle, favKey) {
 var MICROS = [
   ['micros/ritmo-worship', 'RFCWorshipEngine', 'RFCWorshipMaintenance', 'RFC_WORSHIP_FAVORITES', 'ritmo-worship', 'rfc-worship-storage-'],
   ['micros/ritmo-preaching', 'RFCPreachingEngine', 'RFCPreachingMaintenance', 'RFC_PREACHING_FAVORITES', 'ritmo-preaching', 'rfc-preaching-storage-'],
-  ['micros/ritmo-meditation', 'RFCMeditationEngine', 'RFCMeditationMaintenance', 'RFC_MEDITATION_FAVORITES', 'ritmo-meditation', 'rfc-meditation-storage-']
+  ['micros/ritmo-meditation', 'RFCMeditationEngine', 'RFCMeditationMaintenance', 'RFC_MEDITATION_FAVORITES', 'ritmo-meditation', 'rfc-meditation-storage-'],
+  ['micros/ritmo-study', 'RFCStudyEngine', 'RFCStudyMaintenance', 'RFC_STUDY_FAVORITES', 'ritmo-study', 'rfc-study-storage-']
 ];
 
 MICROS.forEach(function (m) {
