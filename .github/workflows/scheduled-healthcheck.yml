@@ -18,8 +18,9 @@ jobs:
           import json, urllib.request, sys, concurrent.futures
           idx = json.load(open('index.json'))
           urls = [m['health_url'] for m in idx['micros'] if m.get('status') == 'active']
+          built = [m['id'] for m in idx['micros'] if m.get('status') == 'built']
           if not urls:
-              print('Sin micros activos aún (Fase 3) — OK, nada que vigilar.')
+              print(f'Sin micros desplegados (active=0): {len(built)} construidos sin deploy ({", ".join(built)}) — nada que vigilar todavía.')
               sys.exit(0)
           def ping(u):
               try:

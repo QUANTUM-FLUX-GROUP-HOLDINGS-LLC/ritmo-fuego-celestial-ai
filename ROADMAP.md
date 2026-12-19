@@ -196,33 +196,33 @@ Construir los 3 micros funcionales con health check interno, y el shell con degr
 ### Tareas
 
 #### 3.1 Micro `ritmo-worship`
-- [ ] `config.json`, `index.html` (dark theme, acentos fuego), `styles.css`, `script.js` (player, filtros, favoritos), `engine.js` (streaming, caché), `maintenance.js`, `router.js`, `i18n/` (30 idiomas), `data/index.json`, `metadata.json`, `LICENSE-CONTENT.md`, `README.md`, `generator/` (7 módulos).
+- [x] Estructura viva (Serie S06): `config.json`, `index.html`, `styles.css`, `script.js` (player, filtros, favoritos), `engine.js`, `maintenance.js`, `router.js`, `i18n/` (es/en; 30 idiomas = meta F4), `data/index.json`, `metadata.json`, `LICENSE-CONTENT.md`, `README.md`. `generator/` vive en el pipeline (S14).
 
 #### 3.2 Micro `ritmo-preaching`
-- [ ] Ídem estructura; sobrios cálidos; player + transcripción + capítulos; `transcript-engine.js`.
+- [x] Ídem estructura (Serie S07): player + transcripción + capítulos; `transcript-engine.js`. Frontera y smokes 11/11.
 
 #### 3.3 Micro `ritmo-meditation`
-- [ ] Ídem estructura; minimalista, tonos fríos; player + timer + loop + modo enfoque; `timeline-engine.js`.
+- [x] Ídem estructura (Serie S08): player + timer + loop + modo enfoque; `timeline-engine.js`. Smokes 12/12.
 
 #### 3.4 Shell Global
-- [ ] `index.json` global con 3 micros activos.
-- [ ] `engine.js` global (ping paralelo, timeout 5 s).
-- [ ] `maintenance.js` global (health check periódico 45 s).
-- [ ] Degradación elegante (ocultar micros caídos; mensaje traducido si caen los 3).
-- [ ] Verificación de aislamiento: shell sin imports hacia `micros/`; micros sin imports hacia la raíz.
-- [ ] Test de criterios §2.6.4: borrar `micros/` no rompe el shell; borrar la raíz no rompe los micros.
+- [x] `index.json` global con 4 micros (worship, preaching, meditation, study) en `built` — el ping decide la vida (S08/S107).
+- [x] `engine.js` global (ping paralelo, timeout 5 s) — smoke-shell 6/6.
+- [x] `maintenance.js` global (health check periódico 45 s).
+- [x] Degradación elegante (ocultar micros caídos; mensaje traducido si caen todos).
+- [x] Verificación de aislamiento: `validate-micro.sh` + stubs de fetch de los smokes (prohibido ../ y /).
+- [x] Aislamiento empírico §2.6.4 verificado: micro copiado fuera del repo vive por HTTP (S06, re-hecho S107 para study); el shell no toca `micros/` (smoke-shell).
 
 #### 3.5 Tooling de Enforcement
 - [x] ESLint `no-restricted-imports` (bidireccional). → `shared/tooling/eslint.config.mjs`
 - [x] Stylelint (@import externo, variables CSS globales). → `shared/tooling/.stylelintrc.json`
 - [x] Dependency Cruiser (acoplamiento entre espacios). → `shared/tooling/dependency-cruiser.cjs`
 - [x] `validate-micro.sh`. → `shared/tooling/`
-- [ ] CI `micro-isolation-check` integrado a `ci-global.yml`.
+- [x] `validate-micro.sh` integrado a `ci-global.yml` (S06) — cubre la frontera; eslint/stylelint/depcruise siguen en TODO(F1/F3).
 
 ### Criterio de Aceptación
-- [ ] Cada micro se extrae y funciona solo, con y sin shell (verificado con `validate-micro.sh`).
-- [ ] El shell oculta micros caídos y sobrevive a `micros/` vacía.
-- [ ] El CI falla si cualquier dirección shell↔micro importa código en vez de fetch JSON.
+- [x] Cada micro se extrae y funciona solo, con y sin shell (verificado con `validate-micro.sh` y aislamiento empírico).
+- [x] El shell oculta micros caídos y sobrevive a `micros/` vacía (smoke-shell TEST 1-4).
+- [x] El CI falla si cualquier dirección shell↔micro importa código en vez de fetch JSON (validate-micro en ci-global).
 - [ ] Health check funciona en las tres capas (cliente + cron + monitor externo).
 
 ---

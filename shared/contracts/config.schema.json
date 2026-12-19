@@ -3,12 +3,12 @@
   "$id": "config.schema.json",
   "title": "config.json por micro (único archivo editable al extraer)",
   "type": "object",
-  "required": ["micro", "repo_base", "content_store_base", "shared_i18n_base"],
+  "required": ["micro", "repo_base", "content_store_base"],
   "properties": {
     "micro": { "type": "string", "enum": ["ritmo-worship", "ritmo-preaching", "ritmo-meditation", "ritmo-study", "shell"] },
     "repo_base": { "type": "string", "format": "uri" },
     "content_store_base": { "type": "string", "format": "uri" },
-    "shared_i18n_base": { "type": "string", "format": "uri" },
+    "shared_i18n_base": { "type": "string", "format": "uri", "description": "OPCIONAL desde S108: 0 consumidores en codigo (VISION 2.5 lo nombraba, ningun engine.js lo lee). Si un dia el shell sirve i18n-global por URL, vuelve a required." },
     "health_check_interval_sec": { "type": "integer", "minimum": 30, "maximum": 60 },
     "health_timeout_sec": { "type": "integer", "minimum": 1, "maximum": 10 },
     "note": { "type": "string" }

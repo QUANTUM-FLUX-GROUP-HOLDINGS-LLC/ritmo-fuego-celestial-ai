@@ -2,7 +2,7 @@
 
 > "La AI trabajando para el Reino de Dios."
 
-Repositorio de contenido cristiano **100% generado por inteligencia artificial**, disponible en **30 idiomas** y organizado en **tres micros independientes** detrás de un **shell global**. Gratuito, descargable y compartible; sostenido solo por donaciones voluntarias.
+Repositorio de contenido cristiano **100% generado por inteligencia artificial**, organizado en **cuatro micros independientes** detrás de un **shell global**. Gratuito, descargable y compartible; sostenido solo por donaciones voluntarias. Los 30 idiomas son la **meta** de la Fase 4: hoy la interfaz de los micros habla **es/en** y los catálogos son multi-idioma (es/en/pt/zh/hi).
 
 Titular: **Ritmo Fuego Celestial AI LLC** (EE. UU.)
 
@@ -13,9 +13,12 @@ Titular: **Ritmo Fuego Celestial AI LLC** (EE. UU.)
 | `ritmo-worship` | `micros/ritmo-worship/` | Música de adoración en 52 géneros (2-5 min por track) |
 | `ritmo-preaching` | `micros/ritmo-preaching/` | Predicaciones de 20-40 min, tono docente |
 | `ritmo-meditation` | `micros/ritmo-meditation/` | Meditaciones guiadas de 3-7 min, voz susurrada |
+| `ritmo-study` | `micros/ritmo-study/` | Estudios expositivos en series (15-35 min/parte) + audio bíblico de dominio público |
 | **Shell** | `/` (raíz) | Registro de micros, routing y salud global. No es producto |
 
-**Pipeline de producción:** el código que genera, marca y firma el audio vive en el repo separado `ritmo-fuego-celestial-ai-pipeline` (este repositorio es contenido y registro, no ejecuta producción). Tras la sesión 14, toda la verdad viva del código es allá — si algo existe en `pipeline/` local aquí, es reliquia histórica en camino de purga.
+**Pipeline de producción:** el código que genera, marca y firma el audio vive en el repo separado `ritmo-fuego-celestial-ai-pipeline` (este repositorio es contenido y registro, no ejecuta producción).
+
+**Estado hoy:** los cuatro micros existen con su interfaz completa (catálogo, player, router, i18n es/en, favoritos, export) y el shell los registra; el audio real aún no está publicado — los `sha256`/`audio_url` de los catálogos son placeholders declarados que llenará el pipeline (F2.1). No hay frontend separado: la "interfaz" son las páginas estáticas de cada micro (HTML + CSS + JS sin framework) y el shell de la raíz.
 
 ## Reglas de oro
 
@@ -23,7 +26,7 @@ Titular: **Ritmo Fuego Celestial AI LLC** (EE. UU.)
 2. **Frontera shell↔micros:** solo `fetch` de JSON por HTTP. Cero imports de código en ambas direcciones.
 3. **El repo es liviano:** audio/video/imagen viven en un Content Store externo (Cloudflare R2), referenciado por manifiestos JSON. Prohibido subir binarios.
 4. **Watermark fail-closed (ADR 0002):** ningún audio se publica sin marca forense AudioSeal verificada (confianza ≥ 0.90), aplicada sobre WAV antes de comprimir a MP3. El instrumental exige además `watermark_id` obligatorio desde la sesión 14 (exit 2 antes de tocar disco).
-5. **Transparencia radical:** badge "AI" visible, metadatos `synthetic_voice: true` + `ai_disclosure`, C2PA Content Credentials (ADR 0003) **firmadas por Ritmo Fuego Celestial AI LLC** (par ES256 self-signed, ADR 0003 enmendado 2026-12-03) y README por descarga.
+5. **Transparencia radical:** badge "AI" visible, metadatos `synthetic_voice: true` + `ai_disclosure`, C2PA Content Credentials (ADR 0003) **firmadas por Ritmo Fuego Celestial AI LLC** (ES256, certificado CA-firmado vigente, expira 2029-03-08 — `RUNBOOK-C2PA.md`; el par self-signed de v1 quedó retirado) y README por descarga.
 
 ## Documentación
 
@@ -33,7 +36,7 @@ Titular: **Ritmo Fuego Celestial AI LLC** (EE. UU.)
 - [`REPO-MAP.md`](REPO-MAP.md) — árbol del repo comentado
 - [`SECURITY.md`](SECURITY.md) / [`COMPLIANCE.md`](COMPLIANCE.md)
 - [`docs/PIPELINE-OPS.md`](docs/PIPELINE-OPS.md) — operación del pipeline: logs vía API, mapa de canales, contrato del `watermark_id`
-- [`docs/handoffs/`](docs/handoffs/) — actas de sesión (sesión 13 en adelante)
+- [`docs/handoffs/`](docs/handoffs/) — actas de sesión (S01–S107 en adelante; las sesiones antiguas viven como `SESSION-*`)
 - [`docs/decisions/`](docs/decisions/) — ADRs (AudioSeal, C2PA)
 
 ## Licencias

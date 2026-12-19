@@ -50,4 +50,8 @@ jobs:
 
       - name: audit-catalog (bijección disco↔catálogo, exit real)
         run: python3 shared/tooling/scripts/audit-catalog.py
-      # TODO(F1/F3): ajv against schemas · eslint · stylelint · depcruise
+      - name: validate-contracts (JSON vivos vs schemas, exit real)
+        run: |
+          python3 -m pip install --quiet jsonschema
+          python3 shared/tooling/scripts/validate-contracts.py
+      # TODO(F1/F3): eslint · stylelint · depcruise (schemas ya validados en vivo por validate-contracts.py, S108)

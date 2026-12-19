@@ -18,7 +18,7 @@
           "id": { "type": "string", "enum": ["ritmo-worship", "ritmo-preaching", "ritmo-meditation", "ritmo-study"] },
           "path": { "type": "string", "pattern": "^micros/(ritmo-worship|ritmo-preaching|ritmo-meditation|ritmo-study)/$" },
           "health_url": { "type": "string", "format": "uri" },
-          "status": { "type": "string", "enum": ["pending", "active", "disabled"] }
+          "status": { "type": "string", "enum": ["pending", "built", "active", "disabled"], "description": "pending = slot declarado sin código · built = construido, sin deploy público (el ping decide la vida) · active = desplegado y vigilado · disabled = retirado" }
         },
         "additionalProperties": false
       }
