@@ -1,7 +1,7 @@
 # DEPLOYMENT.md — Cómo se Despliega el Proyecto
 ## Ritmo Fuego Celestial AI
 
-**Versión:** 1.1.0
+**Versión:** 1.2.0
 **Última actualización:** 2026-12-20
 
 ---
@@ -30,7 +30,8 @@ El deploy del *sitio* no cambia: los micros hacen fetch de manifests; contenido 
 
 1. PR a `main` con CI verde.
 2. Merge → GitHub Pages re-despliega automáticamente.
-3. Verificar: shell carga `index.json`, health pings OK, micros alcanzables.
+3. Verificar: shell carga `index.json`, health pings OK, micros alcanzables, y la tarjeta social
+   responde: `curl -I https://ritmofuegocelestialai.com/docs/brand-assets/og-image.png` → 200 `image/png` (S116).
 4. Rollback: revert commit → Pages redeploy del commit anterior.
 
 ## 4. Primer despliegue (checklist F1)
@@ -50,11 +51,19 @@ El deploy del *sitio* no cambia: los micros hacen fetch de manifests; contenido 
 
 ### 5.1 Assets de marca en el dominio (S115)
 
-Los 5 `index.html` declaran `og:image` con URL absoluta: `https://ritmofuegocelestialai.com/docs/brand-assets/og-image.png`.
+Los 5 `index.html` declaran `og:image` con URL absoluta. Desde S116 cada espacio tiene su tarjeta (1200×630, ~42–52 KB):
 
-- El archivo vive en el repo en `docs/brand-assets/og-image.png` (1200×630, 51.754 bytes) y Pages sirve la raíz del repo tal cual → la URL queda viva en cuanto el dominio apunte a Pages (checklist §4, línea del DNS). **Nada que subir a R2**: no es contenido de audio.
+| Página | `og:image` |
+|---|---|
+| `index.html` (shell) | `…/docs/brand-assets/og-image.png` |
+| `micros/ritmo-worship/` | `…/docs/brand-assets/og-image-worship.png` |
+| `micros/ritmo-preaching/` | `…/docs/brand-assets/og-image-preaching.png` |
+| `micros/ritmo-meditation/` | `…/docs/brand-assets/og-image-meditation.png` |
+| `micros/ritmo-study/` | `…/docs/brand-assets/og-image-study.png` |
+
+- Las 5 tarjetas viven en el repo en `docs/brand-assets/` y Pages sirve la raíz del repo tal cual → las URLs quedan vivas en cuanto el dominio apunte a Pages (checklist §4, línea del DNS). **Nada que subir a R2**: no es contenido de audio. Cada PNG está en la lista de excepción declarada de `.gitignore` (la regla `*.png` los ignoraría).
 - `logo.svg`, `favicon.svg` y `badge-ai.svg` siguen la misma ruta (`/docs/brand-assets/…`) si se quieren enlazar desde la landing (F5.4). Los favicon de las 5 páginas van embebidos como `data:` URI en el HTML y no dependen de esta ruta.
-- Comprobación tras el primer deploy: `curl -I https://ritmofuegocelestialai.com/docs/brand-assets/og-image.png` → 200 + `content-type: image/png`. Si Pages no sirve `/docs`, el fallback es mover el PNG a `brand-assets/` en la raíz y actualizar el `og:image` de los 5 HTML.
+- Comprobación tras el primer deploy: `curl -I` sobre las 5 URLs → 200 + `content-type: image/png`. Si Pages no sirve `/docs`, el fallback es mover los PNG a `brand-assets/` en la raíz y actualizar el `og:image` de los 5 HTML.
 
 ## 6. Entornos
 
@@ -63,4 +72,4 @@ Los 5 `index.html` declaran `og:image` con URL absoluta: `https://ritmofuegocele
 
 ---
 
-**Versión:** 1.1.0
+**Versión:** 1.2.0

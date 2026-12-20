@@ -1,5 +1,13 @@
 # CHANGELOG.md — Historial de Versiones del Repo
 
+## [2026-12-20] Serie S116 — una tarjeta social por micro: `og-image-{worship,preaching,meditation,study}.png` 1200×630 en la paleta de cada espacio, `og:image`/`og:image:alt` propios, `og:locale:alternate` y el `curl -I` en el paso 3 del deploy
+
+- **feat(brand) — 4 tarjetas sociales nuevas, una por micro** (`docs/brand-assets/og-image-{worship,preaching,meditation,study}.png`, 1200×630, 42.5–48.4 KB): mismo molde que la del shell (S114) con el acento y el fondo de la paleta de cada espacio (worship `#ff6a2b`/`#12100f`, preaching `#c9a227`/`#14130f`, meditation `#7fb8c9`/`#0d1114`, study `#8b7fd4`/`#101218`), generadas con Chrome headless desde HTML. Excepciones declaradas en `.gitignore` (tras `*.png`, que las ignoraría).
+- **feat(seo) — `og:image`, `og:image:alt` propios por micro** (cada `index.html` declara su tarjeta; el shell mantiene `og-image.png`), y `og:locale:alternate` en_US en los 5 (la UI habla es/en).
+- **docs(deployment) — `DEPLOYMENT.md` 1.2.0:** el paso 3 del deploy de código añade la comprobación de la tarjeta social (`curl -I …/docs/brand-assets/og-image.png` → 200 `image/png`); §5.1 gana la tabla de las 5 URLs y nota de las excepciones de `.gitignore`. `BRAND.md` 1.3.0 (las 5 tarjetas), `ROADMAP.md` 1.8.0, acta `HANDOFF-SHELL-S116.md`.
+- **Verificación:** 5 PNG válidos 1200×630; Lighthouse 12.8.2 en Chrome headless sin regresión (shell 100/100/93/100 · worship, preaching, meditation y study 100/100/100/100); responsive 20/20, CLS ≤ 0.07.
+- **Instrumentos, todos RC=0:** eslint · stylelint (5 CSS) · depcruise · shell 7/7 · worship 11/11 · preaching 12/12 · meditation 13/13 · study 14/14 · export 64/64 · validate-contracts 10/10 · validate-micro · audit-catalog · runner 43/43 · batería 35/35 · M1–M9 9/9.
+
 ## [2026-12-20] Serie S115 — la letra pequeña del deploy: `DEPLOYMENT.md` 1.1.0 §5.1 (ruta de `og-image.png` en el dominio, 4 health_url) y Open Graph completo en los 5 HTML (`og:image:width/height/alt`, `og:locale`, `og:site_name`)
 
 - **docs(deployment) — `docs/DEPLOYMENT.md` 1.1.0, §5.1 «Assets de marca en el dominio».** `og:image` apunta a `https://ritmofuegocelestialai.com/docs/brand-assets/og-image.png`: el PNG vive ya en el repo (1200×630, 51.754 bytes) y Pages sirve la raíz tal cual → la URL queda viva cuando el DNS apunte (checklist §4). Nada que subir a R2 (no es audio). Comprobación post-deploy: `curl -I …/docs/brand-assets/og-image.png` → 200 + `content-type: image/png`; fallback si Pages no sirve `/docs`: mover el PNG a `brand-assets/` y actualizar el `og:image`. El checklist de F1 pasa de «3 health_url» a «4 health_url» (la cifra llevaba desfasada desde S111).
