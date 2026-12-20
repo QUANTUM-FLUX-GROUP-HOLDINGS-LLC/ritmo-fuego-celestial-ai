@@ -53,8 +53,9 @@
     <p><small>Fail-closed watermark: no audio is published without a verified forensic mark (ADR 0002).</small></p>
   </footer>
 
-  <!-- S118: la página es la versión en inglés; el engine respeta el override inyectable -->
-  <script>window.RFC_SHELL_FORCE_LANG = 'en';</script>
+  <!-- S118: la página es la versión en inglés; el engine respeta el override inyectable.
+       S119: RFC_SHELL_EN_LINKS lleva los enlaces de micros a su versión en inglés (index-en.html). -->
+  <script>window.RFC_SHELL_FORCE_LANG = 'en'; window.RFC_SHELL_EN_LINKS = true;</script>
   <script src="engine.js"></script>
   <script src="maintenance.js"></script>
   <script src="script.js"></script>

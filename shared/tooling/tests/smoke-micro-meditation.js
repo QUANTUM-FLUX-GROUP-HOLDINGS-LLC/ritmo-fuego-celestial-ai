@@ -200,9 +200,19 @@ setTimeout(async () => {
   const langOk = document.documentElement.lang === 'en';
   say('TEST 13 (catálogo vacío → estado vacío traducido; html lang dinámico): ' + (emptyOk && langOk ? 'PASS' : 'FAIL'));
 
+  // TEST 14 (Serie S119): los chips del timer (loop/fade-out) se traducen con el
+  // idioma — antes quedaban fijos en español (y en index-en.html se veían en es).
+  await RFCMeditationApp.setLang('es');
+  const chipsEs = elements['btn-loop'].textContent === '🔁 Repetir'
+    && elements['btn-fadeout'].textContent === '🌙 Fundido para dormir';
+  await RFCMeditationApp.setLang('en');
+  const chipsEn = elements['btn-loop'].textContent === '🔁 Loop'
+    && elements['btn-fadeout'].textContent === '🌙 Sleep fade-out';
+  say('TEST 14 (chips del timer traducidos es↔en): ' + (chipsEs && chipsEn ? 'PASS' : 'FAIL'));
+
   const passes = out.filter(l => /^TEST \d+ .*PASS$/.test(l.trim())).length;
   const fails = out.filter(l => /^TEST \d+ .*FAIL$/.test(l.trim())).length;
-  const verdict = (fails === 0 && passes === 13);
-  say('SMOKE: ' + (verdict ? 'OK 13/13' : 'FAIL (' + passes + ' PASS / ' + fails + ' FAIL)'));
+  const verdict = (fails === 0 && passes === 14);
+  say('SMOKE: ' + (verdict ? 'OK 14/14' : 'FAIL (' + passes + ' PASS / ' + fails + ' FAIL)'));
   process.exit(verdict ? 0 : 1);
 }, 400);

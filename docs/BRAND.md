@@ -1,7 +1,7 @@
 # BRAND.md — Guía de Marca
 ## Ritmo Fuego Celestial AI
 
-**Versión:** 1.5.0
+**Versión:** 1.6.0
 **Última actualización:** 2026-12-20
 **Titular de la marca:** Ritmo Fuego Celestial AI LLC (Delaware) — registro pendiente (Pendiente 2, clases 9/41/42).
 
@@ -63,8 +63,8 @@ Fuego: naranja-rojo (worship lo toma como acento principal; shell lo usa con mod
 
 ## 7. Assets
 
-`docs/brand-assets/` (S112, 3.4b): `logo.svg`, `favicon.svg`, `badge-ai.svg` (SVG vectorial — VISION §4.3). S114: `og-image.png` (1200×630, 51.754 bytes); S116: una tarjeta por micro — `og-image-worship.png`, `og-image-preaching.png`, `og-image-meditation.png`, `og-image-study.png` (1200×630, 42–49 KB) en el acento y fondo de su paleta. Las 5 excepciones binarias, generadas desde HTML con Chrome headless, se sirven en `https://ritmofuegocelestialai.com/docs/brand-assets/` y cada `index.html` declara la suya en `og:image`. S117: variantes en inglés de las 5 tarjetas — `og-image-en.png`, `og-image-{worship,preaching,meditation,study}-en.png` (1200×630, 39–46 KB) — en el mismo molde con los textos en inglés. **`og-image-en.png` está cableada a `en/index.html`** (S118: página estática en inglés del shell, `og:locale` en_US, `hreflang` recíproco con la raíz). Las 4 tarjetas `-en` de los micros siguen sin cablear: los micros son página única (su i18n es por toggle en JS) y Open Graph no cualifica la imagen por locale (no existe `og:image:locale`); quedan listas para campañas o para una versión en inglés de cada micro si la hubiera. El badge "AI" se diseña una vez y se reutiliza en los 4 micros + README de descargas.
+`docs/brand-assets/` (S112, 3.4b): `logo.svg`, `favicon.svg`, `badge-ai.svg` (SVG vectorial — VISION §4.3). S114: `og-image.png` (1200×630, 51.754 bytes); S116: una tarjeta por micro — `og-image-worship.png`, `og-image-preaching.png`, `og-image-meditation.png`, `og-image-study.png` (1200×630, 42–49 KB) en el acento y fondo de su paleta. Las 5 excepciones binarias, generadas desde HTML con Chrome headless, se sirven en `https://ritmofuegocelestialai.com/docs/brand-assets/` y cada `index.html` declara la suya en `og:image`. S117: variantes en inglés de las 5 tarjetas — `og-image-en.png`, `og-image-{worship,preaching,meditation,study}-en.png` (1200×630, 39–46 KB) — en el mismo molde con los textos en inglés. **`og-image-en.png` está cableada a `en/index.html`** (S118: página estática en inglés del shell, `og:locale` en_US, `hreflang` recíproco con la raíz). **S119: las 4 tarjetas `-en` de los micros quedan cableadas** a las páginas estáticas en inglés de cada micro (`micros/ritmo-{worship,preaching,meditation,study}/index-en.html`, junto al `index.html`), con `og:locale` en_US y `og:locale:alternate` es_ES; `hreflang` recíproco en los 9 pares de página. Ya no queda ninguna tarjeta sin cablear. El badge "AI" se diseña una vez y se reutiliza en los 4 micros + README de descargas.
 
 ---
 
-**Versión:** 1.5.0
+**Versión:** 1.6.0

@@ -197,11 +197,19 @@
     Engine._renderLangToggle();
   };
 
+  // S119: la página estática en inglés (en/index.html) inyecta RFC_SHELL_EN_LINKS
+  // y el enlace al micro aterriza en su versión en inglés (index-en.html).
+  // Mismo patrón que RFC_SHELL_FORCE_LANG: la página declara, el engine obedece.
+  Engine._microHref = function (micro) {
+    if (window.RFC_SHELL_EN_LINKS === true) { return micro.path + 'index-en.html'; }
+    return micro.path;
+  };
+
   Engine._renderMicroCard = function (micro) {
     var li = document.createElement('li');
     li.className = 'micro-card';
     var a = document.createElement('a');
-    a.href = micro.path;
+    a.href = Engine._microHref(micro);
     var name = document.createElement('span');
     name.className = 'micro-name';
     name.textContent = Engine._microLabel(micro.id);

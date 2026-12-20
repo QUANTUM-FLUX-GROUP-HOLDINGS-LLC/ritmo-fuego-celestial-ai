@@ -143,10 +143,29 @@ setTimeout(()=>{
                   && (RFCShellEngine.state.health['ritmo-preaching'].ok === true);
                 say('TEST 7 (200 con status built NO es vida; ok/degraded si): ' + (t7 ? 'PASS' : 'FAIL'));
 
+                // ── TEST 8 (S119): la página en inglés (RFC_SHELL_EN_LINKS) enlaza a
+                // index-en.html de cada micro; en la raíz (sin bandera) el enlace es el path.
+                // Se mide por render() (superficie pública), no por helper interno.
+                elements['micro-list'].children = [];
+                window.RFC_SHELL_EN_LINKS = false;
+                RFCShellEngine.state.messages = { maintenance: { all_down: 'm', recovery_note: '' }, shell: { badge_ai: 'b' } };
+                RFCShellEngine.state.index = { micros: [{ id: 'ritmo-worship', path: 'micros/ritmo-worship/' }] };
+                RFCShellEngine.state.health = { 'ritmo-worship': { ok: true } };
+                RFCShellEngine.render();
+                var flatEs = JSON.stringify(elements['micro-list'].children);
+                elements['micro-list'].children = [];
+                window.RFC_SHELL_EN_LINKS = true;
+                RFCShellEngine.render();
+                var flatEn = JSON.stringify(elements['micro-list'].children);
+                window.RFC_SHELL_EN_LINKS = false;
+                var t8 = flatEs.includes('micros/ritmo-worship/') && !flatEs.includes('index-en.html')
+                  && flatEn.includes('micros/ritmo-worship/index-en.html');
+                say('TEST 8 (S119: página en inglés enlaza a index-en.html; raíz al path): ' + (t8 ? 'PASS' : 'FAIL'));
+
                 var passes = out.filter(function(l){return /^TEST \d+ .*PASS$/.test(l.trim());}).length;
                 var fails  = out.filter(function(l){return /^TEST \d+ .*FAIL$/.test(l.trim());}).length;
-                var verdict = (fails === 0 && passes === 7);
-                say('SMOKE: ' + (verdict ? 'OK 7/7' : 'FAIL (' + passes + ' PASS / ' + fails + ' FAIL)'));
+                var verdict = (fails === 0 && passes === 8);
+                say('SMOKE: ' + (verdict ? 'OK 8/8' : 'FAIL (' + passes + ' PASS / ' + fails + ' FAIL)'));
                 process.exit(verdict ? 0 : 1);
               }, 250);
             });

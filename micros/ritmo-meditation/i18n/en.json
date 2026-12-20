@@ -11,7 +11,9 @@
     "meditations_unit_one": "meditation",
     "meditations_unit_many": "meditations",
     "export_button": "Save my favorites (JSON)",
-    "empty_catalog": "No series published yet."
+    "empty_catalog": "No series published yet.",
+    "timer_loop": "🔁 Loop",
+    "timer_fadeout": "🌙 Sleep fade-out"
   },
   "header": {
     "tagline": "100% AI meditations · 30 languages · 3-7 min",

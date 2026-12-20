@@ -11,7 +11,9 @@
     "meditations_unit_one": "meditación",
     "meditations_unit_many": "meditaciones",
     "export_button": "Guardar mis favoritos (JSON)",
-    "empty_catalog": "No hay series publicadas todavía."
+    "empty_catalog": "No hay series publicadas todavía.",
+    "timer_loop": "🔁 Repetir",
+    "timer_fadeout": "🌙 Fundido para dormir"
   },
   "header": {
     "tagline": "Meditaciones 100% IA · 30 idiomas · 3-7 min",

@@ -1,7 +1,7 @@
 # DEPLOYMENT.md — Cómo se Despliega el Proyecto
 ## Ritmo Fuego Celestial AI
 
-**Versión:** 1.4.0
+**Versión:** 1.5.0
 **Última actualización:** 2026-12-20
 
 ---
@@ -60,11 +60,16 @@ Los 5 `index.html` declaran `og:image` con URL absoluta. Desde S116 cada espacio
 | `micros/ritmo-preaching/` | `…/docs/brand-assets/og-image-preaching.png` |
 | `micros/ritmo-meditation/` | `…/docs/brand-assets/og-image-meditation.png` |
 | `micros/ritmo-study/` | `…/docs/brand-assets/og-image-study.png` |
+| `en/index.html` | `…/docs/brand-assets/og-image-en.png` |
+| `micros/ritmo-worship/index-en.html` | `…/docs/brand-assets/og-image-worship-en.png` |
+| `micros/ritmo-preaching/index-en.html` | `…/docs/brand-assets/og-image-preaching-en.png` |
+| `micros/ritmo-meditation/index-en.html` | `…/docs/brand-assets/og-image-meditation-en.png` |
+| `micros/ritmo-study/index-en.html` | `…/docs/brand-assets/og-image-study-en.png` |
 
 - Las 5 tarjetas viven en el repo en `docs/brand-assets/` y Pages sirve la raíz del repo tal cual → las URLs quedan vivas en cuanto el dominio apunte a Pages (checklist §4, línea del DNS). **Nada que subir a R2**: no es contenido de audio. Cada PNG está en la lista de excepción declarada de `.gitignore` (la regla `*.png` los ignoraría).
 - `logo.svg`, `favicon.svg` y `badge-ai.svg` siguen la misma ruta (`/docs/brand-assets/…`) si se quieren enlazar desde la landing (F5.4). Los favicon de las 5 páginas van embebidos como `data:` URI en el HTML y no dependen de esta ruta.
 - Comprobación tras el primer deploy: `curl -I` sobre las 5 URLs → 200 + `content-type: image/png`. Si Pages no sirve `/docs`, el fallback es mover los PNG a `brand-assets/` en la raíz y actualizar el `og:image` de los 5 HTML.
-- **Versión en inglés (S117–S118):** `en/index.html` es la página estática en inglés del shell (S118) y la tarjeta `og-image-en.png` (S117) queda cableada a ella. Como `en/` está un nivel por debajo, la página lleva `<base href="/">`: `config.json`, `index.json`, `i18n/` y los enlaces a micros resuelven desde la raíz igual que en `index.html`, y `window.RFC_SHELL_FORCE_LANG = 'en'` fija el idioma de arranque (el toggle sigue funcionando). Las dos páginas declaran `hreflang` recíproco (`es`, `en`, `x-default` → raíz). Las tarjetas `-en` de los 4 micros siguen sin cablear: los micros son páginas únicas en es (su i18n es por toggle en JS). Comprobación tras el deploy: `curl -I https://ritmofuegocelestialai.com/en/` → 200.
+- **Versión en inglés (S117–S119):** `en/index.html` es la página estática en inglés del shell (S118) y la tarjeta `og-image-en.png` (S117) queda cableada a ella. Como `en/` está un nivel por debajo, la página lleva `<base href="/">`: `config.json`, `index.json`, `i18n/` y los enlaces a micros resuelven desde la raíz igual que en `index.html`, y `window.RFC_SHELL_FORCE_LANG = 'en'` fija el idioma de arranque (el toggle sigue funcionando). **S119:** cada micro tiene su página estática en inglés, `micros/ritmo-{worship,preaching,meditation,study}/index-en.html`, junto al `index.html` (sin `<base>`: los relativos `config.json`, `data/`, `engine.js` resuelven igual; la frontera del micro queda intacta) con `window.RFC_SHELL_FORCE_LANG = 'en'` para el arranque en inglés. La página `en/` del shell enlaza a ellas: `window.RFC_SHELL_EN_LINKS = true` (el engine construye el href como `micro.path + 'index-en.html'`; en la raíz, sin la bandera, el href sigue siendo `micro.path`). Las 4 tarjetas `-en` de los micros quedan cableadas a sus `index-en.html` (`og:locale` en_US, `og:locale:alternate` es_ES). `hreflang` recíproco en los 9 pares de página (`es` → español, `en` → inglés, `x-default` → español): shell (`/` ↔ `/en/`) y micros (`/micros/ritmo-*/` ↔ `/micros/ritmo-*/index-en.html`). La única excepción de la frontera `validate-micro.sh` es la URL absoluta del **propio** micro en `hreflang` (Google exige URL cualificada); otro micro o la raíz siguen prohibidos. Comprobación tras el deploy: `curl -I https://ritmofuegocelestialai.com/en/` y `…/micros/ritmo-worship/index-en.html` → 200.
 
 ## 6. Entornos
 
@@ -73,4 +78,4 @@ Los 5 `index.html` declaran `og:image` con URL absoluta. Desde S116 cada espacio
 
 ---
 
-**Versión:** 1.4.0
+**Versión:** 1.5.0

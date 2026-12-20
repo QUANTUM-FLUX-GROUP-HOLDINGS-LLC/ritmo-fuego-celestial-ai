@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ritmo-meditation — Ritmo Fuego Celestial AI</title>
+  <meta name="description" content="100% AI-generated biblical meditations · 30 languages · 3-7 min, with loop and sleep fade-out. Free and downloadable.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230d1114%22%2F%3E%3Cpath%20d%3D%22M16%205c1%204%205%206%205%2011%200%204-2.5%207-5%207s-5-3-5-7c0-5%204-7%205-11z%22%20fill%3D%22%237fb8c9%22%2F%3E%3C%2Fsvg%3E">
+  <link rel="alternate" hreflang="es" href="https://ritmofuegocelestialai.com/micros/ritmo-meditation/">
+  <link rel="alternate" hreflang="en" href="https://ritmofuegocelestialai.com/micros/ritmo-meditation/index-en.html">
+  <link rel="alternate" hreflang="x-default" href="https://ritmofuegocelestialai.com/micros/ritmo-meditation/">
+  <!-- Open Graph (S119): página en inglés del micro — la tarjeta -en de S117 queda cableada -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ritmo-meditation — Ritmo Fuego Celestial AI">
+  <meta property="og:description" content="100% AI-generated biblical meditations · 30 languages · 3-7 min, with loop and sleep fade-out. Free and downloadable.">
+  <meta property="og:image" content="https://ritmofuegocelestialai.com/docs/brand-assets/og-image-meditation-en.png">
+  <meta property="og:url" content="https://ritmofuegocelestialai.com/micros/ritmo-meditation/index-en.html">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ritmo-meditation — 100% AI biblical meditations">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:site_name" content="Ritmo Fuego Celestial AI">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Micro autónomo (VISION §3): funciona solo, sin la raíz del repo.
+       S119: versión estática en inglés — mismos relativos que index.html (sin <base>). -->
+  <header class="worship-header">
+    <div class="brand-block">
+      <h1 class="brand-title">ritmo-meditation</h1>
+      <p class="brand-tagline" id="tagline">100% AI meditations · 30 languages · 3-7 min</p>
+    </div>
+    <div class="ai-badge" id="ai-badge">100% AI content</div>
+  </header>
+
+  <nav class="audience-nav" id="audience-nav" aria-label="Audiences"></nav>
+
+  <main class="worship-main">
+    <section id="view" class="view" aria-live="polite">
+      <p class="loading" id="loading-note">Loading catalog…</p>
+    </section>
+    <!-- Delta meditation (F3.3): loop y fade-out — el reloj del descanso -->
+    <section id="timer-controls" class="timer-controls">
+      <button type="button" id="btn-loop" class="timer-chip">🔁 Loop</button>
+      <button type="button" id="btn-fadeout" class="timer-chip">🌙 Sleep fade-out</button>
+    </section>
+  </main>
+
+  <!-- Player fijo: siempre visible, cero estado de UI perdido -->
+  <footer class="player-bar">
+    <p id="now-playing" class="now-playing">Select a meditation</p>
+    <audio id="player" controls preload="none"></audio>
+    <button type="button" id="btn-export-storage" class="btn-export-storage" hidden>Save my favorites (JSON)</button>
+  </footer>
+
+  <!-- S119: arranque en inglés por la variable inyectable del engine -->
+  <script>window.RFC_SHELL_FORCE_LANG = 'en';</script>
+  <script src="engine.js"></script>
+  <script src="router.js"></script>
+  <script src="script.js"></script>
+  <script src="maintenance.js"></script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 # REPO-MAP.md — Árbol del Repositorio Público Comentado
 ## Ritmo Fuego Celestial AI
 
-**Versión:** 1.8.0
+**Versión:** 1.9.0
 **Última actualización:** 2026-12-20
 **Titular:** Ritmo Fuego Celestial AI LLC (Delaware, EE. UU.)
 
@@ -38,7 +38,7 @@ ritmo-fuego-celestial-ai/
 ├── config.json                      ← Shell: SOLO repo_base + content_store_base [V§2.6.3]
 ├── index.json                       ← Registro global: 4 slots (worship/preaching/meditation: built S06-S08; study: pending F6.5)
 ├── index.html                       ← Shell mínimo: enruta, no renderiza producto
-├── en/index.html                    ← Shell en inglés (S118): <base href="/"> + FORCE_LANG='en', og:image → og-image-en.png
+├── en/index.html                    ← Shell en inglés (S118): <base href="/"> + FORCE_LANG='en', og:image → og-image-en.png; S119: RFC_SHELL_EN_LINKS → index-en.html de los micros
 ├── styles.css                       ← Estilos SOLO del shell (neutral)
 ├── script.js                        ← Routing + render de lista de micros
 ├── engine.js                        ← Capa de salud GLOBAL: pings paralelos, timeout 5 s
@@ -49,10 +49,10 @@ ritmo-fuego-celestial-ai/
 │
 ├── micros/                          ← Fase 3 VIVA: 4 de 4 slots construidos (S06–S08, S107).
 │   ├── README.md                    ← Estado de los 4 slots + contrato §2.6.2 + criterios §2.6.4
-│   ├── ritmo-worship/               ← S06: 6 tracks, i18n es/en, chips de género, favoritos
-│   ├── ritmo-preaching/             ← S07: 5 sermones, transcript-engine.js (delta)
-│   ├── ritmo-meditation/            ← S08: 9 meditaciones (es×4,ar,en,hi,zh,pt), loop/fade (delta)
-│   └── ritmo-study/                 ← S107 (ADR 0004, F6.5): 4º micro vivo
+│   ├── ritmo-worship/               ← S06: 6 tracks, i18n es/en, chips de género, favoritos; S119: index-en.html
+│   ├── ritmo-preaching/             ← S07: 5 sermones, transcript-engine.js (delta); S119: index-en.html
+│   ├── ritmo-meditation/            ← S08: 9 meditaciones (es×4,ar,en,hi,zh,pt), loop/fade (delta); S119: index-en.html
+│   └── ritmo-study/                 ← S107 (ADR 0004, F6.5): 4º micro vivo; S119: index-en.html
 │
 ├── legal/                           ← Contratos y firmas [V§6.5, R-F0.1]
 │   ├── contracts/
@@ -97,7 +97,7 @@ ritmo-fuego-celestial-ai/
 │       ├── scripts/
 │       │   └── audit-catalog.py    ← Bijection disco↔catalogo por micro (juez S09)
 │       └── tests/                   ← Smokes de exit real (CI steps)
-│           ├── smoke-shell.js       ← 7/7: degradación, toggle, idempotencia, built≠vida (S110)
+│           ├── smoke-shell.js       ← 8/8: degradación, toggle, idempotencia, built≠vida (S110), en-links (S119)
 │           ├── smoke-micro-worship.js       ← 11/11: boot aislado, i18n, chips, favoritos, vacío (S113)
 │           ├── smoke-micro-preaching.js      ← 12/12: + delta transcript fail-graceful, vacío (S113)
 │           ├── smoke-micro-meditation.js     ← 13/13: + delta loop/fade con reloj, vacío (S113)
@@ -165,7 +165,7 @@ ritmo-fuego-celestial-ai/
 
 ---
 
-**Versión:** 1.8.0
+**Versión:** 1.9.0
 **Última actualización:** 2026-12-20
 **Licencia del código:** MIT
 **Licencia del contenido:** CC BY-NC-ND 4.0 + addendum anti-voz

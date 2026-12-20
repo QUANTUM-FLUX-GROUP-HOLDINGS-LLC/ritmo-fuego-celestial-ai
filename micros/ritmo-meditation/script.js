@@ -79,13 +79,17 @@
   };
 
   // Encabezado/estáticos traducibles (Serie S07): se repintan al cambiar de idioma.
+  // S119: los chips del timer (loop/fade-out) entran al mapa — antes quedaban fijos en
+  // español al cambiar de idioma (y en la página estática en inglés, index-en.html).
   App.applyHeader = function () {
     var engine = window.RFCMeditationEngine;
     var map = [
       ['tagline', 'header.tagline'],
       ['ai-badge', 'header.badge_ai'],
       ['now-playing', 'header.select_meditation'],
-      ['loading-note', 'header.loading']
+      ['loading-note', 'header.loading'],
+      ['btn-loop', 'ui.timer_loop'],
+      ['btn-fadeout', 'ui.timer_fadeout']
     ];
     for (var i = 0; i < map.length; i++) {
       var el = document.getElementById(map[i][0]);

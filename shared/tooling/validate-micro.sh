@@ -38,9 +38,16 @@ for dir in $MICROS; do
   done
 
   # Frontera: ningún archivo del micro referencia ../ o la raíz (VISION 2.6.4)
-  if grep -rn --include='*.js' --include='*.html' --include='*.css' -E '\.\./|src="[^"]*/micros/|href="[^"]*/micros/' "${dir}" >/dev/null 2>&1; then
+  # S119: única excepción — el hreflang apunta SIEMPRE a la URL absoluta del propio
+  # micro (Google exige URL cualificada). Todo lo demás (otro micro, la raíz) sigue prohibido.
+  base=$(sed -n 's/.*"micro"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' "${dir}/config.json" 2>/dev/null | head -1)
+  [[ -z "$base" ]] && base=$(basename "${dir}")
+  BOUNDARY_RE='\.\./|src="[^"]*/micros/|href="[^"]*/micros/'
+  ALLOW_RE="href=\"https://ritmofuegocelestialai\.com/micros/${base}/[^\"]*\""
+  BOUNDARY_HITS=$(grep -rn --include='*.js' --include='*.html' --include='*.css' -E "$BOUNDARY_RE" "${dir}" 2>/dev/null | grep -Ev "$ALLOW_RE" || true)
+  if [[ -n "$BOUNDARY_HITS" ]]; then
     echo "  ❌ VIOLACIÓN de frontera: ${dir} referencia ../ o archivos de la raíz"
-    grep -rn --include='*.js' --include='*.html' --include='*.css' -E '\.\./|src="[^"]*/micros/|href="[^"]*/micros/' "${dir}" || true
+    echo "$BOUNDARY_HITS"
     FAIL=1
   else
     echo "  ✅ frontera OK (sin ../ ni refs a la raíz)"
