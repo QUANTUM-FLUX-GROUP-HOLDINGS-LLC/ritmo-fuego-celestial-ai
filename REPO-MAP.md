@@ -1,7 +1,7 @@
 # REPO-MAP.md — Árbol del Repositorio Público Comentado
 ## Ritmo Fuego Celestial AI
 
-**Versión:** 1.7.0
+**Versión:** 1.8.0
 **Última actualización:** 2026-12-20
 **Titular:** Ritmo Fuego Celestial AI LLC (Delaware, EE. UU.)
 
@@ -38,6 +38,7 @@ ritmo-fuego-celestial-ai/
 ├── config.json                      ← Shell: SOLO repo_base + content_store_base [V§2.6.3]
 ├── index.json                       ← Registro global: 4 slots (worship/preaching/meditation: built S06-S08; study: pending F6.5)
 ├── index.html                       ← Shell mínimo: enruta, no renderiza producto
+├── en/index.html                    ← Shell en inglés (S118): <base href="/"> + FORCE_LANG='en', og:image → og-image-en.png
 ├── styles.css                       ← Estilos SOLO del shell (neutral)
 ├── script.js                        ← Routing + render de lista de micros
 ├── engine.js                        ← Capa de salud GLOBAL: pings paralelos, timeout 5 s
@@ -164,7 +165,7 @@ ritmo-fuego-celestial-ai/
 
 ---
 
-**Versión:** 1.7.0
+**Versión:** 1.8.0
 **Última actualización:** 2026-12-20
 **Licencia del código:** MIT
 **Licencia del contenido:** CC BY-NC-ND 4.0 + addendum anti-voz

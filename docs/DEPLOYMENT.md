@@ -1,7 +1,7 @@
 # DEPLOYMENT.md — Cómo se Despliega el Proyecto
 ## Ritmo Fuego Celestial AI
 
-**Versión:** 1.3.0
+**Versión:** 1.4.0
 **Última actualización:** 2026-12-20
 
 ---
@@ -64,7 +64,7 @@ Los 5 `index.html` declaran `og:image` con URL absoluta. Desde S116 cada espacio
 - Las 5 tarjetas viven en el repo en `docs/brand-assets/` y Pages sirve la raíz del repo tal cual → las URLs quedan vivas en cuanto el dominio apunte a Pages (checklist §4, línea del DNS). **Nada que subir a R2**: no es contenido de audio. Cada PNG está en la lista de excepción declarada de `.gitignore` (la regla `*.png` los ignoraría).
 - `logo.svg`, `favicon.svg` y `badge-ai.svg` siguen la misma ruta (`/docs/brand-assets/…`) si se quieren enlazar desde la landing (F5.4). Los favicon de las 5 páginas van embebidos como `data:` URI en el HTML y no dependen de esta ruta.
 - Comprobación tras el primer deploy: `curl -I` sobre las 5 URLs → 200 + `content-type: image/png`. Si Pages no sirve `/docs`, el fallback es mover los PNG a `brand-assets/` en la raíz y actualizar el `og:image` de los 5 HTML.
-- **Variantes en inglés (S117):** `og-image-en.png` y `og-image-{worship,preaching,meditation,study}-en.png` existen en el mismo directorio y se sirven por la misma ruta, pero **ningún HTML las referencia**: Open Graph no tiene imagen por locale y las páginas son estáticas (un solo `og:image` cada una). Si en el futuro hay landing en inglés, se cambia el `og:image` de esa página; si no, sirven para campañas. `og:title`/`og:description` tampoco se traducen estáticamente: se queda el texto en español y `og:locale:alternate` en_US declara que hay versión en inglés.
+- **Versión en inglés (S117–S118):** `en/index.html` es la página estática en inglés del shell (S118) y la tarjeta `og-image-en.png` (S117) queda cableada a ella. Como `en/` está un nivel por debajo, la página lleva `<base href="/">`: `config.json`, `index.json`, `i18n/` y los enlaces a micros resuelven desde la raíz igual que en `index.html`, y `window.RFC_SHELL_FORCE_LANG = 'en'` fija el idioma de arranque (el toggle sigue funcionando). Las dos páginas declaran `hreflang` recíproco (`es`, `en`, `x-default` → raíz). Las tarjetas `-en` de los 4 micros siguen sin cablear: los micros son páginas únicas en es (su i18n es por toggle en JS). Comprobación tras el deploy: `curl -I https://ritmofuegocelestialai.com/en/` → 200.
 
 ## 6. Entornos
 
@@ -73,4 +73,4 @@ Los 5 `index.html` declaran `og:image` con URL absoluta. Desde S116 cada espacio
 
 ---
 
-**Versión:** 1.3.0
+**Versión:** 1.4.0

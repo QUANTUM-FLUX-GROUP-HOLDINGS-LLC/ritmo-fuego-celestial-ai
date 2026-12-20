@@ -1,5 +1,13 @@
 # CHANGELOG.md — Historial de Versiones del Repo
 
+## [2026-12-20] Serie S118 — página estática en inglés del shell (`en/index.html`): la tarjeta `og-image-en.png` de S117 queda cableada, `hreflang` recíproco, `<base href="/">` para que el engine resuelva desde la raíz — y cierre de la serie de interfaz
+
+- **feat(i18n) — `en/index.html`:** página estática en inglés del shell, mismo marcado que la raíz con los textos en inglés (`lang="en"`, title/description en inglés, tagline, badge «100% AI content», footer), `<base href="/">` (el engine usa rutas relativas: `config.json`, `index.json`, `i18n/` y los enlaces a micros resuelven igual que desde la raíz) y `window.RFC_SHELL_FORCE_LANG = 'en'` para el arranque en inglés; el toggle ES/EN sigue operativo.
+- **feat(seo) — Open Graph de la página en inglés:** `og:image` → `og-image-en.png` (tarjeta de S117, por fin cableada), `og:locale` en_US, `og:locale:alternate` es_ES, `og:url` …/en/, `og:image:alt` en inglés; `twitter:card`. `link rel="alternate" hreflang` recíproco (es / en / x-default) en las dos páginas.
+- **Verificación en Chrome headless:** `en/index.html` arranca en inglés (`documentElement.lang = en`, tagline y badge en inglés, mensaje de mantenimiento en inglés, toggle con EN activo), los 4 enlaces a micros se resuelven a `micros/ritmo-*/` (con health stubbeado a ok), responsive 320/375/768 sin overflow (`scrollWidth == innerWidth`), Lighthouse 12.8.2: performance 100 · accessibility 100 · best-practices 93 · seo 100.
+- **docs cascada:** `DEPLOYMENT.md` 1.4.0 (§5.1: versión en inglés, `<base>`, `hreflang`, las `-en` de micros siguen sin cablear, `curl -I /en/` en el deploy), `BRAND.md` 1.5.0 (la tarjeta `-en` del shell cableada), `ROADMAP.md` 1.10.0, `REPO-MAP.md` 1.8.0 (línea de `en/index.html`), acta `HANDOFF-SHELL-S118.md`.
+- **Instrumentos, todos RC=0:** eslint · stylelint (5 CSS) · depcruise · shell 7/7 · worship 11/11 · preaching 12/12 · meditation 13/13 · study 14/14 · export 64/64 · validate-contracts 10/10 · validate-micro · audit-catalog · runner 43/43 · batería 35/35 · M1–M9 9/9.
+
 ## [2026-12-20] Serie S117 — tarjetas sociales en inglés para `en_US`: 5 variantes (`-en`) generadas y en el repo, sin cablear; `og:title` en inglés no es traducible estáticamente — y cierre de la serie de interfaz
 
 - **feat(brand) — 5 tarjetas sociales en inglés** (`docs/brand-assets/og-image-en.png` 46.395 B + `og-image-{worship,preaching,meditation,study}-en.png`, 1200×630, 38.9–46.1 KB): mismo molde que las españolas (S114/S116) con texto en inglés («Christian content 100% AI», «Worship music», «Sermons», «Biblical meditations», «Expository studies», «100% AI content»). Excepciones declaradas en `.gitignore` (tras `*.png`); total de tarjetas: 10.
