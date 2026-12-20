@@ -1,5 +1,13 @@
 # CHANGELOG.md — Historial de Versiones del Repo
 
+## [2026-12-20] Serie S111 — ROADMAP 1.3.0 contra el disco: sección 3.4b «Interfaz (frontend)», `ritmo-study` en Fase 3, y F0.2/F1.3/F2.0/F2.4/F4.3 con sus casillas reales
+
+- **docs(roadmap) — el frontend ya está en el roadmap, explícito:** nueva sección **3.4b «Interfaz (frontend) — no hay fase aparte»** (la interfaz es el `index.html` + `styles.css` + `script.js` de cada micro + el shell): 2 casillas [x] (interfaz viva de los 4 micros; shell) y 7 [ ] (tokens de color finales, identidad visual de study, `docs/brand-assets/`, accesibilidad, responsive 320–768 px, Lighthouse ≥ 90, estados vacíos/error por micro).
+- **docs(roadmap) — `ritmo-study` entra en Fase 3** como 3.3b (estructura viva S107: 23 estudios, progreso por parte, router, i18n es/en, smoke 13/13); 3.3 meditation deja de citar un `timeline-engine.js` que no existe en disco.
+- **docs(roadmap) — casillas puestas contra el disco:** F0.2 `pipeline/config/watermark.json` [x] (threshold 0.9); F2.0 `watermark.py`, setup-python+cache, test positivo/negativo, derive, `track-state.js`, benchmark 40 min, c2pa.py [x]; F2.4 `r2_upload.py` [x]; F1.3 repo pipeline privado + estructura [x] (secrets R2/C2PA existen; falta `PUBLIC_REPO_TOKEN`; falta `validate-pipeline.yml` y `package.json`); F4.3 i18n es/en de los 4 micros [x].
+- **docs(roadmap) — cifras:** «3 micros» → 4 (resumen ejecutivo, 3.4, H4), «3 verticales» → 4 (F5), «3 `health_url`» → 4 (F1.6), F2 con la nota de study §6.5; estados del resumen ejecutivo: F1/F2/F3 🟡 En progreso.
+- **docs(roadmap) — cabecera:** v1.3.0, 2026-12-20, cambios vs 1.2.1. F1.2 con la verificación S111: `content.ritmofuegocelestialai.com` sigue NXDOMAIN.
+
 ## [2026-12-20] Serie S110 — el `health.json` por micro: los 4 micros publican su health fuente (status `built`), el contrato admite `built`, y el shell deja de creer vivo a un 200 con `status: built`
 
 - **feat(micros) — `health.json` en los 4 micros** (S110, ítem 2 de la cola S109): `micros/ritmo-{worship,preaching,meditation,study}/health.json` con `micro`, `status: "built"`, `version` (de `metadata.json`), `last_check` ISO-8601 UTC y nota de VISION §5.5 (el estático confirma deploy, no servicio). La copia vive en el repo; la subida al bucket R2 y el paso a `ok` siguen gated por F1.2 (bucket inexistente: `content.ritmofuegocelestialai.com` NXDOMAIN).

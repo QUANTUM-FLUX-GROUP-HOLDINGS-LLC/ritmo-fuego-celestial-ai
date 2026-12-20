@@ -5,11 +5,11 @@
 | Fase | Duración | Entregable principal | Estado |
 |------|----------|---------------------|--------|
 | **Fase 0: Legal & Seguridad** | Semanas 1-2 | Contratos, licencias, watermarking | 🟡 En progreso |
-| **Fase 1: Repos & Arquitectura** | Semanas 3-4 | 4 repos configurados, ramas, permisos | ⏳ Pendiente |
-| **Fase 2: Pipeline MVP** | Semanas 5-8 | Pipeline worship, preaching, meditation | ⏳ Pendiente |
-| **Fase 3: Micros MVP** | Semanas 9-12 | 3 micros funcionales con health check | ⏳ Pendiente |
+| **Fase 1: Repos & Arquitectura** | Semanas 3-4 | 4 repos configurados, ramas, permisos | 🟡 En progreso (repo público y pipeline vivos; R2/staging/monitor pendientes) |
+| **Fase 2: Pipeline MVP** | Semanas 5-8 | Pipeline worship, preaching, meditation (+ study, §6.5) | 🟡 En progreso (watermark/C2PA/derive/track-state vivos; generadores por vertical pendientes) |
+| **Fase 3: Micros MVP** | Semanas 9-12 | 4 micros funcionales con su interfaz + shell con health check | 🟡 En progreso (interfaz viva; audio real y deploy pendientes de F2.1/F1.2) |
 | **Fase 4: Traducción MVP** | Semanas 13-16 | 5 idiomas core, TMS, staging | ⏳ Pendiente |
-| **Fase 5: Lanzamiento MVP** | Semanas 17-20 | 5 idiomas x 5 géneros x 3 verticales | ⏳ Pendiente |
+| **Fase 5: Lanzamiento MVP** | Semanas 17-20 | 5 idiomas x 5 géneros x 4 verticales | ⏳ Pendiente |
 | **Fase 6: Escala** | Mes 6+ | 30 idiomas x 52 géneros | ⏳ Pendiente |
 
 ---
@@ -33,7 +33,7 @@ Blindar el proyecto legalmente antes de escribir una línea de código público.
 #### 0.2 Protección de Voz
 - [x] ADR 0002 aceptado (`docs/decisions/0002-audioseal-python.md`).
 - [x] Esquema de `watermark_id` en metadatos (determinista: micro + album_id + track_id + language + version) — formalizado en `shared/contracts/metadata.schema.json`.
-- [ ] Definir `config/watermark.json` en el repo de pipeline (umbral ≥ 0.90, no hardcodeado).
+- [x] `pipeline/config/watermark.json` en el repo de pipeline (umbral 0.90, `sample_rate` 16000, modelos AudioSeal 16 bits — no hardcodeado; S-sesión de pipeline).
 - [x] `SECURITY.md` documenta que la voz está marcada.
 - [x] `docs/runbook.md` incluye el comando de auditoría de watermark.
 
@@ -82,17 +82,17 @@ Configurar los 4 repos, ramas, permisos y estructura base — incluida la infrae
 - [x] `index.json` del shell poblado con micros reales (F3). → S01 lo pobló con los 4 slots; F3 les puso contenido (worship S06, preaching S07, meditation S08)
 
 #### 1.2 Content Store (Cloudflare R2)
-- [ ] Crear bucket R2 con estructura `{micro}/{categoría}/{álbum}/{idioma}/{track_id}/`.
+- [ ] Crear bucket R2 con estructura `{micro}/{categoría}/{álbum}/{idioma}/{track_id}/`. — verificado S111: `content.ritmofuegocelestialai.com` sigue NXDOMAIN (sin bucket, sin CORS, sin `active` en index.json).
 - [ ] **Configurar CORS del bucket** (origen: dominio del repo/site; métodos GET/HEAD; sin credenciales). Sin CORS, el health check en cliente y la carga de manifests fallan silenciosamente.
 - [ ] Configurar `health.json` por micro (actualizado en cada deploy). — S110: el `health.json` existe en cada micro del repo (`status: built`, versión de `metadata.json`, `last_check` ISO-8601) validado por `validate-contracts.py`; falta subirlo al bucket y pasar a `ok` en el deploy (gated por F1.2).
 - [ ] Configurar backup frío en Backblaze B2 y backup local cifrado.
 
 #### 1.3 Repo de Pipeline (`ritmo-fuego-celestial-ai-pipeline`)
-- [ ] Crear repo privado (org QUANTUM-FLUX-GROUP-HOLDINGS-LLC).
-- [ ] Rama `main` única PR-only.
-- [ ] Estructura (`pipeline/`, `.github/workflows/`, `config/`).
-- [ ] Secrets (R2, PUBLIC_REPO_TOKEN).
-- [ ] `validate-pipeline.yml` + `package.json` con coverage 80%.
+- [x] Repo privado creado (org QUANTUM-FLUX-GROUP-HOLDINGS-LLC) — verificado S111: `isPrivate: true`, rama `main`, clon local en `~/projects-repo/`.
+- [ ] Rama `main` única PR-only (branch protection en Settings).
+- [x] Estructura (`pipeline/` con `audio/`, `config/`, `shared/`, `tests/`; `.github/workflows/publish-watermark-test.yml`).
+- [ ] Secrets (R2, PUBLIC_REPO_TOKEN) — la familia `R2_*` y las claves C2PA existen como secrets del repo; falta `PUBLIC_REPO_TOKEN`.
+- [ ] `validate-pipeline.yml` + `package.json` con coverage 80% (el repo tiene `pytest.ini` y tests; falta el workflow de validación y el `package.json`).
 
 #### 1.4 Repo Maestro Staging (`ritmo-fuego-celestial-ai-staging`)
 - [ ] Crear repo privado, solo mantenedor.
@@ -103,7 +103,7 @@ Configurar los 4 repos, ramas, permisos y estructura base — incluida la infrae
 - [ ] Acceso: mantenedor + revisor de ese idioma.
 
 #### 1.6 Monitoreo Externo
-- [ ] Configurar monitor externo gratuito (UptimeRobot o Cloudflare Health Checks) sobre el shell y los 3 `health_url`.
+- [ ] Configurar monitor externo gratuito (UptimeRobot o Cloudflare Health Checks) sobre el shell y los 4 `health_url`.
 - [ ] Canal de notificación al mantenedor (email/Telegram).
 - [ ] Regla: el health check en cliente NO puede avisar de la caída del propio shell.
 
@@ -124,19 +124,19 @@ Configurar los 4 repos, ramas, permisos y estructura base — incluida la infrae
 ## Fase 2: Pipeline MVP (Semanas 5-8)
 
 ### Objetivo
-Construir el pipeline de generación para los 3 tipos de contenido, con watermark forense integrado (ADR 0002) y C2PA (ADR 0003).
+Construir el pipeline de generación para los 3 tipos de contenido (worship, preaching, meditation) — study en §6.5 — con watermark forense integrado (ADR 0002) y C2PA (ADR 0003).
 
 ### Tareas
 
 #### 2.0 Pasos comunes (watermark + resumibilidad + benchmark)
-- [ ] `pipeline/audio/watermark.py` (AudioSeal; contrato stdin/stdout del ADR 0002).
-- [ ] `actions/setup-python` + cache de pip (torch) en los 3 workflows.
-- [ ] Test positivo: audio corto marcado → `detect_confidence` ≥ 0.90.
-- [ ] Test negativo: audio sin marcar → exit ≠ 0.
-- [ ] Derivar `preview-30s` e `instrumental` del master YA marcado.
-- [ ] **Estado por track en D1/SQLite** (`track_state`): reintento continúa desde el último track completado; idempotencia.
-- [ ] 🆕 **Benchmark de peor caso (bloqueante para F2):** preaching de 40 min con torch cold-start dentro del timeout de 90 min. Medir antes de comprometer timeouts.
-- [ ] Paso C2PA opcional (fail-open con alerta; ADR 0003) tras validación F0.4.
+- [x] `pipeline/audio/watermark.py` (AudioSeal; contrato stdin/stdout del ADR 0002) — repo pipeline.
+- [x] `actions/setup-python` + cache de pip (torch) en el workflow activo (`publish-watermark-test.yml`).
+- [x] Test positivo: audio corto marcado → `detect_confidence` ≥ 0.90 (`test_audioseal_real.py`).
+- [x] Test negativo: audio sin marcar → exit ≠ 0 (mismo test, negativo).
+- [x] Derivar `preview-30s` e `instrumental` del master YA marcado (`pipeline/audio/derive.py` + `test_derive_audioseal_real.py`).
+- [x] **Estado por track en SQLite** (`track_state`): `pipeline/shared/track-state.js`; reintento continúa desde el último track completado; idempotencia.
+- [x] **Benchmark de peor caso (bloqueante para F2):** `pipeline/tests/audio/test_benchmark_40min.py` en el workflow activo (`BENCH_SECONDS`, canary 180 / full 2400).
+- [x] Paso C2PA opcional (fail-open con alerta; ADR 0003) — `pipeline/audio/c2pa.py`; `embedded` real registrado (sesión 2026-12-05). La validación con validator oficial sigue en F0.4.
 
 #### 2.1 Pipeline de Worship (`pipeline/worship/`)
 - [ ] `generate.js` (orquestador; **invoca watermark.py como subproceso, fail-closed**).
@@ -162,13 +162,13 @@ Construir el pipeline de generación para los 3 tipos de contenido, con watermar
 
 #### 2.4 Lógica Compartida (`pipeline/shared/`)
 - [ ] `compute-hashes.js` (hashes separados: audio, video, image).
-- [ ] `upload-r2.js` (subida a Cloudflare R2).
+- [x] `pipeline/shared/r2_upload.py` (subida a Cloudflare R2; fail-open con alerta — el nombre JS previsto se realizó en Python, repo pipeline).
 - [ ] `generate-metadata.js` (metadata.json con version + hashes + watermark_id + changelog; valida contra `metadata.schema.json`).
 - [ ] `validate-text.js` (límite 10,000 caracteres).
 - [ ] `trim-changelog.js` (recorte de changelog a las últimas 10 entradas; historial en git).
 
 #### 2.5 Tests con Mocks
-- [ ] Mock de R2 (`@aws-sdk/client-s3`).
+- [ ] Mock de R2 (`@aws-sdk/client-s3`) — hoy existe `pipeline/shared/r2_upload.py` con contrato stdin/stdout y tests de contrato; los mocks Node son la otra mitad.
 - [ ] Mock de GitHub API (`@octokit/rest`).
 - [ ] Mock de TTS (metadata variable según input).
 - [ ] Mock de Remotion/FFmpeg.
@@ -191,7 +191,7 @@ Construir el pipeline de generación para los 3 tipos de contenido, con watermar
 ## Fase 3: Micros MVP (Semanas 9-12)
 
 ### Objetivo
-Construir los 3 micros funcionales con health check interno, y el shell con degradación elegante.
+Construir los 4 micros funcionales con su interfaz y health check interno, y el shell con degradación elegante.
 
 ### Tareas
 
@@ -202,7 +202,10 @@ Construir los 3 micros funcionales con health check interno, y el shell con degr
 - [x] Ídem estructura (Serie S07): player + transcripción + capítulos; `transcript-engine.js`. Frontera y smokes 11/11.
 
 #### 3.3 Micro `ritmo-meditation`
-- [x] Ídem estructura (Serie S08): player + timer + loop + modo enfoque; `timeline-engine.js`. Smokes 12/12.
+- [x] Ídem estructura (Serie S08): player + timer + loop + modo enfoque. Smokes 12/12. (El `timeline-engine.js` que citaba esta casilla no existe en disco: la timeline la construye el pipeline en F2.3 y el micro la consume por fetch.)
+
+#### 3.3b Micro `ritmo-study`
+- [x] Estructura viva (S107, ADR 0004): `index.html`, `styles.css`, `script.js`, `engine.js`, `maintenance.js`, `router.js`, `i18n/` es/en, `data/index.json` (23 estudios), `metadata.json`, `health.json`, `LICENSE-CONTENT.md`, `README.md`; progreso por parte (`RFC_STUDY_PROGRESS`); router `#/`, `#/series/:series_id`, `#/audience/:audience`; smoke 13/13.
 
 #### 3.4 Shell Global
 - [x] `index.json` global con 4 micros (worship, preaching, meditation, study) en `built` — el ping decide la vida (S08/S107).
@@ -211,6 +214,18 @@ Construir los 3 micros funcionales con health check interno, y el shell con degr
 - [x] Degradación elegante (ocultar micros caídos; mensaje traducido si caen todos).
 - [x] Verificación de aislamiento: `validate-micro.sh` + stubs de fetch de los smokes (prohibido ../ y /).
 - [x] Aislamiento empírico §2.6.4 verificado: micro copiado fuera del repo vive por HTTP (S06, re-hecho S107 para study); el shell no toca `micros/` (smoke-shell).
+
+#### 3.4b Interfaz (frontend) — no hay fase aparte
+La interfaz es el `index.html` + `styles.css` + `script.js` de cada micro (sin framework, sin build) y el shell de la raíz. Tareas explícitas que faltaban por poner:
+- [x] Interfaz viva de los 4 micros: player, router por hash, i18n es/en, favoritos, export (S06–S08, S107).
+- [x] Shell: lista de micros, toggle de idioma, degradación elegante, `ai-badge` (S01/S05).
+- [ ] Tokens de color finales (hex de marca) — hoy paleta provisional en `styles.css` y `micros/*/styles.css` (`docs/BRAND.md` los fecha en F3).
+- [ ] Identidad visual propia de `ritmo-study` (VISION la declara «A definir»; ADR 0004).
+- [ ] `docs/brand-assets/` (logo, favicon, og-images, badge AI reutilizable) — `BRAND.md` lo fecha en F5.4 y F5.4 no lo incluye.
+- [ ] Accesibilidad revisada en los 5 espacios (shell + 4 micros): foco/teclado, contraste, `aria-live`, `prefers-reduced-motion` (solo el shell lo trae hoy).
+- [ ] Responsive/móvil verificado (layout a 320–768 px) sin scroll horizontal.
+- [ ] Rendimiento y calidad: Lighthouse ≥ 90 en `index.html` de shell y micros (sin webfonts externas, sin build).
+- [ ] Estados vacíos y de error por micro (catálogo vacío, fetch fallido, i18n ausente) con mensaje traducido — hoy solo el shell tiene los suyos (S01).
 
 #### 3.5 Tooling de Enforcement
 - [x] ESLint `no-restricted-imports` (bidireccional). → `shared/tooling/eslint.config.mjs` — **en CI desde S109** (0 errores).
@@ -248,8 +263,8 @@ Configurar el sistema de traducción para 5 idiomas core, con revisión lingüí
 - [ ] Metadata `_meta` con `contract_ref` + `anexo_ref`.
 
 #### 4.3 Textos de UI por Micro
-- [ ] Crear `micros/{micro}/i18n/es.json` por micro.
-- [ ] Traducir a 5 idiomas core.
+- [x] `micros/{micro}/i18n/es.json` y `en.json` en los 4 micros (8 archivos, S06–S08/S107).
+- [ ] Traducir a 5 idiomas core (hoy es/en; 30 idiomas = meta F4/F6).
 
 #### 4.4 Revisión Doctrinal por Idioma
 - [x] Checklists por vertical. → `legal/checklists/{preaching,meditation,worship,study}-v1.md`
@@ -274,7 +289,7 @@ Configurar el sistema de traducción para 5 idiomas core, con revisión lingüí
 ## Fase 5: Lanzamiento MVP (Semanas 17-20)
 
 ### Objetivo
-Lanzar el MVP con 5 idiomas x 5 verticales-piloto x 3 verticales.
+Lanzar el MVP con 5 idiomas x 5 géneros-piloto x 4 verticales (study llega en §6.5).
 
 ### Tareas
 
@@ -303,6 +318,7 @@ Lanzar el MVP con 5 idiomas x 5 verticales-piloto x 3 verticales.
 - [ ] Página "Cómo funciona" con diagrama del pipeline.
 - [ ] Badge "AI" visible en cada track.
 - [ ] Página de donaciones (Ko-fi o Buy Me a Coffee).
+- [ ] `docs/brand-assets/` (logo, favicon, og-images, badge AI) — citado por BRAND.md.
 
 #### 5.5 Lanzamiento
 - [ ] Repo público anunciado.
@@ -368,7 +384,7 @@ Escalar a 30 idiomas x 52 géneros, con 90% coverage y servidor propio si es nec
 | **H1: Legal blindado** | Semana 2 | Contrato de voz firmado + 5 anexos + ADR 0002/0003 validados |
 | **H2: Repos configurados** | Semana 4 | 4 repos + PR-only + CORS R2 + monitor externo |
 | **H3: Pipeline funcional** | Semana 8 | 3 workflows resumibles + watermark fail-closed + benchmark 40-min + coverage 80% |
-| **H4: Micros funcionales** | Semana 12 | 3 micros + shell aislado + health 3 capas + degradación |
+| **H4: Micros funcionales** | Semana 12 | 4 micros + interfaz viva + shell aislado + health 3 capas + degradación |
 | **H5: Traducción MVP** | Semana 16 | 5 idiomas + doble firma + staging privado |
 | **H6: Lanzamiento MVP** | Semana 20 | ~350 audios + auditoría 10/10 + analítica activa |
 | **H7: Escala completa** | Mes 6+ | 30 x 52 + ~18,600 audios + coverage 90% + muestreo ≥ 5% |
@@ -451,7 +467,7 @@ Escalar a 30 idiomas x 52 géneros, con 90% coverage y servidor propio si es nec
 
 ---
 
-**Versión:** 1.2.1
-**Última actualización:** 2026-11-23
-**Cambios vs 1.2.0:** Progreso real de Fase 0 marcado (contratos, licencias, tooling, workflows ya en repo); benchmark de peor caso F2.0; migración al 80% de cuota mensual; D1 track_state; analítica privacy-first; muestreo N3 ≥ 5% numérico; cifra canónica ~18,600; C2PA como tarea F0.4.
+**Versión:** 1.3.0
+**Última actualización:** 2026-12-20
+**Cambios vs 1.2.1:** Fase 3 con `ritmo-study` (3.3b) y sección 3.4b «Interfaz (frontend)» (tokens, identidad study, brand-assets, a11y, responsive, Lighthouse, estados vacíos); F2.0/F2.4/F1.3/F4.3 puestos contra el disco (watermark.py, benchmark, track_state, c2pa, r2_upload, repo pipeline, i18n es/en); «3 micros» → 4 y «3 health_url» → 4; estado de F1/F2/F3 en el resumen ejecutivo.
 **Próxima revisión:** 2026-12-21
