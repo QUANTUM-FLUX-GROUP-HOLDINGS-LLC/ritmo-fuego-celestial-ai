@@ -234,6 +234,7 @@ La interfaz es el `index.html` + `styles.css` + `script.js` de cada micro (sin f
 - [x] `validate-micro.sh`. → `shared/tooling/`
 - [x] Los tres linters integrados a `ci-global.yml` (S109) con `npm ci` sobre `package.json` raíz (solo devDeps de lint) y `package-lock.json` commiteado — cierra el TODO(F1/F3) de S108.
 - [x] `validate-micro.sh` integrado a `ci-global.yml` (S06).
+- [x] `validate-sitemap.py` integrado a `ci-global.yml` (S120): sitemap.xml ↔ hreflang de las 10 páginas, exit real.
 
 ### Criterio de Aceptación
 - [x] Cada micro se extrae y funciona solo, con y sin shell (verificado con `validate-micro.sh` y aislamiento empírico).
@@ -467,8 +468,9 @@ Escalar a 30 idiomas x 52 géneros, con 90% coverage y servidor propio si es nec
 
 ---
 
-**Versión:** 1.11.0
+**Versión:** 1.12.0
 **Última actualización:** 2026-12-20
+**Cambios vs 1.11.0 (S120):** SEO técnico — `sitemap.xml` (10 URLs: 5 es + 5 en, con `xhtml:link` alternates idénticos a los `hreflang` de cada página) y `robots.txt` (Allow / + Sitemap); juez `validate-sitemap.py` en `ci-global` (bijección sitemap ↔ páginas con hreflang, falsable); `DEPLOYMENT.md` 1.6.0 §5.2 y paso 3 del deploy.
 **Cambios vs 1.10.0 (S119):** página estática en inglés por micro (`micros/ritmo-{worship,preaching,meditation,study}/index-en.html`, junto al `index.html`, `RFC_SHELL_FORCE_LANG='en'`, sin `<base>`); las 4 tarjetas `-en` de S117 quedan cableadas; `hreflang` recíproco en los 9 pares de página; `en/index.html` enlaza a las páginas inglesas (`RFC_SHELL_EN_LINKS`); chips del timer de meditation traducidos (es↔en); frontera de `validate-micro.sh` con la única excepción de la URL canónica del propio micro; Lighthouse 100/100/100/100 en los 4 `index-en.html`, `en/` 100/100/93/100; smokes 8/11/12/14/14 + export 64.
 **Cambios vs 1.9.0 (S118):** página estática en inglés del shell, `en/index.html` (`<base href="/">` + `RFC_SHELL_FORCE_LANG='en'`, `og:image` → `og-image-en.png`, `og:locale` en_US, `hreflang` recíproco es/en/x-default en ambas páginas); Lighthouse en `en/` 100/100/93/100; responsive 320/375/768 sin overflow. Serie de interfaz cerrada.
 **Cambios vs 1.8.0 (S117):** 5 tarjetas sociales en inglés (`og-image-en.png` + `og-image-{worship,preaching,meditation,study}-en.png`, 1200×630, 39–46 KB) — generadas y en el repo, **sin cablear** (Open Graph no tiene `og:image` por locale; HTML estático); `BRAND.md` 1.4.0 y `DEPLOYMENT.md` 1.3.0 lo documentan; sin cambios en los HTML → Lighthouse sin medir de nuevo (puntuaciones idénticas a S116).

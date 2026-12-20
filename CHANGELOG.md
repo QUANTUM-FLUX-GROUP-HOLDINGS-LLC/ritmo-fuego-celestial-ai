@@ -1,5 +1,13 @@
 # CHANGELOG.md — Historial de Versiones del Repo
 
+## [2026-12-20] Serie S120 — SEO técnico: `sitemap.xml` (10 URLs con `xhtml:link` alternates) + `robots.txt`, juez `validate-sitemap.py` en CI
+
+- **feat(seo) — `sitemap.xml` en la raíz:** 10 `<url>` — las 5 páginas en español y sus 5 versiones en inglés (shell `/` ↔ `/en/`, 4 micros `…/ritmo-*/` ↔ `…/ritmo-*/index-en.html`) —, cada una con `<loc>` y los tres `<xhtml:link rel="alternate">` (`es`, `en`, `x-default`) idénticos a los `<link rel="alternate" hreflang>` de la propia página. **Derivado, no autoridad:** generado leyendo los HTML.
+- **feat(seo) — `robots.txt`:** `User-agent: *` / `Allow: /` + `Sitemap: https://ritmofuegocelestialai.com/sitemap.xml`.
+- **feat(tooling) — `shared/tooling/scripts/validate-sitemap.py`** (step nuevo en `ci-global`): XML válido con namespace sitemaps+xhtml; cada `<loc>` existe en disco; los alternates del sitemap coinciden exactamente con los de la página; toda página con `hreflang` está en el sitemap; cada `<url>` trae es/en/x-default completos. Falsable: quitar una URL → rc=1.
+- **docs cascada:** `DEPLOYMENT.md` 1.6.0 (paso 3 con `curl -I` de `sitemap.xml`/`robots.txt`, §5.2 SEO técnico: sitemap, robots, juez, alta en Search Console), `ROADMAP.md` 1.12.0, `REPO-MAP.md` 1.10.0, acta `HANDOFF-SHELL-S120.md`.
+- **Instrumentos, todos RC=0:** eslint · stylelint (5 CSS) · depcruise · shell 8/8 · worship 11/11 · preaching 12/12 · meditation 14/14 · study 14/14 · export 64/64 · validate-contracts 10/10 · validate-sitemap (10 URLs, 10 páginas) · validate-micro · audit-catalog · runner 43/43 · batería 35/35 · M1–M9 9/9.
+
 ## [2026-12-20] Serie S119 — página estática en inglés por micro (`micros/ritmo-*/index-en.html`): las 4 tarjetas `-en` de S117 quedan cableadas, `hreflang` recíproco en los 9 pares, `en/index.html` enlaza a las páginas inglesas
 
 - **feat(i18n) — 4 páginas estáticas en inglés, una por micro** (`micros/ritmo-{worship,preaching,meditation,study}/index-en.html`): mismo marcado que el `index.html` con textos en inglés (`lang="en"`, title/description, tagline, badge «100% AI content», loading, now-playing, export button, aria-labels), `window.RFC_SHELL_FORCE_LANG = 'en'` para el arranque en inglés. Viven **junto** al `index.html` (mismos relativos: `config.json`, `data/`, `engine.js`; sin `<base>`), así la frontera del micro queda intacta.

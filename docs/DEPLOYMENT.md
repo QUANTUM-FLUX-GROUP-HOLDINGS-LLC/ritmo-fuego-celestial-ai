@@ -1,7 +1,7 @@
 # DEPLOYMENT.md — Cómo se Despliega el Proyecto
 ## Ritmo Fuego Celestial AI
 
-**Versión:** 1.5.0
+**Versión:** 1.6.0
 **Última actualización:** 2026-12-20
 
 ---
@@ -32,6 +32,8 @@ El deploy del *sitio* no cambia: los micros hacen fetch de manifests; contenido 
 2. Merge → GitHub Pages re-despliega automáticamente.
 3. Verificar: shell carga `index.json`, health pings OK, micros alcanzables, y la tarjeta social
    responde: `curl -I https://ritmofuegocelestialai.com/docs/brand-assets/og-image.png` → 200 `image/png` (S116).
+   S120: `curl -I https://ritmofuegocelestialai.com/sitemap.xml` y `…/robots.txt` → 200, y el
+   sitemap sirve las 10 URLs con sus `xhtml:link` alternates (`validate-sitemap.py` lo exige en CI).
 4. Rollback: revert commit → Pages redeploy del commit anterior.
 
 ## 4. Primer despliegue (checklist F1)
@@ -71,6 +73,13 @@ Los 5 `index.html` declaran `og:image` con URL absoluta. Desde S116 cada espacio
 - Comprobación tras el primer deploy: `curl -I` sobre las 5 URLs → 200 + `content-type: image/png`. Si Pages no sirve `/docs`, el fallback es mover los PNG a `brand-assets/` en la raíz y actualizar el `og:image` de los 5 HTML.
 - **Versión en inglés (S117–S119):** `en/index.html` es la página estática en inglés del shell (S118) y la tarjeta `og-image-en.png` (S117) queda cableada a ella. Como `en/` está un nivel por debajo, la página lleva `<base href="/">`: `config.json`, `index.json`, `i18n/` y los enlaces a micros resuelven desde la raíz igual que en `index.html`, y `window.RFC_SHELL_FORCE_LANG = 'en'` fija el idioma de arranque (el toggle sigue funcionando). **S119:** cada micro tiene su página estática en inglés, `micros/ritmo-{worship,preaching,meditation,study}/index-en.html`, junto al `index.html` (sin `<base>`: los relativos `config.json`, `data/`, `engine.js` resuelven igual; la frontera del micro queda intacta) con `window.RFC_SHELL_FORCE_LANG = 'en'` para el arranque en inglés. La página `en/` del shell enlaza a ellas: `window.RFC_SHELL_EN_LINKS = true` (el engine construye el href como `micro.path + 'index-en.html'`; en la raíz, sin la bandera, el href sigue siendo `micro.path`). Las 4 tarjetas `-en` de los micros quedan cableadas a sus `index-en.html` (`og:locale` en_US, `og:locale:alternate` es_ES). `hreflang` recíproco en los 9 pares de página (`es` → español, `en` → inglés, `x-default` → español): shell (`/` ↔ `/en/`) y micros (`/micros/ritmo-*/` ↔ `/micros/ritmo-*/index-en.html`). La única excepción de la frontera `validate-micro.sh` es la URL absoluta del **propio** micro en `hreflang` (Google exige URL cualificada); otro micro o la raíz siguen prohibidos. Comprobación tras el deploy: `curl -I https://ritmofuegocelestialai.com/en/` y `…/micros/ritmo-worship/index-en.html` → 200.
 
+### 5.2 SEO técnico: sitemap y robots (S120)
+
+- **`sitemap.xml`** en la raíz del repo (Pages lo sirve tal cual): 10 `<url>` — las 5 páginas en español y sus 5 versiones en inglés —, cada una con `<loc>` y los tres `<xhtml:link rel="alternate">` (`es`, `en`, `x-default`) idénticos a los `<link rel="alternate" hreflang>` que declara la propia página. Es **derivado**: el sitemap no es autoridad, los HTML sí.
+- **`robots.txt`** en la raíz: `User-agent: *` / `Allow: /` y `Sitemap: https://ritmofuegocelestialai.com/sitemap.xml`.
+- **Juez:** `shared/tooling/scripts/validate-sitemap.py` en `ci-global` — comprueba XML válido, que cada `<loc>` tiene archivo en disco, que los alternates coinciden exactamente con los de la página y que ninguna página con `hreflang` queda fuera del sitemap. Si se añade una página con `hreflang`, el CI falla hasta que entre al sitemap.
+- Comprobación tras el deploy: `curl -I https://ritmofuegocelestialai.com/sitemap.xml` → 200 `application/xml`; `curl -I …/robots.txt` → 200. Alta en Google Search Console / Bing cuando el dominio apunte (checklist §4).
+
 ## 6. Entornos
 
 - **Producción:** el repo público + R2. Sin staging de sitio (el staging es de texto, no de runtime).
@@ -78,4 +87,4 @@ Los 5 `index.html` declaran `og:image` con URL absoluta. Desde S116 cada espacio
 
 ---
 
-**Versión:** 1.5.0
+**Versión:** 1.6.0

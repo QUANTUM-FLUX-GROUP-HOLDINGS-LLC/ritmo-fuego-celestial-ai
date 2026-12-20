@@ -1,0 +1,7 @@
+# robots.txt — Ritmo Fuego Celestial AI (S120)
+# Todo el sitio es público y crawlable. El sitemap declara las 10 páginas
+# con sus alternates hreflang (es / en / x-default).
+User-agent: *
+Allow: /
+
+Sitemap: https://ritmofuegocelestialai.com/sitemap.xml
