@@ -8,7 +8,8 @@
     "favorite_toggle": "Marcar como favorito",
     "tracks_unit_one": "track",
     "tracks_unit_many": "tracks",
-    "export_button": "Guardar mis favoritos (JSON)"
+    "export_button": "Guardar mis favoritos (JSON)",
+    "empty_catalog": "No hay álbumes publicados todavía."
   },
   "header": {
     "tagline": "Música de adoración 100% IA · 52 géneros",

@@ -8,7 +8,8 @@
     "favorite_toggle": "Mark as favorite",
     "tracks_unit_one": "track",
     "tracks_unit_many": "tracks",
-    "export_button": "Save my favorites (JSON)"
+    "export_button": "Save my favorites (JSON)",
+    "empty_catalog": "No albums published yet."
   },
   "header": {
     "tagline": "100% AI worship music · 52 genres",

@@ -100,16 +100,18 @@
   };
 
   // Traducción de claves UI (Serie S07): 'ui.series', 'header.tagline', …
-  Engine.t = function (key) {
+  // S113: fallback opcional — si el diccionario aún no cargó (boot fallido),
+  // el usuario ve el texto por defecto y no la llave cruda 'ui.load_failed'.
+  Engine.t = function (key, fallback) {
     var d = Engine.state.dict;
-    if (!d) { return key; }
+    if (!d) { return fallback || key; }
     var parts = String(key).split('.');
     var cur = d;
     for (var i = 0; i < parts.length; i++) {
-      if (cur == null || typeof cur !== 'object') { return key; }
+      if (cur == null || typeof cur !== 'object') { return fallback || key; }
       cur = cur[parts[i]];
     }
-    return (typeof cur === 'string') ? cur : key;
+    return (typeof cur === 'string') ? cur : (fallback || key);
   };
 
   // URL absoluta de audio: content_store_base + series_id + '/' + study.audio_url

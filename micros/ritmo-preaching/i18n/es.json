@@ -11,7 +11,8 @@
     "favorite_toggle": "Marcar como favorito",
     "sermons_unit_one": "predicación",
     "sermons_unit_many": "predicaciones",
-    "export_button": "Guardar mis favoritos (JSON)"
+    "export_button": "Guardar mis favoritos (JSON)",
+    "empty_catalog": "No hay series publicadas todavía."
   },
   "header": {
     "tagline": "Predicaciones 100% IA · 30 idiomas · 20-40 min",

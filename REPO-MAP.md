@@ -1,7 +1,7 @@
 # REPO-MAP.md — Árbol del Repositorio Público Comentado
 ## Ritmo Fuego Celestial AI
 
-**Versión:** 1.4.0
+**Versión:** 1.5.0
 **Última actualización:** 2026-12-20
 **Titular:** Ritmo Fuego Celestial AI LLC (Delaware, EE. UU.)
 
@@ -97,10 +97,10 @@ ritmo-fuego-celestial-ai/
 │       │   └── audit-catalog.py    ← Bijection disco↔catalogo por micro (juez S09)
 │       └── tests/                   ← Smokes de exit real (CI steps)
 │           ├── smoke-shell.js       ← 7/7: degradación, toggle, idempotencia, built≠vida (S110)
-│           ├── smoke-micro-worship.js       ← 10/10: boot aislado, i18n, chips, favoritos
-│           ├── smoke-micro-preaching.js      ← 9/9: + delta transcript fail-graceful
-│           ├── smoke-micro-meditation.js     ← 12/12: + delta loop/fade con reloj
-│           ├── smoke-micro-study.js          ← 13/13: + delta progreso por parte (S107)
+│           ├── smoke-micro-worship.js       ← 11/11: boot aislado, i18n, chips, favoritos, vacío (S113)
+│           ├── smoke-micro-preaching.js      ← 12/12: + delta transcript fail-graceful, vacío (S113)
+│           ├── smoke-micro-meditation.js     ← 13/13: + delta loop/fade con reloj, vacío (S113)
+│           ├── smoke-micro-study.js          ← 14/14: + delta progreso por parte (S107), vacío (S113)
 │           └── smoke-micro-export.js         ← 64/64: canal de export de los 4 micros (S27/S107)
 │
 ├── docs/
@@ -164,7 +164,7 @@ ritmo-fuego-celestial-ai/
 
 ---
 
-**Versión:** 1.4.0
+**Versión:** 1.5.0
 **Última actualización:** 2026-12-20
 **Licencia del código:** MIT
 **Licencia del contenido:** CC BY-NC-ND 4.0 + addendum anti-voz

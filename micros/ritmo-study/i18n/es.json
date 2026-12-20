@@ -11,7 +11,8 @@
     "studies_unit_many": "estudios",
     "export_button": "Guardar mis favoritos (JSON)",
     "part_of": "Parte",
-    "progress_label": "Escuchados"
+    "progress_label": "Escuchados",
+    "empty_catalog": "No hay series publicadas todavía."
   },
   "header": {
     "tagline": "Estudios expositivos 100% IA · 30 idiomas · 15-35 min",

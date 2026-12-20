@@ -222,10 +222,10 @@ La interfaz es el `index.html` + `styles.css` + `script.js` de cada micro (sin f
 - [x] Tokens de color finales (hex de marca) — S112: 5 paletas propias (shell cobre, worship fuego, preaching oro, meditation hielo, study índigo), `on-accent` AA, tabla en `docs/BRAND.md` §3.
 - [x] Identidad visual propia de `ritmo-study` — S112: tinta fría + índigo/violeta apagado (ADR 0004), tokens y cabecera en su `styles.css`.
 - [x] `docs/brand-assets/` — S112: `logo.svg`, `favicon.svg`, `badge-ai.svg` (vectorial); falta solo `og-image` PNG (F5.4).
-- [ ] Accesibilidad revisada en los 5 espacios (shell + 4 micros): foco/teclado, contraste, `aria-live`, `prefers-reduced-motion` — S112: `:focus-visible` en los 5, contraste AA verificado, `prefers-reduced-motion` en los 5, `aria-live` en las 5 vistas; falta auditar `lang` dinámico y etiquetas de botones.
-- [ ] Responsive/móvil verificado (layout a 320–768 px) sin scroll horizontal.
-- [ ] Rendimiento y calidad: Lighthouse ≥ 90 en `index.html` de shell y micros (sin webfonts externas, sin build).
-- [ ] Estados vacíos y de error por micro (catálogo vacío, fetch fallido, i18n ausente) con mensaje traducido — hoy solo el shell tiene los suyos (S01).
+- [x] Accesibilidad revisada en los 5 espacios (shell + 4 micros): foco/teclado, contraste, `aria-live`, `prefers-reduced-motion` — S112: `:focus-visible` en los 5, contraste AA verificado, `prefers-reduced-motion` en los 5, `aria-live` en las 5 vistas. S113: `lang` dinámico real en `<html>` (shell y 4 micros, al cambiar idioma), chip de timer con `color` propio en meditation (negro heredado = 1.1:1 → fg 15.7:1), Lighthouse accessibility 100/100 en los 5.
+- [x] Responsive/móvil verificado (layout a 320–768 px) sin scroll horizontal — S113: medido en Chrome headless a 320/375/412/768 px en los 5 `index.html`: `scrollWidth == innerWidth` en todos. Antes: el header del shell a 320 px desbordaba a 373 px (ahora `flex-wrap` + `margin-left:auto`); micros con `flex-wrap` en cabecera y `min-height` en la nav.
+- [x] Rendimiento y calidad: Lighthouse ≥ 90 en `index.html` de shell y micros (sin webfonts externas, sin build) — S113 (Lighthouse 12.8.2, Chrome headless): performance shell 100 · worship 100 · preaching 99 · meditation 100 · study 100; accessibility 100/100 en los 5. CLS 0.58/0.37 (preaching/meditation) → ≤ 0.07 tras reservar la fila de chips en la nav.
+- [x] Estados vacíos y de error por micro (catálogo vacío, fetch fallido, i18n ausente) con mensaje traducido — S113: `ui.empty_catalog` es/en en los 4 micros (catálogo vacío → párrafo `empty` traducido, no rejilla en blanco); `engine.t(key, fallback)` para que un boot sin diccionario muestre texto por defecto y no la llave cruda; worship deja de hardcodear el error en español. Smoke TEST nuevo por micro (11/11 · 12/12 · 13/13 · 14/14).
 
 #### 3.5 Tooling de Enforcement
 - [x] ESLint `no-restricted-imports` (bidireccional). → `shared/tooling/eslint.config.mjs` — **en CI desde S109** (0 errores).
@@ -467,8 +467,9 @@ Escalar a 30 idiomas x 52 géneros, con 90% coverage y servidor propio si es nec
 
 ---
 
-**Versión:** 1.4.0
+**Versión:** 1.5.0
 **Última actualización:** 2026-12-20
+**Cambios vs 1.4.0 (S113):** 3.4b cerrada: responsive 320–768 sin scroll horizontal (medido en Chrome headless), Lighthouse ≥ 90 en los 5 (perf 99–100, a11y 100), estados vacíos/error traducidos por micro, `lang` dinámico; CLS de preaching/meditation 0.58/0.37 → ≤ 0.07; chip de timer de meditation con color propio (1.1:1 → AA).
 **Cambios vs 1.3.0 (S112):** 3.4b: tokens de color finales [x], identidad visual de study [x], `docs/brand-assets/` [x]; accesibilidad con avance (`:focus-visible`, contraste AA, `prefers-reduced-motion`, `aria-live`).
 **Cambios vs 1.2.1 (S111):** Fase 3 con `ritmo-study` (3.3b) y sección 3.4b «Interfaz (frontend)» (tokens, identidad study, brand-assets, a11y, responsive, Lighthouse, estados vacíos); F2.0/F2.4/F1.3/F4.3 puestos contra el disco (watermark.py, benchmark, track_state, c2pa, r2_upload, repo pipeline, i18n es/en); «3 micros» → 4 y «3 health_url» → 4; estado de F1/F2/F3 en el resumen ejecutivo.
 **Próxima revisión:** 2026-12-21

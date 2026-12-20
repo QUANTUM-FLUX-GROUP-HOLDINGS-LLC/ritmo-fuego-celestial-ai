@@ -28,9 +28,10 @@ body {
 
 .worship-header {
   display: flex;
+  flex-wrap: wrap;                      /* S113: a 320 px la cabecera baja de línea, sin desbordar */
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 0.75rem 1rem;
   padding: 1.5rem clamp(1rem, 4vw, 3rem);
   border-bottom: 1px solid var(--rfc-med-border);
   background: var(--rfc-med-bg-elev);
@@ -60,6 +61,10 @@ body {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
+
+  /* S113: se reserva una fila de chips (alto real: padding + chip + borde) para que
+     la nav no crezca al llenarse tras el boot y empuje <main> (CLS 0.58 → ~0). */
+  min-height: calc(0.9rem * 2 + 0.25rem * 2 + 0.85rem * 1.6 + 2px + 1px);
   padding: 0.9rem clamp(1rem, 4vw, 3rem);
   border-bottom: 1px solid var(--rfc-med-border);
 }
@@ -214,6 +219,7 @@ select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
   border: 1px solid rgb(255 255 255 / 20%);
   border-radius: 999px;
   padding: 0.35rem 0.9rem;
+  color: var(--rfc-med-fg);             /* S113: sin color heredaba negro sobre bg → 1.1:1 (Lighthouse) */
   cursor: pointer;
 }
 .timer-chip:hover { border-color: var(--rfc-med-fire); color: var(--rfc-med-fire); }

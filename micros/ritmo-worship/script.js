@@ -19,7 +19,7 @@
       window.RFCWorshipRouter.listen(App.route);
     }).catch(function (err) {
       console.error('[worship-app] boot falló:', err);
-      App.showError('No pudimos cargar el catálogo. Reintentando…');
+      App.showError(window.RFCWorshipEngine.t('ui.load_failed', 'No pudimos cargar el catálogo. Reintentando…'));
     });
   };
 
@@ -64,6 +64,7 @@
     var engine = window.RFCWorshipEngine;
     return engine.setForceLang(lang).then(function (ok) {
       App.applyHeader();
+      if (document.documentElement) { document.documentElement.lang = ok; }  // S113: lang dinámico real
       App.renderGenreNav();
       App.route(window.RFCWorshipRouter.parse(window.location.hash));
       return ok;
@@ -120,6 +121,14 @@
       card.appendChild(title);
       card.appendChild(meta);
       grid.appendChild(card);
+    }
+    if (cat.albums.length === 0) {
+      // S113 (3.4b): catálogo vacío → estado vacío traducido, no una rejilla en blanco
+      var empty = document.createElement('p');
+      empty.className = 'empty';
+      empty.textContent = engine.t('ui.empty_catalog', 'No hay contenido publicado todavía.');
+      root.appendChild(empty);
+      return;
     }
     root.appendChild(grid);
   };

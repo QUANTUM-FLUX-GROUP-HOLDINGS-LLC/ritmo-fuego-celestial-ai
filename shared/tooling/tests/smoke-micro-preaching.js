@@ -33,6 +33,7 @@ elements.player.play = () => Promise.resolve();
 
 global.document = {
   readyState: 'complete',
+  documentElement: { lang: '' },
   getElementById(id) { return elements[id] || null; },
   createElement: mkNode,
   addEventListener() {}
@@ -179,9 +180,20 @@ setTimeout(async () => {
   const t11 = count11 === 3 && adults11 && fam11 && children11;
   say('TEST 11 (nav pinta 3 chips de audiencia con links #/audience/:a): ' + (t11 ? 'PASS' : 'FAIL'));
 
+
+  // TEST 12 (Serie S113, 3.4b): catálogo vacío → estado vacío traducido (no rejilla en blanco)
+  // y lang dinámico reflejado en <html lang> tras setLang.
+  RFCPreachingEngine.state.catalog.series = [];
+  RFCPreachingApp.renderHome();
+  const flatEmpty = JSON.stringify(elements.view.children);
+  const emptyOk = flatEmpty.includes('published yet');
+  RFCPreachingApp.route({ name: 'home' });
+  const langOk = document.documentElement.lang === 'en';
+  say('TEST 12 (catálogo vacío → estado vacío traducido; html lang dinámico): ' + (emptyOk && langOk ? 'PASS' : 'FAIL'));
+
   const passes = out.filter(l => /^TEST \d+ .*PASS$/.test(l.trim())).length;
   const fails = out.filter(l => /^TEST \d+ .*FAIL$/.test(l.trim())).length;
-  const verdict = (fails === 0 && passes === 11);
-  say('SMOKE: ' + (verdict ? 'OK 11/11' : 'FAIL (' + passes + ' PASS / ' + fails + ' FAIL)'));
+  const verdict = (fails === 0 && passes === 12);
+  say('SMOKE: ' + (verdict ? 'OK 12/12' : 'FAIL (' + passes + ' PASS / ' + fails + ' FAIL)'));
   process.exit(verdict ? 0 : 1);
 }, 400);

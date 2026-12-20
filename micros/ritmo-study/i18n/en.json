@@ -11,7 +11,8 @@
     "studies_unit_many": "studies",
     "export_button": "Save my favorites (JSON)",
     "part_of": "Part",
-    "progress_label": "Listened"
+    "progress_label": "Listened",
+    "empty_catalog": "No series published yet."
   },
   "header": {
     "tagline": "100% AI expository studies · 30 languages · 15-35 min",

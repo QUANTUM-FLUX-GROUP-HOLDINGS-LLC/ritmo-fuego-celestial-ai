@@ -10,7 +10,8 @@
     "favorite_toggle": "Marcar como favorito",
     "meditations_unit_one": "meditación",
     "meditations_unit_many": "meditaciones",
-    "export_button": "Guardar mis favoritos (JSON)"
+    "export_button": "Guardar mis favoritos (JSON)",
+    "empty_catalog": "No hay series publicadas todavía."
   },
   "header": {
     "tagline": "Meditaciones 100% IA · 30 idiomas · 3-7 min",

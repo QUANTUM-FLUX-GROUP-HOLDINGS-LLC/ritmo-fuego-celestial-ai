@@ -247,6 +247,7 @@
     return Engine.loadMessages(lang).then(function (msgs) {
       Engine.state.lang = lang;
       Engine.state.messages = msgs;
+      if (document.documentElement) { document.documentElement.lang = lang; }  // S113: lang dinámico real
       Engine.render();
       Engine._renderLangToggle();
       return true;
