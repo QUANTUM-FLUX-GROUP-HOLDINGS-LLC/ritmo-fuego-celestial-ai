@@ -1,0 +1,92 @@
+# HANDOFF-ESQUELETO-S121.md — Serie S121: [pendiente de decreto del mantenedor] — plantilla de apertura
+
+## Ritmo Fuego Celestial AI
+
+**Fecha:** 2026-12-20 (plantilla pre-sesión)
+**Versión:** 0.1 — esqueleto de apertura de la serie SHELL. Primer esqueleto de la serie: los únicos precedentes son `HANDOFF-ESQUELETO-B11.md` y `HANDOFF-ESQUELETO-B12.md` (serie B). Todo dato pendiente va marcado `[censar en sesión]`; ningún dato de memoria entra a esta acta. Los datos que sí van escritos salieron de censo en disco en la sesión que la redactó (2026-12-20): `git rev-parse`, `git log`, `ls`, conteos por `grep`.
+
+**Regla de la casa:** la cola de código está **vacía**. La sesión S121 no tiene obra de serie propuesta: solo abre si el mantenedor decreta — sea un cargo de consola (R2+CORS, DNS/Pages, audio F2.1, cargos legales) o una pieza nueva de código que él decida.
+
+---
+
+## 0. Decreto de apertura
+
+Sin charter comiteado en disco y sin cola S120 abierta (ver `HANDOFF-SHELL-S120.md` §4: «Nada. La cola de código está vacía»). La sesión S121 abre **solo por decreto directo del mantenedor**. Antes del primer comando, el decreto fija:
+
+1. **Stage 0 — push dormido (obligatorio como primer acto).** Al redactar esta plantilla: HEAD = `dc9c438` (cierre S120), `origin/main` = `24343fe` (acta S112) → **8 commits locales por delante** (`git log --oneline origin/main..HEAD`: f3c20eb, fd512d0, f640014, c069793, ad600ea, 37fcc66, 6c4ad57, dc9c438). La primera acción de S121 es `git fetch origin && git rev-parse --short HEAD origin/main` y, si sigue divergente, decidir el push antes de tocar nada — nunca construir sobre un cierre que no llegó a remoto. `[censar en sesión: estado real del push]`
+2. **Obra: la que dicte el mantenedor.** No hay cola de código. Si no hay decreto, la sesión no existe (decreto S106: cadencia baja — próxima sesión solo cuando haya trabajo decretado). No se fabrica trabajo para llenar el acta.
+3. **Cargos de consola vivos (no son código, son mano del mantenedor):** bucket R2 + CORS (F1.2, `content.ritmofuegocelestialai.com` NXDOMAIN); DNS/Pages (checklist §4: los `curl -I` de `/en/`, 4 `index-en.html`, 5 tarjetas `-en`, `sitemap.xml`, `robots.txt`; alta en Search Console/Bing); audio real F2.1 (`sha256` en `PLACEHOLDER-UNTIL-PIPELINE-F2-1`); asesoría legal zh/hi; namespace GitHub; escaneo del PDF de firma; segundo clic del pantry (`rfc-preaching-*`); migración de org (Enmienda 2 ADR 0003).
+
+---
+
+## 1. Censo de apertura (llenar en sesión)
+
+Valores medidos el 2026-12-20 al redactar esta plantilla (re-verificar en sesión; no heredar):
+
+- HEAD `dc9c438` · `origin/main` `24343fe` · árbol limpio (0 líneas en `git status --short`) · rama `main`, **adelante 8**.
+- Última acta: `docs/handoffs/HANDOFF-SHELL-S120.md` (7 secciones `##`). Total `HANDOFF-SHELL-S*.md`: **119** archivos (S01–S110 y S112–S120; **S111 no existe** — hueco histórico, no regenerar sin censo). Total `.md` en `docs/handoffs/`: 169.
+- Versiones vigentes: `ROADMAP.md` 1.12.0 · `DEPLOYMENT.md` 1.6.0 · `BRAND.md` 1.6.0 · `REPO-MAP.md` 1.10.0 · `CHANGELOG.md` con entrada S120 arriba.
+- Instrumentos a reproducir en sesión: `[censar: salida real]` — smokes shell 8/8 · worship 11/11 · preaching 12/12 · meditation 14/14 · study 14/14 · export 64/64 · validate-contracts 10/10 · validate-sitemap (10 URLs, 10 páginas) · validate-micro OK · audit-catalog OK · runner 43/43 · batería 35/35 · M1–M9 9/9 · eslint/stylelint/depcruise.
+- Páginas del sitio: 10 (5 es + 5 en) — `index.html`, `en/index.html`, 4 `micros/ritmo-*/index.html`, 4 `micros/ritmo-*/index-en.html`. Sitemap: `sitemap.xml` (10 `<url>`, 3 `xhtml:link` cada una) + `robots.txt`.
+- CI: `ci-global` incluye el step `validate-sitemap.py` (S120). `[censar en sesión: última corrida real de CI y su estado]`
+
+---
+
+## 2. Obra de la serie (ledger — plantilla)
+
+| # | Hash | Obra |
+|---|---|---|
+| 1 | `[al nacer]` | `[la que dicte el decreto del mantenedor; si no hay decreto, esta tabla queda vacía y la sesión no se abre]` |
+| 2 | *(cierre)* | CHANGELOG + acta `HANDOFF-SHELL-S121.md` v1.0 (este esqueleto no se sobreescribe: el acta de cierre es archivo nuevo) + push autoverificado |
+
+Reglas heredadas, honradas en letra:
+- **Canonicidad:** una sola versión vigente por documento; lo muerto va a `docs/history/*-ARCHIVED.md`.
+- **Nada se afirma sin medir:** todo hash, conteo y versión sale de `git rev-parse` / `grep` / corrida real en la sesión; lo no corrido va marcado `[censar]`.
+- **Sin trabajo fabricado:** la cola vacía no se rellena con cosmética. Si el mantenedor no decreta, no hay sesión (decreto S106).
+- **Cierre con push:** tras el commit de cierre, `git push origin main && git fetch origin && git rev-parse HEAD origin/main` — ambos iguales; el hash de cierre es el que recibe S122 (si la hay).
+
+---
+
+## 3. Cadáveres previsibles (vacunas pre-cargadas)
+
+1. **La cola inventada** — con la cola de código vacía, la tentación es abrir sesión «por rutina» y fabricar una pieza cosmética para justificarla (el precedente existe: 60 commits seguidos solo de actas, S40–S105, acta S106 §0). *Vacuna: sin decreto no hay sesión; si hay sesión, hay obra concreta y medible — o no se abre.*
+2. **El cierre que no llegó al remoto** — HEAD local por delante de `origin/main` (hoy: 8 commits). Construir S121 sobre `dc9c438` sin verificar que está en `origin/main` repite el «push dormido» clásico de la serie B. *Vacuna: Stage 0 con `git fetch` + `git rev-parse` antes de cualquier obra; si está adelante, el push es la primera pieza.*
+3. **Versiones desincronizadas** — tocar un HTML y no subir la versión del doc que lo describe (o al revés): la cascada `DEPLOYMENT`/`BRAND`/`ROADMAP`/`REPO-MAP` existe desde S112 y cada sesión la ha respetado. *Vacuna: censo de versiones en §1 y verificación en §4.*
+4. **El sitemap que se queda atrás** — si S121 añade o renombra una página con `hreflang` y no la mete en `sitemap.xml`, `validate-sitemap.py` (en CI) falla. *Vacuna: el validador es el juez; se corre en local antes del commit.*
+5. **Dato de memoria en el acta** — el esqueleto B11 lo embalsamó cuatro veces (hash fabricado v0.1, etc.). *Vacuna: todo `[censar]` se llena con salida de comando en la sesión; nada de «según recuerdo».*
+
+Espacio para los cadáveres propios de la sesión: `[llenar en sesión — todo fracaso con su vacuna, ninguno sin entierro]`.
+
+---
+
+## 4. Verificaciones de cierre (plantilla)
+
+- `[censar: salida real de cada instrumento]` — smokes shell 8/8 · worship 11/11 · preaching 12/12 · meditation 14/14 · study 14/14 · export 64/64 · validate-contracts 10/10 · validate-sitemap · validate-micro · audit-catalog · runner 43/43 · batería 35/35 · M1–M9 9/9 · eslint · stylelint · depcruise.
+- `[censar: Lighthouse si se tocó HTML/CSS/JS]` — referencia S120: 4 `index-en.html` 100/100/100/100; `en/index.html` 100/100/93/100.
+- `[censar: cascada de docs]` — si cambia código: versiones de `DEPLOYMENT`/`BRAND`/`ROADMAP`/`REPO-MAP` y entrada en `CHANGELOG`.
+- `[censar: CI]` — step `validate-sitemap` verde.
+- `[censar: push]` — `git rev-parse --short HEAD origin/main` iguales tras `git push`.
+
+---
+
+## 5. Cola S122 (propuesta)
+
+Solo si S121 deja algo: `[censar en sesión]`. Con la cola actual vacía, la propuesta es **ninguna** — la serie de interfaz permanece cerrada (S118–S119) y el SEO cerrado (S120: metas, Open Graph, tarjetas, hreflang, sitemap, robots). Lo que queda es consola del mantenedor.
+
+---
+
+## 6. Marcador final (plantilla)
+
+`[censar en sesión: qué nació, qué instrumentos cantaron y en qué estado queda el repo]`
+
+Cadena citada para S121: cierre S120 `dc9c438` (en HEAD; **pendiente de push**, origin/main = `24343fe`) → obra S121 (`[hashes al nacer]`) → **cierre S121 = commit de cierre**, cuyo hash verificará S122 contra origin/main en su primer comando.
+
+---
+
+## Nota de origen de la plantilla
+
+Esqueleto de apertura creado al cierre de la Serie S120 (commit `dc9c438`), por petición del mantenedor («procede a crear el archivo de la nueva sesion»). Molde tomado de `HANDOFF-ESQUELETO-B11.md` y `HANDOFF-ESQUELETO-B12.md` (serie B), adaptado a la serie SHELL: cabecera, decreto de apertura, censo, ledger, cadáveres previsibles, verificaciones de cierre, cola y marcador final. Es el **primer** esqueleto de la serie SHELL: las 119 actas `HANDOFF-SHELL-S*` nacieron todas como actas de cierre, nunca como plantilla de apertura.
+
+Todos los datos que este archivo afirma salieron de censo en disco del 2026-12-20: `git rev-parse --short HEAD origin/main` → `dc9c438` / `24343fe`; `git log --oneline origin/main..HEAD | wc -l` → 8; `git status --short | wc -l` → 0; `ls docs/handoffs/HANDOFF-SHELL-S*.md | wc -l` → 119; `grep -c '^## ' docs/handoffs/HANDOFF-SHELL-S120.md` → 7; versiones por `grep '^\*\*Versión:\*\*'` en ROADMAP/DEPLOYMENT/BRAND/REPO-MAP.
+
+**Verificación estructural de esta plantilla:** `grep -c '^## '` = **9** (subtítulo de casa + secciones 0–6 + nota de origen), medido en disco antes del commit.
