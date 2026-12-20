@@ -1,15 +1,17 @@
-/* styles.css — ritmo-study (VISION §3, BRAND.md)
-   Dark theme, acentos fuego (naranjas/rojos) — energy. Hex finals: F3 decree. */
+/* styles.css — ritmo-study (VISION §3, BRAND.md; ADR 0004)
+   Identidad visual propia (S112, 3.4b): registro serio, docente, lectura densa —
+   índigo/violeta apagado sobre tinta fría. Tokens FINALES; contraste AA verificado. */
 
 :root {
-  --rfc-stu-bg: #0f1115;
-  --rfc-stu-bg-elev: #161a21;
-  --rfc-stu-fg: #e8e6e1;
-  --rfc-stu-fg-muted: #9aa0ab;
-  --rfc-stu-fire: #ff6a2b;
-  --rfc-stu-fire-deep: #d84a1a;
-  --rfc-stu-border: #262b36;
-  --rfc-stu-radius: 12px;
+  --rfc-stu-bg: #101218;
+  --rfc-stu-bg-elev: #191d26;
+  --rfc-stu-fg: #e6e8ee;
+  --rfc-stu-fg-muted: #9aa3b5;
+  --rfc-stu-fire: #8b7fd4;
+  --rfc-stu-fire-deep: #6f63b8;
+  --rfc-stu-border: #2a3040;
+  --rfc-stu-radius: 10px;
+  --rfc-stu-on-accent: #101218;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -131,7 +133,7 @@ body {
 .play-btn {
   padding: 0.4rem 1rem;
   background: var(--rfc-stu-fire);
-  color: #fff;
+  color: var(--rfc-stu-on-accent);
   border: none;
   border-radius: var(--rfc-stu-radius);
   font-weight: 700;
@@ -173,6 +175,13 @@ body {
   border-radius: var(--rfc-stu-radius);
   padding: 1.5rem;
   max-width: 520px;
+}
+
+/* Accesibilidad (S112, 3.4b): foco visible de teclado en todo control interactivo */
+a:focus-visible, button:focus-visible, audio:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+  outline: 2px solid var(--rfc-stu-fire);
+  outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,18 +1,19 @@
 /* styles.css — Estilos SOLO del shell (VISION 2.6.3)
    Ritmo Fuego Celestial AI — Serie S01
    Neutral: el shell es registro y router, no producto.
-   Acento fuego con moderación (BRAND: valores hex en F3 — placeholders vars). */
+   Tokens de color FINALES decretados en S112 (3.4b): neutro frío + cobre moderado.
+   Contraste verificado AA (fg/bg 15.4 · muted/bg 7.3 · accent/bg 6.9). */
 
 :root {
-  /* Paleta provisional del shell — valores finales decretados con la UI de F3 */
-  --rfc-shl-bg: #0f1115;
-  --rfc-shl-bg-elev: #161a21;
-  --rfc-shl-fg: #e8e6e1;
-  --rfc-shl-fg-muted: #9aa0ab;
-  --rfc-shl-accent: #ff6a2b;       /* fuego, con moderación (BRAND.md) */
-  --rfc-shl-accent-deep: #d84a1a;
-  --rfc-shl-border: #262b36;
+  --rfc-shl-bg: #0f1113;
+  --rfc-shl-bg-elev: #17191d;
+  --rfc-shl-fg: #e6e8eb;
+  --rfc-shl-fg-muted: #9ba1aa;
+  --rfc-shl-accent: #d98a52;
+  --rfc-shl-accent-deep: #b56b3a;
+  --rfc-shl-border: #262a31;
   --rfc-shl-radius: 12px;
+  --rfc-shl-on-accent: #14100c;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -93,7 +94,7 @@ body {
 
 .lang-btn-active {
   background: var(--rfc-shl-accent);
-  color: #fff;
+  color: var(--rfc-shl-on-accent);
 }
 
 /* ── Main ── */
@@ -168,7 +169,7 @@ body {
   margin-top: 1rem;
   padding: 0.5rem 1.3rem;
   background: var(--rfc-shl-accent);
-  color: #fff;
+  color: var(--rfc-shl-on-accent);
   border: none;
   border-radius: var(--rfc-shl-radius);
   font-weight: 700;
@@ -183,6 +184,13 @@ body {
   border-top: 1px solid var(--rfc-shl-border);
   color: var(--rfc-shl-fg-muted);
   font-size: 0.85rem;
+}
+
+/* Accesibilidad (S112, 3.4b): foco visible de teclado en todo control interactivo */
+a:focus-visible, button:focus-visible, audio:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+  outline: 2px solid var(--rfc-shl-accent);
+  outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,5 +1,14 @@
 # CHANGELOG.md — Historial de Versiones del Repo
 
+## [2026-12-20] Serie S112 — identidad visual: tokens de color finales para los 5 espacios, `ritmo-study` estrena paleta propia (índigo), `docs/brand-assets/` con logo/favicon/badge SVG y `:focus-visible` AA en los 5 CSS
+
+- **feat(css) — tokens de color FINALES (ROADMAP 3.4b):** cinco paletas propias, una por espacio (VISION §2.3: no se comparte identidad visual): shell cobre neutro, worship fuego, preaching oro sobrio, meditation hielo, study índigo/violeta apagado. Nuevo token `on-accent` en los 5 (`--rfc-shl|wsh|pre|med|stu-on-accent`) — el texto sobre el acento deja de ser `#fff` (contraste 2.9 con naranja, suspendido AA) y pasa a tinta oscura (≥ 5.5:1). Tabla completa en `docs/BRAND.md` §3.
+- **feat(study) — identidad visual propia (ADR 0004):** tinta fría `#101218` + índigo `#8b7fd4`, radio 10 px, cabecera del `styles.css` describe el registro (serio, docente, lectura densa). Deja de ser copia de worship.
+- **feat(a11y) — `:focus-visible` en los 5 CSS** (outline 2 px con el acento del espacio, `outline-offset: 2px`): foco de teclado visible en enlaces, botones, audio, inputs y `[tabindex]`. Contraste AA verificado con cálculo (fg/bg ≥ 14.7 · muted/bg ≥ 6.9 · acento/bg ≥ 5.4); `prefers-reduced-motion` y `aria-live` ya estaban en los 5.
+- **feat(brand) — `docs/brand-assets/`:** `logo.svg` (fuego en 64 px), `favicon.svg` (32 px), `badge-ai.svg` (píldora «Contenido 100% IA», 180×40) — vectorial, sin binarios (VISION §4.3). `docs/BRAND.md` 1.1.0 con paleta, tipografía de sistema decretada y assets.
+- **docs cascada:** `ROADMAP.md` 1.4.0 (3.4b: tokens [x], identidad study [x], brand-assets [x], a11y con avance), `REPO-MAP.md` (`brand-assets/`), `BRAND.md` 1.1.0.
+- **Instrumentos, todos RC=0:** eslint · stylelint (0 errores sobre los 5 CSS) · depcruise · shell 6→7/7 · worship 10/10 · preaching 11/11 · meditation 12/12 · study 13/13 · export 64/64 · validate-contracts 10/10 · validate-micro · audit-catalog · runner 43/43 · batería 35/35 · M1–M9 9/9.
+
 ## [2026-12-20] Serie S111 — ROADMAP 1.3.0 contra el disco: sección 3.4b «Interfaz (frontend)», `ritmo-study` en Fase 3, y F0.2/F1.3/F2.0/F2.4/F4.3 con sus casillas reales
 
 - **docs(roadmap) — el frontend ya está en el roadmap, explícito:** nueva sección **3.4b «Interfaz (frontend) — no hay fase aparte»** (la interfaz es el `index.html` + `styles.css` + `script.js` de cada micro + el shell): 2 casillas [x] (interfaz viva de los 4 micros; shell) y 7 [ ] (tokens de color finales, identidad visual de study, `docs/brand-assets/`, accesibilidad, responsive 320–768 px, Lighthouse ≥ 90, estados vacíos/error por micro).

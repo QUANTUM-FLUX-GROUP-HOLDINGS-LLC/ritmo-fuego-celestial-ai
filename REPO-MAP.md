@@ -108,6 +108,7 @@ ritmo-fuego-celestial-ai/
 │   ├── BACKUP.md · DEPLOYMENT.md · DONATIONS.md · MONITORING.md · FAQ.md
 │   ├── PIPELINE-OPS.md · STAGING.md · TRANSLATION.md
 │   ├── GENRES.md · LANGUAGES.md · BRAND.md · PROMO.md
+│   ├── brand-assets/               ← logo.svg · favicon.svg · badge-ai.svg (S112; sin binarios)
 │   ├── THEOLOGICAL-REVIEW.md       ← 5 filtros + doble firma (VISION §9.5)
 │   ├── runbook.md                  ← 8 procedimientos: caída R2, health, leak de
 │   │                                 secret, workflow colgado + auditoría watermark

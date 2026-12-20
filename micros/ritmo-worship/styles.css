@@ -1,15 +1,17 @@
 /* styles.css — ritmo-worship (VISION §3, BRAND.md)
-   Dark theme, acentos fuego (naranjas/rojos) — energy. Hex finals: F3 decree. */
+   Dark theme, acentos fuego (naranjas/rojos) — energy.
+   Tokens de color FINALES decretados en S112 (3.4b). Contraste AA verificado. */
 
 :root {
-  --rfc-wsh-bg: #0f1115;
-  --rfc-wsh-bg-elev: #161a21;
-  --rfc-wsh-fg: #e8e6e1;
-  --rfc-wsh-fg-muted: #9aa0ab;
+  --rfc-wsh-bg: #12100f;
+  --rfc-wsh-bg-elev: #1b1715;
+  --rfc-wsh-fg: #f2ece4;
+  --rfc-wsh-fg-muted: #a89c92;
   --rfc-wsh-fire: #ff6a2b;
   --rfc-wsh-fire-deep: #d84a1a;
-  --rfc-wsh-border: #262b36;
+  --rfc-wsh-border: #33291f;
   --rfc-wsh-radius: 12px;
+  --rfc-wsh-on-accent: #14100c;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -131,7 +133,7 @@ body {
 .play-btn {
   padding: 0.4rem 1rem;
   background: var(--rfc-wsh-fire);
-  color: #fff;
+  color: var(--rfc-wsh-on-accent);
   border: none;
   border-radius: var(--rfc-wsh-radius);
   font-weight: 700;
@@ -192,6 +194,13 @@ body {
   border-radius: var(--rfc-wsh-radius);
   padding: 1.5rem;
   max-width: 520px;
+}
+
+/* Accesibilidad (S112, 3.4b): foco visible de teclado en todo control interactivo */
+a:focus-visible, button:focus-visible, audio:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+  outline: 2px solid var(--rfc-wsh-fire);
+  outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {

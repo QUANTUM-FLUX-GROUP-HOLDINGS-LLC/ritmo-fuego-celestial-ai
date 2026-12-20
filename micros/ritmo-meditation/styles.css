@@ -1,15 +1,17 @@
-/* styles.css — ritmo-worship (VISION §3, BRAND.md)
-   Dark theme, acentos fuego (naranjas/rojos) — energy. Hex finals: F3 decree. */
+/* styles.css — ritmo-meditation (VISION §3, BRAND.md)
+   Minimalista, tonos fríos, fades suaves — identidad propia del micro.
+   Tokens de color FINALES decretados en S112 (3.4b). Contraste AA verificado. */
 
 :root {
-  --rfc-med-bg: #0f1115;
-  --rfc-med-bg-elev: #161a21;
-  --rfc-med-fg: #e8e6e1;
-  --rfc-med-fg-muted: #9aa0ab;
-  --rfc-med-fire: #ff6a2b;
-  --rfc-med-fire-deep: #d84a1a;
-  --rfc-med-border: #262b36;
-  --rfc-med-radius: 12px;
+  --rfc-med-bg: #0d1114;
+  --rfc-med-bg-elev: #141b20;
+  --rfc-med-fg: #e4ebef;
+  --rfc-med-fg-muted: #93a4ae;
+  --rfc-med-fire: #7fb8c9;
+  --rfc-med-fire-deep: #5b97a8;
+  --rfc-med-border: #22303a;
+  --rfc-med-radius: 16px;
+  --rfc-med-on-accent: #0d1114;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -131,7 +133,7 @@ body {
 .play-btn {
   padding: 0.4rem 1rem;
   background: var(--rfc-med-fire);
-  color: #fff;
+  color: var(--rfc-med-on-accent);
   border: none;
   border-radius: var(--rfc-med-radius);
   font-weight: 700;
@@ -173,6 +175,13 @@ body {
   border-radius: var(--rfc-med-radius);
   padding: 1.5rem;
   max-width: 520px;
+}
+
+/* Accesibilidad (S112, 3.4b): foco visible de teclado en todo control interactivo */
+a:focus-visible, button:focus-visible, audio:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+  outline: 2px solid var(--rfc-med-fire);
+  outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {

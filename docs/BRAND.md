@@ -1,8 +1,8 @@
 # BRAND.md — Guía de Marca
 ## Ritmo Fuego Celestial AI
 
-**Versión:** 1.0.0
-**Última actualización:** 2026-12-06
+**Versión:** 1.1.0
+**Última actualización:** 2026-12-20
 **Titular de la marca:** Ritmo Fuego Celestial AI LLC (Delaware) — registro pendiente (Pendiente 2, clases 9/41/42).
 
 ---
@@ -21,17 +21,31 @@
 | ritmo-worship | Dark theme, acentos fuego (naranjas/rojos), energía |
 | ritmo-preaching | Neutros cálidos, lectura cómoda, sobrio |
 | ritmo-meditation | Minimalista, tonos fríos, fades suaves |
-| ritmo-study | A definir en F6.5 — identidad visual propia obligatoria (ADR 0004); registro serio, docente, lectura densa |
+| ritmo-study | Tinta fría + índigo/violeta apagado (S112, 3.4b) — registro serio, docente, lectura densa (ADR 0004) |
 
 **Regla dura (VISION §2.3):** los micros NO comparten identidad visual. El branding del proyecto (shell, README, redes) es distinto del branding de cada micro.
 
 ## 3. Color primario del proyecto
 
-Fuego: naranja-rojo (worship lo toma como acento principal; shell lo usa con moderación). A definir valores exactos hex en F3 junto con la UI del shell.
+Fuego: naranja-rojo (worship lo toma como acento principal; shell lo usa con moderación). **Valores hex FINALES decretados en S112 (3.4b)** — cada espacio tiene su paleta propia (VISION §2.3: no se comparte identidad visual):
+
+| Token | Shell `--rfc-shl-*` | worship `--rfc-wsh-*` | preaching `--rfc-pre-*` | meditation `--rfc-med-*` | study `--rfc-stu-*` |
+|---|---|---|---|---|---|
+| `bg` | `#0f1113` | `#12100f` | `#14130f` | `#0d1114` | `#101218` |
+| `bg-elev` | `#17191d` | `#1b1715` | `#1e1c16` | `#141b20` | `#191d26` |
+| `fg` | `#e6e8eb` | `#f2ece4` | `#eae5d8` | `#e4ebef` | `#e6e8ee` |
+| `fg-muted` | `#9ba1aa` | `#a89c92` | `#a59e8b` | `#93a4ae` | `#9aa3b5` |
+| acento (`accent`/`fire`) | `#d98a52` | `#ff6a2b` | `#c9a227` | `#7fb8c9` | `#8b7fd4` |
+| acento profundo | `#b56b3a` | `#d84a1a` | `#a5821c` | `#5b97a8` | `#6f63b8` |
+| `border` | `#262a31` | `#33291f` | `#34301f` | `#22303a` | `#2a3040` |
+| `radius` | `12px` | `12px` | `10px` | `16px` | `10px` |
+| `on-accent` | `#14100c` | `#14100c` | `#14130f` | `#0d1114` | `#101218` |
+
+**Contraste AA verificado** (S112): `fg/bg` ≥ 14.7 · `muted/bg` ≥ 6.9 · acento sobre `bg` ≥ 5.4 · texto `on-accent` sobre el acento ≥ 5.5 (antes era `#fff` sobre naranja = 2.9, suspendido). Toda variable CSS del repo usa prefijo por espacio (`--rfc-shl|wsh|pre|med|stu-*`, exigido por stylelint desde S109).
 
 ## 4. Tipografía
 
-- UI: sistema o sans-serif humanista (definir en F3; cero dependencia de webfonts externas — CSP de lista cerrada).
+- UI: pila de sistema sin webfonts (`system-ui, -apple-system, "Segoe UI", Roboto, sans-serif` — **decretada S112**, cero dependencia de webfonts externas: CSP de lista cerrada).
 - Contenido (transcripciones, README de descarga): serif legible para párrafos largos.
 
 ## 5. Voz y tono (copywriting)
@@ -49,8 +63,8 @@ Fuego: naranja-rojo (worship lo toma como acento principal; shell lo usa con mod
 
 ## 7. Assets
 
-Placeholder: `docs/brand-assets/` por crear en F5.4 (logo, badge AI, og-images, favicon). El badge "AI" se diseña una vez y se reutiliza en los 3 micros + README de descargas.
+`docs/brand-assets/` (S112, 3.4b): `logo.svg`, `favicon.svg`, `badge-ai.svg` (SVG vectorial, sin binarios en repo — VISION §4.3). El badge "AI" se diseña una vez y se reutiliza en los 4 micros + README de descargas. Pendiente: `og-image` (PNG social, se genera en F5.4).
 
 ---
 
-**Versión:** 1.0.0
+**Versión:** 1.1.0

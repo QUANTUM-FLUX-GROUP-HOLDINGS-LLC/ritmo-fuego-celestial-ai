@@ -219,10 +219,10 @@ Construir los 4 micros funcionales con su interfaz y health check interno, y el 
 La interfaz es el `index.html` + `styles.css` + `script.js` de cada micro (sin framework, sin build) y el shell de la raíz. Tareas explícitas que faltaban por poner:
 - [x] Interfaz viva de los 4 micros: player, router por hash, i18n es/en, favoritos, export (S06–S08, S107).
 - [x] Shell: lista de micros, toggle de idioma, degradación elegante, `ai-badge` (S01/S05).
-- [ ] Tokens de color finales (hex de marca) — hoy paleta provisional en `styles.css` y `micros/*/styles.css` (`docs/BRAND.md` los fecha en F3).
-- [ ] Identidad visual propia de `ritmo-study` (VISION la declara «A definir»; ADR 0004).
-- [ ] `docs/brand-assets/` (logo, favicon, og-images, badge AI reutilizable) — `BRAND.md` lo fecha en F5.4 y F5.4 no lo incluye.
-- [ ] Accesibilidad revisada en los 5 espacios (shell + 4 micros): foco/teclado, contraste, `aria-live`, `prefers-reduced-motion` (solo el shell lo trae hoy).
+- [x] Tokens de color finales (hex de marca) — S112: 5 paletas propias (shell cobre, worship fuego, preaching oro, meditation hielo, study índigo), `on-accent` AA, tabla en `docs/BRAND.md` §3.
+- [x] Identidad visual propia de `ritmo-study` — S112: tinta fría + índigo/violeta apagado (ADR 0004), tokens y cabecera en su `styles.css`.
+- [x] `docs/brand-assets/` — S112: `logo.svg`, `favicon.svg`, `badge-ai.svg` (vectorial); falta solo `og-image` PNG (F5.4).
+- [ ] Accesibilidad revisada en los 5 espacios (shell + 4 micros): foco/teclado, contraste, `aria-live`, `prefers-reduced-motion` — S112: `:focus-visible` en los 5, contraste AA verificado, `prefers-reduced-motion` en los 5, `aria-live` en las 5 vistas; falta auditar `lang` dinámico y etiquetas de botones.
 - [ ] Responsive/móvil verificado (layout a 320–768 px) sin scroll horizontal.
 - [ ] Rendimiento y calidad: Lighthouse ≥ 90 en `index.html` de shell y micros (sin webfonts externas, sin build).
 - [ ] Estados vacíos y de error por micro (catálogo vacío, fetch fallido, i18n ausente) con mensaje traducido — hoy solo el shell tiene los suyos (S01).
@@ -467,7 +467,8 @@ Escalar a 30 idiomas x 52 géneros, con 90% coverage y servidor propio si es nec
 
 ---
 
-**Versión:** 1.3.0
+**Versión:** 1.4.0
 **Última actualización:** 2026-12-20
-**Cambios vs 1.2.1:** Fase 3 con `ritmo-study` (3.3b) y sección 3.4b «Interfaz (frontend)» (tokens, identidad study, brand-assets, a11y, responsive, Lighthouse, estados vacíos); F2.0/F2.4/F1.3/F4.3 puestos contra el disco (watermark.py, benchmark, track_state, c2pa, r2_upload, repo pipeline, i18n es/en); «3 micros» → 4 y «3 health_url» → 4; estado de F1/F2/F3 en el resumen ejecutivo.
+**Cambios vs 1.3.0 (S112):** 3.4b: tokens de color finales [x], identidad visual de study [x], `docs/brand-assets/` [x]; accesibilidad con avance (`:focus-visible`, contraste AA, `prefers-reduced-motion`, `aria-live`).
+**Cambios vs 1.2.1 (S111):** Fase 3 con `ritmo-study` (3.3b) y sección 3.4b «Interfaz (frontend)» (tokens, identidad study, brand-assets, a11y, responsive, Lighthouse, estados vacíos); F2.0/F2.4/F1.3/F4.3 puestos contra el disco (watermark.py, benchmark, track_state, c2pa, r2_upload, repo pipeline, i18n es/en); «3 micros» → 4 y «3 health_url» → 4; estado de F1/F2/F3 en el resumen ejecutivo.
 **Próxima revisión:** 2026-12-21
