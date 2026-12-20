@@ -1,7 +1,7 @@
 # BRAND.md — Guía de Marca
 ## Ritmo Fuego Celestial AI
 
-**Versión:** 1.3.0
+**Versión:** 1.4.0
 **Última actualización:** 2026-12-20
 **Titular de la marca:** Ritmo Fuego Celestial AI LLC (Delaware) — registro pendiente (Pendiente 2, clases 9/41/42).
 
@@ -63,8 +63,8 @@ Fuego: naranja-rojo (worship lo toma como acento principal; shell lo usa con mod
 
 ## 7. Assets
 
-`docs/brand-assets/` (S112, 3.4b): `logo.svg`, `favicon.svg`, `badge-ai.svg` (SVG vectorial — VISION §4.3). S114: `og-image.png` (1200×630, 51.754 bytes); S116: una tarjeta por micro — `og-image-worship.png`, `og-image-preaching.png`, `og-image-meditation.png`, `og-image-study.png` (1200×630, 42–49 KB) en el acento y fondo de su paleta. Las 5 excepciones binarias, generadas desde HTML con Chrome headless, se sirven en `https://ritmofuegocelestialai.com/docs/brand-assets/` y cada `index.html` declara la suya en `og:image`. El badge "AI" se diseña una vez y se reutiliza en los 4 micros + README de descargas.
+`docs/brand-assets/` (S112, 3.4b): `logo.svg`, `favicon.svg`, `badge-ai.svg` (SVG vectorial — VISION §4.3). S114: `og-image.png` (1200×630, 51.754 bytes); S116: una tarjeta por micro — `og-image-worship.png`, `og-image-preaching.png`, `og-image-meditation.png`, `og-image-study.png` (1200×630, 42–49 KB) en el acento y fondo de su paleta. Las 5 excepciones binarias, generadas desde HTML con Chrome headless, se sirven en `https://ritmofuegocelestialai.com/docs/brand-assets/` y cada `index.html` declara la suya en `og:image`. S117: variantes en inglés de las 5 tarjetas — `og-image-en.png`, `og-image-{worship,preaching,meditation,study}-en.png` (1200×630, 39–46 KB) — en el mismo molde con los textos en inglés. **No están cableadas a ningún `og:image`**: Open Graph no cualifica la imagen por locale (no existe `og:image:locale`), y el HTML es estático con un solo `og:image` por página; las tarjetas en inglés quedan como material listo para cuando la landing tenga versión en inglés (i18n) o para usarlas en campañas. El badge "AI" se diseña una vez y se reutiliza en los 4 micros + README de descargas.
 
 ---
 
-**Versión:** 1.3.0
+**Versión:** 1.4.0

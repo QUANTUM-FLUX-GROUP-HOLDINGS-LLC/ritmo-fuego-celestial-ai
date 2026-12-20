@@ -1,5 +1,13 @@
 # CHANGELOG.md — Historial de Versiones del Repo
 
+## [2026-12-20] Serie S117 — tarjetas sociales en inglés para `en_US`: 5 variantes (`-en`) generadas y en el repo, sin cablear; `og:title` en inglés no es traducible estáticamente — y cierre de la serie de interfaz
+
+- **feat(brand) — 5 tarjetas sociales en inglés** (`docs/brand-assets/og-image-en.png` 46.395 B + `og-image-{worship,preaching,meditation,study}-en.png`, 1200×630, 38.9–46.1 KB): mismo molde que las españolas (S114/S116) con texto en inglés («Christian content 100% AI», «Worship music», «Sermons», «Biblical meditations», «Expository studies», «100% AI content»). Excepciones declaradas en `.gitignore` (tras `*.png`); total de tarjetas: 10.
+- **NO cableadas — y es deliberado:** Open Graph no cualifica `og:image` por locale (no existe `og:image:locale`; `og:locale:alternate` solo declara el idioma) y el HTML es estático con un único `og:image` por página. Las variantes `-en` quedan como material listo para una landing en inglés (i18n) o para campañas; ningún `index.html` cambia. Documentado en `BRAND.md` 1.4.0 y `DEPLOYMENT.md` 1.3.0 (que además anota que `og:title`/`og:description` tampoco se traducen estáticamente).
+- **Cierre de la serie de interfaz:** 3.4b cerrada en S113–S114; S115–S117 solo SEO/imagen social. No queda código de interfaz, responsive, Lighthouse ni estados vacíos por hacer sin terceros: lo que sigue es consola del mantenedor (R2+CORS, DNS/Pages, audio F2.1, cargos).
+- **Verificación:** 10 PNG válidos 1200×630; sin cambios en ningún HTML ni JS → Lighthouse idéntico a S116 (shell 100/100/93/100 · worship, preaching y study 100/100/100/100 · meditation 99/100/100/100). `ROADMAP.md` 1.9.0, acta `HANDOFF-SHELL-S117.md`.
+- **Instrumentos, todos RC=0:** eslint · stylelint (5 CSS) · depcruise · shell 7/7 · worship 11/11 · preaching 12/12 · meditation 13/13 · study 14/14 · export 64/64 · validate-contracts 10/10 · validate-micro · audit-catalog · runner 43/43 · batería 35/35 · M1–M9 9/9.
+
 ## [2026-12-20] Serie S116 — una tarjeta social por micro: `og-image-{worship,preaching,meditation,study}.png` 1200×630 en la paleta de cada espacio, `og:image`/`og:image:alt` propios, `og:locale:alternate` y el `curl -I` en el paso 3 del deploy
 
 - **feat(brand) — 4 tarjetas sociales nuevas, una por micro** (`docs/brand-assets/og-image-{worship,preaching,meditation,study}.png`, 1200×630, 42.5–48.4 KB): mismo molde que la del shell (S114) con el acento y el fondo de la paleta de cada espacio (worship `#ff6a2b`/`#12100f`, preaching `#c9a227`/`#14130f`, meditation `#7fb8c9`/`#0d1114`, study `#8b7fd4`/`#101218`), generadas con Chrome headless desde HTML. Excepciones declaradas en `.gitignore` (tras `*.png`, que las ignoraría).

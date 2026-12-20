@@ -467,8 +467,9 @@ Escalar a 30 idiomas x 52 géneros, con 90% coverage y servidor propio si es nec
 
 ---
 
-**Versión:** 1.8.0
+**Versión:** 1.9.0
 **Última actualización:** 2026-12-20
+**Cambios vs 1.8.0 (S117):** 5 tarjetas sociales en inglés (`og-image-en.png` + `og-image-{worship,preaching,meditation,study}-en.png`, 1200×630, 39–46 KB) — generadas y en el repo, **sin cablear** (Open Graph no tiene `og:image` por locale; HTML estático); `BRAND.md` 1.4.0 y `DEPLOYMENT.md` 1.3.0 lo documentan; sin cambios en los HTML → Lighthouse sin medir de nuevo (puntuaciones idénticas a S116).
 **Cambios vs 1.7.0 (S116):** una tarjeta social por micro (`og-image-{worship,preaching,meditation,study}.png`, 1200×630) y `og:image`/`og:image:alt` propios en cada `index.html`; `og:locale:alternate` en_US en los 5; `DEPLOYMENT.md` 1.2.0 (paso 3 con el `curl -I` de la tarjeta, tabla de las 5 URLs).
 **Cambios vs 1.6.0 (S115):** `docs/DEPLOYMENT.md` 1.1.0 §5.1 (ruta de `og-image.png` en el dominio, nada que subir a R2, comprobación `curl -I` tras el primer deploy; monitor 3 → 4 health_url); `og:image:width/height/alt`, `og:locale`, `og:site_name` en los 5 `index.html`. Sin cambios de puntuación Lighthouse (100/100/100/100 en los 4 micros; shell 100/100/93/100).
 **Cambios vs 1.5.0 (S114):** `og-image.png` 1200×630 en `docs/brand-assets/` (F5.4); `meta description` + Open Graph + favicon data-URI por espacio en los 5 `index.html` (SEO 90 → 100 y best-practices 96 → 100 en los 4 micros); 3.4b cerrada al 100 %.

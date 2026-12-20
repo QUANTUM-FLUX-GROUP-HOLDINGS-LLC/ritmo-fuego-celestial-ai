@@ -19,14 +19,19 @@
 *.7z
 *.rar
 
-# Excepción declarada (S114, 3.4b/F5.4; S116: una tarjeta por micro): las tarjetas sociales
-# son 5 imágenes de ~44–52 KB, no binarios pesados — el og:image de los index.html apunta a ellas.
+# Excepción declarada (S114, 3.4b/F5.4; S116: una tarjeta por micro; S117: variantes en):
+# las tarjetas sociales son 10 imágenes de ~39–52 KB, no binarios pesados — el og:image de los index.html apunta a las es; las -en quedan listas para en_US.
 # La negación va DESPUÉS de *.png: en .gitignore gana la última regla que casa.
 !docs/brand-assets/og-image.png
 !docs/brand-assets/og-image-worship.png
 !docs/brand-assets/og-image-preaching.png
 !docs/brand-assets/og-image-meditation.png
 !docs/brand-assets/og-image-study.png
+!docs/brand-assets/og-image-en.png
+!docs/brand-assets/og-image-worship-en.png
+!docs/brand-assets/og-image-preaching-en.png
+!docs/brand-assets/og-image-meditation-en.png
+!docs/brand-assets/og-image-study-en.png
 
 # ── Git LFS: prohibido para audio (VISION §4.3) ──
 *.lfs
