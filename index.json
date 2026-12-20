@@ -27,5 +27,5 @@
       "status": "built"
     }
   ],
-  "note": "status: informational. Cuatro micros viven ya (Series S06-S08 y S107): el cuarto slot (ritmo-study) se construyo en S107 (ADR 0004, F6.5). El shell hace ping en paralelo a cada health_url (timeout 5s) y oculta los caidos (degradacion elegante, VISION 5.2-5.3). El ping decide la vida — este campo solo canta el estado de construccion."
+  "note": "status: informational. Cuatro micros viven ya (Series S06-S08 y S107): el cuarto slot (ritmo-study) nacio en F6.5 con catalogo derivado de los 23 ejemplos study y sin audio publicado (placeholders hasta F2.1). El shell hace ping en paralelo a cada health_url (timeout 5s) y oculta los caidos (degradacion elegante, VISION 5.2-5.3). El ping decide la vida — este campo solo canta el estado de construccion."
 }

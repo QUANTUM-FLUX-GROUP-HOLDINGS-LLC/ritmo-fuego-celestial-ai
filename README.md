@@ -36,7 +36,7 @@ Titular: **Ritmo Fuego Celestial AI LLC** (EE. UU.)
 - [`REPO-MAP.md`](REPO-MAP.md) — árbol del repo comentado
 - [`SECURITY.md`](SECURITY.md) / [`COMPLIANCE.md`](COMPLIANCE.md)
 - [`docs/PIPELINE-OPS.md`](docs/PIPELINE-OPS.md) — operación del pipeline: logs vía API, mapa de canales, contrato del `watermark_id`
-- [`docs/handoffs/`](docs/handoffs/) — actas de sesión (S01–S107 en adelante; las sesiones antiguas viven como `SESSION-*`)
+- [`docs/handoffs/`](docs/handoffs/) — actas de sesión (S01–S109 en adelante; las sesiones antiguas viven como `SESSION-*`)
 - [`docs/decisions/`](docs/decisions/) — ADRs (AudioSeal, C2PA)
 
 ## Licencias

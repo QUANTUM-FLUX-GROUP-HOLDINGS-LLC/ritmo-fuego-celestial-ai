@@ -76,9 +76,7 @@ function loadMicro(w, scriptPath, engineHandle, favKey) {
   };
   // IIFE sobre window real del arnés: eval con require limpio
   var code = fs.readFileSync(scriptPath, 'utf8');
-  /* eslint-disable no-eval */
   eval(code);
-  /* eslint-enable no-eval */
 }
 
 var MICROS = [

@@ -40,8 +40,10 @@ jobs:
 
       - name: Smoke micro meditation (exit real, aislamiento)
         run: node shared/tooling/tests/smoke-micro-meditation.js
+
       - name: Smoke micro study (exit real, aislamiento)
         run: node shared/tooling/tests/smoke-micro-study.js
+
       - name: Smoke micro export storage (exit real, cuatro micros)
         run: node shared/tooling/tests/smoke-micro-export.js
 
@@ -54,4 +56,15 @@ jobs:
         run: |
           python3 -m pip install --quiet jsonschema
           python3 shared/tooling/scripts/validate-contracts.py
-      # TODO(F1/F3): eslint · stylelint · depcruise (schemas ya validados en vivo por validate-contracts.py, S108)
+      # F3.5 (S109): el trio de linters que faltaba — devDeps en package.json, lockfile commiteado.
+      - name: Instalar devDeps de lint (npm ci)
+        run: npm ci --no-audit --no-fund
+
+      - name: eslint (aislamiento shell↔micros, bidireccional)
+        run: npx eslint --config shared/tooling/eslint.config.mjs .
+
+      - name: stylelint (sin @import externo; vars CSS con prefijo por espacio)
+        run: npx stylelint --config shared/tooling/.stylelintrc.json 'styles.css' 'micros/*/styles.css'
+
+      - name: depcruise (acoplamiento entre espacios)
+        run: npx depcruise --config shared/tooling/dependency-cruiser.cjs --output-type err .

@@ -1,7 +1,11 @@
 version: 2
 updates:
-  # No package.json yet (each micro ships its own, Phase 3). Add per-folder
-  # entries when they exist, respecting that each micro manages ITS OWN deps (VISION §2.3).
+  # Root package.json (S109): SOLO devDependencies de lint/aislamiento (eslint,
+  # stylelint, dependency-cruiser). Corre en CI; el sitio no tiene build ni deps.
+  # Los micros siguen sin deps propias (VISION §2.3).
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule: { interval: "weekly" }
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule: { interval: "weekly" }

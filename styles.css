@@ -5,22 +5,22 @@
 
 :root {
   /* Paleta provisional del shell — valores finales decretados con la UI de F3 */
-  --bg: #0f1115;
-  --bg-elev: #161a21;
-  --fg: #e8e6e1;
-  --fg-muted: #9aa0ab;
-  --accent: #ff6a2b;       /* fuego, con moderación (BRAND.md) */
-  --accent-deep: #d84a1a;
-  --border: #262b36;
-  --radius: 12px;
+  --rfc-shl-bg: #0f1115;
+  --rfc-shl-bg-elev: #161a21;
+  --rfc-shl-fg: #e8e6e1;
+  --rfc-shl-fg-muted: #9aa0ab;
+  --rfc-shl-accent: #ff6a2b;       /* fuego, con moderación (BRAND.md) */
+  --rfc-shl-accent-deep: #d84a1a;
+  --rfc-shl-border: #262b36;
+  --rfc-shl-radius: 12px;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  background: var(--bg);
-  color: var(--fg);
+  background: var(--rfc-shl-bg);
+  color: var(--rfc-shl-fg);
   line-height: 1.6;
   min-height: 100vh;
   display: flex;
@@ -34,8 +34,8 @@ body {
   justify-content: space-between;
   gap: 1rem;
   padding: 1.5rem clamp(1rem, 4vw, 3rem);
-  border-bottom: 1px solid var(--border);
-  background: var(--bg-elev);
+  border-bottom: 1px solid var(--rfc-shl-border);
+  background: var(--rfc-shl-bg-elev);
 }
 
 .brand-title {
@@ -45,10 +45,10 @@ body {
 }
 
 /* Acento fuego solo en el titular — moderación de marca */
-.brand-title::first-letter { color: var(--accent); }
+.brand-title::first-letter { color: var(--rfc-shl-accent); }
 
 .brand-tagline {
-  color: var(--fg-muted);
+  color: var(--rfc-shl-fg-muted);
   font-size: 0.95rem;
 }
 
@@ -56,8 +56,8 @@ body {
 .ai-badge {
   flex-shrink: 0;
   padding: 0.35rem 0.9rem;
-  border: 1px solid var(--accent);
-  color: var(--accent);
+  border: 1px solid var(--rfc-shl-accent);
+  color: var(--rfc-shl-accent);
   font-size: 0.8rem;
   font-weight: 700;
   border-radius: 999px;
@@ -74,7 +74,7 @@ body {
 
 .lang-toggle {
   display: flex;
-  border: 1px solid var(--border);
+  border: 1px solid var(--rfc-shl-border);
   border-radius: 999px;
   overflow: hidden;
 }
@@ -83,16 +83,16 @@ body {
   padding: 0.3rem 0.75rem;
   background: transparent;
   border: none;
-  color: var(--fg-muted);
+  color: var(--rfc-shl-fg-muted);
   font-size: 0.8rem;
   font-weight: 700;
   cursor: pointer;
 }
 
-.lang-btn + .lang-btn { border-left: 1px solid var(--border); }
+.lang-btn + .lang-btn { border-left: 1px solid var(--rfc-shl-border); }
 
 .lang-btn-active {
-  background: var(--accent);
+  background: var(--rfc-shl-accent);
   color: #fff;
 }
 
@@ -105,7 +105,7 @@ body {
   padding: 2.5rem clamp(1rem, 4vw, 3rem);
 }
 
-.loading { color: var(--fg-muted); }
+.loading { color: var(--rfc-shl-fg-muted); }
 
 /* ── Tarjetas de micros ── */
 .micro-cards {
@@ -116,14 +116,14 @@ body {
 }
 
 .micro-card {
-  background: var(--bg-elev);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  background: var(--rfc-shl-bg-elev);
+  border: 1px solid var(--rfc-shl-border);
+  border-radius: var(--rfc-shl-radius);
   transition: border-color 0.2s ease, transform 0.2s ease;
 }
 
 .micro-card:hover {
-  border-color: var(--accent);
+  border-color: var(--rfc-shl-accent);
   transform: translateY(-2px);
 }
 
@@ -139,49 +139,49 @@ body {
 
 .micro-name { font-weight: 700; font-size: 1.05rem; }
 
-.arrow { color: var(--accent); transition: transform 0.2s ease; }
+.arrow { color: var(--rfc-shl-accent); transition: transform 0.2s ease; }
 .micro-card:hover .arrow { transform: translateX(3px); }
 
 /* ── Degradación elegante (§5.2) ── */
 .maintenance, .load-failed {
-  border: 1px solid var(--border);
-  border-left: 3px solid var(--accent-deep);
-  background: var(--bg-elev);
-  border-radius: var(--radius);
+  border: 1px solid var(--rfc-shl-border);
+  border-left: 3px solid var(--rfc-shl-accent-deep);
+  background: var(--rfc-shl-bg-elev);
+  border-radius: var(--rfc-shl-radius);
   padding: 1.5rem;
   max-width: 520px;
 }
 
 .partial-note {
   margin-top: 1.2rem;
-  color: var(--fg-muted);
+  color: var(--rfc-shl-fg-muted);
   font-size: 0.9rem;
 }
 
 .recovery-note {
   margin-top: 0.5rem;
-  color: var(--fg-muted);
+  color: var(--rfc-shl-fg-muted);
   font-size: 0.85rem;
 }
 
 .retry-btn {
   margin-top: 1rem;
   padding: 0.5rem 1.3rem;
-  background: var(--accent);
+  background: var(--rfc-shl-accent);
   color: #fff;
   border: none;
-  border-radius: var(--radius);
+  border-radius: var(--rfc-shl-radius);
   font-weight: 700;
   cursor: pointer;
 }
 
-.retry-btn:hover { background: var(--accent-deep); }
+.retry-btn:hover { background: var(--rfc-shl-accent-deep); }
 
 /* ── Footer ── */
 .shell-footer {
   padding: 1.5rem clamp(1rem, 4vw, 3rem);
-  border-top: 1px solid var(--border);
-  color: var(--fg-muted);
+  border-top: 1px solid var(--rfc-shl-border);
+  color: var(--rfc-shl-fg-muted);
   font-size: 0.85rem;
 }
 

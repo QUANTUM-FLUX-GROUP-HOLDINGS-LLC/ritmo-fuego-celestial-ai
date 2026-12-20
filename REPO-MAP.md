@@ -1,8 +1,8 @@
 # REPO-MAP.md — Árbol del Repositorio Público Comentado
 ## Ritmo Fuego Celestial AI
 
-**Versión:** 1.2.0
-**Última actualización:** 2026-12-10
+**Versión:** 1.3.0
+**Última actualización:** 2026-12-20
 **Titular:** Ritmo Fuego Celestial AI LLC (Delaware, EE. UU.)
 
 > Este archivo es el mapa del repo público. La regla de canonicidad es VISION.md v1.2.1 (§6.11): una sola versión vigente por documento; las versiones muertas van a `docs/history/` con sufijo `-ARCHIVED`.
@@ -28,6 +28,8 @@ ritmo-fuego-celestial-ai/
 ├── REVIEW-CHECKLIST.md              ← Inventario de 4 repos, deduplicado
 ├── .gitignore                       ← Bloquea binarios (audio/video/imagen), secrets, firmas
 ├── .editorconfig                    ← utf-8, lf, indentación por tipo de archivo
+├── package.json                     ← SOLO devDeps de lint/aislamiento para CI (S109); sin build
+├── package-lock.json                ← lockfile commiteado (npm ci en ci-global)
 │
 │ ══ ESPACIO SHELL (VISION §2.6) — lista cerrada de responsabilidades ══
 │    Carga index.json, enruta, pingea health_url, oculta micros caídos.
@@ -85,9 +87,9 @@ ritmo-fuego-celestial-ai/
 │   │   │                               del maestro staging vía sync; NUNCA al revés)
 │   │   └── es.json                  ← FUENTE canónica (español)
 │   └── tooling/                     ← Herramientas build/lint/CI
-│       ├── eslint.config.mjs        ← no-restricted-imports BIDIRECCIONAL
-│       ├── .stylelintrc.json        ← sin @import externo; vars CSS con prefijo
-│       ├── dependency-cruiser.cjs   ← aislamiento entre espacios
+│       ├── eslint.config.mjs        ← no-restricted-imports BIDIRECCIONAL (en CI, S109)
+│       ├── .stylelintrc.json        ← sin @import externo; vars CSS con prefijo por espacio (en CI, S109)
+│       ├── dependency-cruiser.cjs   ← aislamiento entre espacios (en CI, S109)
 │       ├── validate-micro.sh
 │       ├── validate-manifest.sh
 │       ├── validate-timeline-ci.sh
@@ -138,7 +140,7 @@ ritmo-fuego-celestial-ai/
 └── .github/
     ├── workflows/                   ← SOLO VALIDACIÓN/MONITOREO del repo público.
     │   │                               Los publish-*.yml viven en el repo PIPELINE.
-    │   ├── ci-global.yml           ← push/PR: lint, JSON, ajv schemas, aislamiento
+    │   ├── ci-global.yml           ← push/PR: lint (eslint/stylelint/depcruise), JSON, schemas, aislamiento
     │   ├── validate-timeline.yml   ← Batería + runner de timelines (43 ejemplares)
     │   ├── scheduled-healthcheck.yml ← CRON 45 min: health_url de micros + shell
     │   ├── validate-manifests.yml  ← Manifiestos modificados en el PR
@@ -159,7 +161,7 @@ ritmo-fuego-celestial-ai/
 
 ---
 
-**Versión:** 1.2.0
-**Última actualización:** 2026-12-10
+**Versión:** 1.3.0
+**Última actualización:** 2026-12-20
 **Licencia del código:** MIT
 **Licencia del contenido:** CC BY-NC-ND 4.0 + addendum anti-voz

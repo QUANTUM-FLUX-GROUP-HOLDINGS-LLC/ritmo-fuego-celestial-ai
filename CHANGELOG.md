@@ -1,5 +1,15 @@
 # CHANGELOG.md — Historial de Versiones del Repo
 
+## [2026-12-20] Serie S109 — el trío de linters entra al CI (F3.5): `package.json` raíz, stylelint ordena las vars CSS por espacio, dependency-cruiser deja de leer `node_modules`, y el TODO(F1/F3) de S108 muere
+
+- **feat(tooling+ci) — los tres linters que faltaban corren en CI** (S109, ítem 1 de la cola): `package.json` raíz (nuevo) con **solo devDependencies** (`eslint` ^10.17.0, `stylelint` ^18.2.0, `stylelint-config-standard` ^41.1.0, `dependency-cruiser` ^18.9.1) + `package-lock.json` commiteado; `ci-global.yml` gana `npm ci` y los steps `eslint`, `stylelint`, `depcruise` (18 steps). El `TODO(F1/F3)` de S108 desaparece. Sin build ni deps de runtime: el sitio sigue siendo estático.
+- **fix(stylelint) — 259 errores destapados en 5 CSS:** el `custom-property-pattern` (`^rfc-(wsh|pre|med)[a-z0-9-]*$`) que existía desde S06 **nunca se había cumplido** (las vars eran `--bg`, `--fg`, `--fire`…). Patrón ampliado a un prefijo por espacio — shell `shl`, worship `wsh`, preaching `pre`, meditation `med`, study `stu` — y los 5 CSS renombrados (`--rfc-shl-bg` … `--rfc-stu-fire-deep`); además `rgba()` → `rgb()` moderno con `%` y alphas en `%`. 0 errores.
+- **fix(depcruise) — 10 falsos positivos y grafo inflado:** `shared-tooling-solo-node` acusaba a `fs`/`path` (módulos core de Node, runtime legítimo del tooling); la regla ignora `dependencyTypesNot: ['core']`. `options.doNotFollow` + `exclude` de `node_modules` (grafo 2365 → 30 módulos, 5817 → 10 deps). 0 violaciones.
+- **fix(eslint) — 1 warning:** directiva `eslint-disable no-eval` muerta en `smoke-micro-export.js` eliminada. 0 errores, 0 warnings.
+- **chore(dependabot):** ecosistema `npm` en `/` añadido al lado de `github-actions` (S109 estrena `package.json` raíz).
+- **docs cascada:** `ROADMAP.md` F3.5 (5 casillas «en CI desde S109», TODO cerrado), `REPO-MAP.md` 1.3.0 (`package.json`/`package-lock.json`, tooling «en CI»), `ARCHITECTURE.md` §7 (fila de devDeps), acta `HANDOFF-SHELL-S109.md`.
+- **Sabotajes reales, cada uno rc≠0 y repuesto:** eslint (import cruzado → rc=1), stylelint (`--bg` sin prefijo → rc=2), depcruise (import cruzado → rc=1). Instrumentos tras el cambio: shell 6/6 · worship 10/10 · preaching 11/11 · meditation 12/12 · study 13/13 · export 64/64 · validate-contracts 6/6 · validate-micro OK · audit-catalog OK · runner 43/43 · batería 35/35 · M1–M9 9/9.
+
 ## [2026-12-19] Serie S108 — el juez de contratos: `validate-contracts.py` valida los JSON vivos contra sus schemas, el enum de status admite `built`, `shared_i18n_base` deja de ser requerido fantasma, README y ROADMAP F3 contra el disco, y el cron deja de mentir
 
 - **feat(tooling+ci) — nace `shared/tooling/scripts/validate-contracts.py`** (S108): valida `index.json`, `config.json` (shell + 4 micros) y `health.json` (cuando exista) contra `shared/contracts/*.schema.json` (Draft-07, `jsonschema`); exit != 0 si falla; step nuevo en `ci-global.yml` (cierra el TODO «ajv against schemas»). Sabotaje real `status: "inventado"` → rc=1 y repuesto.

@@ -252,9 +252,10 @@ Los contratos formales (JSON Schema, validados con ajv en CI) viven en `shared/c
 
 | Herramienta | Qué hace | Dónde |
 |-------------|----------|-------|
-| **ESLint `no-restricted-imports`** | Bloquea imports entre micros Y shell↔micros, ambas direcciones | `shared/tooling/eslint.config.mjs` |
-| **Stylelint** | Prohíbe `@import` externo y variables CSS globales (prefijo por micro) | `shared/tooling/.stylelintrc.json` |
-| **Dependency Cruiser** | Detecta acoplamiento entre espacios (shell/micros/shared) | `shared/tooling/dependency-cruiser.cjs` |
+| **ESLint `no-restricted-imports`** | Bloquea imports entre micros Y shell↔micros, ambas direcciones (en CI desde S109) | `shared/tooling/eslint.config.mjs` |
+| **Stylelint** | Prohíbe `@import` externo y exige prefijo por espacio en las variables CSS (`--rfc-shl-*`, `--rfc-wsh-*`, `--rfc-pre-*`, `--rfc-med-*`, `--rfc-stu-*`; en CI desde S109) | `shared/tooling/.stylelintrc.json` |
+| **Dependency Cruiser** | Detecta acoplamiento entre espacios (shell/micros/shared); en CI desde S109 | `shared/tooling/dependency-cruiser.cjs` |
+| **`package.json` + `package-lock.json` (raíz)** | Solo devDependencies de lint/aislamiento para CI (`eslint`, `stylelint`, `stylelint-config-standard`, `dependency-cruiser`); el sitio no tiene build | `/` |
 | **`validate-micro.sh`** | Verifica archivos obligatorios + aislamiento por carpeta | `shared/tooling/` |
 | **`validate-manifest.sh`** | Validación ajv de manifiestos (formato `watermark_id` incluido) | `shared/tooling/` |
 | **CI `ci-global.yml`** | Lint, schemas, aislamiento, JSON — en cada push/PR | `.github/workflows/` |

@@ -213,11 +213,12 @@ Construir los 3 micros funcionales con health check interno, y el shell con degr
 - [x] Aislamiento empírico §2.6.4 verificado: micro copiado fuera del repo vive por HTTP (S06, re-hecho S107 para study); el shell no toca `micros/` (smoke-shell).
 
 #### 3.5 Tooling de Enforcement
-- [x] ESLint `no-restricted-imports` (bidireccional). → `shared/tooling/eslint.config.mjs`
-- [x] Stylelint (@import externo, variables CSS globales). → `shared/tooling/.stylelintrc.json`
-- [x] Dependency Cruiser (acoplamiento entre espacios). → `shared/tooling/dependency-cruiser.cjs`
+- [x] ESLint `no-restricted-imports` (bidireccional). → `shared/tooling/eslint.config.mjs` — **en CI desde S109** (0 errores).
+- [x] Stylelint (@import externo, variables CSS globales). → `shared/tooling/.stylelintrc.json` — **en CI desde S109**: vars con prefijo por espacio (`--rfc-shl-*`, `--rfc-wsh-*`, `--rfc-pre-*`, `--rfc-med-*`, `--rfc-stu-*`), 5 CSS normalizados; 0 errores.
+- [x] Dependency Cruiser (acoplamiento entre espacios). → `shared/tooling/dependency-cruiser.cjs` — **en CI desde S109** (node_modules excluido; core de Node permitido en tooling; 0 violaciones).
 - [x] `validate-micro.sh`. → `shared/tooling/`
-- [x] `validate-micro.sh` integrado a `ci-global.yml` (S06) — cubre la frontera; eslint/stylelint/depcruise siguen en TODO(F1/F3).
+- [x] Los tres linters integrados a `ci-global.yml` (S109) con `npm ci` sobre `package.json` raíz (solo devDeps de lint) y `package-lock.json` commiteado — cierra el TODO(F1/F3) de S108.
+- [x] `validate-micro.sh` integrado a `ci-global.yml` (S06).
 
 ### Criterio de Aceptación
 - [x] Cada micro se extrae y funciona solo, con y sin shell (verificado con `validate-micro.sh` y aislamiento empírico).
