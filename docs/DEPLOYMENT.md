@@ -1,8 +1,8 @@
 # DEPLOYMENT.md — Cómo se Despliega el Proyecto
 ## Ritmo Fuego Celestial AI
 
-**Versión:** 1.0.0
-**Última actualización:** 2026-11-23
+**Versión:** 1.1.0
+**Última actualización:** 2026-12-20
 
 ---
 
@@ -38,7 +38,7 @@ El deploy del *sitio* no cambia: los micros hacen fetch de manifests; contenido 
 - [ ] Bucket R2 creado + CORS (origen del repo, GET/HEAD).
 - [ ] GitHub Pages habilitado en el repo público (branch main, root).
 - [ ] DNS del dominio apuntando (ritmofuegocelestialai.com).
-- [ ] Monitor externo configurado sobre shell + 3 health_url.
+- [ ] Monitor externo configurado sobre shell + 4 health_url.
 - [ ] Secrets del repo pipeline: R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET, PUBLIC_REPO_TOKEN.
 - [ ] Branch protection en main (PR + CI) en los 4 repos.
 
@@ -48,6 +48,14 @@ El deploy del *sitio* no cambia: los micros hacen fetch de manifests; contenido 
 - `content.ritmofuegocelestialai.com` → bucket R2 (CSP: SECURITY §3.5).
 - HTTPS obligatorio (Pages lo trae; R2 con custom domain + cert).
 
+### 5.1 Assets de marca en el dominio (S115)
+
+Los 5 `index.html` declaran `og:image` con URL absoluta: `https://ritmofuegocelestialai.com/docs/brand-assets/og-image.png`.
+
+- El archivo vive en el repo en `docs/brand-assets/og-image.png` (1200×630, 51.754 bytes) y Pages sirve la raíz del repo tal cual → la URL queda viva en cuanto el dominio apunte a Pages (checklist §4, línea del DNS). **Nada que subir a R2**: no es contenido de audio.
+- `logo.svg`, `favicon.svg` y `badge-ai.svg` siguen la misma ruta (`/docs/brand-assets/…`) si se quieren enlazar desde la landing (F5.4). Los favicon de las 5 páginas van embebidos como `data:` URI en el HTML y no dependen de esta ruta.
+- Comprobación tras el primer deploy: `curl -I https://ritmofuegocelestialai.com/docs/brand-assets/og-image.png` → 200 + `content-type: image/png`. Si Pages no sirve `/docs`, el fallback es mover el PNG a `brand-assets/` en la raíz y actualizar el `og:image` de los 5 HTML.
+
 ## 6. Entornos
 
 - **Producción:** el repo público + R2. Sin staging de sitio (el staging es de texto, no de runtime).
@@ -55,4 +63,4 @@ El deploy del *sitio* no cambia: los micros hacen fetch de manifests; contenido 
 
 ---
 
-**Versión:** 1.0.0
+**Versión:** 1.1.0

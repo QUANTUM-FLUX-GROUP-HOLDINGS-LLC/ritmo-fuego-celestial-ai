@@ -1,5 +1,12 @@
 # CHANGELOG.md — Historial de Versiones del Repo
 
+## [2026-12-20] Serie S115 — la letra pequeña del deploy: `DEPLOYMENT.md` 1.1.0 §5.1 (ruta de `og-image.png` en el dominio, 4 health_url) y Open Graph completo en los 5 HTML (`og:image:width/height/alt`, `og:locale`, `og:site_name`)
+
+- **docs(deployment) — `docs/DEPLOYMENT.md` 1.1.0, §5.1 «Assets de marca en el dominio».** `og:image` apunta a `https://ritmofuegocelestialai.com/docs/brand-assets/og-image.png`: el PNG vive ya en el repo (1200×630, 51.754 bytes) y Pages sirve la raíz tal cual → la URL queda viva cuando el DNS apunte (checklist §4). Nada que subir a R2 (no es audio). Comprobación post-deploy: `curl -I …/docs/brand-assets/og-image.png` → 200 + `content-type: image/png`; fallback si Pages no sirve `/docs`: mover el PNG a `brand-assets/` y actualizar el `og:image`. El checklist de F1 pasa de «3 health_url» a «4 health_url» (la cifra llevaba desfasada desde S111).
+- **feat(seo) — Open Graph completo en los 5 `index.html`:** `og:image:width` 1200, `og:image:height` 630 (evita el salto de layout de las tarjetas sociales), `og:image:alt`, `og:locale` es_ES, `og:site_name`. El resto (description, og:type/title/description/image/url, twitter:card, favicon data-URI) viene de S114 y no se toca.
+- **Verificación:** Lighthouse 12.8.2 en Chrome headless sin regresión: shell 100/100/93/100 · worship 100/100/100/100 · preaching 100/100/100/100 · meditation 100/100/100/100 · study 100/100/100/100 (performance/accessibility/best-practices/seo); responsive 20/20 sin overflow (320/375/412/768) y CLS ≤ 0.07.
+- **docs cascada:** `ROADMAP.md` 1.7.0, acta `HANDOFF-SHELL-S115.md`.
+
 ## [2026-12-20] Serie S114 — 3.4b cerrada al 100 %: `og-image.png` 1200×630 (F5.4), `meta description` + Open Graph + favicon por espacio en los 5 HTML (SEO 100, best-practices 100 en los 4 micros)
 
 - **feat(brand) — `docs/brand-assets/og-image.png` (F5.4, 1200×630, 51.754 bytes), con excepción declarada en `.gitignore`.** La regla `*.png` lo ignoraba: negación `!docs/brand-assets/og-image.png` puesta DESPUÉS de `*.png` (en .gitignore gana la última regla que casa). Generada desde HTML con Chrome headless (`--screenshot`), paleta del shell (`#0f1113` fondo, `#d98a52` cobre, tipografía de sistema): «Contenido cristiano 100% IA · Worship · Preaching · Meditation · Study — 30 idiomas» + badge «Contenido 100% IA». Única excepción binaria a VISION §4.3, anotada en BRAND.md 1.2.0.
