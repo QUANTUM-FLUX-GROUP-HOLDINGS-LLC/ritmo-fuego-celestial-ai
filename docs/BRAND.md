@@ -1,7 +1,7 @@
 # BRAND.md — Guía de Marca
 ## Ritmo Fuego Celestial AI
 
-**Versión:** 1.1.0
+**Versión:** 1.2.0
 **Última actualización:** 2026-12-20
 **Titular de la marca:** Ritmo Fuego Celestial AI LLC (Delaware) — registro pendiente (Pendiente 2, clases 9/41/42).
 
@@ -63,8 +63,8 @@ Fuego: naranja-rojo (worship lo toma como acento principal; shell lo usa con mod
 
 ## 7. Assets
 
-`docs/brand-assets/` (S112, 3.4b): `logo.svg`, `favicon.svg`, `badge-ai.svg` (SVG vectorial, sin binarios en repo — VISION §4.3). El badge "AI" se diseña una vez y se reutiliza en los 4 micros + README de descargas. Pendiente: `og-image` (PNG social, se genera en F5.4).
+`docs/brand-assets/` (S112, 3.4b): `logo.svg`, `favicon.svg`, `badge-ai.svg` (SVG vectorial — VISION §4.3). S114: `og-image.png` (1200×630, 51.754 bytes) — la única excepción binaria, generada desde HTML con Chrome headless; se sirve en `https://ritmofuegocelestialai.com/docs/brand-assets/og-image.png` y se declara en `og:image` de los 5 `index.html`. El badge "AI" se diseña una vez y se reutiliza en los 4 micros + README de descargas.
 
 ---
 
-**Versión:** 1.1.0
+**Versión:** 1.2.0

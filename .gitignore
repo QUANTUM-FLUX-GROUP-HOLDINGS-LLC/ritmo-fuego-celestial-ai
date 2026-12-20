@@ -19,6 +19,11 @@
 *.7z
 *.rar
 
+# Excepción declarada (S114, 3.4b/F5.4): la tarjeta social es UNA imagen de 51 KB,
+# no un binario pesado — el og:image de los 5 index.html apunta a ella.
+# La negación va DESPUÉS de *.png: en .gitignore gana la última regla que casa.
+!docs/brand-assets/og-image.png
+
 # ── Git LFS: prohibido para audio (VISION §4.3) ──
 *.lfs
 

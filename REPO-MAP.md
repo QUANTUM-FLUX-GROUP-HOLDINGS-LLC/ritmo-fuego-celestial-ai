@@ -1,7 +1,7 @@
 # REPO-MAP.md — Árbol del Repositorio Público Comentado
 ## Ritmo Fuego Celestial AI
 
-**Versión:** 1.5.0
+**Versión:** 1.6.0
 **Última actualización:** 2026-12-20
 **Titular:** Ritmo Fuego Celestial AI LLC (Delaware, EE. UU.)
 
@@ -164,7 +164,7 @@ ritmo-fuego-celestial-ai/
 
 ---
 
-**Versión:** 1.5.0
+**Versión:** 1.6.0
 **Última actualización:** 2026-12-20
 **Licencia del código:** MIT
 **Licencia del contenido:** CC BY-NC-ND 4.0 + addendum anti-voz
