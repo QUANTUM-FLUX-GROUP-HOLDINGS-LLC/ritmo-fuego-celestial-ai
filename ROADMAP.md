@@ -84,7 +84,7 @@ Configurar los 4 repos, ramas, permisos y estructura base — incluida la infrae
 #### 1.2 Content Store (Cloudflare R2)
 - [ ] Crear bucket R2 con estructura `{micro}/{categoría}/{álbum}/{idioma}/{track_id}/`.
 - [ ] **Configurar CORS del bucket** (origen: dominio del repo/site; métodos GET/HEAD; sin credenciales). Sin CORS, el health check en cliente y la carga de manifests fallan silenciosamente.
-- [ ] Configurar `health.json` por micro (actualizado en cada deploy).
+- [ ] Configurar `health.json` por micro (actualizado en cada deploy). — S110: el `health.json` existe en cada micro del repo (`status: built`, versión de `metadata.json`, `last_check` ISO-8601) validado por `validate-contracts.py`; falta subirlo al bucket y pasar a `ok` en el deploy (gated por F1.2).
 - [ ] Configurar backup frío en Backblaze B2 y backup local cifrado.
 
 #### 1.3 Repo de Pipeline (`ritmo-fuego-celestial-ai-pipeline`)
@@ -206,7 +206,7 @@ Construir los 3 micros funcionales con health check interno, y el shell con degr
 
 #### 3.4 Shell Global
 - [x] `index.json` global con 4 micros (worship, preaching, meditation, study) en `built` — el ping decide la vida (S08/S107).
-- [x] `engine.js` global (ping paralelo, timeout 5 s) — smoke-shell 6/6.
+- [x] `engine.js` global (ping paralelo, timeout 5 s) — smoke-shell 7/7 (S110: un 200 con `status: built` no cuenta como vida).
 - [x] `maintenance.js` global (health check periódico 45 s).
 - [x] Degradación elegante (ocultar micros caídos; mensaje traducido si caen todos).
 - [x] Verificación de aislamiento: `validate-micro.sh` + stubs de fetch de los smokes (prohibido ../ y /).

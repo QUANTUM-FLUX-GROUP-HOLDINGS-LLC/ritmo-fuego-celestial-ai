@@ -1,0 +1,7 @@
+{
+  "micro": "ritmo-meditation",
+  "status": "built",
+  "version": "0.1.0",
+  "last_check": "2026-12-20T18:10:00Z",
+  "note": "health.json estatico: confirma que el deploy paso, no que el servicio este vivo (VISION 5.5) — la senal de verdad la calcula el engine en cliente. Estado built: micro construido en el repo, sin deploy publico (el bucket R2 aun no existe, F1.2). Se sube a R2 en el primer deploy; hasta entonces index.json sigue en built y el cron no vigila ninguna URL."
+}

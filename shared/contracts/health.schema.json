@@ -3,12 +3,21 @@
   "$id": "health.schema.json",
   "title": "health.json por micro (estático, actualizado en deploy)",
   "type": "object",
-  "required": ["status", "version", "last_check"],
+  "required": ["status", "micro", "version", "last_check"],
   "properties": {
-    "status": { "type": "string", "enum": ["ok", "degraded", "down"] },
+    "status": {
+      "type": "string",
+      "enum": ["built", "ok", "degraded", "down"],
+      "description": "built = construido en el repo, sin deploy público (la copia del repo; el bucket R2 aún no existe) · ok = desplegado y sano · degraded = desplegado con fallos parciales · down = desplegado pero caído. Solo la copia subida a R2 en el deploy debe llevar ok/degraded/down (VISION §5.5: el estático confirma el deploy, no la vida)."
+    },
     "micro": { "type": "string", "enum": ["ritmo-worship", "ritmo-preaching", "ritmo-meditation", "ritmo-study"] },
     "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
-    "last_check": { "type": "string", "format": "date-time" },
+    "last_check": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(Z|[+-]\\d{2}:\\d{2})$",
+      "description": "ISO-8601 UTC (…Z). El pattern es el juez real: jsonschema sin extra no valida format date-time."
+    },
     "deploy": { "type": "string" },
     "note": {
       "type": "string",

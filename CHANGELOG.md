@@ -1,5 +1,14 @@
 # CHANGELOG.md — Historial de Versiones del Repo
 
+## [2026-12-20] Serie S110 — el `health.json` por micro: los 4 micros publican su health fuente (status `built`), el contrato admite `built`, y el shell deja de creer vivo a un 200 con `status: built`
+
+- **feat(micros) — `health.json` en los 4 micros** (S110, ítem 2 de la cola S109): `micros/ritmo-{worship,preaching,meditation,study}/health.json` con `micro`, `status: "built"`, `version` (de `metadata.json`), `last_check` ISO-8601 UTC y nota de VISION §5.5 (el estático confirma deploy, no servicio). La copia vive en el repo; la subida al bucket R2 y el paso a `ok` siguen gated por F1.2 (bucket inexistente: `content.ritmofuegocelestialai.com` NXDOMAIN).
+- **fix(contracts) — `health.schema.json`:** el enum de status admite **`built`** (`built | ok | degraded | down`) con descripción por estado; `micro` pasa a `required`; `last_check` gana `pattern` ISO-8601 (el `format: date-time` de jsonschema sin extras no valida nada: el pattern es el juez real). `validate-contracts.py` pasa de 6 a **10 archivos OK** (4 health nuevos).
+- **fix(shell) — `Engine.ping`:** un 200 con `status: "built"` o `"down"` ya **no** cuenta como vida (`ok: false`, micro oculto); solo `ok`/`degraded` lo dejan visible; ausencia de status se lee como `ok` (compatibilidad de stubs). `smoke-shell.js` gana TEST 7 (200 con `built` → oculto; `ok`/`degraded` → visibles): **6/6 → 7/7**.
+- **sabotaje real:** `status: "inventado"` en `micros/ritmo-worship/health.json` → `FAIL … 'inventado' is not one of ['built', 'ok', 'degraded', 'down']`, rc=1; repuesto → OK 10 archivos.
+- **docs cascada:** `ROADMAP.md` F1.2 (nota S110 en la casilla health.json: existe en repo, falta bucket) y 3.4 (smoke-shell 7/7), `REPO-MAP.md` 1.4.0 (4 de 4 slots, smokes 7/7·10/10·11/11·12/12·13/13·64/64), acta `HANDOFF-SHELL-S110.md`.
+- **Instrumentos, todos RC=0:** eslint · stylelint · depcruise · shell 7/7 · worship 10/10 · preaching 11/11 · meditation 12/12 · study 13/13 · export 64/64 · validate-contracts 10/10 · validate-micro · audit-catalog · runner 43/43 · batería 35/35 · M1–M9 9/9.
+
 ## [2026-12-20] Serie S109 — el trío de linters entra al CI (F3.5): `package.json` raíz, stylelint ordena las vars CSS por espacio, dependency-cruiser deja de leer `node_modules`, y el TODO(F1/F3) de S108 muere
 
 - **feat(tooling+ci) — los tres linters que faltaban corren en CI** (S109, ítem 1 de la cola): `package.json` raíz (nuevo) con **solo devDependencies** (`eslint` ^10.17.0, `stylelint` ^18.2.0, `stylelint-config-standard` ^41.1.0, `dependency-cruiser` ^18.9.1) + `package-lock.json` commiteado; `ci-global.yml` gana `npm ci` y los steps `eslint`, `stylelint`, `depcruise` (18 steps). El `TODO(F1/F3)` de S108 desaparece. Sin build ni deps de runtime: el sitio sigue siendo estático.

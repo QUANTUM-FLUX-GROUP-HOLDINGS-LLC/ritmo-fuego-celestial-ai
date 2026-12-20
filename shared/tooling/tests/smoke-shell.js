@@ -123,11 +123,32 @@ setTimeout(()=>{
               const t6 = (rejected === false) && stillEn;
               say('TEST 6 (idioma no soportado rechazado sin romper render): ' + (t6 ? 'PASS' : 'FAIL'));
 
-              var passes = out.filter(function(l){return /^TEST \d+ .*PASS$/.test(l.trim());}).length;
-              var fails  = out.filter(function(l){return /^TEST \d+ .*FAIL$/.test(l.trim());}).length;
-              var verdict = (fails === 0 && passes === 6);
-              say('SMOKE: ' + (verdict ? 'OK 6/6' : 'FAIL (' + passes + ' PASS / ' + fails + ' FAIL)'));
-              process.exit(verdict ? 0 : 1);
+              // ── TEST 7 (S110): un 200 con status 'built' NO es vida (micro oculto);
+              // 'ok'/'degraded' sí lo son. El health.json estatico confirma deploy, no servicio.
+              elements['micro-list'].children = [];
+              global.fetch = (url)=>new Promise((res,rej)=>{
+                const u=String(url);
+                if (serve(u)) res({ok:true,json:()=>Promise.resolve(serve(u)())});
+                else if (u.includes('worship')) res({ok:true,json:()=>Promise.resolve({status:'built'})});
+                else if (u.includes('preaching')) res({ok:true,json:()=>Promise.resolve({status:'ok'})});
+                else if (u.includes('meditation')) res({ok:true,json:()=>Promise.resolve({status:'degraded'})});
+                else rej(new Error('down'));
+              });
+              RFCShellEngine.state.config=null; RFCShellEngine.state.index=null; RFCShellEngine.state.health={}; RFCShellEngine.state.messages=null;
+              RFCShellApp.boot();
+              setTimeout(()=>{
+                const flat7 = JSON.stringify(elements['micro-list'].children);
+                const t7 = (!flat7.includes('Worship')) && flat7.includes('Preaching')
+                  && flat7.includes('Meditation') && (RFCShellEngine.state.health['ritmo-worship'].ok === false)
+                  && (RFCShellEngine.state.health['ritmo-preaching'].ok === true);
+                say('TEST 7 (200 con status built NO es vida; ok/degraded si): ' + (t7 ? 'PASS' : 'FAIL'));
+
+                var passes = out.filter(function(l){return /^TEST \d+ .*PASS$/.test(l.trim());}).length;
+                var fails  = out.filter(function(l){return /^TEST \d+ .*FAIL$/.test(l.trim());}).length;
+                var verdict = (fails === 0 && passes === 7);
+                say('SMOKE: ' + (verdict ? 'OK 7/7' : 'FAIL (' + passes + ' PASS / ' + fails + ' FAIL)'));
+                process.exit(verdict ? 0 : 1);
+              }, 250);
             });
           }, 250);
         });

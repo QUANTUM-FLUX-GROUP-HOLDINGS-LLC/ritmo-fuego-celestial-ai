@@ -102,15 +102,20 @@
   // ── Ping paralelo a TODOS los health_url (timeout de config) ──
   // La señal de verdad: 200 OK en < timeout → micro vivo (§5.3).
   // Un health.json estático confirma deploy, no vida — el ping decide.
+  // S110: un 200 con status 'built' (construido, sin deploy) o 'down' NO es
+  // vida — el micro queda oculto. Solo 'ok' y 'degraded' lo dejan visible;
+  // ausencia de status se lee como 'ok' (compatibilidad con stubs previos).
   Engine.ping = function (micro) {
     var timeoutMs = (Engine.state.config && Engine.state.config.health_timeout_sec)
       ? Engine.state.config.health_timeout_sec * 1000
       : 5000;
     var started = Date.now();
     return Engine.fetchJSON(micro.health_url, timeoutMs).then(function (health) {
+      var st = (health && health.status) ? health.status : 'ok';
+      var alive = (st === 'ok' || st === 'degraded');
       return {
-        ok: true,
-        status: health && health.status ? health.status : 'ok',
+        ok: alive,
+        status: st,
         elapsedMs: Date.now() - started,
         checkedAt: new Date().toISOString()
       };

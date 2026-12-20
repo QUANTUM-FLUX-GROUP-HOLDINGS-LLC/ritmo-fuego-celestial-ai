@@ -1,7 +1,7 @@
 # REPO-MAP.md — Árbol del Repositorio Público Comentado
 ## Ritmo Fuego Celestial AI
 
-**Versión:** 1.3.0
+**Versión:** 1.4.0
 **Última actualización:** 2026-12-20
 **Titular:** Ritmo Fuego Celestial AI LLC (Delaware, EE. UU.)
 
@@ -46,7 +46,7 @@ ritmo-fuego-celestial-ai/
 │   ├── es.json                      ← título, error global, msg de mantenimiento
 │   └── en.json
 │
-├── micros/                          ← Fase 3 VIVA: 3 de 4 slots construidos (S06-S08).
+├── micros/                          ← Fase 3 VIVA: 4 de 4 slots construidos (S06–S08, S107).
 │   ├── README.md                    ← Estado de los 4 slots + contrato §2.6.2 + criterios §2.6.4
 │   ├── ritmo-worship/               ← S06: 6 tracks, i18n es/en, chips de género, favoritos
 │   ├── ritmo-preaching/             ← S07: 5 sermones, transcript-engine.js (delta)
@@ -96,10 +96,12 @@ ritmo-fuego-celestial-ai/
 │       ├── scripts/
 │       │   └── audit-catalog.py    ← Bijection disco↔catalogo por micro (juez S09)
 │       └── tests/                   ← Smokes de exit real (CI steps)
-│           ├── smoke-shell.js       ← 6/6: degradación, toggle, idempotencia
+│           ├── smoke-shell.js       ← 7/7: degradación, toggle, idempotencia, built≠vida (S110)
 │           ├── smoke-micro-worship.js       ← 10/10: boot aislado, i18n, chips, favoritos
 │           ├── smoke-micro-preaching.js      ← 9/9: + delta transcript fail-graceful
-│           └── smoke-micro-meditation.js     ← 10/10: + delta loop/fade con reloj
+│           ├── smoke-micro-meditation.js     ← 12/12: + delta loop/fade con reloj
+│           ├── smoke-micro-study.js          ← 13/13: + delta progreso por parte (S107)
+│           └── smoke-micro-export.js         ← 64/64: canal de export de los 4 micros (S27/S107)
 │
 ├── docs/
 │   ├── repo-map.md → MOVIDO a la raíz como REPO-MAP.md (canonicidad)
@@ -161,7 +163,7 @@ ritmo-fuego-celestial-ai/
 
 ---
 
-**Versión:** 1.3.0
+**Versión:** 1.4.0
 **Última actualización:** 2026-12-20
 **Licencia del código:** MIT
 **Licencia del contenido:** CC BY-NC-ND 4.0 + addendum anti-voz
