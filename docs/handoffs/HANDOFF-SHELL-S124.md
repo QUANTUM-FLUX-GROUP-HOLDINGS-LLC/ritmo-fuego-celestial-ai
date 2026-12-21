@@ -58,3 +58,16 @@ Nada de código: la seguridad del documento está cerrada (CSP en las 11 página
 **La ciento vigésima cuarta sesión convierte otra promesa del papel en artefacto:** `SECURITY.md` §3.5 y `VISION.md` §9.3 decían «CSP con lista cerrada de orígenes» y no había ni una cabecera ni un `<meta>` en el sitio. Ahora cada una de las 11 páginas declara su `<meta http-equiv="Content-Security-Policy">` justo tras `viewport`: `default-src 'none'`, `script-src 'self'` + sha256 de su bloque inline, `style-src 'self'` + sha256 del `<style>` del 404, `img-src 'self' data:`, `connect-src`/`media-src` = `'self'` + el content store, `base-uri 'self'`, `form-action 'none'`, `object-src 'none'`; sin `'unsafe-inline'` ni comodines; `frame-ancestors` no se declara porque en `<meta>` se ignora (honesto a propósito). Un juez nuevo, `validate-csp.py`, lo exige en CI con los hashes derivados del propio HTML y se probó falsable en tres direcciones. Chrome headless: 0 violaciones de CSP; los micros renderizan bajo la política; todo instrumento en verde; push cuadrado.
 
 Cadena citada para S124: cierre S123 `1f57d5b` → cierre S124 = este commit, cuyo hash verificará S125 contra origin/main en su primer comando.
+
+---
+
+## 7. Verificación en vivo (tras el deploy de Pages)
+
+Medido con `curl` contra `https://ritmofuegocelestialai.com` tras el `pages build and deployment` de `30e12aa` (run 50733066603, success):
+
+- `GET /` → 200, 1 `<meta http-equiv="Content-Security-Policy">` (`default-src 'none'`; `script-src 'self'`; `style-src 'self'`; `img-src 'self' data:`; `connect-src`/`media-src` = `'self'` + `https://content.ritmofuegocelestialai.com`; `base-uri 'self'`; `form-action 'none'`; `object-src 'none'`).
+- `GET /en/` → 200, 1 meta, `script-src 'self' 'sha256-pONOPpWn761mlOSWdsi7KqHFDq4uClRKprOnSJXRHyk='` (el script inline de la página, con su hash).
+- `GET /micros/ritmo-worship/` → 200, 1 meta; `GET /micros/ritmo-study/index-en.html` → 200, 1 meta (script-src con hash).
+- `GET /no-existe-xyz` → 404 con `404.html`, 1 meta, `style-src 'self' 'sha256-C/XN3tM+h0cdAHSEiIHw1SJhGy//176Ow2AhiK/DDwg='` (el `<style>` inline del 404).
+
+CI de `30e12aa`: `ci-global` success (50733068318) · `security` success (50733068282) · `pages build and deployment` success (50733066603). `git rev-parse --short HEAD origin/main` → `30e12aa` / `30e12aa`, árbol limpio.
