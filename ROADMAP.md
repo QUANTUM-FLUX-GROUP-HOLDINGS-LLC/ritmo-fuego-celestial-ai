@@ -468,8 +468,9 @@ Escalar a 30 idiomas x 52 géneros, con 90% coverage y servidor propio si es nec
 
 ---
 
-**Versión:** 1.14.0
+**Versión:** 1.15.0
 **Última actualización:** 2026-12-21
+**Cambios vs 1.14.0 (S122):** SEO técnico II — `<link rel="canonical">` autorreferente en las 10 páginas (idéntico a su `<loc>` del sitemap y a su `og:url`); `404.html` propio en la raíz (`noindex`, sin hreflang, sin canonical, enlaces a `/` y `/en/`); `validate-sitemap.py` con dos jueces nuevos (canonical único y correcto; `404.html` existe, noindex, fuera del sitemap); `DEPLOYMENT.md` 1.9.0; `REPO-MAP.md` 1.12.0; Lighthouse: `/` 100/100/93/100 (el 93 son los health NXDOMAIN, F1.2).
 **Cambios vs 1.13.0 (S121 cierre):** DNS del mantenedor apuntado a GitHub Pages (apex A 185.199.108-111.153, `www` CNAME `quantum-flux-group-holdings-llc.github.io`), cert Let's Encrypt aprobado (apex + www, expira 2027-03-20), `https_enforced: true`; `https://ritmofuegocelestialai.com/` 15/15 rutas 200 por HTTPS, `http://` → 301 `https://`, `www` → 301 apex. Checklist §4 de DEPLOYMENT: Pages [x], DNS [x]; queda Search Console/Bing (cuenta del mantenedor) y R2/CORS (F1.2). `DEPLOYMENT.md` 1.8.0.
 **Cambios vs 1.12.0 (S121 apertura):** repo hecho público (Pages no se puede habilitar en privado con plan free: 422); GitHub Pages habilitado (branch main, root) + `CNAME` `ritmofuegocelestialai.com` + branch protection con `validate`; sitio vivo en `quantum-flux-group-holdings-llc.github.io/ritmo-fuego-celestial-ai/` (10 páginas 200, sitemap 10 URLs, tarjetas `image/png`); DNS del dominio sigue en parking GoDaddy (pendiente, mantenedor); `DEPLOYMENT.md` 1.7.0 (§5.3, checklist §4).
 **Cambios vs 1.11.0 (S120):** SEO técnico — `sitemap.xml` (10 URLs: 5 es + 5 en, con `xhtml:link` alternates idénticos a los `hreflang` de cada página) y `robots.txt` (Allow / + Sitemap); juez `validate-sitemap.py` en `ci-global` (bijección sitemap ↔ páginas con hreflang, falsable); `DEPLOYMENT.md` 1.6.0 §5.2 y paso 3 del deploy.

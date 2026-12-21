@@ -1,7 +1,7 @@
 # REPO-MAP.md — Árbol del Repositorio Público Comentado
 ## Ritmo Fuego Celestial AI
 
-**Versión:** 1.11.0
+**Versión:** 1.12.0
 **Última actualización:** 2026-12-21
 **Titular:** Ritmo Fuego Celestial AI LLC (Delaware, EE. UU.)
 
@@ -42,6 +42,7 @@ ritmo-fuego-celestial-ai/
 ├── sitemap.xml                       ← S120: 10 URLs (5 es + 5 en) con xhtml:link alternates; derivado de los hreflang de cada página
 ├── robots.txt                        ← S120: Allow / + Sitemap apuntando al sitemap.xml
 ├── CNAME                             ← S121: ritmofuegocelestialai.com — dominio de GitHub Pages (creado por la API al fijar el cname)
+├── 404.html                         ← S122: página no encontrada propia (noindex, sin hreflang, enlaces a / y /en/)
 ├── styles.css                       ← Estilos SOLO del shell (neutral)
 ├── script.js                        ← Routing + render de lista de micros
 ├── engine.js                        ← Capa de salud GLOBAL: pings paralelos, timeout 5 s
@@ -170,7 +171,7 @@ ritmo-fuego-celestial-ai/
 
 ---
 
-**Versión:** 1.11.0
+**Versión:** 1.12.0
 **Última actualización:** 2026-12-21
 **Licencia del código:** MIT
 **Licencia del contenido:** CC BY-NC-ND 4.0 + addendum anti-voz

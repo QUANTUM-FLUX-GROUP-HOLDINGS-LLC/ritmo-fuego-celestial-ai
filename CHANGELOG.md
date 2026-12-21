@@ -1,5 +1,13 @@
 # CHANGELOG.md — Historial de Versiones del Repo
 
+## [2026-12-21] Serie S122 — SEO técnico II: `rel="canonical"` autorreferente en las 10 páginas + `404.html` propio, con dos jueces nuevos en `validate-sitemap.py`
+
+- **feat(seo) — canonical autorreferente:** las 10 páginas (`/`, `/en/`, 4 `/micros/ritmo-*/`, 4 `/micros/ritmo-*/index-en.html`) declaran exactamente un `<link rel="canonical" href="…">` con su URL canónica (= su `<loc>` del sitemap = su `og:url`). La URL con `index.html` (p. ej. `/micros/ritmo-worship/index.html`, que Pages también sirve 200) queda consolidada en la URL del directorio.
+- **feat(seo) — `404.html` en la raíz:** Pages lo sirve en cualquier ruta inexistente (antes: el 404 genérico de GitHub). `noindex`, sin `hreflang` y sin `canonical` (no se indexa; fuera del sitemap), con enlaces a `/` y `/en/`, paleta del shell y `:focus-visible`.
+- **feat(tooling) — `validate-sitemap.py` (S122):** dos comprobaciones nuevas — (6) canonical único e igual a la URL canónica de la página y a su `og:url`; (7) `404.html` existe, es `noindex`, no declara hreflang ni canonical y no está en el sitemap. Falsable: quitar el canonical de `index.html` → FAIL; quitar `noindex` de `404.html` → FAIL; ambos restaurados → OK.
+- **Verificación:** `validate-sitemap: OK (10 URLs, 10 páginas con hreflang, canonical ×10, 404.html noindex)`; Lighthouse `/` 100/100/93/100 (el 93 son los health NXDOMAIN, F1.2); resto de instrumentos RC=0 (smokes 8/11/12/14/14 + export 64/64, validate-micro, audit-catalog, validate-contracts 10, runner 43/43, batería OK, lint).
+- **docs cascada:** `DEPLOYMENT.md` 1.9.0 (§5.2: canonical + 404), `ROADMAP.md` 1.15.0, `REPO-MAP.md` 1.12.0 (línea `404.html`), acta `HANDOFF-SHELL-S122.md` v1.0.
+
 ## [2026-12-21] Serie S121 — repo público, GitHub Pages vivo, DNS apuntado y HTTPS cerrado (cert Let's Encrypt + Enforce HTTPS)
 
 - **chore(repo) — el repo pasa a público:** `PATCH repos/.../ritmo-fuego-celestial-ai -F private=false` → `visibility: public`. Con el plan free, Pages no se puede habilitar en un repo privado (la API devolvía 422 «Your current plan does not support GitHub Pages for this repository») y branch protection devolvía 403. El ROADMAP F1.1 ya lo daba por público: ahora lo es de verdad.

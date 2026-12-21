@@ -1,7 +1,7 @@
 # DEPLOYMENT.md — Cómo se Despliega el Proyecto
 ## Ritmo Fuego Celestial AI
 
-**Versión:** 1.8.0
+**Versión:** 1.9.0
 **Última actualización:** 2026-12-21
 
 ---
@@ -81,6 +81,11 @@ Los 5 `index.html` declaran `og:image` con URL absoluta. Desde S116 cada espacio
 - **Juez:** `shared/tooling/scripts/validate-sitemap.py` en `ci-global` — comprueba XML válido, que cada `<loc>` tiene archivo en disco, que los alternates coinciden exactamente con los de la página y que ninguna página con `hreflang` queda fuera del sitemap. Si se añade una página con `hreflang`, el CI falla hasta que entre al sitemap.
 - Comprobación tras el deploy: `curl -I https://ritmofuegocelestialai.com/sitemap.xml` → 200 `application/xml`; `curl -I …/robots.txt` → 200. Alta en Google Search Console / Bing cuando el dominio apunte (checklist §4).
 
+**S122 — canonical autorreferente y `404.html`.**
+- Cada una de las 10 páginas declara exactamente un `<link rel="canonical" href="…">` cuya URL es la canónica de la página (idéntica a su `<loc>` en el sitemap y a su `og:url`).
+- `404.html` en la raíz (Pages lo sirve para cualquier ruta inexistente): `noindex`, sin `hreflang`, sin `canonical`, con enlaces a `/` y `/en/`. No entra al sitemap.
+- El juez `validate-sitemap.py` crece con estas dos comprobaciones: canonical único e igual a la URL canónica y a `og:url`; `404.html` existe, es `noindex`, no declara hreflang y no está en el sitemap. Falsable: quitar el canonical de `index.html` → FAIL; quitar `noindex` de `404.html` → FAIL.
+
 ### 5.3 Dominio, Pages y DNS (S121)
 
 - **Repo público y Pages:** el repo pasó a público y GitHub Pages quedó habilitado (branch `main`, path `/`); con el plan free, Pages no se puede habilitar en un repo privado (la API devolvía 422). `CNAME` en la raíz del repo = `ritmofuegocelestialai.com` (creado por GitHub al fijar el CNAME por API).
@@ -97,4 +102,4 @@ Los 5 `index.html` declaran `og:image` con URL absoluta. Desde S116 cada espacio
 
 ---
 
-**Versión:** 1.8.0
+**Versión:** 1.9.0
