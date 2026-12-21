@@ -3,7 +3,7 @@
 ## Ritmo Fuego Celestial AI
 
 **Fecha:** 2026-12-20 (plantilla pre-sesión)
-**Versión:** 0.1 — esqueleto de apertura de la serie SHELL. Primer esqueleto de la serie: los únicos precedentes son `HANDOFF-ESQUELETO-B11.md` y `HANDOFF-ESQUELETO-B12.md` (serie B). Todo dato pendiente va marcado `[censar en sesión]`; ningún dato de memoria entra a esta acta. Los datos que sí van escritos salieron de censo en disco en la sesión que la redactó (2026-12-20): `git rev-parse`, `git log`, `ls`, conteos por `grep`.
+**Versión:** 0.2 — esqueleto de apertura de la serie SHELL (v0.1: 2026-12-20; v0.2: añade §7, censo de apertura medido en sesión).
 
 **Regla de la casa:** la cola de código está **vacía**. La sesión S121 no tiene obra de serie propuesta: solo abre si el mantenedor decreta — sea un cargo de consola (R2+CORS, DNS/Pages, audio F2.1, cargos legales) o una pieza nueva de código que él decida.
 
@@ -90,3 +90,17 @@ Esqueleto de apertura creado al cierre de la Serie S120 (commit `dc9c438`), por 
 Todos los datos que este archivo afirma salieron de censo en disco del 2026-12-20: `git rev-parse --short HEAD origin/main` → `dc9c438` / `24343fe`; `git log --oneline origin/main..HEAD | wc -l` → 8; `git status --short | wc -l` → 0; `ls docs/handoffs/HANDOFF-SHELL-S*.md | wc -l` → 119; `grep -c '^## ' docs/handoffs/HANDOFF-SHELL-S120.md` → 7; versiones por `grep '^\*\*Versión:\*\*'` en ROADMAP/DEPLOYMENT/BRAND/REPO-MAP.
 
 **Verificación estructural de esta plantilla:** `grep -c '^## '` = **9** (subtítulo de casa + secciones 0–6 + nota de origen), medido en disco antes del commit.
+
+---
+
+## 7. Censo de apertura S121 — medido en sesión (2026-12-21)
+
+Sesión abierta por decreto «procede en orden» del mantenedor. Todo valor sale de comando corrido en esta sesión; lo que la plantilla daba por cierto y ya no lo es, se anota como corregido.
+
+- **Stage 0 — push dormido: ya no hay.** `git fetch origin && git rev-parse --short HEAD origin/main` → `e468a05` / `e468a05`, árbol limpio (0 líneas), `git log --oneline origin/main..HEAD | wc -l` → 0. El esqueleto decía «8 commits sin empujar» (HEAD `dc9c438` vs origin `24343fe`): el push ocurrió (`pushed_at` 2026-12-20T23:44:53Z). El cadáver #2 muere por cumplimiento, no por vacuna.
+- **CI remoto:** `ci-global` run 50696471439 sobre `e468a05` → success; `security` 50696471592 → success; `scheduled-healthcheck` 50700030420 → success.
+- **Instrumento reproducible:** `validate-sitemap.py` → `validate-sitemap: OK (10 URLs, 10 páginas con hreflang)`, RC=0. `smoke-shell.js` → `SMOKE: OK 8/8`, RC=0.
+- **Repo en GitHub:** privado (`private: true`, `visibility: private`), `has_pages: false`, `default_branch: main`. La API de Pages (GET) → 404; POST de habilitación → **422 «Your current plan does not support GitHub Pages for this repository»** (plan de la org: free). Branch protection → 403 («Upgrade to GitHub Pro or make this repository public»). Este es el bloqueo real del ítem «DNS/Pages» que el acta S120 daba por consola del mantenedor: **no es DNS, es que Pages no puede habilitarse en repo privado con plan free**.
+- **Dominio:** `ritmofuegocelestialai.com` resuelve (15.197.148.33 / 3.33.130.190; NS `ns73/ns74.domaincontrol.com`, GoDaddy, expira 2029-10-20) y sirve el **lander de parking de GoDaddy**: `GET /` → 200 `text/html` 114 bytes con `window.location.href="/lander"`; `/lander` → HTML de parking (`window.LANDER_SYSTEM="PW"`, `lander_type=parkweb`). El `/sitemap.xml` del dominio es el del parking (1 `<url>` → `/lander`), no el nuestro; `/robots.txt` es el del parking (`LLM-Policy: /llms.txt`), no el nuestro. `curl -I` de las 15 rutas (10 páginas, sitemap, robots, 5 tarjetas) da 200 **por catch-all del parking**; las tarjetas responden `text/html`, no `image/png` → las comprobaciones del checklist §4 no pueden pasar mientras el DNS siga en parking.
+- **`content.ritmofuegocelestialai.com`:** NXDOMAIN (sin bucket R2). Las credenciales de Cloudflare del entorno no son válidas (`/user/tokens/verify` → 1000 Invalid API Token) → el bucket + CORS sigue siendo consola del mantenedor.
+- **Contradicción de disco detectada (no corregida en esta sesión):** `ROADMAP.md` F1.1 marca `[x]` «Repo público creado y conectado» y «Rama `main` única con PR-only (branch protection)», pero la API dice `private: true` y branch protection 403. El resumen ejecutivo lo repite («repo público y pipeline vivos»). Queda como deuda para el mantenedor: o se hace público el repo (entonces Pages gratis se puede habilitar), o se corrige la casilla.
