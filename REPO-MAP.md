@@ -11,8 +11,8 @@
 ritmo-fuego-celestial-ai/
 │
 ├── README.md                        ← Puerta de entrada: misión, reglas de oro, licencias
-├── VISION.md                        ← v1.2.1 FUENTE DE VERDAD: 4 piezas, 31 criterios
-├── ROADMAP.md                       ← v1.2.1: 6 fases, hitos, presupuesto, progreso real
+├── VISION.md                        ← v1.3.0 FUENTE DE VERDAD: 4 piezas, 31 criterios
+├── ROADMAP.md                       ← v1.19.0: 6 fases, hitos, presupuesto, progreso real
 ├── ARCHITECTURE.md                  ← v1.1.0: deriva de VISION, jamás la contradice
 ├── REPO-MAP.md                      ← Este árbol comentado
 ├── LICENSE                          ← MIT © Ritmo Fuego Celestial AI LLC (SOLO código)
@@ -24,7 +24,8 @@ ritmo-fuego-celestial-ai/
 ├── CODE_OF_CONDUCT.md               ← Normas de convivencia
 ├── GOVERNANCE.md                    ← Roles, decisiones, doble firma doctrinal
 ├── CHANGELOG.md                     ← Historial de versiones del repo
-├── EXAMPLES-INDEX.md                ← Índice de ejemplos aprobados (cobertura REAL)
+├── EXAMPLES-INDEX.md                ← Índice de ejemplos aprobados (43 enlaces, generado por docs/scripts/rebuild-examples-index.sh)
+├── EXAMPLES-CHANGELOG.md            ← Changelog narrativo de ejemplos (v1.1.28 preservado, S2026-12-21)
 ├── REVIEW-CHECKLIST.md              ← Inventario de 4 repos, deduplicado
 ├── .gitignore                       ← Bloquea binarios (audio/video/imagen), secrets, firmas
 ├── .editorconfig                    ← utf-8, lf, indentación por tipo de archivo
@@ -69,7 +70,7 @@ ritmo-fuego-celestial-ai/
 │   │   │   ├── PORTUGUESE-APPENDIX.md      ← ⚠️ asesoría legal por jurisdicción
 │   │   │   ├── CHINESE-APPENDIX.md         ← ⚠️ asesoría legal local OBLIGATORIA
 │   │   │   └── HINDI-APPENDIX.md           ← ⚠️ asesoría legal local OBLIGATORIA
-│   │   └── signatures/                     ← PDFs firmados (nunca en branches de trabajo)
+│   │   └── signatures/                     ← vacío por diseño: .gitkeep + README.md (firmas fuera del repo, por hash — S2026-12-21)
 │   ├── volunteer-agreements/
 │   │   └── LEVEL-2-VOLUNTEER-AGREEMENT.md  ← N2: ar,fr,ru,ja,de; maintainer_approval
 │   └── checklists/                         ← Citados por TODOS los _meta.doctrinal_review
@@ -122,8 +123,9 @@ ritmo-fuego-celestial-ai/
 │   ├── runbook.md                  ← 8 procedimientos: caída R2, health, leak de
 │   │                                 secret, workflow colgado + auditoría watermark
 │   ├── README-DOWNLOAD-template.txt ← Art. 50: etiquetado perceptible por descarga
-│   ├── scripts/                    ← Validadores de timelines (batería + runner)
+│   ├── scripts/                    ← Validadores de timelines + generador del índice
 │   │   ├── validate_timeline.py · test_validate_timeline.py
+│   │   ├── rebuild-examples-index.sh ← regenera EXAMPLES-INDEX.md (idempotente, S2026-12-21)
 │   │   └── VALIDATOR-V1.{1,2,3}-*-EVIDENCE.md
 │   ├── decisions/                  ← ADRs
 │   │   ├── 0001-micros-por-vertical.md   ← 3 verticales + shell (§2.6)
@@ -132,7 +134,7 @@ ritmo-fuego-celestial-ai/
 │   │   ├── 0004-study-vertical.md       ← Suelo niceno, disputas etiquetadas, PD
 │   │   └── 0005-multi-repo-i18n-governance.md ← Gobernanza multi-repo de i18n
 │   ├── history/                    ← Versiones muertas, sufijo -ARCHIVED (V§6.11)
-│   ├── handoffs/                   ← Actas de sesión (Series B01-B29, S01-S08): la cadena de verificación de la casa
+│   ├── handoffs/                   ← Actas de sesión: INDEX.md + activos (ADDENDUM-S39-FIX, C2PA-F04-CENSO-B12, SOURCES-ZH-HI-B11-CENSO, SESSION-2026-12-21) + archive/{shell,original,esqueleto,sessions} (167 archivos históricos, S2026-12-21)
 │   ├── prompts/                    ← Prompts maestros del pipeline
 │   │   ├── LYRICS-GUIDELINES.md    ← 5 filtros + géneros; ejemplos CUMPLEN sus reglas
 │   │   ├── PROMPT-LYRICS-MASTER.md
@@ -157,6 +159,7 @@ ritmo-fuego-celestial-ai/
     │   ├── scheduled-healthcheck.yml ← CRON 45 min: health_url de micros + shell
     │   ├── validate-manifests.yml  ← Manifiestos modificados en el PR
     │   ├── validate-legal-i18n.yml ← _meta completo: doble firma + contract_ref
+    │   ├── validate-examples-index.yml ← idempotencia EXAMPLES-INDEX.md ↔ docs/examples/ (S2026-12-21)
     │   └── security.yml            ← Secret scanning, Dependabot, Scorecard
     ├── dependabot.yml              ← SCA semanal
     └── CODEOWNERS                  ← @maximumflashpower: LICENSE*, SECURITY.md,
@@ -173,7 +176,8 @@ ritmo-fuego-celestial-ai/
 
 ---
 
-**Versión:** 1.14.0
+**Versión:** 1.15.0
 **Última actualización:** 2026-12-21
+**Cambios vs 1.14.0 (S2026-12-21):** + validate-examples-index.yml en workflows; + EXAMPLES-CHANGELOG.md en raíz; + docs/scripts/rebuild-examples-index.sh; signatures/ vacío por diseño (.gitkeep + README.md); docs/handoffs/ con INDEX.md + activos + archive/ (167 históricos) + SESSION-2026-12-21.md; versiones en árbol: VISION.md v1.3.0, ROADMAP.md v1.19.0.
 **Licencia del código:** MIT
 **Licencia del contenido:** CC BY-NC-ND 4.0 + addendum anti-voz
