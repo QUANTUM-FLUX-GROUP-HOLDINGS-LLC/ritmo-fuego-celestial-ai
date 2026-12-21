@@ -298,3 +298,44 @@ Ambas se registran en `metadata.json` (`watermark_id` siempre; `c2pa_manifest_id
 **Dominio oficial:** https://ritmofuegocelestialai.com
 **Licencia del código:** MIT
 **Licencia del contenido:** CC BY-NC-ND 4.0 + addendum anti-voz
+
+---
+
+## Micros — verticales (`micros/`)
+
+### Estado actual
+Cada vertical (`ritmo-meditation`, `ritmo-preaching`, `ritmo-study`, `ritmo-worship`)
+es un micrositio autocontenido con estructura casi idéntica:
+
+- `config.json`
+- `data/index.json`
+- `engine.js`
+- `health.json`
+- `i18n/{en,es}.json`
+- `index.html`, `index-en.html`
+- `LICENSE-CONTENT.md`
+- `maintenance.js`
+- `metadata.json`
+- `README.md`
+- `router.js`
+- `script.js`
+- `styles.css`
+
+`ritmo-preaching` añade `transcript-engine.js`.
+
+### Decisión
+Se mantiene la **duplicación por vertical** (no se extrae `_shared/`) porque:
+
+1. Cada vertical evoluciona su `engine.js` y `styles.css` de forma independiente
+   (p. ej. `transcript-engine.js` solo en preaching).
+2. El despliegue es por micrositio (GitHub Pages + CNAME), no monolítico.
+3. El coste de un paquete compartido (`_shared/`) supera el beneficio mientras
+   las divergencias sean pequeñas pero reales.
+
+### Revisión
+Revisar esta decisión si:
+- Dos o más verticales convergen en `engine.js`/`styles.css` idénticos.
+- Se añade una quinta vertical.
+- Se introduce un build step (bundler) en el repo.
+
+Fecha: 2026-12-21
