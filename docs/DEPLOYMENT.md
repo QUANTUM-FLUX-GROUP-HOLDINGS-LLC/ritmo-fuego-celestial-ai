@@ -1,7 +1,7 @@
 # DEPLOYMENT.md — Cómo se Despliega el Proyecto
 ## Ritmo Fuego Celestial AI
 
-**Versión:** 1.7.0
+**Versión:** 1.8.0
 **Última actualización:** 2026-12-21
 
 ---
@@ -39,9 +39,10 @@ El deploy del *sitio* no cambia: los micros hacen fetch de manifests; contenido 
 ## 4. Primer despliegue (checklist F1)
 
 - [ ] Bucket R2 creado + CORS (origen del repo, GET/HEAD).
-- [x] GitHub Pages habilitado en el repo público (branch main, root). — S121: repo hecho público (el plan free no admite Pages en privado), Pages habilitado, `CNAME` = `ritmofuegocelestialai.com`, `https_enforced`. Sitio vivo en `https://quantum-flux-group-holdings-llc.github.io/ritmo-fuego-celestial-ai/` (200 en las 10 páginas, `sitemap.xml` 10 URLs, tarjetas `image/png`); `https://ritmofuegocelestialai.com/` sigue en parking GoDaddy hasta el cambio de DNS.
-- [ ] DNS del dominio apuntando (ritmofuegocelestialai.com). — S121: el apex resuelve a 3.33.130.190 / 15.197.148.33 (parking GoDaddy, NS ns73/ns74.domaincontrol.com). Para Pages: apex A 185.199.108.153 / 185.199.109.153 / 185.199.110.153 / 185.199.111.153 + `www` CNAME `quantum-flux-group-holdings-llc.github.io`; luego verificar dominio y Enforce HTTPS en Settings → Pages.
+- [x] GitHub Pages habilitado en el repo público (branch main, root). — S121: repo hecho público (el plan free no admite Pages en privado), Pages habilitado, `CNAME` = `ritmofuegocelestialai.com`, `https_enforced: true`; cert Let's Encrypt aprobado (apex + www, expira 2027-03-20). Sitio vivo en **`https://ritmofuegocelestialai.com/`** — 15/15 rutas 200 por HTTPS (`/`, `/en/`, 4 micros, 4 `index-en.html`, `sitemap.xml`, `robots.txt`, tarjetas `image/png`); `http://` → 301 `https://`, `https://www.` → 301 apex. La URL `quantum-flux-group-holdings-llc.github.io/ritmo-fuego-celestial-ai/` → 301 al dominio (efecto del CNAME).
+- [x] DNS del dominio apuntando (ritmofuegocelestialai.com). — S121: mantenedor cambió en GoDaddy los 4 `A` del apex (185.199.108.153 / .109.153 / .110.153 / .111.153) y `www` CNAME `quantum-flux-group-holdings-llc.github.io`; MX/SPF/DKIM/DMARC de Proton intactos. Propagado y verificado en 8.8.8.8 / 1.1.1.1.
 - [ ] Monitor externo configurado sobre shell + 4 health_url.
+- [ ] Alta en Google Search Console / Bing (cuenta del mantenedor): propiedad `https://ritmofuegocelestialai.com/`, verificar y enviar `https://ritmofuegocelestialai.com/sitemap.xml`.
 - [ ] Secrets del repo pipeline: R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET, PUBLIC_REPO_TOKEN.
 - [ ] Branch protection en main (PR + CI) en los 4 repos. — S121: `ritmo-fuego-celestial-ai` con required_status_checks `validate` + PR (PUT 200 tras hacerse público el repo).
 
@@ -83,8 +84,10 @@ Los 5 `index.html` declaran `og:image` con URL absoluta. Desde S116 cada espacio
 ### 5.3 Dominio, Pages y DNS (S121)
 
 - **Repo público y Pages:** el repo pasó a público y GitHub Pages quedó habilitado (branch `main`, path `/`); con el plan free, Pages no se puede habilitar en un repo privado (la API devolvía 422). `CNAME` en la raíz del repo = `ritmofuegocelestialai.com` (creado por GitHub al fijar el CNAME por API).
-- **Sitio vivo hoy:** `https://quantum-flux-group-holdings-llc.github.io/ritmo-fuego-celestial-ai/` — 200 en las 10 páginas, `sitemap.xml` con 10 `<url>`, `robots.txt` propio, tarjetas `og-image*.png` servidas como `image/png`.
-- **Dominio:** `ritmofuegocelestialai.com` sigue aparcado en GoDaddy (A 3.33.130.190 / 15.197.148.33; NS `ns73/ns74.domaincontrol.com`) y sirve el lander de parking. Para apuntarlo a Pages: apex → A `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`; `www` → CNAME `quantum-flux-group-holdings-llc.github.io`. Después: Settings → Pages → verificar dominio y **Enforce HTTPS** (el certificado se emite tras el DNS).
+- **Sitio vivo:** `https://ritmofuegocelestialai.com/` — 15/15 rutas 200 por HTTPS: `/`, `/en/`, 4 micros, 4 `index-en.html`, `sitemap.xml` (`application/xml`), `robots.txt` (`text/plain`), tarjetas `og-image*.png` (`image/png`). HTML servido = el nuestro (`<html lang="es">`, title, meta description). `http://` → 301 `https://`; `https://www.` → 301 apex; `http://www.` → 301 `https://` en cadena.
+- **DNS (GoDaddy, NS `ns73/ns74.domaincontrol.com`):** apex → A `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`; `www` → CNAME `quantum-flux-group-holdings-llc.github.io`. Registros de correo de Proton (MX, SPF, DKIM, DMARC) intactos.
+- **HTTPS:** cert Let's Encrypt (`CN=ritmofuegocelestialai.com`, SAN apex + `www`), `https_certificate.state: approved`, `https_enforced: true`. Renovación automática de GitHub Pages.
+- **Alta en buscadores:** pendiente (cuenta del mantenedor) — Search Console / Bing con `https://ritmofuegocelestialai.com/sitemap.xml`.
 - **Branch protection:** activa en `main` con required_status_checks `validate` + PR (era 403 en privado).
 
 ## 6. Entornos
@@ -94,4 +97,4 @@ Los 5 `index.html` declaran `og:image` con URL absoluta. Desde S116 cada espacio
 
 ---
 
-**Versión:** 1.7.0
+**Versión:** 1.8.0
