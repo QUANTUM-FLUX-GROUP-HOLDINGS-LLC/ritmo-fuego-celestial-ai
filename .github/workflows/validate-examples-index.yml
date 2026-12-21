@@ -1,0 +1,27 @@
+# Verifica que EXAMPLES-INDEX.md está sincronizado con docs/examples/.
+# Si añades un EXAMPLE-*.md, ejecuta ./docs/scripts/rebuild-examples-index.sh y commitea.
+name: validate-examples-index
+on:
+  push:
+    paths:
+      - 'docs/examples/**'
+      - 'EXAMPLES-INDEX.md'
+      - 'docs/scripts/rebuild-examples-index.sh'
+  pull_request:
+    paths:
+      - 'docs/examples/**'
+      - 'EXAMPLES-INDEX.md'
+      - 'docs/scripts/rebuild-examples-index.sh'
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Idempotencia del índice
+        run: |
+          set -e
+          ./docs/scripts/rebuild-examples-index.sh
+          if ! git diff --exit-code EXAMPLES-INDEX.md; then
+            echo "::error::EXAMPLES-INDEX.md desincronizado. Ejecuta ./docs/scripts/rebuild-examples-index.sh y commitea."
+            exit 1
+          fi
