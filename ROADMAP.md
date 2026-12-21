@@ -506,4 +506,4 @@ Escalar a 30 idiomas x 52 géneros, con 90% coverage y servidor propio si es nec
 **Cambios vs 1.4.0 (S113):** 3.4b cerrada: responsive 320–768 sin scroll horizontal (medido en Chrome headless), Lighthouse ≥ 90 en los 5 (perf 99–100, a11y 100), estados vacíos/error traducidos por micro, `lang` dinámico; CLS de preaching/meditation 0.58/0.37 → ≤ 0.07; chip de timer de meditation con color propio (1.1:1 → AA).
 **Cambios vs 1.3.0 (S112):** 3.4b: tokens de color finales [x], identidad visual de study [x], `docs/brand-assets/` [x]; accesibilidad con avance (`:focus-visible`, contraste AA, `prefers-reduced-motion`, `aria-live`).
 **Cambios vs 1.2.1 (S111):** Fase 3 con `ritmo-study` (3.3b) y sección 3.4b «Interfaz (frontend)» (tokens, identidad study, brand-assets, a11y, responsive, Lighthouse, estados vacíos); F2.0/F2.4/F1.3/F4.3 puestos contra el disco (watermark.py, benchmark, track_state, c2pa, r2_upload, repo pipeline, i18n es/en); «3 micros» → 4 y «3 health_url» → 4; estado de F1/F2/F3 en el resumen ejecutivo.
-**Próxima revisión:** 2026-12-21
+**Próxima revisión:** 2026-12-28
