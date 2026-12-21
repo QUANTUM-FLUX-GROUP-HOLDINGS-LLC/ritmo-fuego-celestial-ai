@@ -1,7 +1,7 @@
 # DEPLOYMENT.md — Cómo se Despliega el Proyecto
 ## Ritmo Fuego Celestial AI
 
-**Versión:** 1.10.0
+**Versión:** 1.11.0
 **Última actualización:** 2026-12-21
 
 ---
@@ -91,6 +91,24 @@ Los 5 `index.html` declaran `og:image` con URL absoluta. Desde S116 cada espacio
 - `404.html` no lleva JSON-LD (no se indexa; el juez lo exige).
 - **Juez nuevo:** `shared/tooling/scripts/validate-jsonld.py` en `ci-global` (step tras `validate-sitemap`) — una única etiqueta JSON-LD por página, JSON válido con `@context` schema.org y `@type`, y `url`/`name`/`description`/`inLanguage`/`publisher`/`license`/`isFamilyFriendly`/`creativeWorkStatus` contra el HTML. Falsable: quitar el bloque de `index.html` → FAIL; cambiar `inLanguage` → FAIL.
 
+**S124 — Content-Security-Policy en `<meta>`, con juez propio en CI.**
+
+- Cada una de las 11 páginas (`/`, `/en/`, 4 `/micros/ritmo-*/`, 4 `index-en.html`, `404.html`) declara exactamente un
+  `<meta http-equiv="Content-Security-Policy" content="…">` justo tras `viewport` — **antes** del primer `stylesheet` y del primer `<script>`,
+  porque un `<meta>` solo gobierna lo que va después. GitHub Pages no permite cabeceras HTTP propias: el `<meta>` es el único artefacto posible.
+- Política de lista cerrada: `default-src 'none'`; `script-src 'self'` + el sha256 del `<script>` inline de cada página (1 en las 5 páginas `-en`:
+  `window.RFC_SHELL_FORCE_LANG = 'en'`); `style-src 'self'` + el sha256 del `<style>` de `404.html`; `img-src 'self' data:` (el favicon es un data-URI);
+  `font-src 'self'` (pila de sistema, sin webfonts); `connect-src` y `media-src` = `'self'` + `https://content.ritmofuegocelestialai.com` (health, catálogos y audio);
+  `base-uri 'self'`; `form-action 'none'`; `object-src 'none'`. Sin `'unsafe-inline'`, sin `'unsafe-eval'`, sin comodines.
+  `frame-ancestors` **no** se declara: en `<meta>` se ignora y sería una promesa muerta (hace falta cabecera: R2 o un proxy delante si algún día se quiere).
+- **Juez nuevo:** `shared/tooling/scripts/validate-csp.py` en `ci-global` (step tras `validate-jsonld`) — un único meta por página y dentro de `<head>`;
+  las directivas fijas; `script-src`/`style-src` con **exactamente** los sha256 de los bloques inline de la página (ni uno de sobra, ni uno de falta —
+  derivado del HTML, no tecleado); `connect-src`/`media-src` = `'self'` + `content_store_base` de `config.json`; y ningún origen fuera de la lista cerrada.
+  Falsable en tres direcciones: quitar el meta de `index.html` → FAIL; manipular un hash en `en/index.html` → FAIL; añadir `'unsafe-inline'` en `404.html` → FAIL.
+- **Verificado en Chrome headless (CDP) contra las páginas servidas en local:** 0 violaciones de CSP en `/`, `/en/`, `404.html`, `ritmo-worship` (es/en),
+  `ritmo-study` (es/en); los 4 micros renderizan catálogo real bajo la política y las páginas `-en` arrancan en `lang="en"` (prueba de que el script inline se ejecuta con su hash).
+- Cambios en cascada: si editas un `<script>` o `<style>` inline en una página, la CSP de esa página cambia con él y el CI lo exige — el step dice el hash que falta.
+
 ### 5.3 Dominio, Pages y DNS (S121)
 
 - **Repo público y Pages:** el repo pasó a público y GitHub Pages quedó habilitado (branch `main`, path `/`); con el plan free, Pages no se puede habilitar en un repo privado (la API devolvía 422). `CNAME` en la raíz del repo = `ritmofuegocelestialai.com` (creado por GitHub al fijar el CNAME por API).
@@ -107,4 +125,4 @@ Los 5 `index.html` declaran `og:image` con URL absoluta. Desde S116 cada espacio
 
 ---
 
-**Versión:** 1.10.0
+**Versión:** 1.11.0

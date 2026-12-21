@@ -1,7 +1,7 @@
 # SECURITY.md — Política de Seguridad
 ## Ritmo Fuego Celestial AI
 
-**Versión:** 1.1.1
+**Versión:** 1.1.2
 **Última actualización:** 2026-11-23
 **Titular:** Ritmo Fuego Celestial AI LLC (Delaware, EE. UU.)
 
@@ -66,8 +66,10 @@ Si encuentras una vulnerabilidad de seguridad en Ritmo Fuego Celestial AI, repó
 ### 3.5 CSP (lista cerrada de orígenes)
 - `repo.ritmofuegocelestialai.com` (GitHub Pages del repo público)
 - `content.ritmofuegocelestialai.com` (content store R2)
-- CDN de i18n (Locize)
+- El CDN de i18n (Locize) solo entrará en la lista cuando exista (F4.1, hoy `i18n/` se sirve desde el propio sitio).
 - Cualquier otro origen queda bloqueado por defecto.
+
+**Artefacto (S124):** cada una de las 11 páginas (`/`, `/en/`, 4 `/micros/ritmo-*/`, 4 `index-en.html`, `404.html`) declara un `<meta http-equiv="Content-Security-Policy">` con lista cerrada — `default-src 'none'`, `script-src 'self'` + sha256 de los bloques inline, `img-src 'self' data:`, `font-src 'self'`, `connect-src`/`media-src` = `'self'` + `https://content.ritmofuegocelestialai.com`, `base-uri 'self'`, `form-action 'none'`, `object-src 'none'`. GitHub Pages no permite cabeceras propias, así que la entrega es `<meta>` (solo gobierna lo que va después: va justo tras `viewport`). `frame-ancestors` no se declara aquí: en `<meta>` se ignora; requeriría cabecera (proxy/R2). El juez `shared/tooling/scripts/validate-csp.py` lo exige en CI (`ci-global`), con los hashes derivados del propio HTML.
 
 ---
 
@@ -144,7 +146,7 @@ Cada track/predicación/meditación lleva:
 
 ---
 
-**Versión:** 1.1.1
+**Versión:** 1.1.2
 **Última actualización:** 2026-11-23
 **Titular:** Ritmo Fuego Celestial AI LLC (Delaware, EE. UU.)
 **Dominio oficial:** https://ritmofuegocelestialai.com

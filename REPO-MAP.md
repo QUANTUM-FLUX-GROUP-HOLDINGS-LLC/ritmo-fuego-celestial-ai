@@ -1,7 +1,7 @@
 # REPO-MAP.md — Árbol del Repositorio Público Comentado
 ## Ritmo Fuego Celestial AI
 
-**Versión:** 1.13.0
+**Versión:** 1.14.0
 **Última actualización:** 2026-12-21
 **Titular:** Ritmo Fuego Celestial AI LLC (Delaware, EE. UU.)
 
@@ -103,6 +103,7 @@ ritmo-fuego-celestial-ai/
 │       │   ├── validate-contracts.py ← JSON vivos vs schemas (S108)
 │       │   └── validate-sitemap.py ← sitemap.xml ↔ hreflang de las páginas (S120); canonical y 404.html (S122)
 │       │   └── validate-jsonld.py  ← JSON-LD de las 10 páginas ↔ HTML (S123)
+│       │   └── validate-csp.py     ← CSP en <meta> de las 11 páginas ↔ HTML, hashes derivados (S124)
 │       └── tests/                   ← Smokes de exit real (CI steps)
 │           ├── smoke-shell.js       ← 8/8: degradación, toggle, idempotencia, built≠vida (S110), en-links (S119)
 │           ├── smoke-micro-worship.js       ← 11/11: boot aislado, i18n, chips, favoritos, vacío (S113)
@@ -172,7 +173,7 @@ ritmo-fuego-celestial-ai/
 
 ---
 
-**Versión:** 1.13.0
+**Versión:** 1.14.0
 **Última actualización:** 2026-12-21
 **Licencia del código:** MIT
 **Licencia del contenido:** CC BY-NC-ND 4.0 + addendum anti-voz
