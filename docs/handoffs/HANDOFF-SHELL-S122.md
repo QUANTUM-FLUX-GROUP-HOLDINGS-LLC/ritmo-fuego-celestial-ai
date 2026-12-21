@@ -52,4 +52,18 @@ Nada de código: la obra SEO técnico está cerrada con sitemap + robots + canon
 
 **La ciento vigésima segunda sesión barrió el último rincón del SEO técnico que no dependía de la consola:** las 10 páginas declaran su canonical autorreferente (la variante `index.html` queda consolidada en la URL del directorio), la raíz gana un `404.html` propio en la paleta del shell y enlaces de vuelta, y el juez `validate-sitemap.py` suma dos comprobaciones falsables probadas en negativo. Cero cambios en JS/CSS; Lighthouse `/` 100/100/93/100; todo instrumento en verde; CI verde; push cuadrado. Lo que queda es la mano del mantenedor: Search Console/Bing y el bucket R2 que despertará a los micros.
 
-Cadena citada para S122: cierre S121 `45e5ad3` → esqueleto S122 `01643f2` → obra S122 = commit `deploy+seo` de esta serie → **cierre S122 = este commit**, cuyo hash verificará S123 contra origin/main en su primer comando.
+Cadena citada para S122: cierre S121 `45e5ad3` → esqueleto S122 `01643f2` → obra S122 `a99f01d` → **cierre S122 = este commit**, cuyo hash verificará S123 contra origin/main en su primer comando.
+
+---
+
+## 7. Verificación en vivo (tras el deploy de Pages, 03:47 UTC)
+
+Medido con `curl` contra `https://ritmofuegocelestialai.com` tras el `pages build and deployment` de `a99f01d` (run 50723424602, success):
+
+- `GET /` → `<link rel="canonical" href="https://ritmofuegocelestialai.com/">`.
+- `GET /en/` → `<link rel="canonical" href="https://ritmofuegocelestialai.com/en/">`.
+- `GET /micros/ritmo-study/index-en.html` → `<link rel="canonical" href="https://ritmofuegocelestialai.com/micros/ritmo-study/index-en.html">`.
+- `GET /no-existe-xyz` → **404** con el HTML propio (`Página no encontrada`), `name="robots" content="noindex"`. Antes: el 404 genérico de GitHub Pages.
+- `GET /404.html` → 200 `text/html; charset=utf-8` (el archivo existe; la ruta inexistente responde 404 con su contenido).
+
+CI de `a99f01d`: `ci-global` success (50723426383) · `security` success (50723426446) · `pages build and deployment` success (50723424602). `git rev-parse --short HEAD origin/main` → `a99f01d` / `a99f01d`, árbol limpio.
