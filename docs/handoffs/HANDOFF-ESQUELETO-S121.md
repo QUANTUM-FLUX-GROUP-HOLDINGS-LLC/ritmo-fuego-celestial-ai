@@ -137,3 +137,18 @@ El mantenedor cambió en GoDaddy los 4 `A` del apex (185.199.108.153 / .109.153 
 - **HTTP (200, GitHub.com):** las 15 rutas del checklist §4 dan 200 — `/`, `/en/`, 4 micros, 4 `index-en.html`, `sitemap.xml` (application/xml), `robots.txt` (text/plain), 3 tarjetas `image/png`. El HTML servido es el nuestro (`<html lang="es">` con `hreflang`).
 - **HTTPS: aún NO.** `curl https://ritmofuegocelestialai.com/` → SSL error 60: el cert que sirve GitHub es `CN=*.github.io` (SAN `*.github.com`, `*.github.io`, `*.githubusercontent.com`), no cubre el dominio. `gh api …/pages` → `https_certificate: null`, `https_enforced: false`, `status: built`. GitHub emite el cert de Let's Encrypt en cuanto ve el DNS (minutos-horas); luego hay que marcar **Enforce HTTPS** en Settings → Pages (o `PUT …/pages -F https_enforced=true` por API).
 - **Estado de la consola (captura del mantenedor):** «Custom domain ritmofuegocelestialai.com — DNS Check in Progress»; «Enforce HTTPS — unavailable … a certificate has not yet been issued for your domain». Coherente con lo medido.
+
+---
+
+## 10. HTTPS cerrado (2026-12-21 02:0x UTC) — cert de Let's Encrypt emitido y Enforce HTTPS activo
+
+Tras el DNS del mantenedor (4 A apex + CNAME www), GitHub emitió el certificado:
+
+- **Cert:** `CN=ritmofuegocelestialai.com`, emisor Let's Encrypt (YR2), SAN `ritmofuegocelestialai.com` + `www.ritmofuegocelestialai.com`, válido 2026-12-21 → 2027-03-21. API: `https_certificate.state: approved`, `domains: [ritmofuegocelestialai.com, www.ritmofuegocelestialai.com]`.
+- **Acción:** `PUT …/pages -F https_enforced=true` → 200; API ahora: `status: built`, `https_enforced: true`, `https_certificate: approved`.
+- **Nota de proceso:** el primer `PUT https_enforced=true` devolvió 404 «The certificate does not exist yet» (a las 02:01 UTC aún no había cert). A las ~02:03 se hizo un PUT con `cname=""` (quitar) y se repuso el cname; la API pasó por `building` → `errored` → `built` y `https_certificate` apareció. Los dos commits de estado intermedios no cambiaron el resultado: el cert ya estaba emitido por GitHub al ver el DNS.
+- **Verificación por HTTPS (15/15 rutas, 200):** `/`, `/en/`, 4 micros, 4 `index-en.html`, `sitemap.xml` (application/xml), `robots.txt` (text/plain), tarjetas `image/png` (og-image, og-image-en, og-image-worship-en).
+- **Redirecciones:** `http://ritmofuegocelestialai.com/` → 301 `https://ritmofuegocelestialai.com/`; `https://www.ritmofuegocelestialai.com/` → 301 al apex `https://`; `http://www.` → 301 `http://ritmofuegocelestialai.com/` (→ https en cadena).
+- **HTML servido:** el nuestro (`<html lang="es">`, title «Ritmo Fuego Celestial AI», meta description de S114).
+
+**Checklist §4 de DEPLOYMENT:** Pages ✅, DNS ✅, HTTPS ✅ — queda solo el alta en Search Console/Bing (necesita cuenta del mantenedor) y, aparte, R2/CORS + `content.*` (sin bucket; credenciales de Cloudflare inválidas en el entorno).
