@@ -54,3 +54,16 @@ Nada de código: el SEO técnico y la transparencia machine-readable están cerr
 **La ciento vigésima tercera sesión convierte una promesa del papel en artefacto:** `SECURITY.md` §4.3 y `COMPLIANCE.md` §1.2 decían «etiquetado machine-readable (JSON-LD)» y no había ni una etiqueta en el sitio. Ahora cada una de las 10 páginas declara su bloque schema.org (`WebSite` el shell, `CollectionPage` los micros), derivado del propio HTML —canonical, title, description, lang—, con publisher, licencia CC BY-NC-ND 4.0 y `creativeWorkStatus: Published`; el 404 queda fuera. Un juez nuevo, `validate-jsonld.py`, lo exige en CI y se probó falsable en dos direcciones. Sin tocar JS/CSS; Lighthouse `/` 100/100/93/100; todo instrumento en verde; push cuadrado.
 
 Cadena citada para S123: cierre S122 `b4e1513` → cierre S123 = este commit, cuyo hash verificará S124 contra origin/main en su primer comando.
+
+---
+
+## 7. Verificación en vivo (tras el deploy de Pages, 04:05 UTC)
+
+Medido con `curl` contra `https://ritmofuegocelestialai.com` tras el `pages build and deployment` de `fa12bdb` (run 50725313674, success):
+
+- `GET /` → JSON-LD `WebSite`, `url` = `https://ritmofuegocelestialai.com/`, `inLanguage: es`, `license` CC BY-NC-ND 4.0, `creativeWorkStatus: Published`.
+- `GET /micros/ritmo-worship/` → JSON-LD `CollectionPage`, `url` = `https://ritmofuegocelestialai.com/micros/ritmo-worship/`, `inLanguage: es`, `license` CC BY-NC-ND 4.0, `creativeWorkStatus: Published`.
+- `GET /micros/ritmo-study/index-en.html` → 1 bloque `application/ld+json`.
+- `GET /no-existe-xyz` → 0 bloques `application/ld+json` (el 404 no se indexa).
+
+CI de `fa12bdb`: `ci-global` success (50725315622) · `security` success (50725315515) · `pages build and deployment` success (50725313674). `git rev-parse --short HEAD origin/main` → `fa12bdb` / `fa12bdb`, árbol limpio.
