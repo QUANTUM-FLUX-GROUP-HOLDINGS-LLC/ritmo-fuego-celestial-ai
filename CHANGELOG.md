@@ -1,5 +1,13 @@
 # CHANGELOG.md — Historial de Versiones del Repo
 
+## [2026-12-21] Serie S123 — JSON-LD (schema.org) en las 10 páginas: etiquetado machine-readable del Art. 50 (EU AI Act) con juez nuevo `validate-jsonld.py` en CI
+
+- **feat(seo+a11y) — JSON-LD en las 10 páginas:** cada página declara exactamente un `<script type="application/ld+json">` — `WebSite` en el shell (`/`, `/en/`) y `CollectionPage` en los 4 micros (es y en) — con `url` = su `canonical`, `name` = `<title>`, `description` = `<meta name="description">`, `inLanguage` = `<html lang>`, `publisher` = `Organization` (Ritmo Fuego Celestial AI LLC), `license` = CC BY-NC-ND 4.0, `isFamilyFriendly: true` y `creativeWorkStatus: "Published"`. Es el etiquetado machine-readable que `SECURITY.md` §4.3 y `COMPLIANCE.md` §1.2 prometían (EU AI Act, Art. 50) y que hasta ahora no existía en disco.
+- **`404.html` sin JSON-LD** (no se indexa; el juez lo exige).
+- **feat(tooling) — `shared/tooling/scripts/validate-jsonld.py`** (step nuevo en `ci-global`, tras `validate-sitemap`): una única etiqueta JSON-LD por página; JSON válido con `@context` schema.org y `@type`; `url`/`name`/`description`/`inLanguage`/`publisher`/`license`/`isFamilyFriendly`/`creativeWorkStatus` contra el HTML. Falsable: quitar el bloque de `index.html` → FAIL; cambiar `inLanguage` → FAIL; ambos restaurados → OK.
+- **Verificación:** `validate-jsonld: OK (10 páginas con JSON-LD, 404 sin JSON-LD)`; `validate-sitemap: OK (10 URLs, 10 páginas con hreflang, canonical ×10, 404.html noindex)`; Lighthouse `/` 100/100/93/100 (el 93 son los health NXDOMAIN, F1.2); resto de instrumentos RC=0 (smokes 8/11/12/14/14 + export 64/64, validate-micro, audit-catalog, validate-contracts 10, runner 43/43, batería OK, lint).
+- **docs cascada:** `DEPLOYMENT.md` 1.10.0 (§5.2: JSON-LD + juez), `ROADMAP.md` 1.16.0, `REPO-MAP.md` 1.13.0, acta `HANDOFF-SHELL-S123.md` v1.0.
+
 ## [2026-12-21] Serie S122 — SEO técnico II: `rel="canonical"` autorreferente en las 10 páginas + `404.html` propio, con dos jueces nuevos en `validate-sitemap.py`
 
 - **feat(seo) — canonical autorreferente:** las 10 páginas (`/`, `/en/`, 4 `/micros/ritmo-*/`, 4 `/micros/ritmo-*/index-en.html`) declaran exactamente un `<link rel="canonical" href="…">` con su URL canónica (= su `<loc>` del sitemap = su `og:url`). La URL con `index.html` (p. ej. `/micros/ritmo-worship/index.html`, que Pages también sirve 200) queda consolidada en la URL del directorio.

@@ -54,6 +54,8 @@ jobs:
         run: python3 shared/tooling/scripts/audit-catalog.py
       - name: validate-sitemap (sitemap.xml ↔ hreflang de las páginas, exit real)
         run: python3 shared/tooling/scripts/validate-sitemap.py
+      - name: validate-jsonld (JSON-LD de las páginas ↔ HTML, exit real)
+        run: python3 shared/tooling/scripts/validate-jsonld.py
       - name: validate-contracts (JSON vivos vs schemas, exit real)
         run: |
           python3 -m pip install --quiet jsonschema

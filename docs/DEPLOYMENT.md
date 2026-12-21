@@ -1,7 +1,7 @@
 # DEPLOYMENT.md — Cómo se Despliega el Proyecto
 ## Ritmo Fuego Celestial AI
 
-**Versión:** 1.9.0
+**Versión:** 1.10.0
 **Última actualización:** 2026-12-21
 
 ---
@@ -86,6 +86,11 @@ Los 5 `index.html` declaran `og:image` con URL absoluta. Desde S116 cada espacio
 - `404.html` en la raíz (Pages lo sirve para cualquier ruta inexistente): `noindex`, sin `hreflang`, sin `canonical`, con enlaces a `/` y `/en/`. No entra al sitemap.
 - El juez `validate-sitemap.py` crece con estas dos comprobaciones: canonical único e igual a la URL canónica y a `og:url`; `404.html` existe, es `noindex`, no declara hreflang y no está en el sitemap. Falsable: quitar el canonical de `index.html` → FAIL; quitar `noindex` de `404.html` → FAIL.
 
+**S123 — JSON-LD (schema.org) en las 10 páginas, con juez propio en CI.**
+- Cada una de las 10 páginas declara exactamente un `<script type="application/ld+json">`: `WebSite` en el shell (`/`, `/en/`) y `CollectionPage` en los 4 micros (es y en), con `url` = su `canonical`, `name` = `<title>`, `description` = `<meta description>`, `inLanguage` = `<html lang>`, `publisher` = `Organization` (Ritmo Fuego Celestial AI LLC), `license` CC BY-NC-ND 4.0, `isFamilyFriendly: true` y `creativeWorkStatus: "Published"`. Es el etiquetado machine-readable que `SECURITY.md` §4.3 y `COMPLIANCE.md` §1.2 prometían (EU AI Act, Art. 50).
+- `404.html` no lleva JSON-LD (no se indexa; el juez lo exige).
+- **Juez nuevo:** `shared/tooling/scripts/validate-jsonld.py` en `ci-global` (step tras `validate-sitemap`) — una única etiqueta JSON-LD por página, JSON válido con `@context` schema.org y `@type`, y `url`/`name`/`description`/`inLanguage`/`publisher`/`license`/`isFamilyFriendly`/`creativeWorkStatus` contra el HTML. Falsable: quitar el bloque de `index.html` → FAIL; cambiar `inLanguage` → FAIL.
+
 ### 5.3 Dominio, Pages y DNS (S121)
 
 - **Repo público y Pages:** el repo pasó a público y GitHub Pages quedó habilitado (branch `main`, path `/`); con el plan free, Pages no se puede habilitar en un repo privado (la API devolvía 422). `CNAME` en la raíz del repo = `ritmofuegocelestialai.com` (creado por GitHub al fijar el CNAME por API).
@@ -102,4 +107,4 @@ Los 5 `index.html` declaran `og:image` con URL absoluta. Desde S116 cada espacio
 
 ---
 
-**Versión:** 1.9.0
+**Versión:** 1.10.0
