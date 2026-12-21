@@ -66,7 +66,7 @@ micros/{micro}/
 ├── metadata.json      # AI disclosure, watermark_id, licencia
 ├── LICENSE-CONTENT.md # CC BY-NC-ND + addendum anti-voz
 └── README.md          # cómo extraer y ejecutar el micro solo
-Nota: el generator/ no vive en el micro — vive en el repo pipeline (ritmo-fuego-celestial-ai-pipeline, §7.1). El micro solo consume el contenido generado vía data/index.json + fetch. No hay assets/ en el micro (los assets visuales están en docs/brand-assets/ y el content store externo). ritmo-preaching añade transcript-engine.js (delta).
+> **Nota:** el `generator/` **no vive en el micro** — vive en el repo pipeline (`ritmo-fuego-celestial-ai-pipeline`, §7.1). El micro solo consume el contenido generado vía `data/index.json` + fetch. No hay `assets/` en el micro (los assets visuales están en `docs/brand-assets/` y el content store externo). `ritmo-preaching` añade `transcript-engine.js` (delta).
 
 ### 2.3 Prohibiciones Absolutas (dentro del espacio micro)
 
