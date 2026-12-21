@@ -126,3 +126,14 @@ Segundo decreto «procede» del mantenedor. El bloqueo de §7 (Pages 422 en repo
 - **Nota de seguridad:** el repo era privado y pasó a público. Escaneo de secretos sobre todo el historial (`git log -p --all`): 0 coincidencias de tokens (`ghp_`, `github_pat_`, `AKIA…`, claves privadas PEM) y 0 líneas `api_token=`, `password=` o `secret=`. Los únicos correos en el repo son buzones de rol (`legal@`, `security@`, `hello@`, `privacy@ritmofuegocelestialai.com`) y las direcciones de commit de Dependabot/`admin@quantumfluxgroupholdings.com`.
 
 **Efecto colateral del CNAME (medido tras el push de `70fef67`):** con `CNAME` = dominio, la URL `quantum-flux-group-holdings-llc.github.io/ritmo-fuego-celestial-ai/` pasa a **301 → `http://ritmofuegocelestialai.com/`** (el parking). Es decir: hasta que el DNS apunte a GitHub, el sitio de Pages se alcanza solo por el dominio (que aún sirve parking) y su certificado TLS para `ritmofuegocelestialai.com` todavía no existe (`curl --resolve` a 185.199.108.153 → SSL error 60: no cert for that hostname; se emite tras el DNS). La verificación de §8 (10 páginas 200, `image/png` en las tarjetas) se hizo **antes** de fijar el CNAME, sobre el html_url de github.io; repetirla por el dominio queda como el primer paso cuando el DNS esté cambiado. CI de `70fef67`: `ci-global` success, `security` success, `pages build and deployment` success.
+
+---
+
+## 9. DNS apuntado por el mantenedor (2026-12-21) — dominio sirviendo el sitio por HTTP; HTTPS pendiente del cert de GitHub
+
+El mantenedor cambió en GoDaddy los 4 `A` del apex (185.199.108.153 / .109.153 / .110.153 / .111.153) y el `CNAME` `www` → `quantum-flux-group-holdings-llc.github.io`; los registros de correo de Proton (MX, SPF, DKIM, DMARC) intactos. Medido después:
+
+- **DNS (8.8.8.8 / 1.1.1.1 / resolver local):** apex → las 4 IPs de GitHub Pages; `www` → CNAME a `quantum-flux-group-holdings-llc.github.io`. Propagado.
+- **HTTP (200, GitHub.com):** las 15 rutas del checklist §4 dan 200 — `/`, `/en/`, 4 micros, 4 `index-en.html`, `sitemap.xml` (application/xml), `robots.txt` (text/plain), 3 tarjetas `image/png`. El HTML servido es el nuestro (`<html lang="es">` con `hreflang`).
+- **HTTPS: aún NO.** `curl https://ritmofuegocelestialai.com/` → SSL error 60: el cert que sirve GitHub es `CN=*.github.io` (SAN `*.github.com`, `*.github.io`, `*.githubusercontent.com`), no cubre el dominio. `gh api …/pages` → `https_certificate: null`, `https_enforced: false`, `status: built`. GitHub emite el cert de Let's Encrypt en cuanto ve el DNS (minutos-horas); luego hay que marcar **Enforce HTTPS** en Settings → Pages (o `PUT …/pages -F https_enforced=true` por API).
+- **Estado de la consola (captura del mantenedor):** «Custom domain ritmofuegocelestialai.com — DNS Check in Progress»; «Enforce HTTPS — unavailable … a certificate has not yet been issued for your domain». Coherente con lo medido.
