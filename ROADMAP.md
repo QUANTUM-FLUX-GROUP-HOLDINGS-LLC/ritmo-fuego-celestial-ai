@@ -50,10 +50,10 @@ Blindar el proyecto legalmente antes de escribir una línea de código público.
 - [x] Badge "AI" definido para la UI (clave `ui_global.badge_ai`).
 - [x] Template de README por descarga. → `docs/README-DOWNLOAD-template.txt`
 - [x] `COMPLIANCE.md` con cumplimiento del Artículo 50.
-- [ ] **Validar ADR 0003 (C2PA)** en un sample real: incrustar manifiesto C2PA en un MP3 de prueba y verificar con un validator oficial (checklist en el propio ADR).
+- [ ] **Validar ADR 0003 (C2PA)** en un sample real: incrustar manifiesto C2PA en un MP3 de prueba y verificar con un validator oficial (checklist en el propio ADR). **No bloqueante para F2.0**: el paso C2PA del pipeline es fail-open con alerta (ver F2.0); esta validación cierra el ADR 0003 como aceptado pleno. Objetivo: cerrar antes de F5 (lanzamiento).
 
 ### Entregables
-- Contratos firmados (PDF escaneado en `legal/contracts/signatures/`).
+- Contratos firmados (PDF escaneado **fuera del repo**, referenciados por hash en `legal/contracts/signatures/README.md`) — el directorio `signatures/` está vacío por diseño (S2026-12-21).
 - Licencias en el repo. ✅
 - ADRs 0002/0003 aceptados. ✅
 - `SECURITY.md` y `COMPLIANCE.md` publicados. ✅
@@ -80,11 +80,16 @@ Configurar los 4 repos, ramas, permisos y estructura base — incluida la infrae
 - [x] `README.md` público.
 - [x] CI de validación (`ci-global.yml`).
 - [x] `index.json` del shell poblado con micros reales (F3). → S01 lo pobló con los 4 slots; F3 les puso contenido (worship S06, preaching S07, meditation S08)
+- [x] `.gitignore` estricto (`node_modules/`, `__pycache__/`, `.env*`, `dist/`, `build/`, logs, coverage, temporales) + untrack de `node_modules/` — S2026-12-21 (el repo tenía `node_modules/` trackeado; `git ls-files node_modules` = 0 tras el fix).
+- [x] Higiene documental: `docs/handoffs/` archivado (167 archivos movidos a `archive/{shell,original,esqueleto,sessions}/`) + `INDEX.md` — S2026-12-21.
+- [x] Split `EXAMPLES-INDEX.md` / `EXAMPLES-CHANGELOG.md` + `docs/scripts/rebuild-examples-index.sh` (idempotente) — S2026-12-21.
+- [x] `docs/legal/contracts/signatures/` documentado como vacío por diseño (`.gitkeep` + `README.md`) — S2026-12-21.
+- [x] Decisión `micros/*` duplicado por vertical (no `_shared/`) documentada en `ARCHITECTURE.md` — S2026-12-21. Revisar si dos verticales convergen, se añade una quinta, o se introduce bundler.
 
 #### 1.2 Content Store (Cloudflare R2)
 - [ ] Crear bucket R2 con estructura `{micro}/{categoría}/{álbum}/{idioma}/{track_id}/`. — verificado S111: `content.ritmofuegocelestialai.com` sigue NXDOMAIN (sin bucket, sin CORS, sin `active` en index.json).
 - [ ] **Configurar CORS del bucket** (origen: dominio del repo/site; métodos GET/HEAD; sin credenciales). Sin CORS, el health check en cliente y la carga de manifests fallan silenciosamente.
-- [ ] Configurar `health.json` por micro (actualizado en cada deploy). — S110: el `health.json` existe en cada micro del repo (`status: built`, versión de `metadata.json`, `last_check` ISO-8601) validado por `validate-contracts.py`; falta subirlo al bucket y pasar a `ok` en el deploy (gated por F1.2).
+- [ ] Configurar `health.json` por micro (actualizado en cada deploy). — S110: el `health.json` existe en cada micro del repo (`status: built`, versión de `metadata.json`, `last_check` ISO-8601) validado por `validate-contracts.py`, pero es **ESTÁTICO** (escrito a mano, `last_check` decorativo; verificado S2026-12-21: `maintenance.js` raíz no lo toca, los 4 tienen `last_check` idéntico). Falta: subirlo al bucket, pasar a `ok` en el deploy, y hacer que `maintenance.js` o el pipeline lo actualice (gated por F1.2).
 - [ ] Configurar backup frío en Backblaze B2 y backup local cifrado.
 
 #### 1.3 Repo de Pipeline (`ritmo-fuego-celestial-ai-pipeline`)
@@ -112,6 +117,18 @@ Configurar los 4 repos, ramas, permisos y estructura base — incluida la infrae
 - [ ] `sync-to-public.yml` (maestro → público).
 - [x] `scheduled-healthcheck.yml` (cron cada 45 min, separado del CI).
 - [ ] Tokens de menor privilegio.
+
+**Workflows existentes (estado a 2026-12-21):**
+
+| Workflow | Propósito | Estado |
+|---|---|---|
+| `ci-global.yml` | Validación global (20+ steps: JSON, timeline, smokes, eslint, stylelint, depcruise, CSP, JSON-LD, sitemap, contratos) | ✅ activo |
+| `scheduled-healthcheck.yml` | Cron cada 45 min (ping `health_url` de micros `active`) | ✅ activo (sin URLs que vigilar hasta F1.2) |
+| `security.yml` | Secret scanning + dependency checks | ✅ activo (TODO F0.3: Scorecard, Dependabot) |
+| `validate-examples-index.yml` | Idempotencia `EXAMPLES-INDEX.md` ↔ `docs/examples/` | ✅ activo — S2026-12-21 |
+| `validate-legal-i18n.yml` | JSON i18n global + `_meta.source` | ✅ activo |
+| `validate-manifests.yml` | Formato de manifiestos de micros | ✅ activo |
+| `validate-timeline.yml` | Timelines de `docs/examples/**` (susceptibles) | ✅ activo |
 
 ### Criterio de Aceptación
 - [ ] Los 4 repos existen y están configurados con PR-only.
@@ -162,7 +179,7 @@ Construir el pipeline de generación para los 3 tipos de contenido (worship, pre
 
 #### 2.4 Lógica Compartida (`pipeline/shared/`)
 - [ ] `compute-hashes.js` (hashes separados: audio, video, image).
-- [x] `pipeline/shared/r2_upload.py` (subida a Cloudflare R2; fail-open con alerta — el nombre JS previsto se realizó en Python, repo pipeline).
+- [x] `pipeline/shared/r2_upload.py` (subida a Cloudflare R2; fail-open con alerta — el nombre JS previsto se realizó en Python, repo pipeline). **Nota de arquitectura:** el pipeline es mixto JS + Python — orquestación/generación en JS (`generate*.js`), watermark (AudioSeal/torch) y R2 upload (boto3) en Python; contrato stdin/stdout entre ambos. Pendiente: ADR que lo formalice.
 - [ ] `generate-metadata.js` (metadata.json con version + hashes + watermark_id + changelog; valida contra `metadata.schema.json`).
 - [ ] `validate-text.js` (límite 10,000 caracteres).
 - [ ] `trim-changelog.js` (recorte de changelog a las últimas 10 entradas; historial en git).
@@ -235,6 +252,8 @@ La interfaz es el `index.html` + `styles.css` + `script.js` de cada micro (sin f
 - [x] Los tres linters integrados a `ci-global.yml` (S109) con `npm ci` sobre `package.json` raíz (solo devDeps de lint) y `package-lock.json` commiteado — cierra el TODO(F1/F3) de S108.
 - [x] `validate-micro.sh` integrado a `ci-global.yml` (S06).
 - [x] `validate-sitemap.py` integrado a `ci-global.yml` (S120): sitemap.xml ↔ hreflang de las 10 páginas, exit real.
+- [x] `validate-examples-index.yml` (workflow aparte, patrón `validate-*.yml`): idempotencia `EXAMPLES-INDEX.md` ↔ `docs/examples/` — S2026-12-21. Se dispara solo cuando cambian `docs/examples/**`, `EXAMPLES-INDEX.md` o `docs/scripts/rebuild-examples-index.sh`.
+- [x] Decisión `micros/*` duplicado por vertical (no `_shared/`): documentada en `ARCHITECTURE.md` — S2026-12-21. Criterios de revisión: dos verticales convergen, se añade una quinta, o se introduce bundler.
 
 ### Criterio de Aceptación
 - [x] Cada micro se extrae y funciona solo, con y sin shell (verificado con `validate-micro.sh` y aislamiento empírico).
@@ -306,13 +325,14 @@ Lanzar el MVP con 5 idiomas x 5 géneros-piloto x 4 verticales (study llega en �
 - [ ] Publicar en R2 con `metadata.json` (hashes + watermark_id).
 - [ ] Commit de metadata al repo público; CI verde.
 - [ ] **Auditoría de muestra:** watermark en 10 audios aleatorios (confianza ≥ 0.90) antes del anuncio.
-- [ ] 🆕 **Analítica privacy-first** (Plausible/PostHog self-hosted) instrumentada desde el día 1 — sin ella, la métrica "1,000 usuarios" es invisible.
+- [ ] 🆕 **Analítica privacy-first** (Plausible/PostHog self-hosted) instrumentada desde el día 1 — sin ella, la métrica "1,000 usuarios" es invisible. **Pendiente: ADR que decida proveedor** (Plausible vs PostHog) antes de F5.2.
 
 #### 5.3 Micros Funcionales
 - [ ] `ritmo-worship` con 5 géneros x 5 idiomas.
 - [ ] `ritmo-preaching` con 5 idiomas.
 - [ ] `ritmo-meditation` con 5 idiomas.
 - [ ] Shell con health check y degradación elegante.
+- **`ritmo-study` se despliega en F6.5** (no en F5): el micro está construido desde S107 (F3.3b) y tiene `health.json`, pero su audio bíblico requiere traducciones PD de la tabla ADR 0004 §4 y el pipeline de study (F6.5) — por eso el MVP cuenta 3 micros desplegados (worship, preaching, meditation) y 4 construidos. La tabla de Métricas de Éxito refleja "Micros: 3" en MVP y "Micros: 4" en Escala.
 
 #### 5.4 Promoción
 - [ ] Video manifiesto de 60 s (voz original + subtítulos en 5 idiomas).
@@ -468,8 +488,9 @@ Escalar a 30 idiomas x 52 géneros, con 90% coverage y servidor propio si es nec
 
 ---
 
-**Versión:** 1.17.0
+**Versión:** 1.18.0
 **Última actualización:** 2026-12-21
+**Cambios vs 1.17.0 (S2026-12-21):** revisión del roadmap + higiene del repo: F0.1 (entregable de `signatures/` corregido: vacío por diseño, firmas fuera del repo); F0.4 (C2PA: validación oficial no bloqueante para F2.0, objetivo antes de F5); F1.1 (tareas de higiene de la sesión: `.gitignore` estricto + untrack `node_modules`, archivo de handoffs + `INDEX.md`, split `EXAMPLES-INDEX.md`/`EXAMPLES-CHANGELOG.md` + script idempotente, `signatures/` documentado, decisión `micros/*` duplicado); F1.2 (health.json: ESTÁTICO, `last_check` decorativo, `maintenance.js` no lo toca); F1.7 (tabla consolidada de workflows: 7 activos); F2.4 (nota pipeline mixto JS+Python, ADR pendiente); F3.5 (`validate-examples-index.yml` + decisión micros duplicados); F5.2 (ADR analítica pendiente); F5.3 (`ritmo-study` diferido a F6.5: MVP 3 micros desplegados, 4 construidos).
 **Cambios vs 1.16.0 (S124):** CSP en `<meta http-equiv="Content-Security-Policy">` en las 11 páginas (lista cerrada: `default-src 'none'`, `script-src 'self'` + sha256 de los `<script>` inline, `style-src 'self'` + sha256 del `<style>` de 404, `img-src 'self' data:`, `connect-src`/`media-src` = `'self'` + `https://content.ritmofuegocelestialai.com`, `frame-ancestors` NO en meta); juez nuevo `validate-csp.py` en `ci-global` (falsable); `DEPLOYMENT.md` 1.11.0; `REPO-MAP.md` 1.14.0; Chrome headless: 0 violaciones CSP; `SECURITY.md` §3.5 pasa de promesa a artefacto.
 **Cambios vs 1.15.0 (S123):** JSON-LD schema.org en las 10 páginas (`WebSite` en el shell, `CollectionPage` en los 4 micros; `url` = canonical, `name` = title, `description` = meta, `inLanguage` = lang, `publisher` Organization, `license` CC BY-NC-ND 4.0) — el etiquetado machine-readable del Art. 50 (EU AI Act) que SECURITY §4.3 y COMPLIANCE §1.2 prometían; `404.html` sin JSON-LD; juez nuevo `validate-jsonld.py` en `ci-global` (falsable); `DEPLOYMENT.md` 1.10.0; `REPO-MAP.md` 1.13.0; Lighthouse `/` 100/100/93/100.
 **Cambios vs 1.14.0 (S122):** SEO técnico II — `<link rel="canonical">` autorreferente en las 10 páginas (idéntico a su `<loc>` del sitemap y a su `og:url`); `404.html` propio en la raíz (`noindex`, sin hreflang, sin canonical, enlaces a `/` y `/en/`); `validate-sitemap.py` con dos jueces nuevos (canonical único y correcto; `404.html` existe, noindex, fuera del sitemap); `DEPLOYMENT.md` 1.9.0; `REPO-MAP.md` 1.12.0; Lighthouse: `/` 100/100/93/100 (el 93 son los health NXDOMAIN, F1.2).
