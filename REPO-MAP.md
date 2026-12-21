@@ -1,8 +1,8 @@
 # REPO-MAP.md — Árbol del Repositorio Público Comentado
 ## Ritmo Fuego Celestial AI
 
-**Versión:** 1.10.0
-**Última actualización:** 2026-12-20
+**Versión:** 1.11.0
+**Última actualización:** 2026-12-21
 **Titular:** Ritmo Fuego Celestial AI LLC (Delaware, EE. UU.)
 
 > Este archivo es el mapa del repo público. La regla de canonicidad es VISION.md v1.2.1 (§6.11): una sola versión vigente por documento; las versiones muertas van a `docs/history/` con sufijo `-ARCHIVED`.
@@ -41,6 +41,7 @@ ritmo-fuego-celestial-ai/
 ├── en/index.html                    ← Shell en inglés (S118): <base href="/"> + FORCE_LANG='en', og:image → og-image-en.png; S119: RFC_SHELL_EN_LINKS → index-en.html de los micros
 ├── sitemap.xml                       ← S120: 10 URLs (5 es + 5 en) con xhtml:link alternates; derivado de los hreflang de cada página
 ├── robots.txt                        ← S120: Allow / + Sitemap apuntando al sitemap.xml
+├── CNAME                             ← S121: ritmofuegocelestialai.com — dominio de GitHub Pages (creado por la API al fijar el cname)
 ├── styles.css                       ← Estilos SOLO del shell (neutral)
 ├── script.js                        ← Routing + render de lista de micros
 ├── engine.js                        ← Capa de salud GLOBAL: pings paralelos, timeout 5 s
@@ -169,7 +170,7 @@ ritmo-fuego-celestial-ai/
 
 ---
 
-**Versión:** 1.10.0
-**Última actualización:** 2026-12-20
+**Versión:** 1.11.0
+**Última actualización:** 2026-12-21
 **Licencia del código:** MIT
 **Licencia del contenido:** CC BY-NC-ND 4.0 + addendum anti-voz

@@ -104,3 +104,23 @@ Sesión abierta por decreto «procede en orden» del mantenedor. Todo valor sale
 - **Dominio:** `ritmofuegocelestialai.com` resuelve (15.197.148.33 / 3.33.130.190; NS `ns73/ns74.domaincontrol.com`, GoDaddy, expira 2029-10-20) y sirve el **lander de parking de GoDaddy**: `GET /` → 200 `text/html` 114 bytes con `window.location.href="/lander"`; `/lander` → HTML de parking (`window.LANDER_SYSTEM="PW"`, `lander_type=parkweb`). El `/sitemap.xml` del dominio es el del parking (1 `<url>` → `/lander`), no el nuestro; `/robots.txt` es el del parking (`LLM-Policy: /llms.txt`), no el nuestro. `curl -I` de las 15 rutas (10 páginas, sitemap, robots, 5 tarjetas) da 200 **por catch-all del parking**; las tarjetas responden `text/html`, no `image/png` → las comprobaciones del checklist §4 no pueden pasar mientras el DNS siga en parking.
 - **`content.ritmofuegocelestialai.com`:** NXDOMAIN (sin bucket R2). Las credenciales de Cloudflare del entorno no son válidas (`/user/tokens/verify` → 1000 Invalid API Token) → el bucket + CORS sigue siendo consola del mantenedor.
 - **Contradicción de disco detectada (no corregida en esta sesión):** `ROADMAP.md` F1.1 marca `[x]` «Repo público creado y conectado» y «Rama `main` única con PR-only (branch protection)», pero la API dice `private: true` y branch protection 403. El resumen ejecutivo lo repite («repo público y pipeline vivos»). Queda como deuda para el mantenedor: o se hace público el repo (entonces Pages gratis se puede habilitar), o se corrige la casilla.
+
+---
+
+## 8. S121 — obra ejecutada (2026-12-21): el repo se hace público, Pages nace, CNAME apunta al dominio
+
+Segundo decreto «procede» del mantenedor. El bloqueo de §7 (Pages 422 en repo privado con plan free) se resuelve por la vía que el propio ROADMAP F1.1 ya daba por hecha: repo **público**.
+
+| # | Acción | Resultado medido |
+|---|---|---|
+| 1 | `PATCH repos/.../ritmo-fuego-celestial-ai -F private=false` | `private: false`, `visibility: public` |
+| 2 | `POST repos/.../pages` (source branch `main`, path `/`) | 201 → `html_url: https://quantum-flux-group-holdings-llc.github.io/ritmo-fuego-celestial-ai/`, `status: built`, `https_enforced: true` |
+| 3 | `PUT repos/.../pages -f cname=ritmofuegocelestialai.com` | `cname: ritmofuegocelestialai.com`; GitHub crea `CNAME` (commit `ca3de4b`, autor `admin@quantumfluxgroupholdings.com`) — `pull --rebase` local, HEAD `ca3de4b` |
+| 4 | `PUT repos/.../branches/main/protection` (required_status_checks `validate`, PR, enforce_admins false) | 200 — `required_status_checks: ["validate"]` (antes 403 por repo privado) |
+| 5 | CI de `ca3de4b` | `ci-global` success · `security` success · `pages build and deployment` success |
+
+**Verificación en vivo contra la URL de Pages (no contra el dominio, que sigue en parking):**
+
+- 4 `index-en.html` → 200 `text/html`; `/` y `/en/` → 200 `text/html`; `/sitemap.xml` → 200 `application/xml` con **10 `<url>`** (el nuestro, no el del parking); `/robots.txt` → 200 `text/plain` (el nuestro, `Sitemap: https://ritmofuegocelestialai.com/sitemap.xml`); `og-image.png` y `og-image-en.png` → 200 **`image/png`**.
+- **Lo que falta y es solo DNS (mano del mantenedor en GoDaddy, NS `ns73/ns74.domaincontrol.com`):** `ritmofuegocelestialai.com` sigue resolviendo a 3.33.130.190 / 15.197.148.33 (parking) y sirviendo el lander. Apuntar el apex a GitHub Pages (A 185.199.108.153 / .109.153 / .110.153 / .111.153) y `www` como CNAME a `quantum-flux-group-holdings-llc.github.io`; después, en GitHub → Settings → Pages, esperar la verificación del dominio y marcar Enforce HTTPS (hoy `https_enforced` está en true sobre el html_url de github.io; con el CNAME el certificado se emite tras el DNS). `content.ritmofuegocelestialai.com` sigue NXDOMAIN (R2/CORS, sin credenciales válidas de Cloudflare en el entorno).
+- **Nota de seguridad:** el repo era privado y pasó a público. Escaneo de secretos sobre todo el historial (`git log -p --all`): 0 coincidencias de tokens (`ghp_`, `github_pat_`, `AKIA…`, claves privadas PEM) y 0 líneas `api_token=`, `password=` o `secret=`. Los únicos correos en el repo son buzones de rol (`legal@`, `security@`, `hello@`, `privacy@ritmofuegocelestialai.com`) y las direcciones de commit de Dependabot/`admin@quantumfluxgroupholdings.com`.

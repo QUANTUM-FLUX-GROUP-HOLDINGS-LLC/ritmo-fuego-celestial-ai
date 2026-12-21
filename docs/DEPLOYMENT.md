@@ -1,8 +1,8 @@
 # DEPLOYMENT.md — Cómo se Despliega el Proyecto
 ## Ritmo Fuego Celestial AI
 
-**Versión:** 1.6.0
-**Última actualización:** 2026-12-20
+**Versión:** 1.7.0
+**Última actualización:** 2026-12-21
 
 ---
 
@@ -39,11 +39,11 @@ El deploy del *sitio* no cambia: los micros hacen fetch de manifests; contenido 
 ## 4. Primer despliegue (checklist F1)
 
 - [ ] Bucket R2 creado + CORS (origen del repo, GET/HEAD).
-- [ ] GitHub Pages habilitado en el repo público (branch main, root).
-- [ ] DNS del dominio apuntando (ritmofuegocelestialai.com).
+- [x] GitHub Pages habilitado en el repo público (branch main, root). — S121: repo hecho público (el plan free no admite Pages en privado), Pages habilitado, `CNAME` = `ritmofuegocelestialai.com`, `https_enforced`. Sitio vivo en `https://quantum-flux-group-holdings-llc.github.io/ritmo-fuego-celestial-ai/` (200 en las 10 páginas, `sitemap.xml` 10 URLs, tarjetas `image/png`); `https://ritmofuegocelestialai.com/` sigue en parking GoDaddy hasta el cambio de DNS.
+- [ ] DNS del dominio apuntando (ritmofuegocelestialai.com). — S121: el apex resuelve a 3.33.130.190 / 15.197.148.33 (parking GoDaddy, NS ns73/ns74.domaincontrol.com). Para Pages: apex A 185.199.108.153 / 185.199.109.153 / 185.199.110.153 / 185.199.111.153 + `www` CNAME `quantum-flux-group-holdings-llc.github.io`; luego verificar dominio y Enforce HTTPS en Settings → Pages.
 - [ ] Monitor externo configurado sobre shell + 4 health_url.
 - [ ] Secrets del repo pipeline: R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET, PUBLIC_REPO_TOKEN.
-- [ ] Branch protection en main (PR + CI) en los 4 repos.
+- [ ] Branch protection en main (PR + CI) en los 4 repos. — S121: `ritmo-fuego-celestial-ai` con required_status_checks `validate` + PR (PUT 200 tras hacerse público el repo).
 
 ## 5. Dominio y DNS
 
@@ -80,6 +80,13 @@ Los 5 `index.html` declaran `og:image` con URL absoluta. Desde S116 cada espacio
 - **Juez:** `shared/tooling/scripts/validate-sitemap.py` en `ci-global` — comprueba XML válido, que cada `<loc>` tiene archivo en disco, que los alternates coinciden exactamente con los de la página y que ninguna página con `hreflang` queda fuera del sitemap. Si se añade una página con `hreflang`, el CI falla hasta que entre al sitemap.
 - Comprobación tras el deploy: `curl -I https://ritmofuegocelestialai.com/sitemap.xml` → 200 `application/xml`; `curl -I …/robots.txt` → 200. Alta en Google Search Console / Bing cuando el dominio apunte (checklist §4).
 
+### 5.3 Dominio, Pages y DNS (S121)
+
+- **Repo público y Pages:** el repo pasó a público y GitHub Pages quedó habilitado (branch `main`, path `/`); con el plan free, Pages no se puede habilitar en un repo privado (la API devolvía 422). `CNAME` en la raíz del repo = `ritmofuegocelestialai.com` (creado por GitHub al fijar el CNAME por API).
+- **Sitio vivo hoy:** `https://quantum-flux-group-holdings-llc.github.io/ritmo-fuego-celestial-ai/` — 200 en las 10 páginas, `sitemap.xml` con 10 `<url>`, `robots.txt` propio, tarjetas `og-image*.png` servidas como `image/png`.
+- **Dominio:** `ritmofuegocelestialai.com` sigue aparcado en GoDaddy (A 3.33.130.190 / 15.197.148.33; NS `ns73/ns74.domaincontrol.com`) y sirve el lander de parking. Para apuntarlo a Pages: apex → A `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`; `www` → CNAME `quantum-flux-group-holdings-llc.github.io`. Después: Settings → Pages → verificar dominio y **Enforce HTTPS** (el certificado se emite tras el DNS).
+- **Branch protection:** activa en `main` con required_status_checks `validate` + PR (era 403 en privado).
+
 ## 6. Entornos
 
 - **Producción:** el repo público + R2. Sin staging de sitio (el staging es de texto, no de runtime).
@@ -87,4 +94,4 @@ Los 5 `index.html` declaran `og:image` con URL absoluta. Desde S116 cada espacio
 
 ---
 
-**Versión:** 1.6.0
+**Versión:** 1.7.0

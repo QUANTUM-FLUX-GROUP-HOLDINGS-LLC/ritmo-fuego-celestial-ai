@@ -1,5 +1,15 @@
 # CHANGELOG.md — Historial de Versiones del Repo
 
+## [2026-12-21] Serie S121 — repo público, GitHub Pages vivo y `CNAME` al dominio (el bloqueo de S120 era Pages, no DNS)
+
+- **chore(repo) — el repo pasa a público:** `PATCH repos/.../ritmo-fuego-celestial-ai -F private=false` → `visibility: public`. Con el plan free, Pages no se puede habilitar en un repo privado (la API devolvía 422 «Your current plan does not support GitHub Pages for this repository») y branch protection devolvía 403. El ROADMAP F1.1 ya lo daba por público: ahora lo es de verdad.
+- **feat(deploy) — GitHub Pages habilitado** (branch `main`, path `/`): `html_url https://quantum-flux-group-holdings-llc.github.io/ritmo-fuego-celestial-ai/`, `status: built`, `https_enforced: true`.
+- **feat(deploy) — `CNAME` = `ritmofuegocelestialai.com`:** fijado por API (`PUT .../pages -f cname=...`); GitHub creó el archivo `CNAME` (commit `ca3de4b`). `https://ritmofuegocelestialai.com/` sigue en parking GoDaddy (A 3.33.130.190 / 15.197.148.33) hasta el cambio de DNS del mantenedor (apex A 185.199.108-111.153, `www` CNAME `quantum-flux-group-holdings-llc.github.io`).
+- **chore(repo) — branch protection en `main`:** `required_status_checks: ["validate"]` + PR (era 403 en privado).
+- **Verificación en vivo contra la URL de Pages:** `/` y `/en/` 200 text/html · 4 `index-en.html` 200 text/html · `sitemap.xml` 200 application/xml con 10 `<url>` · `robots.txt` 200 text/plain (el propio) · `og-image.png` y `og-image-en.png` 200 `image/png`. CI de `ca3de4b`: `ci-global` success · `security` success · `pages build and deployment` success.
+- **docs cascada:** `DEPLOYMENT.md` 1.7.0 (§5.3 dominio/Pages/DNS, checklist §4 actualizado), `ROADMAP.md` 1.13.0 (F1.1 anotado), `REPO-MAP.md` 1.11.0 (línea `CNAME`), `HANDOFF-ESQUELETO-S121.md` §7–§8, sin cambios en HTML/CSS/JS → Lighthouse sin re-medir (idéntico a S120).
+- **Escaneo de secretos (repo pasa a público):** `git log -p --all` → 0 tokens (`ghp_`, `github_pat_`, `AKIA…`, claves PEM) y 0 `api_token=`/`password=`/`secret=`; correos = buzones de rol.
+
 ## [2026-12-20] Serie S120 — SEO técnico: `sitemap.xml` (10 URLs con `xhtml:link` alternates) + `robots.txt`, juez `validate-sitemap.py` en CI
 
 - **feat(seo) — `sitemap.xml` en la raíz:** 10 `<url>` — las 5 páginas en español y sus 5 versiones en inglés (shell `/` ↔ `/en/`, 4 micros `…/ritmo-*/` ↔ `…/ritmo-*/index-en.html`) —, cada una con `<loc>` y los tres `<xhtml:link rel="alternate">` (`es`, `en`, `x-default`) idénticos a los `<link rel="alternate" hreflang>` de la propia página. **Derivado, no autoridad:** generado leyendo los HTML.
