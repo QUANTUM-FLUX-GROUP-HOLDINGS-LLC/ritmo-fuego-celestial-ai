@@ -3,11 +3,12 @@
 ## 1. Propósito y Misión
 
 ### 1.1 Qué es este repositorio
-Ritmo Fuego Celestial AI es un repositorio de contenido cristiano **100% generado por inteligencia artificial**, disponible en **30 idiomas** y organizado en **tres micros independientes** desplegados tras un **shell global**:
+Ritmo Fuego Celestial AI es un repositorio de contenido cristiano **100% generado por inteligencia artificial**, disponible en **30 idiomas** (meta F6; hoy **es/en** en UI, 5 idiomas core en F4) y organizado en **cuatro micros construidos** (worship, preaching, meditation, study — tres desplegados en MVP, `ritmo-study` desplegable en F6.5) tras un **shell global**:
 
 - **`ritmo-worship`**: música de adoración en **52 géneros** (Afrobeats, Trap, Bachata, Gospel, etc.)
 - **`ritmo-preaching`**: predicaciones de **20-40 minutos** en 30 idiomas
 - **`ritmo-meditation`**: meditaciones guiadas de **3-7 minutos** con voz suave y silencios, para reflexión y descanso
+- **`ritmo-study`**: estudio teológico expositivo en series + audio bíblico de dominio público (ADR 0004; micro construido S107, desplegable en F6.5)
 
 ### 1.2 Misión
 "La AI trabajando para el Reino de Dios."
@@ -30,7 +31,7 @@ El modelo mental del producto es la analogía del Papa hablando en latín: la vo
 ## 2. Arquitectura: Tres Micros Independientes + Un Shell
 
 ### 2.1 Principio Rector
-El repositorio se organiza en **cuatro piezas**: tres micros independientes y **un shell global**.
+El repositorio se organiza en **cuatro piezas**: **cuatro micros construidos** (worship, preaching, meditation, study — tres desplegados en MVP, `ritmo-study` en F6.5) y **un shell global**.
 
 | Micro | Propósito | Tono | Duración | Identidad visual |
 |-------|-----------|------|----------|------------------|
@@ -50,29 +51,22 @@ Cada micro es una **unidad autónoma, extraíble y funcional por sí misma**, co
 ```
 micros/{micro}/
 ├── config.json        # rutas (repo_base, content_store_base, shared_i18n_base)
-├── index.html         # entry point propio
+├── index.html         # entry point propio (es)
+├── index-en.html      # página estática en inglés (S119)
 ├── styles.css         # CSS interno, sin imports globales
 ├── script.js          # JS interno, sin imports globales
 ├── engine.js          # motor de render propio
 ├── maintenance.js     # motor de mantenimiento propio
 ├── router.js          # navegación interna
-├── generator/         # generador interno del micro
-│   ├── generate-{tipo}.js
-│   ├── audio-engine.js
-│   ├── video-engine.js       # solo ritmo-worship (Remotion/FFmpeg)
-│   ├── lyrics-engine.js      # solo ritmo-worship
-│   ├── image-engine.js
-│   ├── folder-builder.js
-│   └── manifest-updater.js
-├── i18n/              # 30 archivos JSON (UI del micro)
+├── health.json        # health estático (status, versión, last_check) — se sube al bucket en F1.2
+├── i18n/              # 30 archivos JSON (UI del micro); hoy es/en
 ├── data/              # catálogo de contenido
 │   ├── index.json     # índice liviano
 │   └── {categoría}/{álbum}/manifest.json
-├── assets/
 ├── metadata.json      # AI disclosure, watermark_id, licencia
 ├── LICENSE-CONTENT.md # CC BY-NC-ND + addendum anti-voz
 └── README.md          # cómo extraer y ejecutar el micro solo
-```
+Nota: el generator/ no vive en el micro — vive en el repo pipeline (ritmo-fuego-celestial-ai-pipeline, §7.1). El micro solo consume el contenido generado vía data/index.json + fetch. No hay assets/ en el micro (los assets visuales están en docs/brand-assets/ y el content store externo). ritmo-preaching añade transcript-engine.js (delta).
 
 ### 2.3 Prohibiciones Absolutas (dentro del espacio micro)
 
@@ -149,8 +143,11 @@ La única frontera permitida entre shell y micros es **HTTP + JSON**:
 ├── maintenance.js       ← health check periódico + mensaje de mantenimiento
 ├── index.json           ← registro de micros + health_url por micro
 ├── config.json          ← repo_base + content_store_base
-└── i18n/                ← SOLO shell: título, error global, msg. mantenimiento
-```
+├── en/index.html        ← shell en inglés (S118)
+├── 404.html             ← página no encontrada propia (S122)
+├── sitemap.xml          ← 10 URLs con hreflang (S120)
+├── robots.txt           ← Allow / + Sitemap (S120)
+└── i18n/                ← SOLO shell: título, error global, msg. mantenimiento Más los archivos SEO/seguridad S118-S124 (ver ROADMAP F3.4b): en/index.html, 404.html, sitemap.xml, robots.txt, JSON-LD y CSP en las 11 páginas.
 
 #### 2.6.4 Criterio de aceptación del shell
 
@@ -197,8 +194,8 @@ content-store/{micro}/{categoría}/{álbum}/{idioma}/{track_id}/
 
 **Regla:** esta carpeta se puede copiar a otro repo, a un USB, o a Archive.org, y funciona sola.
 
-### 3.3 Generador Interno por Micro
-Cada micro tiene su propio `generator/` interno. No comparte código con otros micros. **La duplicación es el precio de la independencia.**
+### 3.3 Generador en el Repo Pipeline (no en el micro)
+El generador **vive en el repo pipeline** (`ritmo-fuego-celestial-ai-pipeline`, §7.1), no en los micros. Cada micro **consume** el contenido generado vía manifiestos (`data/index.json` + fetch al content store). La duplicación de código entre micros aplica al **runtime** (`engine.js`, `styles.css`, `script.js`), no al generador. El pipeline es **mixto JS + Python**: orquestación/generación en JS, watermark (AudioSeal/torch) y R2 upload (boto3) en Python, con contrato stdin/stdout entre ambos (ADR pendiente, ROADMAP F2.4).
 
 ### 3.4 Video con Plantillas (Remotion/FFmpeg)
 El video-engine.js usa plantillas con Remotion/FFmpeg, no IA generativa de video. Es más barato, más rápido, más controlable, y coherente con el modelo gratis + donación.
@@ -261,7 +258,7 @@ Si un micro falla, el shell lo detecta, oculta su URL y muestra solo los micros 
 ### 5.2 Escenarios
 - `ritmo-worship` falla → se muestran `ritmo-preaching` y `ritmo-meditation`.
 - `ritmo-preaching` falla → se muestran `ritmo-worship` y `ritmo-meditation`.
-- Los 3 fallan → mensaje global de mantenimiento.
+- Los micros desplegados fallan (hoy 3 en MVP; 4 cuando study se despliegue en F6.5) → mensaje global de mantenimiento.
 - Un micro se recupera → aparece automáticamente en el próximo ciclo de health check (30-60 s). No existe "recuperación automática < 60 s" garantizada: es re-detección, no autocuración.
 
 ### 5.3 Implementación
@@ -310,7 +307,7 @@ Son implementaciones distintas que **no comparten código** (regla §2.6.2). Se 
 - **Contrato marco (Nivel 1):** `legal/contracts/LEVEL-1-REVIEWER-CONTRACT.md` — incluye checkpoint doctrinal (doble firma).
 - **Anexos (5):** `legal/contracts/annexes/{SPANISH,ENGLISH,PORTUGUESE,CHINESE,HINDI}-APPENDIX.md`.
 - **Nivel 2:** `legal/volunteer-agreements/LEVEL-2-VOLUNTEER-AGREEMENT.md` (ar, fr, ru, ja, de).
-- Firmas PDF: en `legal/contracts/signatures/` (nunca en branches de trabajo).
+- Firmas PDF: **fuera del repo**, referenciadas por hash en `legal/contracts/signatures/README.md` — el directorio está vacío por diseño (S2026-12-21, ROADMAP F0.1).
 - Metadata `_meta` incluye `contract_ref` + `anexo_ref`.
 
 ### 6.6 Confidencialidad
@@ -354,7 +351,7 @@ Una sola versión vigente por documento. Versiones muertas se archivan en `docs/
 
 ### 7.1 Repo de Pipeline (Privado)
 Contiene:
-- `pipeline/` (lógica de generación, incluido `pipeline/audio/watermark.py`)
+- `pipeline/` (lógica de generación: `audio/watermark.py`, `audio/c2pa.py`, `audio/derive.py`, `shared/track-state.js`, `shared/r2_upload.py`, `tests/audio/test_benchmark_40min.py` — mixto JS + Python)
 - `.github/workflows/` (workflows de publicación)
 - `config/` (géneros, idiomas, `watermark.json`)
 - Secrets (R2, PUBLIC_REPO_TOKEN)
@@ -389,13 +386,14 @@ El pipeline de publicación corre en GitHub Actions durante el MVP. Sin infraest
 
 ### 8.3 Flujo del Workflow
 1. `workflow_dispatch` con inputs (album_id, version, genre, language).
-2. Generación de contenido (audio, video, image, lyrics).
-3. Cálculo de hashes (`compute-hashes.js`).
-4. Watermarking forense del audio (ver §9.1) — fail-closed.
-5. Generación de `metadata.json` (con `watermark_id` en el 100%).
-6. Upload al content store (R2).
-7. Commit de metadata.json al repo público.
-8. Notificación de éxito/fallo.
+2. Generación de contenido (WAV PCM crudo, video, image, lyrics).
+3. Watermarking forense del audio (ver §9.1) — fail-closed, sobre WAV crudo ANTES de compresión MP3.
+4. Compresión MP3 + derivados (`preview-30s`, `instrumental`) del master YA marcado.
+5. Cálculo de hashes (`compute-hashes.js`) — después del watermark, para que el hash corresponda al MP3 final marcado.
+6. Generación de `metadata.json` (con `watermark_id` en el 100%).
+7. Upload al content store (R2).
+8. Commit de metadata.json al repo público.
+9. Notificación de éxito/fallo.
 
 ### 8.4 Límites y Migración
 - Free: 2,000 min/mes. Pro: 3,000 min/mes.
@@ -433,7 +431,7 @@ El workflow `validate-pipeline.yml` valida solo código (lint, tests, build). No
 
 **Fail-closed (ADR 0002):** el watermark se aplica sobre WAV PCM crudo ANTES de la compresión MP3, como paso dedicado del workflow (setup-python + torch), invocado desde Node como subproceso. Si el paso de watermark falla, el track no se publica. **No existe ruta de publicación con audio sin marcar.** Derivados (`preview-30s`, `instrumental`) se generan del master YA marcado.
 
-**Complemento (ADR 0003):** C2PA Content Credentials — manifiesto criptográfico firmado embebido en cada archivo, unificando "watermark + badge" y satisfaciendo el Art. 50 con etiquetado machine-readable. Estrategia propuesta: fail-open con alerta (a validar en F0.4).
+**Complemento (ADR 0003):** C2PA Content Credentials — manifiesto criptográfico firmado embebido en cada archivo, unificando "watermark + badge" y satisfaciendo el Art. 50 con etiquetado machine-readable. C2PA implementado en F2.0 (fail-open con alerta); validación oficial en F0.4 — **no bloqueante para F2.0**, objetivo antes de F5 (ROADMAP v1.19.0, F0.4).
 
 ### 9.2 Licencias
 - **Código:** MIT (`LICENSE`) — © Ritmo Fuego Celestial AI LLC.
@@ -447,7 +445,7 @@ El workflow `validate-pipeline.yml` valida solo código (lint, tests, build). No
 - Dependabot / SCA.
 - `SECURITY.md` para reportar vulnerabilidades.
 - Least-privilege `GITHUB_TOKEN`.
-- CSP con lista cerrada de orígenes permitidos (repo, content store R2, CDN i18n).
+- CSP con lista cerrada de orígenes permitidos (repo, content store R2, CDN i18n) — implementada en las 11 páginas (S124), validada por validate-csp.py en ci-global.
 
 ### 9.4 Transparencia AI (Cumplimiento Legal)
 - Badge "AI" visible en UI (no ocultable).
@@ -481,7 +479,7 @@ El repositorio es gratuito, descargable y compartible. Se sostiene con donacione
 
 ## 11. Criterios de Aceptación Globales
 
-1. **Cuatro piezas:** 3 micros independientes + 1 shell con régimen propio (§2.6).
+1. **Cuatro piezas:** 4 micros construidos (worship, preaching, meditation, study — 3 desplegados en MVP, study en F6.5) + 1 shell con régimen propio (§2.6).
 2. **Micros independientes:** cada micro se extrae y funciona solo.
 3. **Solo cambia la ruta:** al extraer, solo se edita `config.json`.
 4. **Aislamiento por espacios:** las prohibiciones rigen el espacio micro y sus fronteras; los nombres de archivo no son la regla.
@@ -519,7 +517,7 @@ El repositorio es gratuito, descargable y compartible. Se sostiene con donacione
 
 | Término | Definición |
 |---------|------------|
-| **Micro** | Unidad autónoma de producto (`ritmo-worship`, `ritmo-preaching`, `ritmo-meditation`) |
+| **Micro** | Unidad autónoma de producto (`ritmo-worship`, `ritmo-preaching`, `ritmo-meditation`, `ritmo-study`) — 4 construidos, 3 desplegados en MVP, study en F6.5 |
 | **Shell** | Capa fina en la raíz: registro, routing y salud global. No es producto ni comparte código con los micros |
 | **Espacio micro / espacio shell** | Fronteras de aislamiento (§2.3 rige el micro; §2.6 rige el shell) |
 | **Content Store** | Almacenamiento externo (Cloudflare R2) para audio/video/imagen |
@@ -537,10 +535,11 @@ El repositorio es gratuito, descargable y compartible. Se sostiene con donacione
 
 ---
 
-**Versión:** 1.2.1
-**Última actualización:** 2026-11-23
+**Versión:** 1.3.0
+**Última actualización:** 2026-12-21
+**Cambios vs 1.2.1 (S2026-12-21):** coherencia con el estado real y el ROADMAP v1.19.0 — §1.1/§2.1/§5.2/§11/§12: cuatro micros construidos (tres desplegados en MVP, study en F6.5); §1.1: 30 idiomas aclarado como meta F6 (hoy es/en); §2.2: estructura real del micro (sin generator/ ni assets/; + health.json, index-en.html); §3.3: generador en el repo pipeline (no en el micro), mixto JS+Python; §5.2: los micros desplegados fallan; §6.5: firmas fuera del repo (signatures/ vacío por diseño); §7.1: pipeline con c2pa.py, derive.py, track-state.js, r2_upload.py, benchmark 40-min; §8.3: orden corregido (watermark -> compresión -> hashes -> metadata); §9.1: C2PA no bloqueante para F2.0; §9.3: CSP implementada en 11 páginas (S124); §2.6.3: en/index.html, 404.html, sitemap.xml, robots.txt.
 **Cambios vs 1.2.0:** Entidad legal resuelta (Ritmo Fuego Celestial AI LLC, Delaware) en §1.3 y §9.2; checklists doctrinales referenciados en §9.5; muestreo Nivel 3 ≥ 5%; PR-only unificado en §6.10; VOICE-CESSION-CONTRACT enlazado.
 **Cambios vs 1.1.0:** Micros renombrados (worship/preaching/meditation); cifras canónicas §4.2 (~18,600); criterio de migración al 80% de cuota mensual + benchmark de peor caso (§8.4); workflows renombrados; resumibilidad en D1 (§7.2); C2PA/ADR 0003 (§9.1); canonicidad documental (§6.11).
-**Próxima revisión:** 2026-12-21
+**Próxima revisión:** 2026-12-28
 **Licencia del código:** MIT — © Ritmo Fuego Celestial AI LLC
 **Licencia del contenido:** CC BY-NC-ND 4.0 + addendum anti-voz
