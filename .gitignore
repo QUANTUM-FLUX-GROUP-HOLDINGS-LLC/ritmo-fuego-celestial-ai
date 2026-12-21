@@ -1,71 +1,49 @@
-# ── Binarios y media: PROHIBIDO en el repo (VISION §4.3) ──
-*.mp3
-*.mp4
-*.wav
-*.flac
-*.ogg
-*.aac
-*.m4a
-*.jpg
-*.jpeg
-*.png
-*.gif
-*.webp
-*.webm
-*.mkv
-*.zip
-*.tar
-*.tar.gz
-*.7z
-*.rar
+# Dependencias
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
 
-# Excepción declarada (S114, 3.4b/F5.4; S116: una tarjeta por micro; S117: variantes en):
-# las tarjetas sociales son 10 imágenes de ~39–52 KB, no binarios pesados — el og:image de los index.html apunta a las es; las -en quedan listas para en_US.
-# La negación va DESPUÉS de *.png: en .gitignore gana la última regla que casa.
-!docs/brand-assets/og-image.png
-!docs/brand-assets/og-image-worship.png
-!docs/brand-assets/og-image-preaching.png
-!docs/brand-assets/og-image-meditation.png
-!docs/brand-assets/og-image-study.png
-!docs/brand-assets/og-image-en.png
-!docs/brand-assets/og-image-worship-en.png
-!docs/brand-assets/og-image-preaching-en.png
-!docs/brand-assets/og-image-meditation-en.png
-!docs/brand-assets/og-image-study-en.png
-
-# ── Git LFS: prohibido para audio (VISION §4.3) ──
-*.lfs
-
-# ── Entornos y secretos ──
+# Entornos
 .env
 .env.*
-*.pem
-*.key
-secrets/
-.credentials
+!.env.example
 
-# ── Dependencias / build ──
-node_modules/
+# Build / caché
 dist/
 build/
-coverage/
 .cache/
+.parcel-cache/
+*.tsbuildinfo
 
-# ── Firmas legales: PDFs con datos personales NO se commitean en branches de trabajo ──
-legal/contracts/signatures/*
-!legal/contracts/signatures/.gitkeep
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
 
-# ── Sistema ──
+# OS / editor
 .DS_Store
 Thumbs.db
+.idea/
+.vscode/
 *.swp
 *.swo
 *~
-__pycache__/
-*.pyc
-.pytest_cache/
 
-# ── Editor/IDE ──
-.vscode/
-.idea/
-*.sublime-*
+# Logs
+*.log
+logs/
+
+# Cobertura
+coverage/
+.nyc_output/
+
+# Temporales
+tmp/
+temp/
+*.tmp
