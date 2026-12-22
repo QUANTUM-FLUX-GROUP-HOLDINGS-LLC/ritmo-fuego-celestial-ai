@@ -5,8 +5,8 @@
 > contexto. Actualizar al cierre de cada sesión.
 
 **Última actualización:** 2026-12-21
-**Sesión de referencia:** SESSION-2026-12-21-02.md (cierre) + SESSION-2026-12-21.md (acta base)
-**Repo público:** ritmo-fuego-celestial-ai — HEAD origin/main = 8c74588
+**Sesión de referencia:** SESSION-2026-12-21-03.md (última) + SESSION-2026-12-21-02.md (cierre) + SESSION-2026-12-21.md (acta base)
+**Repo público:** ritmo-fuego-celestial-ai — HEAD origin/main = 16531bd
 **Repo pipeline:** ritmo-fuego-celestial-ai-pipeline — HEAD origin/main = fa5e4f3
 
 ---
@@ -15,9 +15,9 @@
 
 CONTEXTO DE CONTINUIDAD — Repo: ritmo-fuego-celestial-ai
 
-Vengo de la sesión SESSION-2026-12-21-02.md (cierre de SESSION-2026-12-21.md).
+Vengo de la sesión SESSION-2026-12-21-03.md (continuación tras archivar las del 21).
 Estado al cierre:
-- Repo público: HEAD = origin/main = 8c74588 (PR #7: CONTINUITY e INDEX + archivado)
+- Repo público: HEAD = origin/main = 16531bd (PR #13: acta SESSION-2026-12-21-03 rellena)
 - Repo pipeline: HEAD = origin/main = fa5e4f3 (sin cambios en esta continuación)
 - Working tree limpio en ambos. Todo pusheado.
 
@@ -28,7 +28,7 @@ Resumen de lo hecho (no repetir):
 - Ejemplos: split EXAMPLES-INDEX.md / EXAMPLES-CHANGELOG.md + script idempotente.
 - CI: ci.yml duplicado revertido; validate-examples-index.yml creado y probado
   (run 50918997465 en verde).
-- ROADMAP v1.19.0 (actualizado a v1.20.0 en esta sesión), VISION v1.3.0+,
+- ROADMAP v1.19.0 (actualizado a v1.20.0 en esta continuación), VISION v1.3.0+,
   REPO-MAP público v1.16.0, REPO-MAP pipeline v1.0.0.
 - ADRs 0006 (pipeline mixto JS+Python) y 0007 (analítica privacy-first) creados.
 - SESSION-TEMPLATE.md creado en ambos repos.
@@ -37,9 +37,13 @@ Resumen de lo hecho (no repetir):
   rebuild de Pages (2e5ac2e, commit vacío con bypass admin); PR #2 Dependabot
   mergeado (actions/setup-node@v5→v7); ADRs 0006/0007 ya en main.
 - Archivado: SESSION-2026-12-21.md y SESSION-2026-12-21-02.md movidas a
-  docs/handoffs/archive/sessions/ vía PR #6 (ef24af0); referencias actualizadas.
+  docs/handoffs/archive/sessions/ vía PR #6 (ef24af0) y PR #7 (8c74588);
+  referencias actualizadas.
 - Dependabot alerts + automated security fixes: activados.
-- Documentación de previsualización local del frontend (PR #8) + nota en ROADMAP v1.20.0.
+- Documentación de previsualización local del frontend (PR #8, ROADMAP v1.20.0;
+  nota en CONTINUITY.md).
+- Sesión SESSION-2026-12-21-03.md creada (PR #9) y rellena (PR #13);
+  añadida a INDEX.md (PR #12).
 
 Pendientes abiertos (ninguno crítico):
 1. Indentación del árbol en REPO-MAP.md del pipeline (opcional).
@@ -47,6 +51,7 @@ Pendientes abiertos (ninguno crítico):
 3. "Próxima revisión" de VISION y ROADMAP: 2026-12-28.
 4. F1.2/F2.1: bucket R2 + deploy + health real → el shell dejará de mostrar
    "mantenimiento" en producción (y en local con health ok/degraded).
+5. Actualizar CONTINUITY.md a 16531bd (este cambio; desfase de un commit).
 
 Reglas de la casa (recordatorio):
 - Cada micro es independiente (sin web/ ni app/; sin imports cruzados; aislamiento
@@ -58,6 +63,10 @@ Reglas de la casa (recordatorio):
   Evitar bypass admin salvo commits vacíos justificados.
 - Para crear una sesión nueva: copiar docs/handoffs/SESSION-TEMPLATE.md a
   SESSION-YYYY-MM-DD.md, rellenar, actualizar INDEX.md, PR + auto-merge.
+- Antes de `git reset --hard` o `git checkout` de rama: commitear o `git stash`
+  los cambios sin confirmar (un `reset --hard` descarta cambios no commiteados).
+- No mezclar dos estrategias de git sobre el mismo cambio (borrar la rama de un
+  PR abierto lo cierra).
 
 Mi petición para esta sesión: [ESCRIBE AQUÍ QUÉ QUIERES HACER]
 
@@ -65,8 +74,9 @@ Mi petición para esta sesión: [ESCRIBE AQUÍ QUÉ QUIERES HACER]
 
 ## Versión corta (si no quieres pegar el bloque entero)
 
-Continúo desde ritmo-fuego-celestial-ai (repo público: 8c74588; pipeline: fa5e4f3).
-Adjunto SESSION-2026-12-21-02.md (cierre) y SESSION-2026-12-21.md (acta base).
+Continúo desde ritmo-fuego-celestial-ai (repo público: 16531bd; pipeline: fa5e4f3).
+Adjunto SESSION-2026-12-21-03.md (última) y, si hace falta detalle,
+SESSION-2026-12-21-02.md y SESSION-2026-12-21.md (actas base).
 Quiero: [PETICIÓN].
 Reglas: micros independientes (sin web/app, sin imports cruzados); backend en repo
 pipeline; canonicidad documental; no PWA/app móvil; cambios en main vía PR + auto-merge.
@@ -76,8 +86,8 @@ pipeline; canonicidad documental; no PWA/app móvil; cambios en main vía PR + a
 ## Qué adjuntar en el chat nuevo
 
 1. Pega el Mini-prompt (o la versión corta) con tu petición en [ESCRIBE AQUÍ...].
-2. Adjunta SESSION-2026-12-21-02.md (cierre) y, si hace falta detalle,
-   SESSION-2026-12-21.md (acta base) — ambas en docs/handoffs/archive/sessions/.
+2. Adjunta SESSION-2026-12-21-03.md (última) y, si hace falta detalle,
+   SESSION-2026-12-21-02.md (cierre) y SESSION-2026-12-21.md (acta base).
 3. Opcional: adjunta INDEX.md (qué más hay activo) y ROADMAP.md / VISION.md si la
    petición los toca.
 
