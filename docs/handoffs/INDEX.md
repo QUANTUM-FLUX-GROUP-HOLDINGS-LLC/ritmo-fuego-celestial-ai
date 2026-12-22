@@ -7,6 +7,7 @@
 - `SOURCES-ZH-HI-B11-CENSO.md`
 - `SESSION-2026-12-21.md` — auditoría de higiene del repo + CI de idempotencia del índice
 - `SESSION-TEMPLATE.md` — plantilla para nuevas sesiones (copiar y renombrar a `SESSION-YYYY-MM-DD.md`)
+- `CONTINUITY.md` — contexto de continuidad entre chats/sesiones (mini-prompt + reglas + pendientes; actualizar al cierre)
 
 ## Archivo histórico
 - `archive/shell/` — Handoffs por sesión de shell (S01–S124)
