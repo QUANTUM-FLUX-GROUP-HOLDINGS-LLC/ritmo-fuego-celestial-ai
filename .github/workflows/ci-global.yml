@@ -26,7 +26,7 @@ jobs:
       - name: Bateria de validador (35 def test, exit real)
         run: python3 docs/scripts/test_validate_timeline.py
       # Smoke del shell: requiere Node (eval DOM/fetch stubs) — serie S01
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v7
         with:
           node-version: '24'
       - name: Smoke del shell (exit real)
