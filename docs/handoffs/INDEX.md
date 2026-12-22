@@ -3,10 +3,6 @@
 ## Archivos activos (raíz de `docs/handoffs/`)
 - `ADDENDUM-S39-FIX.md`
 - `C2PA-F04-CENSO-B12.md`
-- `HANDOFF-ESQUELETO-B11.md` (si quedó alguno sin mover)
-- `HANDOFF-ESQUELETO-B12.md`
-- `HANDOFF-ESQUELETO-S121.md`
-- `HANDOFF-ESQUELETO-S122.md`
 - `README.md`
 - `SOURCES-ZH-HI-B11-CENSO.md`
 - `SESSION-2026-12-21.md` — auditoría de higiene del repo + CI de idempotencia del índice
