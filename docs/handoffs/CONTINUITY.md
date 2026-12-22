@@ -6,7 +6,7 @@
 
 **Última actualización:** 2026-12-21
 **Sesión de referencia:** SESSION-2026-12-21-02.md (cierre) + SESSION-2026-12-21.md (acta base)
-**Repo público:** ritmo-fuego-celestial-ai — HEAD origin/main = ef24af0
+**Repo público:** ritmo-fuego-celestial-ai — HEAD origin/main = 8c74588
 **Repo pipeline:** ritmo-fuego-celestial-ai-pipeline — HEAD origin/main = fa5e4f3
 
 ---
@@ -17,7 +17,7 @@ CONTEXTO DE CONTINUIDAD — Repo: ritmo-fuego-celestial-ai
 
 Vengo de la sesión SESSION-2026-12-21-02.md (cierre de SESSION-2026-12-21.md).
 Estado al cierre:
-- Repo público: HEAD = origin/main = ef24af0 (PR #6: archivado de sesiones)
+- Repo público: HEAD = origin/main = 8c74588 (PR #7: CONTINUITY e INDEX + archivado)
 - Repo pipeline: HEAD = origin/main = fa5e4f3 (sin cambios en esta continuación)
 - Working tree limpio en ambos. Todo pusheado.
 
@@ -28,7 +28,8 @@ Resumen de lo hecho (no repetir):
 - Ejemplos: split EXAMPLES-INDEX.md / EXAMPLES-CHANGELOG.md + script idempotente.
 - CI: ci.yml duplicado revertido; validate-examples-index.yml creado y probado
   (run 50918997465 en verde).
-- ROADMAP v1.19.0, VISION v1.3.0+, REPO-MAP público v1.16.0, REPO-MAP pipeline v1.0.0.
+- ROADMAP v1.19.0 (actualizado a v1.20.0 en esta sesión), VISION v1.3.0+,
+  REPO-MAP público v1.16.0, REPO-MAP pipeline v1.0.0.
 - ADRs 0006 (pipeline mixto JS+Python) y 0007 (analítica privacy-first) creados.
 - SESSION-TEMPLATE.md creado en ambos repos.
 - Acta base: docs/handoffs/archive/sessions/SESSION-2026-12-21.md (136 líneas, 8 secciones).
@@ -36,13 +37,16 @@ Resumen de lo hecho (no repetir):
   rebuild de Pages (2e5ac2e, commit vacío con bypass admin); PR #2 Dependabot
   mergeado (actions/setup-node@v5→v7); ADRs 0006/0007 ya en main.
 - Archivado: SESSION-2026-12-21.md y SESSION-2026-12-21-02.md movidas a
-  docs/handoffs/archive/sessions/ vía PR #6 (ef24af0). Referencias actualizadas.
+  docs/handoffs/archive/sessions/ vía PR #6 (ef24af0); referencias actualizadas.
 - Dependabot alerts + automated security fixes: activados.
+- Documentación de previsualización local del frontend (PR #8) + nota en ROADMAP v1.20.0.
 
 Pendientes abiertos (ninguno crítico):
 1. Indentación del árbol en REPO-MAP.md del pipeline (opcional).
 2. Repo pipeline: cambios en docs/ no disparan CI (comportamiento esperado).
 3. "Próxima revisión" de VISION y ROADMAP: 2026-12-28.
+4. F1.2/F2.1: bucket R2 + deploy + health real → el shell dejará de mostrar
+   "mantenimiento" en producción (y en local con health ok/degraded).
 
 Reglas de la casa (recordatorio):
 - Cada micro es independiente (sin web/ ni app/; sin imports cruzados; aislamiento
@@ -61,7 +65,7 @@ Mi petición para esta sesión: [ESCRIBE AQUÍ QUÉ QUIERES HACER]
 
 ## Versión corta (si no quieres pegar el bloque entero)
 
-Continúo desde ritmo-fuego-celestial-ai (repo público: ef24af0; pipeline: fa5e4f3).
+Continúo desde ritmo-fuego-celestial-ai (repo público: 8c74588; pipeline: fa5e4f3).
 Adjunto SESSION-2026-12-21-02.md (cierre) y SESSION-2026-12-21.md (acta base).
 Quiero: [PETICIÓN].
 Reglas: micros independientes (sin web/app, sin imports cruzados); backend en repo
@@ -102,6 +106,33 @@ pipeline; canonicidad documental; no PWA/app móvil; cambios en main vía PR + a
 - git remote -v → confirmar repo
 - git status → debe estar limpio, al día con origin/main
 - ls docs/handoffs/ → ver activos + archive/sessions/
+
+---
+
+## Previsualizar el frontend en local (sin tocar el repo)
+
+El frontend es JAMstack sin build: se sirve estático y se ve en el navegador.
+
+    cd ~/projects-repo/ritmo-fuego-celestial-ai
+    python3 -m http.server 8000
+
+Luego abrir:
+- http://localhost:8000/ → shell (es)
+- http://localhost:8000/en/index.html → shell (en)
+- http://localhost:8000/micros/ritmo-worship/index.html
+- http://localhost:8000/micros/ritmo-preaching/index.html
+- http://localhost:8000/micros/ritmo-meditation/index.html
+- http://localhost:8000/micros/ritmo-study/index.html
+
+Parar con Ctrl+C. No escribe nada en el repo.
+
+**Por qué el shell muestra "Los micros están en mantenimiento" en local:**
+- `index.json` apunta `health_url` a `https://content.ritmofuegocelestialai.com/<micro>/health.json` (R2, producción), no a localhost.
+- `engine.js` exige `status: "ok"` o `"degraded"` para contar un micro como vivo; un `health.json` con `status: "built"` NO cuenta como vida (S110).
+- Hoy los `health.json` locales están en `built` y el bucket R2 no existe (F1.2), así que el ping a producción no devuelve vivo y el shell cae en mantenimiento.
+- Los micros individuales sí se ven porque cargan su `data/index.json` local directamente, sin ping a `health_url`.
+
+Esto es comportamiento esperado hasta F1.2/F2.1 (deploy + health real). No es un bug del frontend.
 
 ---
 
