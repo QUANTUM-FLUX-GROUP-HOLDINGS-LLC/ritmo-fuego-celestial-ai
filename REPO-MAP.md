@@ -132,7 +132,9 @@ ritmo-fuego-celestial-ai/
 │   │   ├── 0002-audioseal-python.md     ← Watermark fail-closed, paso Python
 │   │   ├── 0003-c2pa-content-credentials.md ← C2PA fail-open + checklist F0.4
 │   │   ├── 0004-study-vertical.md       ← Suelo niceno, disputas etiquetadas, PD
-│   │   └── 0005-multi-repo-i18n-governance.md ← Gobernanza multi-repo de i18n
+│   │   ├── 0005-multi-repo-i18n-governance.md ← Gobernanza multi-repo de i18n
+│   │   ├── 0006-pipeline-mixto-js-python.md ← Pipeline mixto JS+Python (ADR 0006, S2026-12-21)
+│   │   └── 0007-analitica-privacy-first.md ← Analítica privacy-first (Plausible default, PostHog escape, S2026-12-21)
 │   ├── history/                    ← Versiones muertas, sufijo -ARCHIVED (V§6.11)
 │   ├── handoffs/                   ← Actas de sesión: INDEX.md + activos (ADDENDUM-S39-FIX, C2PA-F04-CENSO-B12, SOURCES-ZH-HI-B11-CENSO, SESSION-2026-12-21) + archive/{shell,original,esqueleto,sessions} (167 archivos históricos, S2026-12-21)
 │   ├── prompts/                    ← Prompts maestros del pipeline
@@ -176,8 +178,9 @@ ritmo-fuego-celestial-ai/
 
 ---
 
-**Versión:** 1.15.0
+**Versión:** 1.16.0
 **Última actualización:** 2026-12-21
+**Cambios vs 1.15.0 (S2026-12-21):** + ADRs 0006 (pipeline mixto JS+Python) y 0007 (analítica privacy-first) en `docs/decisions/`.
 **Cambios vs 1.14.0 (S2026-12-21):** + validate-examples-index.yml en workflows; + EXAMPLES-CHANGELOG.md en raíz; + docs/scripts/rebuild-examples-index.sh; signatures/ vacío por diseño (.gitkeep + README.md); docs/handoffs/ con INDEX.md + activos + archive/ (167 históricos) + SESSION-2026-12-21.md; versiones en árbol: VISION.md v1.3.0, ROADMAP.md v1.19.0.
 **Licencia del código:** MIT
 **Licencia del contenido:** CC BY-NC-ND 4.0 + addendum anti-voz
