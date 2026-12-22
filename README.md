@@ -18,7 +18,7 @@ Titular: **Ritmo Fuego Celestial AI LLC** (EE. UU.)
 
 **Pipeline de producción:** el código que genera, marca y firma el audio vive en el repo separado `ritmo-fuego-celestial-ai-pipeline` (este repositorio es contenido y registro, no ejecuta producción).
 
-**Estado hoy:** los cuatro micros existen con su interfaz completa (catálogo, player, router, i18n es/en, favoritos, export) y el shell los registra; el audio real aún no está publicado — los `sha256`/`audio_url` de los catálogos son placeholders declarados que llenará el pipeline (F2.1). No hay frontend separado: la "interfaz" son las páginas estáticas de cada micro (HTML + CSS + JS sin framework) y el shell de la raíz.
+**Estado hoy:** los cuatro micros existen con su interfaz completa (catálogo, player, router, i18n es/en, favoritos, export) y el shell los registra; el audio real aún no está publicado — los `sha256`/`audio_url` de los catálogos son placeholders declarados que llenará el pipeline (F2.1). El shell muestra "Los micros están en mantenimiento" hasta que exista el bucket R2 y el health real (F1.2/F2.1); es comportamiento esperado, no un bug. No hay frontend separado: la "interfaz" son las páginas estáticas de cada micro (HTML + CSS + JS sin framework) y el shell de la raíz, con versiones en inglés (`en/index.html` y `index-en.html` por micro).
 
 ## Reglas de oro
 
@@ -35,9 +35,13 @@ Titular: **Ritmo Fuego Celestial AI LLC** (EE. UU.)
 - [`ARCHITECTURE.md`](ARCHITECTURE.md) — arquitectura técnica
 - [`REPO-MAP.md`](REPO-MAP.md) — árbol del repo comentado
 - [`SECURITY.md`](SECURITY.md) / [`COMPLIANCE.md`](COMPLIANCE.md)
+- [`EXAMPLES-INDEX.md`](EXAMPLES-INDEX.md) / [`EXAMPLES-CHANGELOG.md`](EXAMPLES-CHANGELOG.md) — índice y changelog de ejemplos aprobados
 - [`docs/PIPELINE-OPS.md`](docs/PIPELINE-OPS.md) — operación del pipeline: logs vía API, mapa de canales, contrato del `watermark_id`
-- [`docs/handoffs/`](docs/handoffs/) — actas de sesión (S01–S110 en adelante; las sesiones antiguas viven como `SESSION-*`)
-- [`docs/decisions/`](docs/decisions/) — ADRs (AudioSeal, C2PA)
+- [`docs/handoffs/`](docs/handoffs/) — actas de sesión: `INDEX.md` + activos; las sesiones históricas viven en `archive/{shell,original,esqueleto,sessions}/`
+- [`docs/decisions/`](docs/decisions/) — ADRs (AudioSeal, C2PA, pipeline mixto JS+Python, analítica privacy-first)
+- [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) · [`docs/MONITORING.md`](docs/MONITORING.md) · [`docs/BACKUP.md`](docs/BACKUP.md) · [`docs/DONATIONS.md`](docs/DONATIONS.md) · [`docs/FAQ.md`](docs/FAQ.md)
+- [`docs/STAGING.md`](docs/STAGING.md) · [`docs/TRANSLATION.md`](docs/TRANSLATION.md) · [`docs/GENRES.md`](docs/GENRES.md) · [`docs/LANGUAGES.md`](docs/LANGUAGES.md) · [`docs/BRAND.md`](docs/BRAND.md) · [`docs/PROMO.md`](docs/PROMO.md)
+- [`docs/history/`](docs/history/) — versiones muertas con sufijo `-ARCHIVED`
 
 ## Licencias
 
