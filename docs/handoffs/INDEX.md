@@ -6,6 +6,7 @@
 - `README.md`
 - `SOURCES-ZH-HI-B11-CENSO.md`
 - `SESSION-2026-12-21.md` — auditoría de higiene del repo + CI de idempotencia del índice
+- `SESSION-2026-12-21-02.md` — cierre de SESSION-2026-12-21: §9, PR #4, rebuild de Pages
 - `SESSION-TEMPLATE.md` — plantilla para nuevas sesiones (copiar y renombrar a `SESSION-YYYY-MM-DD.md`)
 - `CONTINUITY.md` — contexto de continuidad entre chats/sesiones (mini-prompt + reglas + pendientes; actualizar al cierre)
 
