@@ -9,7 +9,7 @@
 - `CONTINUITY.md` — contexto de continuidad entre chats/sesiones (mini-prompt + reglas + pendientes; actualizar al cierre)
 - `SESSION-2026-12-21-03.md` — documentación de previsualización local del frontend + ROADMAP v1.20.0
 - `SESSION-2026-12-22.md` — sesión real (unificación de plantillas con campo `Ámbito`)
-- `SESSION-2026-12-23.md` — <título corto>
+- `SESSION-2026-12-23.md` — Creación de sesión 2026-12-23 (pendiente de rellenar)
 
 ## Archivo histórico
 - `archive/shell/` — Handoffs por sesión de shell (S01–S124)
