@@ -4,10 +4,10 @@
 > adjuntar este archivo + el acta de la última sesión) para retomar sin perder
 > contexto. Actualizar al cierre de cada sesión.
 
-**Última actualización:** 2026-12-21
+**Última actualización:** 2026-12-23
 **Sesión de referencia:** SESSION-2026-12-21-03.md (última) + SESSION-2026-12-21-02.md (cierre) + SESSION-2026-12-21.md (acta base)
-**Repo público:** ritmo-fuego-celestial-ai — HEAD origin/main = 16531bd
-**Repo pipeline:** ritmo-fuego-celestial-ai-pipeline — HEAD origin/main = fa5e4f3
+**Repo público:** ritmo-fuego-celestial-ai — HEAD origin/main = 17893c9
+**Repo pipeline:** ritmo-fuego-celestial-ai-pipeline — HEAD origin/main = 8a4bfde
 
 ---
 
