@@ -2,6 +2,10 @@
 # enable under Settings -> Code security (not configurable via file).
 name: security
 on: [push]
+
+concurrency:
+  group: security-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
 permissions: {}
 jobs:
   security:
