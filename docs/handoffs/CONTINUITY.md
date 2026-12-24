@@ -70,6 +70,9 @@ Reglas de la casa (recordatorio):
   SESSION-YYYY-MM-DD.md, rellenar, actualizar INDEX.md, PR + auto-merge.
 - Antes de `git reset --hard` o `git checkout` de rama: commitear o `git stash`
   los cambios sin confirmar (un `reset --hard` descarta cambios no commiteados).
+- Para sync de HEADs en CONTINUITY: anclar el reemplazo a `Repo público:` y
+  `Repo pipeline:`; no usar regex laxo `HEAD origin/main = [0-9a-f]+` (pisa ambas
+  líneas, incidente 2026-12-24).
 - No mezclar dos estrategias de git sobre el mismo cambio (borrar la rama de un
   PR abierto lo cierra).
 
