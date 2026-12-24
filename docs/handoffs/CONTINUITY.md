@@ -48,12 +48,11 @@ Resumen de lo hecho (no repetir):
 Pendientes abiertos (ninguno crítico):
 1. Indentación del árbol en REPO-MAP.md del pipeline (opcional).
 2. Repo pipeline: cambios en docs/ no disparan CI (comportamiento esperado).
-3. "Próxima revisión" de VISION y ROADMAP: 2026-12-28.
+3. "Próxima revisión" de VISION y ROADMAP: 2026-12-28 (insumos: SESSION-2026-12-24-pipeline — cron semanal watermark, canary 180s, concurrency x4 — + endpoint billing nuevo).
 4. F1.2/F2.1: bucket R2 + deploy + health real → el shell dejará de mostrar
    "mantenimiento" en producción (y en local con health ok/degraded).
-5. Decidir grupo de  (RFA): unificar push+PR o dejar  (riesgo: , check obligatorio, puede quedar cancelled en el PR).
-6. Revisión VISION/ROADMAP 2026-12-28: insumos = SESSION-2026-12-24-pipeline (cron semanal watermark, canary 180s, concurrency x4) + endpoint billing nuevo.
-7. F1.2/F2.1: bucket R2 + deploy + health real (sin mantenedor asignado).
+5. Decidir grupo de `ci-global` (RFA): unificar push+PR o dejar `on: [push]` (riesgo: `validate`, check obligatorio, puede quedar cancelled en el PR).
+6. F1.2/F2.1: bucket R2 + deploy + health real (sin mantenedor asignado).
 
 Reglas de la casa (recordatorio):
 - Cada micro es independiente (sin web/ ni app/; sin imports cruzados; aislamiento
