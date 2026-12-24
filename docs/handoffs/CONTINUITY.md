@@ -4,10 +4,10 @@
 > adjuntar este archivo + el acta de la última sesión) para retomar sin perder
 > contexto. Actualizar al cierre de cada sesión.
 
-**Última actualización:** 2026-12-23
-**Sesión de referencia:** SESSION-2026-12-21-03.md (última) + SESSION-2026-12-21-02.md (cierre) + SESSION-2026-12-21.md (acta base)
-**Repo público:** ritmo-fuego-celestial-ai — HEAD origin/main = cf71f3c
-**Repo pipeline:** ritmo-fuego-celestial-ai-pipeline — HEAD origin/main = 7623004
+**Última actualización:** 2026-12-24
+**Sesión de referencia:** SESSION-2026-12-24-pipeline.md (última, pipeline) + SESSION-2026-12-24.md (acta pública breve) + SESSION-2026-12-21-03.md (última pública previa)
+**Repo público:** ritmo-fuego-celestial-ai — HEAD origin/main = 9f54b4c
+**Repo pipeline:** ritmo-fuego-celestial-ai-pipeline — HEAD origin/main = 7ef3573
 
 ---
 
@@ -51,7 +51,9 @@ Pendientes abiertos (ninguno crítico):
 3. "Próxima revisión" de VISION y ROADMAP: 2026-12-28.
 4. F1.2/F2.1: bucket R2 + deploy + health real → el shell dejará de mostrar
    "mantenimiento" en producción (y en local con health ok/degraded).
-5. Actualizar CONTINUITY.md a 16531bd (este cambio; desfase de un commit).
+5. Decidir grupo de  (RFA): unificar push+PR o dejar  (riesgo: , check obligatorio, puede quedar cancelled en el PR).
+6. Revisión VISION/ROADMAP 2026-12-28: insumos = SESSION-2026-12-24-pipeline (cron semanal watermark, canary 180s, concurrency x4) + endpoint billing nuevo.
+7. F1.2/F2.1: bucket R2 + deploy + health real (sin mantenedor asignado).
 
 Reglas de la casa (recordatorio):
 - Cada micro es independiente (sin web/ ni app/; sin imports cruzados; aislamiento
