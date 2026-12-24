@@ -53,6 +53,9 @@ Pendientes abiertos (ninguno crítico):
    "mantenimiento" en producción (y en local con health ok/degraded).
 5. Decidir grupo de `ci-global` (RFA): unificar push+PR o dejar `on: [push]` (riesgo: `validate`, check obligatorio, puede quedar cancelled en el PR).
 6. F1.2/F2.1: bucket R2 + deploy + health real (sin mantenedor asignado).
+7. CONTINUITY puede quedar 1-2 commits por detrás del main tras un sync con
+   bypass (autorreferencia imposible: el commit del sync no puede incluir su
+   propio hash). No es un bug; se corrige en el próximo sync real.
 
 Reglas de la casa (recordatorio):
 - Cada micro es independiente (sin web/ ni app/; sin imports cruzados; aislamiento
@@ -75,6 +78,17 @@ Reglas de la casa (recordatorio):
   líneas, incidente 2026-12-24).
 - No mezclar dos estrategias de git sobre el mismo cambio (borrar la rama de un
   PR abierto lo cierra).
+- `gh pr merge --auto` en este repo funciona pero es asíncrono: verificar
+  `gh pr view <rama> --json state,mergedAt` (o `git pull` posterior) antes de
+  lanzar el siguiente PR desde `main`. No asumir merge inmediato.
+- No hacer `git push` a una rama cuyo PR ya está mergeado (recrea la rama y los
+  commits quedan huérfanos fuera de main); para fix post-merge, rama nueva desde
+  main actualizado + `git cherry-pick <hash>`.
+- `$EDITOR` no está definido en la shell habitual: editar con `python3`, `sed`
+  o `nano` explícito.
+- Heredoc Python con backticks/$VAR: usar `<<'PY'` (con comillas) o pasar
+  variables por entorno; sin comillas, bash los expande silenciosamente y
+  corrompe el texto (incidente 2026-12-24).
 
 Mi petición para esta sesión: [ESCRIBE AQUÍ QUÉ QUIERES HACER]
 
