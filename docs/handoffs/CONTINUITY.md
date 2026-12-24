@@ -6,7 +6,7 @@
 
 **Última actualización:** 2026-12-24
 **Sesión de referencia:** SESSION-2026-12-24-pipeline.md (última, pipeline) + SESSION-2026-12-24.md (acta pública breve) + SESSION-2026-12-21-03.md (última pública previa)
-**Repo público:** ritmo-fuego-celestial-ai — HEAD origin/main = f99ba68
+**Repo público:** ritmo-fuego-celestial-ai — HEAD origin/main = 41dcca6
 **Repo pipeline:** ritmo-fuego-celestial-ai-pipeline — HEAD origin/main = 7ef3573
 
 ---
@@ -53,9 +53,9 @@ Pendientes abiertos (ninguno crítico):
    "mantenimiento" en producción (y en local con health ok/degraded).
 5. Decidir grupo de `ci-global` (RFA): unificar push+PR o dejar `on: [push]` (riesgo: `validate`, check obligatorio, puede quedar cancelled en el PR).
 6. F1.2/F2.1: bucket R2 + deploy + health real (sin mantenedor asignado).
-7. CONTINUITY puede quedar 1-2 commits por detrás del main tras un sync con
-   bypass (autorreferencia imposible: el commit del sync no puede incluir su
-   propio hash). No es un bug; se corrige en el próximo sync real.
+7. CONTINUITY puede quedar por detrás del main tras un sync con bypass
+   (autorreferencia imposible: el commit del sync no puede incluir su propio
+   hash). No es un bug; se corrige en el próximo sync real.
 
 Reglas de la casa (recordatorio):
 - Cada micro es independiente (sin web/ ni app/; sin imports cruzados; aislamiento
