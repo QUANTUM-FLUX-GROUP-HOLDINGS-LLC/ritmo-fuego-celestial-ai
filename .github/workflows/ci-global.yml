@@ -5,6 +5,9 @@
 name: ci-global
 on: [push, pull_request]
 
+# NO unificar push+PR en este grupo: `validate` es check obligatorio de main.
+# Unificar deja `validate` en 'cancelled' en el PR y bloquea el merge.
+# Ver SESSION-2026-12-24-pipeline.md §4 y CONTINUITY.md pendiente 5.
 concurrency:
   group: ci-global-${{ github.head_ref || github.ref }}
   cancel-in-progress: true
