@@ -6,7 +6,7 @@
 
 **Última actualización:** 2026-12-24
 **Sesión de referencia:** SESSION-2026-12-24-pipeline.md (última, pipeline) + SESSION-2026-12-24.md (acta pública breve) + SESSION-2026-12-21-03.md (última pública previa)
-**Repo público:** ritmo-fuego-celestial-ai — HEAD origin/main = 9f54b4c
+**Repo público:** ritmo-fuego-celestial-ai — HEAD origin/main = f99ba68
 **Repo pipeline:** ritmo-fuego-celestial-ai-pipeline — HEAD origin/main = 7ef3573
 
 ---
