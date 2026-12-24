@@ -6,8 +6,8 @@
 
 **Última actualización:** 2026-12-23
 **Sesión de referencia:** SESSION-2026-12-21-03.md (última) + SESSION-2026-12-21-02.md (cierre) + SESSION-2026-12-21.md (acta base)
-**Repo público:** ritmo-fuego-celestial-ai — HEAD origin/main = 9763f4b
-**Repo pipeline:** ritmo-fuego-celestial-ai-pipeline — HEAD origin/main = f0208a0
+**Repo público:** ritmo-fuego-celestial-ai — HEAD origin/main = e27bf13
+**Repo pipeline:** ritmo-fuego-celestial-ai-pipeline — HEAD origin/main = e27bf13
 
 ---
 
