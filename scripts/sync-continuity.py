@@ -55,17 +55,17 @@ def main() -> int:
         "cabecera pipeline",
     )
 
-    # 2) Mini-prompt (dos líneas)
+    # 2) Mini-prompt (dos líneas) — idempotente: acepta con o sin paréntesis
     s = replace_block(
         s,
-        r"^- Repo público: HEAD = origin/main = [0-9a-f]+ \(PR #\d+: .+\)$",
-        f"- Repo público: HEAD = origin/main = {pub}",
+        r"^(- Repo público: HEAD = origin/main = )[0-9a-f]+(?: \(PR #\d+: .+\))?$",
+        rf"\g<1>{pub}",
         "mini-prompt público",
     )
     s = replace_block(
         s,
-        r"^- Repo pipeline: HEAD = origin/main = [0-9a-f]+ \(.+\)$",
-        f"- Repo pipeline: HEAD = origin/main = {pipe}",
+        r"^(- Repo pipeline: HEAD = origin/main = )[0-9a-f]+(?: \(.+\))?$",
+        rf"\g<1>{pipe}",
         "mini-prompt pipeline",
     )
 
