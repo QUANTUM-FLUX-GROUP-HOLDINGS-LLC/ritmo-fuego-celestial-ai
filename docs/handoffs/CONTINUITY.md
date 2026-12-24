@@ -6,7 +6,7 @@
 
 **Última actualización:** 2026-12-24
 **Sesión de referencia:** SESSION-2026-12-24-pipeline.md (última, pipeline) + SESSION-2026-12-24.md (acta pública breve) + SESSION-2026-12-21-03.md (última pública previa)
-**Repo público:** ritmo-fuego-celestial-ai — HEAD origin/main = 41dcca6
+**Repo público:** ritmo-fuego-celestial-ai — HEAD origin/main = 3067cc1
 **Repo pipeline:** ritmo-fuego-celestial-ai-pipeline — HEAD origin/main = 7ef3573
 
 ---
@@ -17,8 +17,8 @@ CONTEXTO DE CONTINUIDAD — Repo: ritmo-fuego-celestial-ai
 
 Vengo de la sesión SESSION-2026-12-21-03.md (continuación tras archivar las del 21).
 Estado al cierre:
-- Repo público: HEAD = origin/main = 16531bd (PR #13: acta SESSION-2026-12-21-03 rellena)
-- Repo pipeline: HEAD = origin/main = fa5e4f3 (sin cambios en esta continuación)
+- Repo público: HEAD = origin/main = 3067cc1 (PR #29: cierre pendiente ci-global)
+- Repo pipeline: HEAD = origin/main = 7ef3573 (PR #9: indexar SESSION-2026-12-24-pipeline)
 - Working tree limpio en ambos. Todo pusheado.
 
 Resumen de lo hecho (no repetir):
@@ -61,7 +61,8 @@ Pendientes abiertos (ninguno crítico):
 6. F1.2/F2.1: bucket R2 + deploy + health real (sin mantenedor asignado).
 7. CONTINUITY puede quedar por detrás del main tras un sync con bypass
    (autorreferencia imposible: el commit del sync no puede incluir su propio
-   hash). No es un bug; se corrige en el próximo sync real.
+   hash). No es un bug; el HEAD real es `git log -1 origin/main` y se corrige
+   en el próximo sync real.
 
 Reglas de la casa (recordatorio):
 - Cada micro es independiente (sin web/ ni app/; sin imports cruzados; aislamiento
@@ -102,9 +103,9 @@ Mi petición para esta sesión: [ESCRIBE AQUÍ QUÉ QUIERES HACER]
 
 ## Versión corta (si no quieres pegar el bloque entero)
 
-Continúo desde ritmo-fuego-celestial-ai (repo público: 16531bd; pipeline: fa5e4f3).
-Adjunto SESSION-2026-12-21-03.md (última) y, si hace falta detalle,
-SESSION-2026-12-21-02.md y SESSION-2026-12-21.md (actas base).
+Continúo desde ritmo-fuego-celestial-ai (repo público: 3067cc1; pipeline: 7ef3573).
+Adjunto SESSION-2026-12-24.md (acta pública) y SESSION-2026-12-24-pipeline.md
+(detalle pipeline). Si hace falta contexto previo, SESSION-2026-12-21-03.md.
 Quiero: [PETICIÓN].
 Reglas: micros independientes (sin web/app, sin imports cruzados); backend en repo
 pipeline; canonicidad documental; no PWA/app móvil; cambios en main vía PR + auto-merge.
@@ -114,8 +115,8 @@ pipeline; canonicidad documental; no PWA/app móvil; cambios en main vía PR + a
 ## Qué adjuntar en el chat nuevo
 
 1. Pega el Mini-prompt (o la versión corta) con tu petición en [ESCRIBE AQUÍ...].
-2. Adjunta SESSION-2026-12-21-03.md (última) y, si hace falta detalle,
-   SESSION-2026-12-21-02.md (cierre) y SESSION-2026-12-21.md (acta base).
+2. Adjunta SESSION-2026-12-24.md (acta pública) y SESSION-2026-12-24-pipeline.md
+   (detalle pipeline). Si hace falta contexto previo, SESSION-2026-12-21-03.md.
 3. Opcional: adjunta INDEX.md (qué más hay activo) y ROADMAP.md / VISION.md si la
    petición los toca.
 
