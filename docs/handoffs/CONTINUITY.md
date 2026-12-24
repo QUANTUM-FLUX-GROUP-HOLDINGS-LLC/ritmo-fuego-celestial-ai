@@ -4,10 +4,10 @@
 > adjuntar este archivo + el acta de la última sesión) para retomar sin perder
 > contexto. Actualizar al cierre de cada sesión.
 
-**Última actualización:** 2026-12-24
-**Sesión de referencia:** SESSION-2026-12-24-pipeline.md (última, pipeline) + SESSION-2026-12-24.md (acta pública breve) + SESSION-2026-12-21-03.md (última pública previa)
-**Repo público:** ritmo-fuego-celestial-ai — HEAD origin/main = 56ab7b1
-**Repo pipeline:** ritmo-fuego-celestial-ai-pipeline — HEAD origin/main = f1a2355
+**Última actualización:** 2026-12-28
+**Sesión de referencia:** SESSION-2026-12-28.md (última, público) + SESSION-2026-12-24-pipeline.md (detalle CI) + SESSION-2026-12-24.md (acta pública previa)
+**Repo público:** ritmo-fuego-celestial-ai — HEAD origin/main = ccc0103
+**Repo pipeline:** ritmo-fuego-celestial-ai-pipeline — HEAD origin/main = a63107e
 
 ---
 
@@ -15,10 +15,10 @@
 
 CONTEXTO DE CONTINUIDAD — Repo: ritmo-fuego-celestial-ai
 
-Vengo de la sesión SESSION-2026-12-21-03.md (continuación tras archivar las del 21).
+Vengo de la sesión SESSION-2026-12-28.md (mantenimiento: continuidad pipeline + sync CONTINUITY + revisión ROADMAP/VISION).
 Estado al cierre:
-- Repo público: HEAD = origin/main = c735a41 (PR #35: sync CONTINUITY — HEAD público 0ce4682)
-- Repo pipeline: HEAD = origin/main = f1a2355 (PR #10: normalizar indentación REPO-MAP 1.0.1)
+- Repo público: HEAD = origin/main = ccc0103 (PR #39: SESSION-2026-12-28 + INDEX)
+- Repo pipeline: HEAD = origin/main = a63107e (CONTINUITY pipeline sync 2026-12-24)
 - Working tree limpio en ambos. Todo pusheado.
 
 Resumen de lo hecho (no repetir):
@@ -103,9 +103,9 @@ Mi petición para esta sesión: [ESCRIBE AQUÍ QUÉ QUIERES HACER]
 
 ## Versión corta (si no quieres pegar el bloque entero)
 
-Continúo desde ritmo-fuego-celestial-ai (repo público: c735a41; pipeline: f1a2355).
-Adjunto SESSION-2026-12-24.md (acta pública) y SESSION-2026-12-24-pipeline.md
-(detalle pipeline). Si hace falta contexto previo, SESSION-2026-12-21-03.md.
+Continúo desde ritmo-fuego-celestial-ai (repo público: ccc0103; pipeline: a63107e).
+Adjunto SESSION-2026-12-28.md (acta pública) y SESSION-2026-12-24-pipeline.md
+(detalle CI). Si hace falta contexto previo, SESSION-2026-12-24.md.
 Quiero: [PETICIÓN].
 Reglas: micros independientes (sin web/app, sin imports cruzados); backend en repo
 pipeline; canonicidad documental; no PWA/app móvil; cambios en main vía PR + auto-merge.
@@ -115,8 +115,8 @@ pipeline; canonicidad documental; no PWA/app móvil; cambios en main vía PR + a
 ## Qué adjuntar en el chat nuevo
 
 1. Pega el Mini-prompt (o la versión corta) con tu petición en [ESCRIBE AQUÍ...].
-2. Adjunta SESSION-2026-12-24.md (acta pública) y SESSION-2026-12-24-pipeline.md
-   (detalle pipeline). Si hace falta contexto previo, SESSION-2026-12-21-03.md.
+2. Adjunta SESSION-2026-12-28.md (acta pública) y SESSION-2026-12-24-pipeline.md
+   (detalle CI). Si hace falta contexto previo, SESSION-2026-12-24.md.
 3. Opcional: adjunta INDEX.md (qué más hay activo) y ROADMAP.md / VISION.md si la
    petición los toca.
 
