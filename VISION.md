@@ -535,11 +535,12 @@ El repositorio es gratuito, descargable y compartible. Se sostiene con donacione
 
 ---
 
-**Versión:** 1.3.0
-**Última actualización:** 2026-12-21
+**Versión:** 1.3.1
+**Última actualización:** 2026-12-28
+**Cambios vs 1.3.0 (S2026-12-28):** revisión 2026-12-28 sin cambios sustantivos en el cuerpo (la sesión del 24-dic fue mantenimiento de CI). Se refleja la revisión con bump de versión y fecha; §8.4 (criterio del 80% de cuota) sigue vigente — el recorte del 24-dic aleja el umbral (enero proyectado < 2.000 brutos), sin cambiar el criterio.
 **Cambios vs 1.2.1 (S2026-12-21):** coherencia con el estado real y el ROADMAP v1.19.0 — §1.1/§2.1/§5.2/§11/§12: cuatro micros construidos (tres desplegados en MVP, study en F6.5); §1.1: 30 idiomas aclarado como meta F6 (hoy es/en); §2.2: estructura real del micro (sin generator/ ni assets/; + health.json, index-en.html); §3.3: generador en el repo pipeline (no en el micro), mixto JS+Python; §5.2: los micros desplegados fallan; §6.5: firmas fuera del repo (signatures/ vacío por diseño); §7.1: pipeline con c2pa.py, derive.py, track-state.js, r2_upload.py, benchmark 40-min; §8.3: orden corregido (watermark -> compresión -> hashes -> metadata); §9.1: C2PA no bloqueante para F2.0; §9.3: CSP implementada en 11 páginas (S124); §2.6.3: en/index.html, 404.html, sitemap.xml, robots.txt.
 **Cambios vs 1.2.0:** Entidad legal resuelta (Ritmo Fuego Celestial AI LLC, Delaware) en §1.3 y §9.2; checklists doctrinales referenciados en §9.5; muestreo Nivel 3 ≥ 5%; PR-only unificado en §6.10; VOICE-CESSION-CONTRACT enlazado.
 **Cambios vs 1.1.0:** Micros renombrados (worship/preaching/meditation); cifras canónicas §4.2 (~18,600); criterio de migración al 80% de cuota mensual + benchmark de peor caso (§8.4); workflows renombrados; resumibilidad en D1 (§7.2); C2PA/ADR 0003 (§9.1); canonicidad documental (§6.11).
-**Próxima revisión:** 2026-12-28
+**Próxima revisión:** 2027-01-28
 **Licencia del código:** MIT — © Ritmo Fuego Celestial AI LLC
 **Licencia del contenido:** CC BY-NC-ND 4.0 + addendum anti-voz
