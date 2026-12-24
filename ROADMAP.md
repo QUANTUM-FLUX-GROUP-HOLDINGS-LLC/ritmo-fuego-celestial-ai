@@ -122,13 +122,15 @@ Configurar los 4 repos, ramas, permisos y estructura base — incluida la infrae
 
 | Workflow | Propósito | Estado |
 |---|---|---|
-| `ci-global.yml` | Validación global (20+ steps: JSON, timeline, smokes, eslint, stylelint, depcruise, CSP, JSON-LD, sitemap, contratos) | ✅ activo |
+| `ci-global.yml` | Validación global (20+ steps: JSON, timeline, smokes, eslint, stylelint, depcruise, CSP, JSON-LD, sitemap, contratos) — **concurrency** (S2026-12-24; cancela ráfagas de pushes) | ✅ activo |
 | `scheduled-healthcheck.yml` | Cron cada 45 min (ping `health_url` de micros `active`) | ✅ activo (sin URLs que vigilar hasta F1.2) |
-| `security.yml` | Secret scanning + dependency checks | ✅ activo (TODO F0.3: Scorecard, Dependabot) |
+| `security.yml` | Secret scanning + dependency checks — **concurrency** (S2026-12-24) | ✅ activo (TODO F0.3: Scorecard, Dependabot) |
 | `validate-examples-index.yml` | Idempotencia `EXAMPLES-INDEX.md` ↔ `docs/examples/` | ✅ activo — S2026-12-21 |
 | `validate-legal-i18n.yml` | JSON i18n global + `_meta.source` | ✅ activo |
 | `validate-manifests.yml` | Formato de manifiestos de micros | ✅ activo |
 | `validate-timeline.yml` | Timelines de `docs/examples/**` (susceptibles) | ✅ activo |
+
+> **Nota S2026-12-24 (pipeline):** `publish-watermark-test.yml` pasa a cron semanal (domingos 03:17 UTC; antes diario) y canary 180s en push (antes 2400s completo en cada push que toca audio). El benchmark completo (2400s) se conserva en schedule/dispatch. `validate-docs` con concurrency (cancela runs encolados de docs). Detalle en `SESSION-2026-12-24-pipeline.md` (repo pipeline).
 
 ### Criterio de Aceptación
 - [ ] Los 4 repos existen y están configurados con PR-only.
@@ -152,7 +154,7 @@ Construir el pipeline de generación para los 3 tipos de contenido (worship, pre
 - [x] Test negativo: audio sin marcar → exit ≠ 0 (mismo test, negativo).
 - [x] Derivar `preview-30s` e `instrumental` del master YA marcado (`pipeline/audio/derive.py` + `test_derive_audioseal_real.py`).
 - [x] **Estado por track en SQLite** (`track_state`): `pipeline/shared/track-state.js`; reintento continúa desde el último track completado; idempotencia.
-- [x] **Benchmark de peor caso (bloqueante para F2):** `pipeline/tests/audio/test_benchmark_40min.py` en el workflow activo (`BENCH_SECONDS`, canary 180 / full 2400).
+- [x] **Benchmark de peor caso (bloqueante para F2):** `pipeline/tests/audio/test_benchmark_40min.py` en el workflow activo (`BENCH_SECONDS`, canary 180 / full 2400). **S2026-12-24:** canary 180s en push, 2400s en schedule/dispatch (el benchmark completo se conserva en la ventana semanal).
 - [x] Paso C2PA opcional (fail-open con alerta; ADR 0003) — `pipeline/audio/c2pa.py`; `embedded` real registrado (sesión 2026-12-05). La validación con validator oficial sigue en F0.4.
 
 #### 2.1 Pipeline de Worship (`pipeline/worship/`)
@@ -384,7 +386,7 @@ Escalar a 30 idiomas x 52 géneros, con 90% coverage y servidor propio si es nec
 
 #### 6.3 Pipeline Escalado
 - [ ] Coverage 90%.
-- [ ] Migrar a servidor propio al superar el **80% de la cuota mensual** de Actions (o GPU para watermarking a escala; el contrato stdin/stdout de watermark.py no cambia).
+- [ ] Migrar a servidor propio al superar el **80% de la cuota mensual** de Actions (o GPU para watermarking a escala; el contrato stdin/stdout de watermark.py no cambia). **S2026-12-24:** el recorte de CI (cron semanal, canary 180s, concurrency x4, paths-ignore Trivy) aleja el umbral — enero proyectado < 2.000 brutos.
 - [ ] Procesamiento paralelo.
 
 #### 6.4 Monitoreo y Mejora
@@ -498,8 +500,9 @@ Escalar a 30 idiomas x 52 géneros, con 90% coverage y servidor propio si es nec
 3. **F2 (sem. 5):** empezar pipeline de worship con `watermark.py` desde el día uno + benchmark 40-min.
 
 ---
-**Versión:** 1.20.0
-**Última actualización:** 2026-12-21
+**Versión:** 1.21.0
+**Última actualización:** 2026-12-28
+**Cambios vs 1.20.0 (S2026-12-28):** revisión 2026-12-28 con insumos de la sesión de recorte de Actions 2026-12-24 (SESSION-2026-12-24-pipeline.md + SESSION-2026-12-24.md): F1.7 (tabla de workflows) — nota de concurrency en `ci-global`/`security` (24-dic) y `publish-watermark-test` con cron semanal (domingos 03:17 UTC) + canary 180s en push; F2.0 (benchmark) — matiz: benchmark completo 2400s en schedule/dispatch, canary 180s en push; F6.3 (migración al 80% de cuota) — nota: el recorte del 24-dic aleja el umbral (enero proyectado < 2.000 brutos). Decisión cerrada 24-dic: NO unificar concurrency push+PR en `ci-global` (`validate` es check obligatorio; unificar deja `validate` en `cancelled` y bloquea el merge). Sin cambios en VISION (§8.4 vigente).
 **Cambios vs 1.19.0 (S2026-12-21):** F3.4b — documentada la previsualización local del frontend: `python3 -m http.server 8000` + `index.json` apunta `health_url` a R2 (producción) + `engine.js` solo cuenta `status: ok|degraded` como vida (un `health.json` en `built` no cuenta, S110) → el shell muestra "mantenimiento" en local hasta F1.2/F2.1; no es un bug. Los micros individuales sí renderizan (cargan su `data/index.json` local).
 **Cambios vs 1.18.0 (S2026-12-21):** F3.4b — piezas SEO/seguridad S118–S124 reclamadas explícitamente (`en/index.html`, `index-en.html` por micro, `404.html`, `sitemap.xml`+`robots.txt`, JSON-LD, CSP) + nota de arquitectura del frontend: vive inline en cada micro + raíz, **no hay `web/` ni `app/`** (independencia por micro enforced por `validate-micro.sh` + ESLint + depcruise: 0 imports cruzados, 0 `@import`, 0 violaciones); backend en repo separado `ritmo-fuego-celestial-ai-pipeline` (F1.3); no hay app móvil/PWA (decisión nueva si se quiere). Verificado en disco: 4 micros con `index.html`+`index-en.html`+`i18n/{en,es}`+`styles.css`+tokens propios; shell con `index.html`+`en/index.html`; 9 og-images; `BRAND.md` con paletas.
 **Cambios vs 1.17.0 (S2026-12-21):** revisión del roadmap + higiene del repo: F0.1 (entregable de `signatures/` corregido: vacío por diseño, firmas fuera del repo); F0.4 (C2PA: validación oficial no bloqueante para F2.0, objetivo antes de F5); F1.1 (tareas de higiene de la sesión: `.gitignore` estricto + untrack `node_modules`, archivo de handoffs + `INDEX.md`, split `EXAMPLES-INDEX.md`/`EXAMPLES-CHANGELOG.md` + script idempotente, `signatures/` documentado, decisión `micros/*` duplicado); F1.2 (health.json: ESTÁTICO, `last_check` decorativo, `maintenance.js` no lo toca); F1.7 (tabla consolidada de workflows: 7 activos); F2.4 (nota pipeline mixto JS+Python, ADR pendiente); F3.5 (`validate-examples-index.yml` + decisión micros duplicados); F5.2 (ADR analítica pendiente); F5.3 (`ritmo-study` diferido a F6.5: MVP 3 micros desplegados, 4 construidos).
@@ -518,4 +521,4 @@ Escalar a 30 idiomas x 52 géneros, con 90% coverage y servidor propio si es nec
 **Cambios vs 1.4.0 (S113):** 3.4b cerrada: responsive 320–768 sin scroll horizontal (medido en Chrome headless), Lighthouse ≥ 90 en los 5 (perf 99–100, a11y 100), estados vacíos/error traducidos por micro, `lang` dinámico; CLS de preaching/meditation 0.58/0.37 → ≤ 0.07; chip de timer de meditation con color propio (1.1:1 → AA).
 **Cambios vs 1.3.0 (S112):** 3.4b: tokens de color finales [x], identidad visual de study [x], `docs/brand-assets/` [x]; accesibilidad con avance (`:focus-visible`, contraste AA, `prefers-reduced-motion`, `aria-live`).
 **Cambios vs 1.2.1 (S111):** Fase 3 con `ritmo-study` (3.3b) y sección 3.4b «Interfaz (frontend)» (tokens, identidad study, brand-assets, a11y, responsive, Lighthouse, estados vacíos); F2.0/F2.4/F1.3/F4.3 puestos contra el disco (watermark.py, benchmark, track_state, c2pa, r2_upload, repo pipeline, i18n es/en); «3 micros» → 4 y «3 health_url» → 4; estado de F1/F2/F3 en el resumen ejecutivo.
-**Próxima revisión:** 2026-12-28
+**Próxima revisión:** 2027-01-28
