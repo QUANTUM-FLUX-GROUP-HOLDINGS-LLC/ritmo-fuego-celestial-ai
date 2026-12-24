@@ -61,6 +61,10 @@ Reglas de la casa (recordatorio):
 - No hay app móvil/PWA (decisión nueva si se quiere).
 - Para cambios en main: PR + `gh pr merge --auto` (respeta branch protection).
   Evitar bypass admin salvo commits vacíos justificados.
+- **Excepción documentada (2026-12-24):** el sync de CONTINUITY.md (solo las
+  líneas de HEAD y fecha) puede ir por push directo a main con bypass admin si
+  el PR añade latencia sin valor. Cualquier otro cambio (reglas, pendientes,
+  sesión de referencia) va por PR. Si se usa el bypass, anotarlo en el acta.
 - Para crear una sesión nueva: copiar docs/handoffs/SESSION-TEMPLATE.md a
   SESSION-YYYY-MM-DD.md, rellenar, actualizar INDEX.md, PR + auto-merge.
 - Antes de `git reset --hard` o `git checkout` de rama: commitear o `git stash`
