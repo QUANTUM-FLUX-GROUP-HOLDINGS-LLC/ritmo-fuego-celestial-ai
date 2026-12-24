@@ -4,6 +4,10 @@
 # un CI que no corre la verificacion viva de la casa es decoracion.
 name: ci-global
 on: [push, pull_request]
+
+concurrency:
+  group: ci-global-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
 jobs:
   validate:
     runs-on: ubuntu-latest
