@@ -49,8 +49,9 @@ Pendientes abiertos (ninguno crítico):
 1. Indentación del árbol en REPO-MAP.md del pipeline (opcional).
 2. Repo pipeline: cambios en docs/ no disparan CI (comportamiento esperado).
 3. "Próxima revisión" de VISION y ROADMAP: 2026-12-28 (insumos: SESSION-2026-12-24-pipeline — cron semanal watermark, canary 180s, concurrency x4 — + endpoint billing nuevo).
-4. F1.2/F2.1: bucket R2 + deploy + health real → el shell dejará de mostrar
-   "mantenimiento" en producción (y en local con health ok/degraded).
+4. F1.2/F2.1: bucket R2 + deploy + health real (sin mantenedor asignado) →
+   el shell dejará de mostrar "mantenimiento" en producción (y en local con
+   health ok/degraded).
 5. ~~Decidir grupo de `ci-global` (RFA)~~ — **cerrado 2026-12-24**: NO unificar
    push+PR ni cambiar a `on: [push]`. `validate` es check obligatorio en la
    protección de main; unificar el grupo de concurrency deja `validate` en
@@ -58,8 +59,7 @@ Pendientes abiertos (ninguno crítico):
    el check obligatorio. Se acepta la duplicación push+PR (2 runs ~30s por
    commit) como coste conocido. Si en el futuro se quiere eliminar, restringir
    `push` a `main`/ramas largas, no unificar grupos.
-6. F1.2/F2.1: bucket R2 + deploy + health real (sin mantenedor asignado).
-7. CONTINUITY puede quedar por detrás del main tras un sync con bypass
+6. CONTINUITY puede quedar por detrás del main tras un sync con bypass
    (autorreferencia imposible: el commit del sync no puede incluir su propio
    hash). No es un bug; el HEAD real es `git log -1 origin/main` y se corrige
    en el próximo sync real.
