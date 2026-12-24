@@ -11,6 +11,7 @@
 - `SESSION-2026-12-22.md` — sesión real (unificación de plantillas con campo `Ámbito`)
 - `SESSION-2026-12-23.md` — Creación de sesión 2026-12-23 (pendiente de rellenar)
 - `SESSION-2026-12-24.md` — Recorte de consumo de Actions (acta pública breve; detalle en pipeline)
+- `SESSION-2026-12-28.md` — Continuidad pipeline + sync CONTINUITY + revisión ROADMAP/VISION
 
 ## Archivo histórico
 - `archive/shell/` — Handoffs por sesión de shell (S01–S124)
