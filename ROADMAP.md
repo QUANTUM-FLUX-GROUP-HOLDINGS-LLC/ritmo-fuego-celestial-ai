@@ -40,7 +40,7 @@ Blindar el proyecto legalmente antes de escribir una línea de código público.
 > **Regla (ADR 0002):** el watermark se aplica sobre WAV PCM crudo ANTES de la compresión MP3. Fail-closed: si el paso de watermark falla, el track no se publica. No existe ruta de publicación con audio sin marcar.
 
 #### 0.3 Seguridad del Repo
-- [x] Repo público con branch protection (activar en Settings: PR + required checks).
+- [x] Repo público con PR + required checks. **Matiz 2026-12-29:** la API de branch protection devuelve 403 en plan GitHub Free para organizaciones (`Upgrade to GitHub Pro or make this repository public...`) aunque el repo sea público. Consecuencia: `gh pr merge --auto` falla con `Protected branch rules not configured for this branch`; el merge manual (`gh pr merge <rama> --squash --delete-branch`) es el camino operativo. El check `validate` sigue ejecutándose en cada PR, pero **no hay enforcement**: el flujo PR + merge manual es política del equipo, no enforcement de plataforma. Documentado en `CONTINUITY.md` (2026-12-29).
 - [x] Secret scanning + push protection (activar en Settings → Code security).
 - [x] Dependabot activo (`.github/dependabot.yml`).
 - [x] `SECURITY.md` (política de reporte privado + CSP con lista cerrada de orígenes).
@@ -94,7 +94,7 @@ Configurar los 4 repos, ramas, permisos y estructura base — incluida la infrae
 
 #### 1.3 Repo de Pipeline (`ritmo-fuego-celestial-ai-pipeline`)
 - [x] Repo privado creado (org QUANTUM-FLUX-GROUP-HOLDINGS-LLC) — verificado S111: `isPrivate: true`, rama `main`, clon local en `~/projects-repo/`.
-- [ ] Rama `main` única PR-only (branch protection en Settings).
+- [ ] Rama `main` única PR-only (branch protection en Settings). **Matiz 2026-12-29:** repo privado en plan Free → branch protection no disponible (misma limitación que el público); merge manual es el camino operativo. Ver `CONTINUITY.md` (2026-12-29).
 - [x] Estructura (`pipeline/` con `audio/`, `config/`, `shared/`, `tests/`; `.github/workflows/publish-watermark-test.yml`).
 - [ ] Secrets (R2, PUBLIC_REPO_TOKEN) — la familia `R2_*` y las claves C2PA existen como secrets del repo; falta `PUBLIC_REPO_TOKEN`.
 - [ ] `validate-pipeline.yml` + `package.json` con coverage 80% (el repo tiene `pytest.ini` y tests; falta el workflow de validación y el `package.json`).
@@ -500,9 +500,10 @@ Escalar a 30 idiomas x 52 géneros, con 90% coverage y servidor propio si es nec
 3. **F2 (sem. 5):** empezar pipeline de worship con `watermark.py` desde el día uno + benchmark 40-min.
 
 ---
-**Versión:** 1.21.0
-**Última actualización:** 2026-12-28
+**Versión:** 1.22.0
+**Última actualización:** 2026-12-29
 **Cambios vs 1.20.0 (S2026-12-28):** revisión 2026-12-28 con insumos de la sesión de recorte de Actions 2026-12-24 (SESSION-2026-12-24-pipeline.md + SESSION-2026-12-24.md): F1.7 (tabla de workflows) — nota de concurrency en `ci-global`/`security` (24-dic) y `publish-watermark-test` con cron semanal (domingos 03:17 UTC) + canary 180s en push; F2.0 (benchmark) — matiz: benchmark completo 2400s en schedule/dispatch, canary 180s en push; F6.3 (migración al 80% de cuota) — nota: el recorte del 24-dic aleja el umbral (enero proyectado < 2.000 brutos). Decisión cerrada 24-dic: NO unificar concurrency push+PR en `ci-global` (`validate` es check obligatorio; unificar deja `validate` en `cancelled` y bloquea el merge). VISION v1.3.1 sin cambios sustantivos en el cuerpo (§8.4 vigente).
+**Cambios vs 1.21.0 (S2026-12-29):** revisión con insumos de las sesiones 2026-12-29-02 → -05: F0.3 (branch protection: matiz de plan Free orgs — no disponible, merge manual es política del equipo, documentado en CONTINUITY); F1.3 (misma limitación en el pipeline privado); F1.2 (runbook completo: checklist §0 + pasos 1–7 + verificación + rollback, bloqueado sin mantenedor); F2.1 (nota: generadores pendientes, dependen de F1.2 para publicar audio). VISION v1.3.1 sin cambios.
 **Cambios vs 1.19.0 (S2026-12-21):** F3.4b — documentada la previsualización local del frontend: `python3 -m http.server 8000` + `index.json` apunta `health_url` a R2 (producción) + `engine.js` solo cuenta `status: ok|degraded` como vida (un `health.json` en `built` no cuenta, S110) → el shell muestra "mantenimiento" en local hasta F1.2/F2.1; no es un bug. Los micros individuales sí renderizan (cargan su `data/index.json` local).
 **Cambios vs 1.18.0 (S2026-12-21):** F3.4b — piezas SEO/seguridad S118–S124 reclamadas explícitamente (`en/index.html`, `index-en.html` por micro, `404.html`, `sitemap.xml`+`robots.txt`, JSON-LD, CSP) + nota de arquitectura del frontend: vive inline en cada micro + raíz, **no hay `web/` ni `app/`** (independencia por micro enforced por `validate-micro.sh` + ESLint + depcruise: 0 imports cruzados, 0 `@import`, 0 violaciones); backend en repo separado `ritmo-fuego-celestial-ai-pipeline` (F1.3); no hay app móvil/PWA (decisión nueva si se quiere). Verificado en disco: 4 micros con `index.html`+`index-en.html`+`i18n/{en,es}`+`styles.css`+tokens propios; shell con `index.html`+`en/index.html`; 9 og-images; `BRAND.md` con paletas.
 **Cambios vs 1.17.0 (S2026-12-21):** revisión del roadmap + higiene del repo: F0.1 (entregable de `signatures/` corregido: vacío por diseño, firmas fuera del repo); F0.4 (C2PA: validación oficial no bloqueante para F2.0, objetivo antes de F5); F1.1 (tareas de higiene de la sesión: `.gitignore` estricto + untrack `node_modules`, archivo de handoffs + `INDEX.md`, split `EXAMPLES-INDEX.md`/`EXAMPLES-CHANGELOG.md` + script idempotente, `signatures/` documentado, decisión `micros/*` duplicado); F1.2 (health.json: ESTÁTICO, `last_check` decorativo, `maintenance.js` no lo toca); F1.7 (tabla consolidada de workflows: 7 activos); F2.4 (nota pipeline mixto JS+Python, ADR pendiente); F3.5 (`validate-examples-index.yml` + decisión micros duplicados); F5.2 (ADR analítica pendiente); F5.3 (`ritmo-study` diferido a F6.5: MVP 3 micros desplegados, 4 construidos).
