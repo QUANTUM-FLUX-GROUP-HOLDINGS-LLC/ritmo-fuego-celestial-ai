@@ -88,6 +88,14 @@ Reglas de la casa (recordatorio):
 - Para sync de HEADs en CONTINUITY: anclar el reemplazo a `Repo público:` y
   `Repo pipeline:`; no usar regex laxo `HEAD origin/main = [0-9a-f]+` (pisa ambas
   líneas, incidente 2026-12-24).
+- **Heredoc `cat <<'EOF'` o `python3` con `'''...'''` + Markdown con ` ``` `**
+  (runbooks, actas): se rompe — los backticks + `EOF`/`'''` en el texto
+  confunden el terminador y el archivo queda con bloques ` ``` ` sin cerrar
+  (Markdown roto en GitHub). Para contenido con bloques de código, construir
+  como **lista de líneas** (`lines = [...]`, `"\n".join(lines)`) y verificar
+  tras escribir: `grep -c '```' <archivo>` == `2 × nº de bloques`. Incidente
+  2026-12-24 (runbook F1.2/F2.1, 2 intentos: `cat` colgado + Python con cierres
+  perdidos).
 - No mezclar dos estrategias de git sobre el mismo cambio (borrar la rama de un
   PR abierto lo cierra).
 - `gh pr merge --auto` en este repo funciona pero es asíncrono: verificar
