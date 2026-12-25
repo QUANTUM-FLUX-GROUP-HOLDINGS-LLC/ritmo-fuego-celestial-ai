@@ -96,6 +96,13 @@ Reglas de la casa (recordatorio):
   tras escribir: `grep -c '```' <archivo>` == `2 × nº de bloques`. Incidente
   2026-12-24 (runbook F1.2/F2.1, 2 intentos: `cat` colgado + Python con cierres
   perdidos).
+- **Diagnóstico de `X` en `gh run list`:** `gh run view <id> --log-failed`
+  **no muestra nada** para runs `cancelled` (solo para `failure`). Para distinguir:
+  `gh run view <id> --json jobs --jq '.jobs[] | {name, conclusion, steps: [.steps[] | select(.conclusion != "success") | .name]}'`.
+  `cancelled` en push = `concurrency: cancel-in-progress` (esperado en ráfagas;
+  el canary 180s lo minimiza); `failure` = bug real. Incidente 2026-12-24
+  (3 X en push de `publish-watermark-test.yml` eran `cancelled` pre-canary,
+  no fallos; `--log-failed` no devolvía output y confundió el diagnóstico).
 - No mezclar dos estrategias de git sobre el mismo cambio (borrar la rama de un
   PR abierto lo cierra).
 - `gh pr merge --auto` en este repo funciona pero es asíncrono: verificar
