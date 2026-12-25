@@ -77,6 +77,14 @@ Reglas de la casa (recordatorio):
   Si tras ~2 min sigue `OPEN` con checks verdes, `gh pr merge <rama> --squash
   --delete-branch` (sin `--auto`) completa el merge inmediatamente — no es bug,
   es timing de GitHub. Evitar bypass admin salvo commits vacíos justificados.
+- **Limitación conocida (2026-12-29):** la protección de rama (`required_status_checks`) y el auto-merge real
+  **no están disponibles** en plan GitHub Free para organizaciones (la API devuelve 403
+  `Upgrade to GitHub Pro or make this repository public...` aunque el repo sea público).
+  Consecuencia: `gh pr merge --auto` falla con `Protected branch rules not configured for
+  this branch`; el merge manual (`gh pr merge <rama> --squash --delete-branch`) es el camino
+  operativo. El check `validate` sigue ejecutándose en cada PR, pero **no hay enforcement**:
+  el flujo PR + merge manual es política del equipo, no enforcement de plataforma. Aplica
+  igual al repo pipeline (privado).
 - **Excepción documentada (2026-12-24):** el sync de CONTINUITY.md (solo las
   líneas de HEAD y fecha) puede ir por push directo a main con bypass admin si
   el PR añade latencia sin valor. Cualquier otro cambio (reglas, pendientes,
