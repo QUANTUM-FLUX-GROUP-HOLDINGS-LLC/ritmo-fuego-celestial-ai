@@ -6,6 +6,9 @@
 **Push:** sí/no — `<commit_inicial>..<commit_final> main -> main`
 **Serie:** — (mantenimiento) | S<N> | B<N>
 **Ámbito:** general | pipeline
+**HEAD real al cierre:** <hash público> / <hash pipeline> (verificar con `git log -1 --oneline origin/main` en ambos repos)
+**PRs mergeados:** #NN, #NN (squash hashes si aplica)
+**Bypass admin:** no | sí — <motivo, commit>
 
 ---
 
