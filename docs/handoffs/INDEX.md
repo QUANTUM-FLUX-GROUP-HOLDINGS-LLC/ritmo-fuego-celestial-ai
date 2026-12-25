@@ -14,6 +14,7 @@
 - `SESSION-2026-12-28.md` — Continuidad pipeline + sync CONTINUITY + revisión ROADMAP/VISION
 - `SESSION-2026-12-29.md` — Verificación cron semanal watermark + sync CONTINUITY + cierre PRs #40–#52
 - `SESSION-2026-12-29-02.md` — Sync CONTINUITY (público + pipeline) + runbook F1.2/F2.1 + revisión no adelantada
+- `SESSION-2026-12-29-03.md` — Sync CONTINUITY + limitación branch protection + checklist runbook F1.2/F2.1
 
 ## Archivo histórico
 - `archive/shell/` — Handoffs por sesión de shell (S01–S124)
