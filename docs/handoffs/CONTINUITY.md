@@ -71,7 +71,12 @@ Reglas de la casa (recordatorio):
 - Canonicidad: una versión vigente por documento; lo muerto a docs/history/*-ARCHIVED.
 - No hay app móvil/PWA (decisión nueva si se quiere).
 - Para cambios en main: PR + `gh pr merge --auto` (respeta branch protection).
-  Evitar bypass admin salvo commits vacíos justificados.
+  **Nota 2026-12-28:** este repo es **público** con `allow_auto_merge=true` — `--auto`
+  funciona, pero es **asíncrono** (el poll de 12×10s puede no ver la transición;
+  verificar con `gh pr view <rama> --json state,mergedAt` o `git pull` posterior).
+  Si tras ~2 min sigue `OPEN` con checks verdes, `gh pr merge <rama> --squash
+  --delete-branch` (sin `--auto`) completa el merge inmediatamente — no es bug,
+  es timing de GitHub. Evitar bypass admin salvo commits vacíos justificados.
 - **Excepción documentada (2026-12-24):** el sync de CONTINUITY.md (solo las
   líneas de HEAD y fecha) puede ir por push directo a main con bypass admin si
   el PR añade latencia sin valor. Cualquier otro cambio (reglas, pendientes,
