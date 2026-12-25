@@ -5,9 +5,9 @@
 > contexto. Actualizar al cierre de cada sesión.
 
 **Última actualización:** 2026-12-29
-**Sesión de referencia:** SESSION-2026-12-29-03.md (última, público) + SESSION-2026-12-24-pipeline.md (detalle CI) + SESSION-2026-12-29-02.md (sync CONTINUITY + runbook + limitación branch protection)
-**Repo público:** ritmo-fuego-celestial-ai — HEAD origin/main = 7723036
-**Repo pipeline:** ritmo-fuego-celestial-ai-pipeline — HEAD origin/main = 57082d8
+**Sesión de referencia:** SESSION-2026-12-29-04.md (última, público) + SESSION-2026-12-24-pipeline.md (detalle CI) + SESSION-2026-12-29-03.md (sync CONTINUITY + limitación branch protection + checklist runbook)
+**Repo público:** ritmo-fuego-celestial-ai — HEAD origin/main = 9985188
+**Repo pipeline:** ritmo-fuego-celestial-ai-pipeline — HEAD origin/main = 0f92528
 
 ---
 
@@ -15,10 +15,10 @@
 
 CONTEXTO DE CONTINUIDAD — Repo: ritmo-fuego-celestial-ai
 
-Vengo de la sesión SESSION-2026-12-29-03.md (sync CONTINUITY, limitación branch protection, checklist runbook F1.2/F2.1).
+Vengo de la sesión SESSION-2026-12-29-04.md (sync CONTINUITY, coherencia de sesión de referencia, archivado de sesiones antiguas).
 Estado al cierre:
-- Repo público: HEAD = origin/main = 7723036
-- Repo pipeline: HEAD = origin/main = 57082d8
+- Repo público: HEAD = origin/main = 9985188
+- Repo pipeline: HEAD = origin/main = 0f92528
 - Working tree limpio en ambos. Todo pusheado.
 
 Resumen de lo hecho (no repetir):
@@ -137,8 +137,8 @@ Mi petición para esta sesión: [ESCRIBE AQUÍ QUÉ QUIERES HACER]
 
 ## Versión corta (si no quieres pegar el bloque entero)
 
-Continúo desde ritmo-fuego-celestial-ai (repo público: 7723036; pipeline: 57082d8).
-Adjunto SESSION-2026-12-29-03.md (acta pública) y SESSION-2026-12-24-pipeline.md
+Continúo desde ritmo-fuego-celestial-ai (repo público: 9985188; pipeline: 0f92528).
+Adjunto SESSION-2026-12-29-04.md (acta pública) y SESSION-2026-12-24-pipeline.md
 (detalle CI). Si hace falta contexto previo, SESSION-2026-12-24.md.
 Quiero: [PETICIÓN].
 Reglas: micros independientes (sin web/app, sin imports cruzados); backend en repo
