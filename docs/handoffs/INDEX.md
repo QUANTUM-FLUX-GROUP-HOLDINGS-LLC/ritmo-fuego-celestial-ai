@@ -8,6 +8,7 @@
 - `SESSION-TEMPLATE.md` — plantilla para nuevas sesiones (copiar y renombrar a `SESSION-YYYY-MM-DD.md`)
 - `CONTINUITY.md` — contexto de continuidad entre chats/sesiones (mini-prompt + reglas + pendientes; actualizar al cierre)
 - `SESSION-2026-12-29-06.md` — ROADMAP v1.22.0 + README pipeline + sync CONTINUITY
+- `SESSION-2026-12-29-07.md` — Cierre F1.2: R2 + custom domain + CORS + health real + micros active
 
 ## Archivo histórico
 - `archive/shell/` — Handoffs por sesión de shell (S01–S124)
