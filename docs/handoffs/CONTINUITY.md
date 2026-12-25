@@ -103,6 +103,12 @@ Reglas de la casa (recordatorio):
   el canary 180s lo minimiza); `failure` = bug real. Incidente 2026-12-24
   (3 X en push de `publish-watermark-test.yml` eran `cancelled` pre-canary,
   no fallos; `--log-failed` no devolvía output y confundió el diagnóstico).
+- **Bloque Python en la shell:** siempre envuelto en `python3 - <<'PY' ... PY`.
+  Si se pega el código Python suelto en bash, bash lo interpreta como comandos
+  (`from` → sugiere `apt install mailutils`, `assert` → error de sintaxis,
+  `(` → error de sintaxis, y algún fragmento puede disparar `X` → `Fatal server
+  error: Server is already active for display 0`). Incidente 2026-12-25
+  (dos veces: PR #47 y PR #48, mismo error).
 - No mezclar dos estrategias de git sobre el mismo cambio (borrar la rama de un
   PR abierto lo cierra).
 - `gh pr merge --auto` en este repo funciona pero es asíncrono: verificar
