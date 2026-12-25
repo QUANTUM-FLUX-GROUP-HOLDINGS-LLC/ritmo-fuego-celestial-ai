@@ -138,7 +138,7 @@ Mi petición para esta sesión: [ESCRIBE AQUÍ QUÉ QUIERES HACER]
 ## Versión corta (si no quieres pegar el bloque entero)
 
 Continúo desde ritmo-fuego-celestial-ai (repo público: 2004b0a; pipeline: 575a34f).
-Adjunto SESSION-2026-12-28.md (acta pública) y SESSION-2026-12-24-pipeline.md
+Adjunto SESSION-2026-12-29-02.md (acta pública) y SESSION-2026-12-24-pipeline.md
 (detalle CI). Si hace falta contexto previo, SESSION-2026-12-24.md.
 Quiero: [PETICIÓN].
 Reglas: micros independientes (sin web/app, sin imports cruzados); backend en repo
