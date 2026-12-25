@@ -10,6 +10,7 @@
 - `SESSION-2026-12-29-03.md` — Sync CONTINUITY + limitación branch protection + checklist runbook F1.2/F2.1
 - `SESSION-2026-12-29-04.md` — Sync CONTINUITY (público + pipeline) + coherencia de sesión de referencia
 - `SESSION-2026-12-29-05.md` — Archivado de sesiones antiguas + sync CONTINUITY (público + pipeline)
+- `SESSION-2026-12-29-06.md` — ROADMAP v1.22.0 + README pipeline + sync CONTINUITY
 
 ## Archivo histórico
 - `archive/shell/` — Handoffs por sesión de shell (S01–S124)
