@@ -187,16 +187,16 @@ Construir el pipeline de generación para los 3 tipos de contenido (worship, pre
 - [x] `trim-changelog.js` (recorte de changelog a las últimas 10 entradas; historial en git). **S2026-12-25:** implementado en `pipeline/shared/trim-changelog.js` + 2 tests; integrado vía `buildMetadata` (PR #41).
 
 #### 2.5 Tests con Mocks
-- [ ] Mock de R2 (`@aws-sdk/client-s3`) — hoy existe `pipeline/shared/r2_upload.py` con contrato stdin/stdout y tests de contrato; los mocks Node son la otra mitad.
-- [ ] Mock de GitHub API (`@octokit/rest`).
-- [ ] Mock de TTS (metadata variable según input).
-- [ ] Mock de Remotion/FFmpeg.
-- [ ] Mock del paso watermark (tests Node rápidos; AudioSeal real solo en publish + CI nocturno).
-- [ ] Coverage global 80%.
+- [x] Mock de R2 (`@aws-sdk/client-s3`) — **S2026-12-25:** `pipeline/shared/mock-r2.js` + 4 tests (PR #44).
+- [~] Mock de GitHub API (`@octokit/rest`). **No aplica:** el pipeline no llama a GitHub API (verificado con grep). Se omite hasta que haya uso real.
+- [x] Mock de TTS (metadata variable según input). **S2026-12-25:** `tts-adapter.js` mock existente + 6 tests (PR #44).
+- [x] Mock de Remotion/FFmpeg. **S2026-12-25:** `pipeline/shared/mock-ffmpeg.js` + 3 tests (PR #44).
+- [x] Mock del paso watermark (tests Node rápidos; AudioSeal real solo en publish + CI nocturno). **S2026-12-25:** `pipeline/shared/mock-watermark.js` + 3 tests (PR #44).
+- [x] Coverage global 80%. **S2026-12-25:** coverage 100% líneas / 97.83% branches / 100% funciones (PR #45).
 
 #### 2.6 Validación de Pipeline
-- [ ] `validate-pipeline.yml` (lint, tests, build).
-- [ ] `package.json` con `coverageThreshold.global` (80%).
+- [x] `validate-pipeline.yml` (lint, tests, build). **S2026-12-25:** workflow con JS coverage + Python pytest (PR #45).
+- [x] `package.json` con `coverageThreshold.global` (80%). **S2026-12-25:** script `test:coverage` con threshold 80% líneas/branches/funciones (PR #45).
 
 ### Criterio de Aceptación
 - [ ] El pipeline genera contenido para los 3 tipos y **ningún audio se publica sin watermark verificado**.
