@@ -6,8 +6,8 @@
 
 **Última actualización:** 2026-12-29
 **Sesión de referencia:** SESSION-2026-12-29-07.md (última, público) + SESSION-2026-12-24-pipeline.md (detalle CI) + SESSION-2026-12-29-06.md (ROADMAP v1.22.0 + README pipeline + sync CONTINUITY)
-**Repo público:** ritmo-fuego-celestial-ai — HEAD origin/main = 709b3e9
-**Repo pipeline:** ritmo-fuego-celestial-ai-pipeline — HEAD origin/main = 6dc82b6
+**Repo público:** ritmo-fuego-celestial-ai — HEAD origin/main = 89e73c9
+**Repo pipeline:** ritmo-fuego-celestial-ai-pipeline — HEAD origin/main = 7d173bf
 
 ---
 
@@ -17,8 +17,8 @@ CONTEXTO DE CONTINUIDAD — Repo: ritmo-fuego-celestial-ai
 
 Vengo de la sesión SESSION-2026-12-29-07.md (cierre F1.2: R2 + custom domain + CORS + health real + micros active).
 Estado al cierre:
-- Repo público: HEAD = origin/main = 709b3e9
-- Repo pipeline: HEAD = origin/main = 6dc82b6
+- Repo público: HEAD = origin/main = 89e73c9
+- Repo pipeline: HEAD = origin/main = 7d173bf
 - Working tree limpio en ambos. Todo pusheado.
 
 Resumen de lo hecho (no repetir):
@@ -137,7 +137,7 @@ Mi petición para esta sesión: [ESCRIBE AQUÍ QUÉ QUIERES HACER]
 
 ## Versión corta (si no quieres pegar el bloque entero)
 
-Continúo desde ritmo-fuego-celestial-ai (repo público: 709b3e9; pipeline: 6dc82b6).
+Continúo desde ritmo-fuego-celestial-ai (repo público: 89e73c9; pipeline: 7d173bf).
 Adjunto SESSION-2026-12-29-07.md (acta pública) y SESSION-2026-12-24-pipeline.md
 (detalle CI). Si hace falta contexto previo, SESSION-2026-12-24.md.
 Quiero: [PETICIÓN].
