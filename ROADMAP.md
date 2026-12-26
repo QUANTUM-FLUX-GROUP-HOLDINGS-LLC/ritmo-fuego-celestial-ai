@@ -180,11 +180,11 @@ Construir el pipeline de generación para los 3 tipos de contenido (worship, pre
 - [ ] `publish-meditation.yml` (timeout 30 min, resumible).
 
 #### 2.4 Lógica Compartida (`pipeline/shared/`)
-- [ ] `compute-hashes.js` (hashes separados: audio, video, image).
+- [x] `compute-hashes.js` (hashes separados: audio, video, image). **S2026-12-25:** implementado en `pipeline/shared/compute-hashes.js` + 2 tests (PR #41).
 - [x] `pipeline/shared/r2_upload.py` (subida a Cloudflare R2; fail-open con alerta — el nombre JS previsto se realizó en Python, repo pipeline). **Nota de arquitectura:** el pipeline es mixto JS + Python — orquestación/generación en JS (`generate*.js`), watermark (AudioSeal/torch) y R2 upload (boto3) en Python; contrato stdin/stdout entre ambos. Pendiente: ADR que lo formalice.
-- [ ] `generate-metadata.js` (metadata.json con version + hashes + watermark_id + changelog; valida contra `metadata.schema.json`).
-- [ ] `validate-text.js` (límite 10,000 caracteres).
-- [ ] `trim-changelog.js` (recorte de changelog a las últimas 10 entradas; historial en git).
+- [x] `generate-metadata.js` (metadata.json con version + hashes + watermark_id + changelog; valida contra `metadata.schema.json`). **S2026-12-25:** implementado en `pipeline/shared/generate-metadata.js` (esquema Camino A: micro, album_id, language, version, generated_at, tracks, errors, complete, changelog) + 1 test (PR #41).
+- [x] `validate-text.js` (límite 10,000 caracteres). **S2026-12-25:** implementado en `pipeline/shared/validate-text.js` + 3 tests; integrado en `worship/generate-audio.js` (cubre las 3 verticales por delegación) (PR #42).
+- [x] `trim-changelog.js` (recorte de changelog a las últimas 10 entradas; historial en git). **S2026-12-25:** implementado en `pipeline/shared/trim-changelog.js` + 2 tests; integrado vía `buildMetadata` (PR #41).
 
 #### 2.5 Tests con Mocks
 - [ ] Mock de R2 (`@aws-sdk/client-s3`) — hoy existe `pipeline/shared/r2_upload.py` con contrato stdin/stdout y tests de contrato; los mocks Node son la otra mitad.
@@ -435,7 +435,7 @@ Escalar a 30 idiomas x 52 géneros, con 90% coverage y servidor propio si es nec
 | **Colapso del repo por binarios** | Alta (sin separación) | Alto | Content store externo + manifiestos fragmentados + trim-changelog + .gitignore estricto |
 | **Mezcla de código entre micros o con el shell** | Alta (sin enforcement) | Alto | ESLint + Stylelint + depcruise + CI bidireccional |
 | **Filtración de borradores** | Media | Medio | Staging privado + permisos granulares + confidencialidad contractual |
-| **Costos de TTS descontrolados** | Media | Medio | Límite 10,000 caracteres + mocks en CI |
+| **Costos de TTS descontrolados** | Media | Medio | Límite 10,000 caracteres + mocks en CI. **S2026-12-25:** MeloTTS deprecated (2026-11-20); Google Cloud TTS (1M chars/mes gratis) recomendada; Deepgram Aura-2-es ($0.03/1k chars) alternativa de pago; Azure F0 restringido comercialmente |
 | **Timeout de workflow con predicaciones largas** | Media | Alto | Benchmark de peor caso en F2.0 antes de comprometer timeouts |
 | **Cuello de botella en GitHub Actions** | Media (al escalar) | Medio | Migración al 80% de cuota mensual + resumibilidad D1 |
 | **Locize sube precios o desaparece** | Media | Alto | Repo maestro staging como fuente canónica |
