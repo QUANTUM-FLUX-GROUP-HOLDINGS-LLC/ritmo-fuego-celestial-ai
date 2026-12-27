@@ -5,8 +5,8 @@
 > contexto. Actualizar al cierre de cada sesión.
 
 **Última actualización:** 2026-12-27
-**Sesión de referencia:** SESSION-2026-12-29-07.md (última, público) + SESSION-2026-12-24-pipeline.md (detalle CI) + SESSION-2026-12-29-06.md (ROADMAP v1.22.0 + README pipeline + sync CONTINUITY)
-**Repo público:** ritmo-fuego-celestial-ai — HEAD origin/main = c5b2277
+**Sesión de referencia:** SESSION-2026-12-27.md (última, público) + SESSION-2026-12-24-pipeline.md (detalle CI) + SESSION-2026-12-29-06.md (ROADMAP v1.22.0 + README pipeline + sync CONTINUITY)
+**Repo público:** ritmo-fuego-celestial-ai — HEAD origin/main = 9423b4d
 **Repo pipeline:** ritmo-fuego-celestial-ai-pipeline — HEAD origin/main = 7f09ebd
 
 ---

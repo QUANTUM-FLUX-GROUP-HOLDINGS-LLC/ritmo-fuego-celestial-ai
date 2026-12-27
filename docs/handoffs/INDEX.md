@@ -6,6 +6,7 @@
 - `README.md` — cómo usar esta carpeta de handoffs
 - `SOURCES-ZH-HI-B11-CENSO.md` — fuentes zh/hi (censo B11)
 - `SESSION-TEMPLATE.md` — plantilla para nuevas sesiones (copiar y renombrar a `SESSION-YYYY-MM-DD.md`)
+- `SESSION-2026-12-27.md` — F4.5/F4.6: i18n-staging + workflow de sync + convención de usernames
 - `CONTINUITY.md` — contexto de continuidad entre chats/sesiones (mini-prompt + reglas + pendientes; actualizar al cierre)
 - `SESSION-2026-12-29-06.md` — ROADMAP v1.22.0 + README pipeline + sync CONTINUITY
 - `SESSION-2026-12-29-07.md` — Cierre F1.2: R2 + custom domain + CORS + health real + micros active
