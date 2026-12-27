@@ -130,6 +130,17 @@ Reglas de la casa (recordatorio):
 - Heredoc Python con backticks/$VAR: usar `<<'PY'` (con comillas) o pasar
   variables por entorno; sin comillas, bash los expande silenciosamente y
   corrompe el texto (incidente 2026-12-24).
+- **NUNCA usar `python3 - <<PY` (sin comillas) si el contenido tiene backticks,
+  `<...>`, `$VAR` o `!`.** Sin comillas, bash expande todo eso *antes* de pasar
+  el heredoc a Python: los backticks se ejecutan como comandos (→ "no se
+  encontró la orden"), `<HEAD_REAL>` se interpreta como redirección de entrada
+  (→ "error de sintaxis cerca del elemento inesperado newline"), y las `$VAR`
+  se sustituyen silenciosamente corrompiendo el texto. Regla: **siempre
+  `python3 - <<'PY'` (con comillas)**; si necesitas pasar variables de bash,
+  pásalas por entorno (`export VAR=...` + `os.environ["VAR"]` en Python), nunca
+  por expansión dentro del heredoc. Incidente 2026-12-24 (runbook F1.2/F2.1) y
+  reincidencia 2026-12-27 (acta SESSION-2026-12-27-02: el heredoc sin comillas
+  corrompió el script y el acta no se creó; se rehízo con `<<'PY'` + entorno).
 
 Mi petición para esta sesión: [ESCRIBE AQUÍ QUÉ QUIERES HACER]
 
