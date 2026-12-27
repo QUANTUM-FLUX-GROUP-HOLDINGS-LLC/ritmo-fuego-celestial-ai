@@ -39,11 +39,9 @@ jobs:
 
       - name: Verify approved status
         run: |
-          echo "TODO: verificar _meta.status == approved y doble firma"
-          echo "Si no está aprobado, fallar"
-          echo "BLOQUEADO: la verificación real aún no está implementada."
-          echo "Este workflow NO debe ejecutarse hasta implementar la comprobación."
-          exit 1
+          python3 .github/scripts/verify-signatures.py \
+            --file master/i18n-staging/${{ github.event.inputs.lang }}.json \
+            --lang ${{ github.event.inputs.lang }}
 
       - name: Copy i18n-staging to public
         run: |
