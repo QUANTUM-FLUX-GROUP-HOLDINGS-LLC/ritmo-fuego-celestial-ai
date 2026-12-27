@@ -6,8 +6,8 @@
 
 **Última actualización:** 2026-12-27
 **Sesión de referencia:** SESSION-2026-12-27.md (última, público) + SESSION-2026-12-24-pipeline.md (detalle CI) + SESSION-2026-12-29-06.md (ROADMAP v1.22.0 + README pipeline + sync CONTINUITY)
-**Repo público:** ritmo-fuego-celestial-ai — HEAD origin/main = a1feb27
-**Repo pipeline:** ritmo-fuego-celestial-ai-pipeline — HEAD origin/main = 7f09ebd
+**Repo público:** ritmo-fuego-celestial-ai — HEAD origin/main = b808f1b
+**Repo pipeline:** ritmo-fuego-celestial-ai-pipeline — HEAD origin/main = fbc93cb
 
 ---
 
@@ -17,8 +17,8 @@ CONTEXTO DE CONTINUIDAD — Repo: ritmo-fuego-celestial-ai
 
 Vengo de la sesión SESSION-2026-12-27.md (F4.5/F4.6: i18n-staging + workflows de sync + convención de usernames).
 Estado al cierre:
-- Repo público: HEAD = origin/main = a1feb27
-- Repo pipeline: HEAD = origin/main = 7f09ebd
+- Repo público: HEAD = origin/main = b808f1b
+- Repo pipeline: HEAD = origin/main = fbc93cb
 - Working tree limpio en ambos. Todo pusheado.
 
 Resumen de lo hecho (no repetir):
