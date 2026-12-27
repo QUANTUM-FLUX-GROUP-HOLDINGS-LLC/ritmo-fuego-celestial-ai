@@ -9,6 +9,9 @@ on:
         type: choice
         options: ["es", "en", "pt", "zh", "hi"]
 
+permissions:
+  contents: read
+
 concurrency:
   group: sync-to-public-${{ github.event.inputs.lang }}
   cancel-in-progress: false
@@ -22,6 +25,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: QUANTUM-FLUX-GROUP-HOLDINGS-LLC/ritmo-fuego-celestial-ai
+          ref: main
           token: ${{ secrets.SYNC_TOKEN }}
           path: public
 
@@ -29,6 +33,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: QUANTUM-FLUX-GROUP-HOLDINGS-LLC/ritmo-fuego-celestial-ai-staging
+          ref: main
           token: ${{ secrets.SYNC_TOKEN }}
           path: master
 
