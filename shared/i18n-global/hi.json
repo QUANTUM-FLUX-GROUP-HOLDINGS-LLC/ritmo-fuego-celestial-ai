@@ -1,0 +1,20 @@
+{
+  "_meta": {
+    "source": "shared/i18n-global/es.json es la fuente canónica en español. Las traducciones a los 30 idiomas se aprueban en repos staging (Nivel 1 contratado / Nivel 2 voluntario / Nivel 3 IA+muestreo) y se consolidan en el repo maestro staging, la fuente de verdad (VISION 6.7). Locize es herramienta, no archivo.",
+    "last_updated": "2026-12-25",
+    "version": "1.0.0"
+  },
+  "legal": {
+    "ai_disclaimer": "यह सामग्री 100% कृत्रिम बुद्धिमत्ता द्वारा उत्पन्न है। आवाज़ सिंथेटिक है, दस्तावेज़ीकृत सहमति के साथ दान की गई मानव आवाज़ से बनाई गई है और फोरेंसिक वॉटरमार्क से सुरक्षित है।",
+    "synthetic_voice_notice": "आप जो आवाज़ सुनते हैं वह किसी वास्तविक व्यक्ति की नहीं है: यह एक पारदर्शी सिंथेटिक आवाज़ है, AI द्वारा उत्पन्न और AI के रूप में लेबल की गई है (EU AI Act, Art. 50)।",
+    "license_summary": "सामग्री Creative Commons BY-NC-ND 4.0 के अंतर्गत है: श्रेय आवश्यक, गैर-व्यावसायिक उपयोग, व्युत्पन्न कार्यों की अनुमति नहीं। रिपॉज़िटरी का कोड MIT है।",
+    "voice_protection": "प्रत्येक ऑडियो फ़ाइल में फोरेंसिक वॉटरमार्क (AudioSeal) और Content Credentials (C2PA) है। इस आवाज़ को निकालना, क्लोन करना या AI मॉडल प्रशिक्षित करने के लिए उपयोग करना निषिद्ध है।",
+    "donation_policy": "यह रिपॉज़िटरी मुफ़्त है। दान स्वैच्छिक हैं और अतिरिक्त अधिकार, विशेष लाभ नहीं देते और डाउनलोड को प्रभावित नहीं करते।",
+    "theological_disclaimer": "यह सामग्री शास्त्र पर आधारित एक चिंतन है और स्थानीय पादरी के अधिकार, आध्यात्मिक साथ या पेशेवर सहायता का स्थान नहीं लेती।"
+  },
+  "ui_global": {
+    "badge_ai": "100% AI सामग्री",
+    "maintenance_message": "सेवा रखरखाव में है। कृपया कुछ मिनटों में पुनः प्रयास करें।",
+    "download_notice": "इस फ़ाइल को डाउनलोड करके आप सामग्री लाइसेंस (CC BY-NC-ND 4.0 + आवाज़ निष्कर्षण निषेध) स्वीकार करते हैं।"
+  }
+}

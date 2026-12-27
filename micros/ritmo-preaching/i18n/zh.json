@@ -1,0 +1,21 @@
+{
+  "_comment": "i18n del micro ritmo-preaching (VISION 2.6.3). Serie S07.",
+  "ui": {
+    "albums": "系列",
+    "genre_label": "主题：",
+    "empty_genre": "此主题尚无讲道。",
+    "load_failed": "无法加载目录。正在重试…",
+    "favorite_toggle": "标记为收藏",
+    "tracks_unit_one": "讲道",
+    "tracks_unit_many": "讲道",
+    "export_button": "保存我的收藏 (JSON)",
+    "empty_catalog": "尚未发布任何系列。"
+  },
+  "header": {
+    "tagline": "100% AI 讲道 · 释经与深度",
+    "badge_ai": "100% AI内容",
+    "select_track": "选择讲道",
+    "loading": "正在加载目录…",
+    "genre_nav": "主题"
+  }
+}

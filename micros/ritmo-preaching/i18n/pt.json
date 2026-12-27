@@ -1,0 +1,21 @@
+{
+  "_comment": "i18n do micro ritmo-preaching (VISION 2.6.3). Serie S07.",
+  "ui": {
+    "albums": "Séries",
+    "genre_label": "Tema: ",
+    "empty_genre": "Sem pregações neste tema ainda.",
+    "load_failed": "Não conseguimos carregar o catálogo. Tentando novamente…",
+    "favorite_toggle": "Marcar como favorito",
+    "tracks_unit_one": "pregação",
+    "tracks_unit_many": "pregações",
+    "export_button": "Salvar meus favoritos (JSON)",
+    "empty_catalog": "Nenhuma série publicada ainda."
+  },
+  "header": {
+    "tagline": "Pregação 100% IA · expositiva e profunda",
+    "badge_ai": "Conteúdo 100% IA",
+    "select_track": "Selecione uma pregação",
+    "loading": "Carregando catálogo…",
+    "genre_nav": "Temas"
+  }
+}

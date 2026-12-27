@@ -1,0 +1,21 @@
+{
+  "_comment": "i18n del micro ritmo-meditation (VISION 2.6.3). Serie S08.",
+  "ui": {
+    "albums": "एल्बम",
+    "genre_label": "विषय: ",
+    "empty_genre": "इस विषय में अभी कोई ध्यान नहीं।",
+    "load_failed": "कैटलॉग लोड नहीं हो सका। पुनः प्रयास…",
+    "favorite_toggle": "पसंदीदा के रूप में चिह्नित करें",
+    "tracks_unit_one": "ध्यान",
+    "tracks_unit_many": "ध्यान",
+    "export_button": "मेरे पसंदीदा सहेजें (JSON)",
+    "empty_catalog": "अभी तक कोई एल्बम प्रकाशित नहीं।"
+  },
+  "header": {
+    "tagline": "100% AI निर्देशित ध्यान · मौन और शास्त्र",
+    "badge_ai": "100% AI सामग्री",
+    "select_track": "एक ध्यान चुनें",
+    "loading": "कैटलॉग लोड हो रहा है…",
+    "genre_nav": "विषय"
+  }
+}

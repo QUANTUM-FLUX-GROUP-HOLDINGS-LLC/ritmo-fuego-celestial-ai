@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-pONOPpWn761mlOSWdsi7KqHFDq4uClRKprOnSJXRHyk='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://content.ritmofuegocelestialai.com; media-src 'self' https://content.ritmofuegocelestialai.com; base-uri 'self'; form-action 'none'; object-src 'none'">
+  <!-- S118: página estática en inglés del shell — las tarjetas -en (S117) tienen dónde vivir.
+       <base href="/"> hace que config.json, index.json, i18n/ y los enlaces a micros resuelvan
+       igual que desde la raíz (el engine usa rutas relativas). -->
+  <base href="/">
+  <title>Ritmo Fuego Celestial AI</title>
+  <meta name="description" content="Conteúdo cristão 100% gerado por IA, em 30 idiomas: adoração, pregação, meditação e estudo. Gratuito, baixável e compartilhável.">
+  <link rel="alternate" hreflang="es" href="https://ritmofuegocelestialai.com/">
+  <link rel="alternate" hreflang="pt" href="https://ritmofuegocelestialai.com/pt/">  <link rel="alternate" hreflang="en" href="https://ritmofuegocelestialai.com/en/">
+  <link rel="alternate" hreflang="zh" href="https://ritmofuegocelestialai.com/zh/">
+  <link rel="alternate" hreflang="hi" href="https://ritmofuegocelestialai.com/hi/">
+
+  <link rel="alternate" hreflang="x-default" href="https://ritmofuegocelestialai.com/">
+  <link rel="canonical" href="https://ritmofuegocelestialai.com/pt/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230f1113%22%2F%3E%3Cpath%20d%3D%22M16%205c1%204%205%206%205%2011%200%204-2.5%207-5%207s-5-3-5-7c0-5%204-7%205-11z%22%20fill%3D%22%23d98a52%22%2F%3E%3C%2Fsvg%3E">
+  <!-- Open Graph (S118): tarjeta en inglés (S117) por fin cableada a una página -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ritmo Fuego Celestial AI">
+  <meta property="og:description" content="Conteúdo cristão 100% gerado por IA, em 30 idiomas: adoração, pregação, meditação e estudo. Gratuito, baixável e compartilhável.">
+  <meta property="og:image" content="https://ritmofuegocelestialai.com/docs/brand-assets/og-image-pt.png">
+  <meta property="og:url" content="https://ritmofuegocelestialai.com/pt/">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ritmo Fuego Celestial AI — Christian content 100% AI">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:site_name" content="Ritmo Fuego Celestial AI">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- S123: JSON-LD (schema.org) — datos estructurados de la página; el juez validate-jsonld.py lo exige -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Ritmo Fuego Celestial AI",
+    "url": "https://ritmofuegocelestialai.com/pt/",
+    "description": "Conteúdo cristão 100% gerado por IA, em 30 idiomas: worship, preaching, meditation and study. Free, downloadable and shareable.",
+    "inLanguage": "pt",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Ritmo Fuego Celestial AI LLC",
+      "url": "https://ritmofuegocelestialai.com/"
+    },
+    "isFamilyFriendly": true,
+    "creativeWorkStatus": "Published",
+    "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+  }
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Shell global (VISION 2.6.3): enruta, no renderiza producto -->
+  <header class="shell-header">
+    <div class="brand-block">
+      <h1 class="brand-title">Ritmo Fuego Celestial AI</h1>
+      <p class="brand-tagline" data-i18n="shell.tagline">Conteúdo cristão 100% gerado por IA, em 30 idiomas</p>
+    </div>
+    <div class="header-right">
+      <div id="lang-toggle" class="lang-toggle" role="group" aria-label="Language / Idioma"></div>
+      <div id="ai-badge" class="ai-badge" title="">Conteúdo 100% IA</div>
+    </div>
+  </header>
+
+  <main class="shell-main">
+    <!-- Estado de carga inicial: el engine reemplaza esto al boot -->
+    <section id="micro-list" class="micro-list" aria-live="polite">
+      <p class="loading" data-i18n="loading">Carregando micros…</p>
+    </section>
+  </main>
+
+  <footer class="shell-footer">
+    <p><small>© Ritmo Fuego Celestial AI LLC — Gratuito, baixável e compartilhável. Sustentado por doações voluntárias.</small></p>
+    <p><small>Marca d'água fail-closed: nenhum áudio é publicado sem marca forense verificada (ADR 0002).</small></p>
+  </footer>
+
+  <!-- S118: la página es la versión en inglés; el engine respeta el override inyectable.
+       S119: RFC_SHELL_EN_LINKS lleva los enlaces de micros a su versión en inglés (index-en.html). -->
+  <script>window.RFC_SHELL_FORCE_LANG = 'pt'; window.RFC_SHELL_EN_LINKS = false;</script>
+  <script src="engine.js"></script>
+  <script src="maintenance.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

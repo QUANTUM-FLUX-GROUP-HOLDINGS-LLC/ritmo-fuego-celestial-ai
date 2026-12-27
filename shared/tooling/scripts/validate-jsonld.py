@@ -29,10 +29,14 @@ MICROS = ('ritmo-worship', 'ritmo-preaching', 'ritmo-meditation', 'ritmo-study')
 
 
 def page_files():
-    out = [ROOT / 'index.html', ROOT / 'en' / 'index.html']
+    out = [ROOT / 'index.html', ROOT / 'en' / 'index.html',
+           ROOT / 'pt' / 'index.html', ROOT / 'zh' / 'index.html', ROOT / 'hi' / 'index.html']
     for m in MICROS:
         out.append(ROOT / 'micros' / m / 'index.html')
         out.append(ROOT / 'micros' / m / 'index-en.html')
+        out.append(ROOT / 'micros' / m / 'index-pt.html')
+        out.append(ROOT / 'micros' / m / 'index-zh.html')
+        out.append(ROOT / 'micros' / m / 'index-hi.html')
     return out
 
 

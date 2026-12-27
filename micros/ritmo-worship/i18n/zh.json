@@ -1,0 +1,21 @@
+{
+  "_comment": "i18n del micro ritmo-worship (VISION 2.6.3): el micro navega sus propias traducciones. Serie S07.",
+  "ui": {
+    "albums": "专辑",
+    "genre_label": "流派：",
+    "empty_genre": "此流派尚无曲目。",
+    "load_failed": "无法加载目录。正在重试…",
+    "favorite_toggle": "标记为收藏",
+    "tracks_unit_one": "曲目",
+    "tracks_unit_many": "曲目",
+    "export_button": "保存我的收藏 (JSON)",
+    "empty_catalog": "尚未发布任何专辑。"
+  },
+  "header": {
+    "tagline": "100% AI 敬拜音乐 · 52 种流派",
+    "badge_ai": "100% AI内容",
+    "select_track": "选择曲目",
+    "loading": "正在加载目录…",
+    "genre_nav": "流派"
+  }
+}
