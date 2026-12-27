@@ -291,13 +291,13 @@ Configurar el sistema de traducción para 5 idiomas core, con revisión lingüí
 
 #### 4.2 Textos Legales Globales
 - [x] `shared/i18n-global/es.json` (fuente).
-- [ ] Traducir a 5 idiomas core (es, en, pt, zh, hi).
+- [x] Traducir a 5 idiomas core (es, en, pt, zh, hi). **S2026-12-27:** i18n-global pt/zh/hi creados (PR #90); jueces validate-sitemap/jsonld/csp actualizados y pasando (25 páginas, 25 URLs).
 - [ ] Revisión humana contratada (Nivel 1).
 - [ ] Metadata `_meta` con `contract_ref` + `anexo_ref`.
 
 #### 4.3 Textos de UI por Micro
 - [x] `micros/{micro}/i18n/es.json` y `en.json` en los 4 micros (8 archivos, S06–S08/S107).
-- [ ] Traducir a 5 idiomas core (hoy es/en; 30 idiomas = meta F4/F6).
+- [x] Traducir a 5 idiomas core (hoy es/en; 30 idiomas = meta F4/F6). **S2026-12-27:** i18n pt/zh/hi en 4 micros (12 archivos) + páginas estáticas index-{pt,zh,hi}.html (12 archivos); hreflang completo en 25 páginas; sitemap 25 URLs (PR #90).
 
 #### 4.4 Revisión Doctrinal por Idioma
 - [x] Checklists por vertical. → `legal/checklists/{preaching,meditation,worship,study}-v1.md`
