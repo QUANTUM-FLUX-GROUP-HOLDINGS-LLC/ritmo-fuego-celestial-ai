@@ -1,0 +1,21 @@
+{
+  "_comment": "i18n do micro ritmo-study (VISION 2.6.3, ADR 0004). Serie S107.",
+  "ui": {
+    "albums": "Séries",
+    "genre_label": "Tema: ",
+    "empty_genre": "Sem estudos neste tema ainda.",
+    "load_failed": "Não conseguimos carregar o catálogo. Tentando novamente…",
+    "favorite_toggle": "Marcar como favorito",
+    "tracks_unit_one": "estudo",
+    "tracks_unit_many": "estudos",
+    "export_button": "Salvar meus favoritos (JSON)",
+    "empty_catalog": "Nenhuma série publicada ainda."
+  },
+  "header": {
+    "tagline": "Estudo bíblico 100% IA · expositivo e progressivo",
+    "badge_ai": "Conteúdo 100% IA",
+    "select_track": "Selecione um estudo",
+    "loading": "Carregando catálogo…",
+    "genre_nav": "Temas"
+  }
+}

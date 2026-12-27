@@ -1,0 +1,20 @@
+{
+  "_meta": {
+    "source": "shared/i18n-global/es.json es la fuente canónica en español. Las traducciones a los 30 idiomas se aprueban en repos staging (Nivel 1 contratado / Nivel 2 voluntario / Nivel 3 IA+muestreo) y se consolidan en el repo maestro staging, la fuente de verdad (VISION 6.7). Locize es herramienta, no archivo.",
+    "last_updated": "2026-12-25",
+    "version": "1.0.0"
+  },
+  "legal": {
+    "ai_disclaimer": "本内容100%由人工智能生成。声音为合成语音，基于经书面同意捐赠的人类声音创建，并受法医水印保护。",
+    "synthetic_voice_notice": "您听到的声音并非来自真人：这是透明的合成语音，由AI生成并标注为AI（EU AI Act, Art. 50）。",
+    "license_summary": "内容采用Creative Commons BY-NC-ND 4.0许可：需署名、非商业用途、禁止演绎。仓库代码为MIT许可。",
+    "voice_protection": "每个音频文件均带有法医水印（AudioSeal）和Content Credentials（C2PA）。禁止提取、克隆或将此声音用于训练AI模型。",
+    "donation_policy": "本仓库免费。捐赠为自愿行为，不授予额外权利、专属福利，也不影响下载。",
+    "theological_disclaimer": "本内容是基于圣经的反思，不替代当地牧者的权柄、属灵陪伴或专业帮助。"
+  },
+  "ui_global": {
+    "badge_ai": "100% AI内容",
+    "maintenance_message": "服务维护中。请在几分钟后重试。",
+    "download_notice": "下载此文件即表示您接受内容许可（CC BY-NC-ND 4.0 + 禁止声音提取）。"
+  }
+}

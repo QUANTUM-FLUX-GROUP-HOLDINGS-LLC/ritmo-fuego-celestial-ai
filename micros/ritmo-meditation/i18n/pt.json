@@ -1,0 +1,21 @@
+{
+  "_comment": "i18n do micro ritmo-meditation (VISION 2.6.3). Serie S08.",
+  "ui": {
+    "albums": "Álbuns",
+    "genre_label": "Tema: ",
+    "empty_genre": "Sem meditações neste tema ainda.",
+    "load_failed": "Não conseguimos carregar o catálogo. Tentando novamente…",
+    "favorite_toggle": "Marcar como favorito",
+    "tracks_unit_one": "meditação",
+    "tracks_unit_many": "meditações",
+    "export_button": "Salvar meus favoritos (JSON)",
+    "empty_catalog": "Nenhum álbum publicado ainda."
+  },
+  "header": {
+    "tagline": "Meditação guiada 100% IA · silêncio e Escritura",
+    "badge_ai": "Conteúdo 100% IA",
+    "select_track": "Selecione uma meditação",
+    "loading": "Carregando catálogo…",
+    "genre_nav": "Temas"
+  }
+}

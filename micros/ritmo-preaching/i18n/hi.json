@@ -1,0 +1,21 @@
+{
+  "_comment": "i18n del micro ritmo-preaching (VISION 2.6.3). Serie S07.",
+  "ui": {
+    "albums": "श्रृंखलाएँ",
+    "genre_label": "विषय: ",
+    "empty_genre": "इस विषय में अभी कोई उपदेश नहीं।",
+    "load_failed": "कैटलॉग लोड नहीं हो सका। पुनः प्रयास…",
+    "favorite_toggle": "पसंदीदा के रूप में चिह्नित करें",
+    "tracks_unit_one": "उपदेश",
+    "tracks_unit_many": "उपदेश",
+    "export_button": "मेरे पसंदीदा सहेजें (JSON)",
+    "empty_catalog": "अभी तक कोई श्रृंखला प्रकाशित नहीं।"
+  },
+  "header": {
+    "tagline": "100% AI उपदेश · व्याख्यात्मक और गहन",
+    "badge_ai": "100% AI सामग्री",
+    "select_track": "एक उपदेश चुनें",
+    "loading": "कैटलॉग लोड हो रहा है…",
+    "genre_nav": "विषय"
+  }
+}

@@ -28,10 +28,14 @@ NS = {'sm': 'http://www.sitemaps.org/schemas/sitemap/0.9',
 
 # Páginas del repo que declaran hreflang (shell + 4 micros, es y en).
 def page_files():
-    out = [ROOT / 'index.html', ROOT / 'en' / 'index.html']
+    out = [ROOT / 'index.html', ROOT / 'en' / 'index.html',
+           ROOT / 'pt' / 'index.html', ROOT / 'zh' / 'index.html', ROOT / 'hi' / 'index.html']
     for m in ('ritmo-worship', 'ritmo-preaching', 'ritmo-meditation', 'ritmo-study'):
         out.append(ROOT / 'micros' / m / 'index.html')
         out.append(ROOT / 'micros' / m / 'index-en.html')
+        out.append(ROOT / 'micros' / m / 'index-pt.html')
+        out.append(ROOT / 'micros' / m / 'index-zh.html')
+        out.append(ROOT / 'micros' / m / 'index-hi.html')
     return out
 
 
@@ -39,8 +43,8 @@ def url_of(path: Path) -> str:
     rel = path.relative_to(ROOT).as_posix()
     if rel == 'index.html':
         return BASE + '/'
-    if rel == 'en/index.html':
-        return BASE + '/en/'
+    if rel in ('en/index.html', 'pt/index.html', 'zh/index.html', 'hi/index.html'):
+        return BASE + '/' + rel[:-len('index.html')]
     if rel.endswith('/index.html'):
         return BASE + '/' + rel[:-len('index.html')]
     return BASE + '/' + rel
@@ -119,7 +123,7 @@ def main() -> int:
             print('FAIL: %s no declara hreflang en el HTML' % loc)
             fails += 1
             continue
-        if set(alts) != {'es', 'en', 'x-default'}:
+        if set(alts) != {'es', 'en', 'pt', 'zh', 'hi', 'x-default'}:
             print('FAIL: %s no publica es/en/x-default completos: %s' % (loc, sorted(alts)))
             fails += 1
         if alts != page_alts:

@@ -1,0 +1,20 @@
+{
+  "_meta": {
+    "source": "shared/i18n-global/es.json es la fuente canónica en español. Las traducciones a los 30 idiomas se aprueban en repos staging (Nivel 1 contratado / Nivel 2 voluntario / Nivel 3 IA+muestreo) y se consolidan en el repo maestro staging, la fuente de verdad (VISION 6.7). Locize es herramienta, no archivo.",
+    "last_updated": "2026-12-25",
+    "version": "1.0.0"
+  },
+  "legal": {
+    "ai_disclaimer": "Este conteúdo é 100% gerado por inteligência artificial. A voz é sintética, criada a partir de uma voz humana cedida com consentimento documentado e protegida com marca forense.",
+    "synthetic_voice_notice": "A voz que você ouve não é de uma pessoa real: é uma voz sintética transparente, gerada por IA e etiquetada como tal (EU AI Act, Art. 50).",
+    "license_summary": "Conteúdo sob Creative Commons BY-NC-ND 4.0: atribuição obrigatória, uso não comercial, sem obras derivadas. O código do repositório é MIT.",
+    "voice_protection": "Cada arquivo de áudio possui marca forense (AudioSeal) e Content Credentials (C2PA). É proibido extrair, clonar ou usar esta voz para treinar modelos de IA.",
+    "donation_policy": "Este repositório é gratuito. As doações são voluntárias e não concedem direitos adicionais, benefícios exclusivos nem condicionam o download.",
+    "theological_disclaimer": "Este conteúdo é uma reflexão baseada na Escritura e não substitui a autoridade pastoral local, o acompanhamento espiritual nem a ajuda profissional."
+  },
+  "ui_global": {
+    "badge_ai": "Conteúdo 100% IA",
+    "maintenance_message": "Serviço em manutenção. Tente novamente em alguns minutos.",
+    "download_notice": "Ao baixar este arquivo você aceita a licença do conteúdo (CC BY-NC-ND 4.0 + proibição de extração de voz)."
+  }
+}

@@ -35,10 +35,15 @@ HASH_RE = re.compile(r"^'sha(256|384|512)-[A-Za-z0-9+/=]+'$")
 
 
 def page_files():
-    out = [ROOT / 'index.html', ROOT / 'en' / 'index.html', ROOT / '404.html']
+    out = [ROOT / 'index.html', ROOT / 'en' / 'index.html',
+           ROOT / 'pt' / 'index.html', ROOT / 'zh' / 'index.html', ROOT / 'hi' / 'index.html',
+           ROOT / '404.html']
     for m in MICROS:
         out.append(ROOT / 'micros' / m / 'index.html')
         out.append(ROOT / 'micros' / m / 'index-en.html')
+        out.append(ROOT / 'micros' / m / 'index-pt.html')
+        out.append(ROOT / 'micros' / m / 'index-zh.html')
+        out.append(ROOT / 'micros' / m / 'index-hi.html')
     return out
 
 
