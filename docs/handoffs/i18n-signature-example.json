@@ -1,0 +1,17 @@
+{
+  "_meta": {
+    "status": "approved",
+    "doctrinal_review": {
+      "reviewer": "rfc-ai-doctrinal-es",
+      "signed_at": "2026-12-27T22:00:00Z"
+    },
+    "linguistic_review": {
+      "reviewer": "rfc-ai-linguist-es",
+      "signed_at": "2026-12-27T22:05:00Z"
+    }
+  },
+  "_comment": "EJEMPLO DE REFERENCIA — no usar en producción. Copiar este formato al firmar un i18n-staging/<lang>.json.",
+  "strings": {
+    "example.key": "Ejemplo de cadena traducida"
+  }
+}
