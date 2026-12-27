@@ -39,7 +39,7 @@ jobs:
 
       - name: Verify approved status
         run: |
-          python3 .github/scripts/verify-signatures.py \
+          python3 master/.github/scripts/verify-signatures.py \
             --file master/i18n-staging/${{ github.event.inputs.lang }}.json \
             --lang ${{ github.event.inputs.lang }}
 
