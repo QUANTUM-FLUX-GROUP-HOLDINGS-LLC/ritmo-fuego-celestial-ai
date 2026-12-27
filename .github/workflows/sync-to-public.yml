@@ -1,0 +1,51 @@
+name: sync-to-public
+
+on:
+  workflow_dispatch:
+    inputs:
+      lang:
+        description: "Idioma a sincronizar (es, en, pt, zh, hi)"
+        required: true
+        type: choice
+        options: ["es", "en", "pt", "zh", "hi"]
+
+concurrency:
+  group: sync-to-public-${{ github.event.inputs.lang }}
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout public
+        uses: actions/checkout@v4
+        with:
+          repository: QUANTUM-FLUX-GROUP-HOLDINGS-LLC/ritmo-fuego-celestial-ai
+          token: ${{ secrets.SYNC_TOKEN }}
+          path: public
+
+      - name: Checkout master
+        uses: actions/checkout@v4
+        with:
+          repository: QUANTUM-FLUX-GROUP-HOLDINGS-LLC/ritmo-fuego-celestial-ai-staging
+          token: ${{ secrets.SYNC_TOKEN }}
+          path: master
+
+      - name: Verify approved status
+        run: |
+          echo "TODO: verificar _meta.status == approved y doble firma"
+          echo "Si no está aprobado, fallar"
+
+      - name: Copy i18n-staging to public
+        run: |
+          cp master/i18n-staging/${{ github.event.inputs.lang }}.json public/shared/i18n-global/${{ github.event.inputs.lang }}.json
+
+      - name: Commit and push to public
+        run: |
+          cd public
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add shared/i18n-global/${{ github.event.inputs.lang }}.json
+          git commit -m "sync: ${{ github.event.inputs.lang }} from master to public" || echo "no changes"
+          git push
