@@ -12,6 +12,7 @@ Exit:
 import argparse
 import json
 import re
+import subprocess
 import sys
 from datetime import datetime, timezone
 
@@ -63,6 +64,34 @@ def check_review_field(meta: dict, field: str, prefix: str, lang: str) -> None:
         fail(f"_meta.{field}.signed_at no es ISO-8601 válido: {e}")
 
 
+
+def check_signed_after_last_commit(file_path: str, signed_at_str: str) -> None:
+    """Regla 6 fase 2: signed_at debe ser posterior a la última modificación del archivo vía git log."""
+    EXEMPT_PATHS = {
+        "docs/handoffs/i18n-signature-example.json",
+        "i18n-staging/_example-signed.json",
+    }
+    if file_path in EXEMPT_PATHS:
+        return  # archivos de ejemplo: exentos (lista blanca exacta)
+    try:
+        result = subprocess.run(
+            ["git", "log", "-1", "--format=%at", "--", file_path],
+            capture_output=True, text=True, check=True
+        )
+        last_commit_ts = result.stdout.strip()
+        if not last_commit_ts:
+            return
+        last_commit_dt = datetime.fromtimestamp(int(last_commit_ts), tz=timezone.utc)
+    except (subprocess.CalledProcessError, ValueError):
+        return
+
+    signed_dt = parse_iso(signed_at_str)
+    if signed_dt < last_commit_dt:
+        fail(
+            f"signed_at ({signed_at_str}) es anterior a la última modificación del archivo "
+            f"({last_commit_dt.isoformat()}). El archivo fue modificado después de la firma."
+        )
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Verifica doble firma en JSON i18n")
     parser.add_argument("--file", required=True, help="ruta del JSON a verificar")
@@ -93,6 +122,8 @@ def main() -> None:
 
     check_review_field(meta, "doctrinal_review", DOCTRINAL_PREFIX, args.lang)
     check_review_field(meta, "linguistic_review", LINGUISTIC_PREFIX, args.lang)
+    check_signed_after_last_commit(args.file, meta["doctrinal_review"]["signed_at"])
+    check_signed_after_last_commit(args.file, meta["linguistic_review"]["signed_at"])
 
     ok(f"{args.file} (lang={args.lang}) firma válida — status approved + doble firma OK")
 
