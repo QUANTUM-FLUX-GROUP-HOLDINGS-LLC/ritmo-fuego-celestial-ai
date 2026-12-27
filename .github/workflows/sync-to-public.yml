@@ -9,6 +9,9 @@ on:
         type: choice
         options: ["es", "en", "pt", "zh", "hi"]
 
+permissions:
+  contents: read
+
 concurrency:
   group: sync-to-public-${{ github.event.inputs.lang }}
   cancel-in-progress: false
@@ -22,6 +25,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: QUANTUM-FLUX-GROUP-HOLDINGS-LLC/ritmo-fuego-celestial-ai
+          ref: main
           token: ${{ secrets.SYNC_TOKEN }}
           path: public
 
@@ -29,6 +33,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: QUANTUM-FLUX-GROUP-HOLDINGS-LLC/ritmo-fuego-celestial-ai-staging
+          ref: main
           token: ${{ secrets.SYNC_TOKEN }}
           path: master
 
@@ -44,8 +49,9 @@ jobs:
       - name: Commit and push to public
         run: |
           cd public
+          git checkout -B main origin/main
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add shared/i18n-global/${{ github.event.inputs.lang }}.json
           git commit -m "sync: ${{ github.event.inputs.lang }} from master to public" || echo "no changes"
-          git push
+          git push origin main
