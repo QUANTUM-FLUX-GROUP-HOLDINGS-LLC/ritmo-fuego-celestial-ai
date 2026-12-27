@@ -15,10 +15,10 @@
 
 CONTEXTO DE CONTINUIDAD — Repo: ritmo-fuego-celestial-ai
 
-Vengo de la sesión SESSION-2026-12-29-07.md (cierre F1.2: R2 + custom domain + CORS + health real + micros active).
+Vengo de la sesión SESSION-2026-12-27.md (F4.5/F4.6: i18n-staging + workflows de sync + convención de usernames).
 Estado al cierre:
-- Repo público: HEAD = origin/main = 89e73c9
-- Repo pipeline: HEAD = origin/main = 7d173bf
+- Repo público: HEAD = origin/main = 5daa569
+- Repo pipeline: HEAD = origin/main = 7f09ebd
 - Working tree limpio en ambos. Todo pusheado.
 
 Resumen de lo hecho (no repetir):
@@ -137,8 +137,8 @@ Mi petición para esta sesión: [ESCRIBE AQUÍ QUÉ QUIERES HACER]
 
 ## Versión corta (si no quieres pegar el bloque entero)
 
-Continúo desde ritmo-fuego-celestial-ai (repo público: 89e73c9; pipeline: 7d173bf).
-Adjunto SESSION-2026-12-29-07.md (acta pública) y SESSION-2026-12-24-pipeline.md
+Continúo desde ritmo-fuego-celestial-ai (repo público: 5daa569; pipeline: 7f09ebd).
+Adjunto SESSION-2026-12-27.md (acta pública) y SESSION-2026-12-24-pipeline.md
 (detalle CI). Si hace falta contexto previo, SESSION-2026-12-24.md.
 Quiero: [PETICIÓN].
 Reglas: micros independientes (sin web/app, sin imports cruzados); backend en repo
@@ -149,7 +149,7 @@ pipeline; canonicidad documental; no PWA/app móvil; cambios en main vía PR + a
 ## Qué adjuntar en el chat nuevo
 
 1. Pega el Mini-prompt (o la versión corta) con tu petición en [ESCRIBE AQUÍ...].
-2. Adjunta SESSION-2026-12-28.md (acta pública) y SESSION-2026-12-24-pipeline.md
+2. Adjunta SESSION-2026-12-27.md (acta pública) y SESSION-2026-12-24-pipeline.md
    (detalle CI). Si hace falta contexto previo, SESSION-2026-12-24.md.
 3. Opcional: adjunta INDEX.md (qué más hay activo) y ROADMAP.md / VISION.md si la
    petición los toca.
@@ -210,3 +210,5 @@ Esto es comportamiento esperado hasta F1.2/F2.1 (deploy + health real). No es un
 ---
 
 **Mantenimiento:** actualizar este archivo al cierre de cada sesión (fecha, HEADs, resumen de lo hecho, pendientes). El SESSION-YYYY-MM-DD.md de esa sesión es la fuente de detalle.
+
+**Nota (2026-12-27):** el script de sync de HEADs solo actualiza la cabecera (`Última actualización`, `Sesión de referencia`, `Repo público/pipeline`). El **Mini-prompt** y la **Versión corta** deben sincronizarse a mano cuando cambien los HEADs — de lo contrario quedan con valores obsoletos (incidente detectado en SESSION-2026-12-27).
