@@ -41,6 +41,9 @@ jobs:
         run: |
           echo "TODO: verificar _meta.status == approved y doble firma"
           echo "Si no está aprobado, fallar"
+          echo "BLOQUEADO: la verificación real aún no está implementada."
+          echo "Este workflow NO debe ejecutarse hasta implementar la comprobación."
+          exit 1
 
       - name: Copy i18n-staging to public
         run: |
