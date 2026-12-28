@@ -158,26 +158,26 @@ Construir el pipeline de generación para los 3 tipos de contenido (worship, pre
 - [x] Paso C2PA opcional (fail-open con alerta; ADR 0003) — `pipeline/audio/c2pa.py`; `embedded` real registrado (sesión 2026-12-05). La validación con validator oficial sigue en F0.4.
 
 #### 2.1 Pipeline de Worship (`pipeline/worship/`)
-- [ ] `generate.js` (orquestador; **invoca watermark.py como subproceso, fail-closed**).
-- [ ] `generate-audio.js` (TTS → WAV → **watermark** → MP3).
-- [ ] `generate-video.js` (Remotion/FFmpeg).
-- [ ] `generate-image.js` (portadas + fondos).
-- [ ] `generate-lyrics.js` (letras + timestamps).
-- [ ] `publish-worship.yml` (workflow, timeout 60 min, resumible).
+- [x] `generate.js` (orquestador; **invoca watermark.py como subproceso, fail-closed**). — **S2026-12-29:** existe (`pipeline/worship/generate.js`); tests 29/29, coverage 98% líneas.
+- [x] `generate-audio.js` (TTS → WAV → **watermark** → MP3). — **S2026-12-29:** existe.
+- [x] `generate-video.js` (Remotion/FFmpeg). — **S2026-12-29:** existe.
+- [x] `generate-image.js` (portadas + fondos). — **S2026-12-29:** existe (solo worship).
+- [x] `generate-lyrics.js` (letras + timestamps). — **S2026-12-29:** existe.
+- [x] `publish-worship.yml` (workflow, timeout 60 min, resumible). — **S2026-12-29:** existe.
 
 #### 2.2 Pipeline de Preaching (`pipeline/preaching/`)
-- [ ] `generate.js` (orquestador; fail-closed).
-- [ ] `generate-audio.js` (TTS tono docente → WAV → **watermark** → MP3).
-- [ ] `generate-transcript.js` (transcripción + capítulos).
+- [x] `generate.js` (orquestador; fail-closed). — **S2026-12-29:** existe (`pipeline/preaching/generate.js`).
+- [x] `generate-audio.js` (TTS tono docente → WAV → **watermark** → MP3). — **S2026-12-29:** existe.
+- [x] `generate-transcript.js` (transcripción + capítulos). — **S2026-12-29:** existe.
 - [ ] `generate-image.js` (portadas + fondos).
-- [ ] `publish-preaching.yml` (timeout 90 min; benchmark 40 min en §2.0).
+- [x] `publish-preaching.yml` (timeout 90 min; benchmark 40 min en §2.0). — **S2026-12-29:** existe.
 
 #### 2.3 Pipeline de Meditation (`pipeline/meditation/`)
-- [ ] `generate.js` (orquestador; fail-closed).
-- [ ] `generate-audio.js` (TTS susurro + silencios + fade → WAV → **watermark** → MP3).
-- [ ] `generate-timeline.js` (timeline de instrucciones; valida contra `timeline.schema.json`).
+- [x] `generate.js` (orquestador; fail-closed). — **S2026-12-29:** existe (`pipeline/meditation/generate.js`).
+- [x] `generate-audio.js` (TTS susurro + silencios + fade → WAV → **watermark** → MP3). — **S2026-12-29:** existe.
+- [x] `generate-timeline.js` (timeline de instrucciones; valida contra `timeline.schema.json`). — **S2026-12-29:** existe.
 - [ ] `generate-image.js` (fondos + portadas).
-- [ ] `publish-meditation.yml` (timeout 30 min, resumible).
+- [x] `publish-meditation.yml` (timeout 30 min, resumible). — **S2026-12-29:** existe.
 
 #### 2.4 Lógica Compartida (`pipeline/shared/`)
 - [x] `compute-hashes.js` (hashes separados: audio, video, image). **S2026-12-25:** implementado en `pipeline/shared/compute-hashes.js` + 2 tests (PR #41).
