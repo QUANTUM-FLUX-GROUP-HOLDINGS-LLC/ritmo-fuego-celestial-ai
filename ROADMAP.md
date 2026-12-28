@@ -284,10 +284,10 @@ Configurar el sistema de traducción para 5 idiomas core, con revisión lingüí
 ### Tareas
 
 #### 4.1 TMS (Locize)
-- [ ] Configurar Locize (verificar pricing real contra el presupuesto antes de comprometer el flujo).
-- [ ] Integrar con `shared/i18n-global/`.
-- [ ] CDN de Locize para actualizaciones sin redeploy.
-- [ ] Regla de canonicidad: maestro staging es la fuente; export obligatorio tras cada aprobación.
+- [~] Configurar Locize (verificar pricing real contra el presupuesto antes de comprometer el flujo). — **S2026-12-28:** decisión: **no usar Locize por ahora** (Git + PR; ver `docs/TRANSLATION.md`).
+- [ ] Integrar con `shared/i18n-global/`. — **No aplica** (sin Locize).
+- [ ] CDN de Locize para actualizaciones sin redeploy. — **No aplica** (sin Locize).
+- [x] Regla de canonicidad: maestro staging es la fuente; export obligatorio tras cada aprobación. — **S2026-12-28:** canonicidad en Git (maestro staging); sin TMS.
 
 #### 4.2 Textos Legales Globales
 - [x] `shared/i18n-global/es.json` (fuente).
