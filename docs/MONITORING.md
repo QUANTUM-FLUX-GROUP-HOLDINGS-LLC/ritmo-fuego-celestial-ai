@@ -47,3 +47,23 @@ Analítica privacy-first (Plausible self-hosted / PostHog): sin cookies de track
 ---
 
 **Versión:** 1.0.0
+
+---
+
+## Monitor externo (F1.6)
+
+**Proveedor:** UptimeRobot (plan Free)
+**Fecha de configuración:** 2026-12-28
+
+### Monitores activos
+
+| Monitor | URL | Intervalo |
+|---|---|---|
+| Shell | https://ritmofuegocelestialai.com/ | 5 min |
+| Worship health | https://content.ritmofuegocelestialai.com/ritmo-worship/health.json | 5 min |
+| Preaching health | https://content.ritmofuegocelestialai.com/ritmo-preaching/health.json | 5 min |
+| Meditation health | https://content.ritmofuegocelestialai.com/ritmo-meditation/health.json | 5 min |
+| Study health | https://content.ritmofuegocelestialai.com/ritmo-study/health.json | 5 min |
+
+### Alertas
+- Email al mantenedor (configurado en UptimeRobot)
