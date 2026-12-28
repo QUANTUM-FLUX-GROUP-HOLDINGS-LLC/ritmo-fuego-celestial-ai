@@ -4,10 +4,11 @@
 > adjuntar este archivo + el acta de la última sesión) para retomar sin perder
 > contexto. Actualizar al cierre de cada sesión.
 
-**Última actualización:** 2026-12-27
-**Sesión de referencia:** SESSION-2026-12-27-03 (pipeline, smoke test + regla 6 + re-sync CONTINUITY + limpieza) + SESSION-2026-12-27.md (público, F4.5/F4.6)
-**Repo público:** ritmo-fuego-celestial-ai — HEAD origin/main = 15329c7
-**Repo pipeline:** ritmo-fuego-celestial-ai-pipeline — HEAD origin/main = 59e24bb
+**Última actualización:** 2026-12-29
+**Sesión de referencia:** SESSION-2026-12-29-07 (cierre F1.2) + SESSION-2026-12-29-06 (ROADMAP v1.23.0) + SESSION-2026-12-27-03 (pipeline: smoke test + regla 6) + SESSION-2026-12-27-02 (coherencia + endurecimiento) + SESSION-2026-12-27 (F4.5/F4.6)
+**Repo público:** ritmo-fuego-celestial-ai — HEAD origin/main = 5d8f250
+**Repo pipeline:** ritmo-fuego-celestial-ai-pipeline — HEAD origin/main = 817fcb6
+**Repo staging (maestro):** ritmo-fuego-celestial-ai-staging — HEAD origin/main = 04168f4
 
 ---
 
@@ -15,82 +16,88 @@
 
 CONTEXTO DE CONTINUIDAD — Repo: ritmo-fuego-celestial-ai
 
-Vengo de la sesión SESSION-2026-12-27-03 (pipeline: smoke test real + regla 6 fase 2 + re-sync CONTINUITY + limpieza).
+Vengo de la sesión SESSION-2026-12-29-07 (cierre F1.2: R2 + custom domain + CORS + health real + micros active).
 Estado al cierre:
-- Repo público: HEAD = origin/main = 15329c7
-- Repo pipeline: HEAD = origin/main = 59e24bb
-- Repo staging: HEAD = origin/main = 04168f4
+- Repo público: HEAD = origin/main = 5d8f250
+- Repo pipeline: HEAD = origin/main = 817fcb6
+- Repo staging (maestro): HEAD = origin/main = 04168f4
 - Working tree limpio en los tres. Todo pusheado.
-- Ramas remotas: SOLO origin/main en los tres (46 refs recortadas + docs/continuity-head-sync borrada).
+- Ramas remotas: SOLO origin/main en los tres.
 
 Resumen de lo hecho (no repetir):
-- A — Smoke test real cerrado: bug de path en sync-to-public.yml
-  (invocaba python3 .github/scripts/verify-signatures.py desde la raíz del
-  workspace, donde no existe). Fix: master/.github/scripts/verify-signatures.py
-  (el staging se clona en master/). PRs #103 (público) y #4 (staging).
-  Run 52190011637 confirma FAIL: _meta.status debe ser 'approved'
-  (recibido: 'draft'), exit 1.
-- D — Regla 6 fase 2: check_signed_after_last_commit() vía
-  git log -1 --format=%at -- <file>; exención lista blanca exacta
-  (EXEMPT_PATHS, NO substring match — endurecido tras detectar que
-  "_example" in file_path era bypassable); test negativo real con archivo
-  dentro del repo commiteado → FAIL: signed_at (...) es anterior a la última
-  modificación del archivo, exit 1. PRs #102 (público, d07b694) y #5
-  (staging, 04168f4).
-- B — Re-sync CONTINUITY: son DOS CONTINUITY independientes (no uno que se
-  propaga). Público: docs/handoffs/CONTINUITY.md con referencias a
-  público+pipeline. Pipeline: docs/handoffs/CONTINUITY.md con referencias a
-  pipeline+público. Staging NO tiene CONTINUITY (por diseño). PRs #48
-  (pipeline, fbc93cb) y #104 (público, 15329c7).
-- C — Limpieza: git remote prune origin en los tres. 46 refs obsoletas
-  recortadas (público 1, staging 2, pipeline 43). Borrada
-  docs/continuity-head-sync (última rama no-main).
-
-Hecho en sesiones anteriores del público (no repetir):
-- F4.5/F4.6: i18n-staging + workflows de sync + convención de usernames.
-- Higiene: .gitignore + untrack node_modules; 167 handoffs archivados + INDEX.md;
-  signatures/ documentado; decisión micros/* en ARCHITECTURE.md.
-- Ejemplos: split EXAMPLES-INDEX.md / EXAMPLES-CHANGELOG.md + script idempotente.
-- CI: ci.yml duplicado revertido; validate-examples-index.yml creado y probado
-  (run 50918997465 en verde).
+- F1.2 cerrado: bucket R2 `ritmo-fuego-content` (ENAM), custom domain
+  `content.ritmofuegocelestialai.com`, CORS (AllowedOrigins apex+www, GET/HEAD),
+  API token S3 `pipeline-github-actions`, 4 `health.json` en R2 (`ok`),
+  `index.json` con los 4 micros en `active`, `scheduled-healthcheck.yml` con 4 URLs
+  activas, shell verificado en navegador (HTTP/2 200). DNS migrado a Cloudflare;
+  `CNAME` corregido con bypass admin (`5d8f250`). PRs #79, #80, #81, pipeline #21.
+- ROADMAP v1.23.0: F1.2 marcado [x]; matiz branch protection plan Free en F0.3/F1.3;
+  runbook F1.2 en docs/runbooks/F1.2-F2.1-r2-deploy-health.md.
+- SESSION-2026-12-29-06: ROADMAP v1.22.0 + README pipeline (cron semanal, canary
+  180s, PUBLIC_REPO_TOKEN) + sync CONTINUITY.
+- SESSION-2026-12-27-03 (pipeline): smoke test real (bug path master/.github/scripts/verify-signatures.py),
+  regla 6 fase 2 (check_signed_after_last_commit con EXEMPT_PATHS exacta, no substring),
+  re-sync CONTINUITY (dos CONTINUITY independientes), limpieza (46 refs recortadas).
+- F4.5/F4.6 (2026-12-27): i18n-staging (5 idiomas draft), workflows de sync
+  (sync-to-master.yml, sync-to-public.yml), convención usernames rfc-ai-<rol>-<idioma>,
+  shared/i18n-global/ (5 idiomas).
 
 Pendientes abiertos:
-1. TMS (Locize): decisión de negocio.
-2. Cuentas de revisores rfc-ai-linguist-* / rfc-ai-doctrinal-*: pendiente
-   de contratación.
-3. Smoke test del camino feliz: requiere i18n firmado real (el es.json sigue
-   draft). El negativo ya está validado (run 52190011637); el positivo está
-   validado a nivel de script con _example-signed.json y
-   docs/handoffs/i18n-signature-example.json.
-4. Re-sync opcional de CONTINUITY si hay cambios reales que lo justifiquen
-   (desfase de 2 commits en pipeline y 1 en público, aceptado por autorreferencia).
+1. F2.1 (audio real): generadores por vertical (worship, preaching, meditation) — todo [ ].
+2. TMS (Locize): decisión de negocio.
+3. Cuentas de revisores rfc-ai-linguist-* / rfc-ai-doctrinal-*: pendiente de contratación.
+4. Workflows de sync: implementar verificación de doble firma y status approved, quitar el `exit 1`.
+   (Regla 6 implementada con normalización de prefijo; smoke test feliz pendiente.)
+5. Smoke test del camino feliz: requiere i18n firmado real (es.json sigue draft).
+6. Canonicidad i18n: decidir fuente de verdad (`shared/i18n-global/` vs `i18n/` raíz vs `micros/*/i18n/`).
+7. `docs/history/` vacío: cerrado (la carpeta no existe / vacía, nada que hacer).
+8. `6295daf`: cerrado (es PR #78, commit normal; no huérfano).
 
 Reglas de la casa (recordatorio):
 - Micros independientes (sin web/ ni app/; sin imports cruzados).
 - Backend = repo pipeline separado. Frontend = inline en micros + raíz.
 - Canonicidad: una versión vigente por documento.
 - No PWA/app móvil.
-- Cambios en main vía PR + gh pr merge --auto (asíncrono en este repo;
-  verificar con gh pr view o git pull posterior; si tras ~2 min sigue OPEN
-  con checks verdes, gh pr merge <rama> --squash --delete-branch sin --auto).
-- HEREDOC: SIEMPRE python3 - <<'PY' (con comillas). NUNCA <<PY sin comillas
-  con backticks, <...>, $VAR o !. Variables de bash → export VAR=... +
-  os.environ["VAR"] en Python. Reincidencia 2026-12-27 (acta no creada).
-  Regla endurecida en CONTINUITY.
-- Autorreferencia imposible: el commit del sync no puede incluir su propio
-  hash; CONTINUITY queda 1+ commit detrás del HEAD real. No es bug.
-- Verificación de coherencia: anclar a "Repo público:" / "Repo pipeline:"
-  (regex laxo pisa ambas líneas).
-- Paths de workflows con checkouts múltiples: el script debe invocarse con
-  el prefijo del path del checkout (p. ej. master/.github/scripts/...), NO
-  desde la raíz del workspace. Verificado en 2026-12-27 (bug A).
-- **INDEX.md obligatorio en cada sesión:** al crear SESSION-YYYY-MM-DD.md,
-  añadir la entrada en INDEX.md en el mismo commit (o ejecutar
-  `bash docs/scripts/rebuild-index.sh`). Si el INDEX no se actualiza en el
-  mismo commit, el PR se rechaza. (Regla añadida 2026-12-29 tras detectar
-  que SESSION-2026-12-27-03.md existía pero no estaba en INDEX.)
-- Exenciones en scripts de verificación: lista blanca exacta (set de paths),
-  NUNCA substring match ("_example" in path es bypassable).
+- **Branch protection NO disponible en plan GitHub Free orgs** (API 403; `gh pr merge --auto`
+  falla con "Protected branch rules not configured"). El merge manual
+  (`gh pr merge <rama> --squash --delete-branch`) es el camino operativo. El check
+  `validate` se ejecuta pero no hay enforcement: PR + merge manual es política del equipo.
+- **Excepción documentada (2026-12-24):** el sync de CONTINUITY.md (solo líneas de HEAD
+  y fecha) puede ir por push directo a main con bypass admin si el PR añade latencia sin
+  valor. Cualquier otro cambio va por PR. Si se usa el bypass, anotarlo en el acta.
+- **Autorreferencia imposible:** el commit del sync no puede incluir su propio hash;
+  CONTINUITY queda 1+ commit detrás del HEAD real. No es bug.
+- **Verificación de coherencia:** anclar a "Repo público:" / "Repo pipeline:" (regex laxo
+  pisa ambas líneas).
+- **Heredoc:** SIEMPRE `python3 - <<'PY'` (con comillas). NUNCA `<<PY` sin comillas con
+  backticks, `<...>`, `$VAR` o `!`. Variables de bash → `export VAR=...` + `os.environ["VAR"]`
+  en Python.
+- **Heredoc con Markdown con bloques ` ``` `:** construir como lista de líneas
+  (`lines = [...]`, `"\n".join(lines)`) y verificar `grep -c '```'` == 2 × nº de bloques.
+- **Bloque Python en shell:** siempre `python3 - <<'PY' ... PY`. Si se pega Python suelto
+  en bash, bash lo interpreta como comandos.
+- **Diagnóstico de `X` en `gh run list`:** `gh run view <id> --log-failed` no muestra nada
+  para `cancelled`. Usar `gh run view <id> --json jobs`.
+- **No mezclar dos estrategias de git** sobre el mismo cambio (borrar rama de PR abierto
+  lo cierra).
+- **No hacer `git push` a rama con PR ya mergeado** (recrea rama huérfana). Para fix
+  post-merge: rama nueva desde main actualizado + `git cherry-pick <hash>`.
+- **`$EDITOR` no definido** en la shell habitual: editar con `python3`, `sed` o `nano` explícito.
+- **No unificar grupo de concurrency `ci-global`** (decisión cerrada 2026-12-24): `validate`
+  es check obligatorio; unificar deja `validate` en `cancelled` y bloquea el merge.
+- **`gh pr merge --auto` asíncrono:** verificar con `gh pr view <rama> --json state,mergedAt`
+  o `git pull` posterior. Si tras ~2 min sigue OPEN con checks verdes, `gh pr merge <rama>
+  --squash --delete-branch` sin `--auto`.
+- **Paths de workflows con checkouts múltiples:** invocar el script con el prefijo del path
+  del checkout (`master/.github/scripts/...`), NO desde la raíz del workspace.
+- **Exenciones en scripts de verificación:** lista blanca exacta (set de paths), NUNCA
+  substring match (`"_example" in path` es bypassable).
+- **INDEX.md obligatorio en cada sesión:** al crear SESSION-YYYY-MM-DD.md, añadir la
+  entrada en INDEX.md en el mismo commit (o ejecutar `bash docs/scripts/rebuild-index.sh`).
+- **Previsualización local del frontend:** `python3 -m http.server 8000` desde la raíz;
+  abrir `http://localhost:8000/` (shell) o `/micros/{micro}/index.html`. El shell muestra
+  "mantenimiento" en local porque `health_url` apunta a R2 (producción) y `engine.js` solo
+  cuenta `status: ok|degraded` como vida (S110). No es bug.
 
 Mi petición para esta sesión: [ESCRIBE AQUÍ QUÉ QUIERES HACER]
 
@@ -101,6 +108,7 @@ Mi petición para esta sesión: [ESCRIBE AQUÍ QUÉ QUIERES HACER]
 - pwd → debe terminar en ritmo-fuego-celestial-ai
 - git remote -v → confirmar repo público
 - git status → limpio, al día con origin/main
+- git log -1 --oneline origin/main → 5d8f250 (o HEAD real)
 - ls docs/handoffs/ → INDEX.md, README.md, SESSION-TEMPLATE.md, CONTINUITY.md, archive/
 
 ---
