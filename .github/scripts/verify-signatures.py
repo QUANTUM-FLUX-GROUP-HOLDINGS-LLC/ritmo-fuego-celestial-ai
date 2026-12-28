@@ -71,11 +71,19 @@ def check_signed_after_last_commit(file_path: str, signed_at_str: str) -> None:
         "docs/handoffs/i18n-signature-example.json",
         "i18n-staging/_example-signed.json",
     }
-    if file_path in EXEMPT_PATHS:
+    # Normalizar: quitar prefijo de checkout (master/, child/, public/) para el check de exención
+    rel_path = file_path
+    repo_dir = "."
+    for prefix in ("master/", "child/", "public/"):
+        if rel_path.startswith(prefix):
+            rel_path = rel_path[len(prefix):]
+            repo_dir = prefix.rstrip("/")
+            break
+    if rel_path in EXEMPT_PATHS:
         return  # archivos de ejemplo: exentos (lista blanca exacta)
     try:
         result = subprocess.run(
-            ["git", "log", "-1", "--format=%at", "--", file_path],
+            ["git", "-C", repo_dir, "log", "-1", "--format=%at", "--", rel_path],
             capture_output=True, text=True, check=True
         )
         last_commit_ts = result.stdout.strip()
