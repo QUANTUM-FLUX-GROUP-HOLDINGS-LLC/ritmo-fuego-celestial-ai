@@ -29,11 +29,11 @@ El watermark AudioSeal (ADR 0002) es la evidencia forense — invisible, robusta
 
 ## 4. Validación requerida antes de aceptar (checklist F0.4)
 
-- [ ] Incrustar C2PA en un MP3 de prueba con las herramientas oficiales.
-- [ ] Verificar con un validator público (ej. contentcredentials.org/verify).
-- [ ] Confirmar que la marca viaja con el archivo transferido.
-- [ ] Documentar el procedimiento de gestión de claves de firma.
-- [ ] Decidir la cadena de confianza (self-signed vs. CA de la C2PA).
+- [x] Incrustar C2PA en un MP3 de prueba con las herramientas oficiales. — **S2026-12-28:** `smoke-test-025` (worship) con C2PA embebido.
+- [x] Verificar con un validator público (ej. contentcredentials.org/verify). — **S2026-12-28:** el validator reconoce el C2PA; "No reconocido" por certificado self-signed (esperado).
+- [x] Confirmar que la marca viaja con el archivo transferido. — **S2026-12-28:** el MP3 en R2 tiene el C2PA (`active_manifest: urn:c2pa:18d85469-...`).
+- [x] Documentar el procedimiento de gestión de claves de firma. — **S2026-12-28:** `Write C2PA keys` en los workflows (`C2PA_ES256_CERT`, `C2PA_ES256_PRIVATE_KEY`).
+- [x] Decidir la cadena de confianza (self-signed vs. CA de la C2PA). — **S2026-12-28:** self-signed (validación de plumbing); CA C2PA-recognised queda como decisión presupuestaria posterior.
 
 ## 5. Alternativas consideradas
 
