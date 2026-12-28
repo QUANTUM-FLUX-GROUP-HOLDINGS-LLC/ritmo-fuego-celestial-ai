@@ -1,8 +1,8 @@
 # DEPLOYMENT.md — Cómo se Despliega el Proyecto
 ## Ritmo Fuego Celestial AI
 
-**Versión:** 1.11.0
-**Última actualización:** 2026-12-21
+**Versión:** 1.12.0
+**Última actualización:** 2026-12-28
 
 ---
 
@@ -11,10 +11,10 @@
 | Componente | Deploy | Cómo |
 |---|---|---|
 | Repo público (shell + micros) | GitHub Pages (o Cloudflare Pages) | Push a `main` → Pages serve la raíz |
-| Content store | Cloudflare R2 | Upload del pipeline (`upload-r2.js`) |
+| Content store | Cloudflare R2 | Upload del pipeline (`r2_upload.py`) |
 | Pipeline | No se despliega — corre en GitHub Actions | Workflows `publish-*.yml` (repo privado) |
 | Staging | No se despliega — repos git privados | Sync Actions |
-| Monitor | UptimeRobot / Cloudflare Health Checks | Config externa (F1.6) |
+| Monitor | UptimeRobot (Cloudflare Health Checks no está en plan Free) | Config externa (F1.6) |
 
 ## 2. Flujo de deploy del contenido (nuevo álbum)
 
@@ -24,7 +24,7 @@ workflow_dispatch en repo pipeline (album_id, version, genre, language)
   → upload R2 → commit metadata.json al público → CI verde → fin
 ```
 
-El deploy del *sitio* no cambia: los micros hacen fetch de manifests; contenido nuevo es solo R2 + metadata commiteada.
+El deploy del *sitio* no cambia: los micros hacen fetch de manifests; contenido nuevo es solo R2 + metadata commiteada. **C2PA (F0.4):** el `master.mp3` lleva C2PA embebido (validator oficial lo reconoce; self-signed, `No reconocido` esperado).
 
 ## 3. Deploy del código (shell/micros)
 
@@ -38,13 +38,13 @@ El deploy del *sitio* no cambia: los micros hacen fetch de manifests; contenido 
 
 ## 4. Primer despliegue (checklist F1)
 
-- [ ] Bucket R2 creado + CORS (origen del repo, GET/HEAD).
+- [x] Bucket R2 creado + CORS (origen del repo, GET/HEAD). — **S2026-12-29:** bucket `ritmo-fuego-content` (ENAM), custom domain `content.ritmofuegocelestialai.com`, CORS configurado.
 - [x] GitHub Pages habilitado en el repo público (branch main, root). — S121: repo hecho público (el plan free no admite Pages en privado), Pages habilitado, `CNAME` = `ritmofuegocelestialai.com`, `https_enforced: true`; cert Let's Encrypt aprobado (apex + www, expira 2027-03-20). Sitio vivo en **`https://ritmofuegocelestialai.com/`** — 15/15 rutas 200 por HTTPS (`/`, `/en/`, 4 micros, 4 `index-en.html`, `sitemap.xml`, `robots.txt`, tarjetas `image/png`); `http://` → 301 `https://`, `https://www.` → 301 apex. La URL `quantum-flux-group-holdings-llc.github.io/ritmo-fuego-celestial-ai/` → 301 al dominio (efecto del CNAME).
 - [x] DNS del dominio apuntando (ritmofuegocelestialai.com). — S121: mantenedor cambió en GoDaddy los 4 `A` del apex (185.199.108.153 / .109.153 / .110.153 / .111.153) y `www` CNAME `quantum-flux-group-holdings-llc.github.io`; MX/SPF/DKIM/DMARC de Proton intactos. Propagado y verificado en 8.8.8.8 / 1.1.1.1.
-- [ ] Monitor externo configurado sobre shell + 4 health_url.
+- [x] Monitor externo configurado sobre shell + 4 health_url. — **S2026-12-28:** UptimeRobot, 5 monitores (shell + 4 health_url), 5 min, email.
 - [ ] Alta en Google Search Console / Bing (cuenta del mantenedor): propiedad `https://ritmofuegocelestialai.com/`, verificar y enviar `https://ritmofuegocelestialai.com/sitemap.xml`.
-- [ ] Secrets del repo pipeline: R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET, PUBLIC_REPO_TOKEN.
-- [ ] Branch protection en main (PR + CI) en los 4 repos. — S121: `ritmo-fuego-celestial-ai` con required_status_checks `validate` + PR (PUT 200 tras hacerse público el repo).
+- [x] Secrets del repo pipeline: R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET, PUBLIC_REPO_TOKEN. — **S2026-12-28:** todos cargados (verificado en smoke test).
+- [x] Branch protection en main (PR + CI) en los 4 repos. — **S121:** `ritmo-fuego-celestial-ai` con required_status_checks `validate` + PR. — S121: `ritmo-fuego-celestial-ai` con required_status_checks `validate` + PR (PUT 200 tras hacerse público el repo).
 
 ## 5. Dominio y DNS
 
