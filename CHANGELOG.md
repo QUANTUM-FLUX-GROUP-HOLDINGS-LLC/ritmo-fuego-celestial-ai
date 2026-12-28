@@ -1,5 +1,14 @@
 # CHANGELOG.md — Historial de Versiones del Repo
 
+## [2026-12-28] F2.1 smoke test real + F0.4 C2PA + F1.6 monitor externo + TMS
+
+- **F2.1 smoke test real:** worship (0.9947), preaching (0.9752), meditation (0.9913); 8/8 uploaded en R2; pipeline funciona de punta a punta (Deepgram → watermark → derive → R2 → C2PA).
+- **F0.4 C2PA:** C2PA embebido en `smoke-test-025` (worship); validator oficial (`verify.contentauthenticity.org`) reconoce el C2PA (self-signed, "No reconocido" esperado); watermark 0.9978. ADR 0003 checklist F0.4 completado.
+- **F1.6 monitor externo:** UptimeRobot con 5 monitores (shell + 4 health_url), intervalo 5 min, alertas por email, 100% uptime.
+- **TMS (Locize):** decisión: **no usar Locize por ahora** (Git + PR; ver `docs/TRANSLATION.md`).
+- **Documentación:** `ARCHITECTURE.md` v1.2.0, `docs/runbook.md` v1.1.0, `docs/MONITORING.md` v1.1.0, `docs/DEPLOYMENT.md` v1.12.0, `docs/STAGING.md` v1.2.0, `COMPLIANCE.md` v1.2.0, `docs/LANGUAGES.md`, `docs/THEOLOGICAL-REVIEW.md`.
+- **CONTINUITY:** F2.1, F0.4, F1.6, TMS cerrados; HEAD público `30dd6bb` (→ `70a271d`).
+
 ## [2026-12-21] Serie S124 — Content-Security-Policy en `<meta>` en las 11 páginas: la lista cerrada de orígenes de `SECURITY.md` §3.5 deja de ser promesa, con juez nuevo `validate-csp.py` en CI
 
 - **feat(security) — CSP en `<meta http-equiv="Content-Security-Policy">`** en las 11 páginas (`/`, `/en/`, 4 `/micros/ritmo-*/`, 4 `index-en.html`, `404.html`), tras `viewport` y antes del primer `stylesheet`/`<script>` (un `<meta>` solo gobierna lo que viene después; GitHub Pages no admite cabeceras propias). Lista cerrada: `default-src 'none'`; `script-src 'self'` + sha256 del `<script>` inline de cada página (1 en las 5 `-en`); `style-src 'self'` + sha256 del `<style>` de `404.html`; `img-src 'self' data:`; `font-src 'self'`; `connect-src` y `media-src` = `'self'` + `https://content.ritmofuegocelestialai.com`; `base-uri 'self'`; `form-action 'none'`; `object-src 'none'`. `frame-ancestors` no se declara (en `<meta>` se ignora).
