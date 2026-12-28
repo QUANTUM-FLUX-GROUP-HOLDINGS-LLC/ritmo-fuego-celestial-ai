@@ -33,7 +33,7 @@ Ritmo Fuego Celestial AI se organiza en **5 piezas** — 4 micros (3 desplegados
 ┌─────────────────────────────────────────────────────────────┐
 │ REPO PÚBLICO                                                │
 │ ritmo-fuego-celestial-ai/                                   │
-│ - micros/ (código de los 3 micros)                          │
+│ - micros/ (código de los 4 micros)                          │
 │ - shared/i18n-global/ (publicado, solo idiomas aprobados)   │
 │ - legal/ (contratos firmados)                               │
 │ - docs/ (documentación, ADRs, ejemplos)                     │
@@ -148,7 +148,7 @@ La duplicación de código entre micros es el **precio deliberado de la independ
     watermark_id presente, ajv schemas
         ↓
 [10. Micros cargan metadata + contenido desde R2]
-    Los 3 micros reflejan el nuevo álbum vía fetch
+    Los 4 micros reflejan el nuevo álbum vía fetch
 ```
 
 ### 4.2 Triple Capa de Salud (Degradación Elegante)
@@ -169,7 +169,7 @@ Escenario de degradación:
 ```
 [Shell carga index.json]
         ↓
-[Ping paralelo a 3 health_url]
+[Ping paralelo a 4 health_url]
     ├─ ritmo-worship/health.json    → timeout ❌
     ├─ ritmo-preaching/health.json   → 200 OK ✅
     └─ ritmo-meditation/health.json  → 200 OK ✅
@@ -286,7 +286,7 @@ Ambas se registran en `metadata.json` (`watermark_id` siempre; `c2pa_manifest_id
 | **Monitor externo** | Tercero que vigila al shell (3ª capa de salud) |
 | **Degradación elegante** | Ocultar micros caídos, mostrar solo los disponibles |
 | **Staging** | Repo privado con borradores previos a publicación |
-| **TMS** | Translation Management System (Locize) — herramienta, no archivo |
+| **TMS** | Translation Management System — **no se usa** (Git + PR; ver `docs/TRANSLATION.md`) |
 | **Watermarking** | Marca imperceptible en audio (AudioSeal) |
 | **C2PA** | Content Credentials: manifiesto criptográfico de origen |
 | **Track state** | Estado por track (D1/SQLite) para workflows resumibles |
@@ -294,8 +294,8 @@ Ambas se registran en `metadata.json` (`watermark_id` siempre; `c2pa_manifest_id
 
 ---
 
-**Versión:** 1.1.0
-**Última actualización:** 2026-11-23
+**Versión:** 1.2.0
+**Última actualización:** 2026-12-28
 **Titular:** Ritmo Fuego Celestial AI LLC (Delaware, EE. UU.)
 **Dominio oficial:** https://ritmofuegocelestialai.com
 **Licencia del código:** MIT
@@ -313,7 +313,7 @@ es un micrositio autocontenido con estructura casi idéntica:
 - `data/index.json`
 - `engine.js`
 - `health.json`
-- `i18n/{en,es}.json`
+- `i18n/{en,es,hi,pt,zh}.json`
 - `index.html`, `index-en.html`
 - `LICENSE-CONTENT.md`
 - `maintenance.js`
