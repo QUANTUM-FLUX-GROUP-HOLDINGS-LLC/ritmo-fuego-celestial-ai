@@ -44,7 +44,7 @@ El deploy del *sitio* no cambia: los micros hacen fetch de manifests; contenido 
 - [x] Monitor externo configurado sobre shell + 4 health_url. — **S2026-12-28:** UptimeRobot, 5 monitores (shell + 4 health_url), 5 min, email.
 - [ ] Alta en Google Search Console / Bing (cuenta del mantenedor): propiedad `https://ritmofuegocelestialai.com/`, verificar y enviar `https://ritmofuegocelestialai.com/sitemap.xml`.
 - [x] Secrets del repo pipeline: R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET, PUBLIC_REPO_TOKEN. — **S2026-12-28:** todos cargados (verificado en smoke test).
-- [x] Branch protection en main (PR + CI) en los 4 repos. — **S121:** `ritmo-fuego-celestial-ai` con required_status_checks `validate` + PR. — S121: `ritmo-fuego-celestial-ai` con required_status_checks `validate` + PR (PUT 200 tras hacerse público el repo).
+- [x] Branch protection en main (PR + CI) en los 4 repos. — **S121:** `ritmo-fuego-celestial-ai` con required_status_checks `validate` + PR (PUT 200 tras hacerse público el repo).
 
 ## 5. Dominio y DNS
 
