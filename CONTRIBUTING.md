@@ -8,7 +8,7 @@ Gracias por tu interés. Este repo tiene reglas estrictas de aislamiento — lee
 
 ## 1. Reglas de oro
 
-1. **Aislamiento primero:** los 3 micros (`ritmo-worship`, `ritmo-preaching`, `ritmo-meditation`) son unidades autónomas. PROHIBIDO que un micro importe código de otro micro, de `shared/` o de la raíz. PROHIBIDO que el shell importe código de un micro y viceversa. La única frontera es fetch JSON por HTTP (VISION §2.6.2).
+1. **Aislamiento primero:** los 4 micros (`ritmo-worship`, `ritmo-preaching`, `ritmo-meditation`, `ritmo-study`) son unidades autónomas. PROHIBIDO que un micro importe código de otro micro, de `shared/` o de la raíz. PROHIBIDO que el shell importe código de un micro y viceversa. La única frontera es fetch JSON por HTTP (VISION §2.6.2).
 2. **PR-only:** `main` está protegida. Todo entra por PR con CI verde.
 3. **Cero binarios:** jamás commitear audio/video/imagen (VISION §4.3). El `.gitignore` lo bloquea; no intentes bypassearlo.
 4. **Naming:** nombres de archivo en inglés; la vertical de predicación es PREACHING (VISION §6.11).
