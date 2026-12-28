@@ -44,4 +44,3 @@ Micro ──✕──▶ código del shell o de otro micro
 
 ---
 
-**Versión:** 1.2.0
