@@ -50,7 +50,7 @@ Blindar el proyecto legalmente antes de escribir una línea de código público.
 - [x] Badge "AI" definido para la UI (clave `ui_global.badge_ai`).
 - [x] Template de README por descarga. → `docs/README-DOWNLOAD-template.txt`
 - [x] `COMPLIANCE.md` con cumplimiento del Artículo 50.
-- [ ] **Validar ADR 0003 (C2PA)** en un sample real: incrustar manifiesto C2PA en un MP3 de prueba y verificar con un validator oficial (checklist en el propio ADR). **No bloqueante para F2.0**: el paso C2PA del pipeline es fail-open con alerta (ver F2.0); esta validación cierra el ADR 0003 como aceptado pleno. Objetivo: cerrar antes de F5 (lanzamiento).
+- [x] **Validar ADR 0003 (C2PA)** en un sample real: incrustar manifiesto C2PA en un MP3 de prueba y verificar con un validator oficial (checklist en el propio ADR). **No bloqueante para F2.0**: el paso C2PA del pipeline es fail-open con alerta (ver F2.0); esta validación cierra el ADR 0003 como aceptado pleno. — **S2026-12-28:** `smoke-test-025` (worship) con C2PA embebido; validator oficial reconoce el C2PA (self-signed, "No reconocido" esperado); watermark 0.9978.
 
 ### Entregables
 - Contratos firmados (PDF escaneado **fuera del repo**, referenciados por hash en `legal/contracts/signatures/README.md`) — el directorio `signatures/` está vacío por diseño (S2026-12-21).
