@@ -29,7 +29,7 @@
 
 - **Pendiente de creación:** las cuentas se crean cuando se contraten los revisores.
 - **Equipo:** `ritmo-fuego-celestial-ai` (ID `21335331`) en la org `QUANTUM-FLUX-GROUP-HOLDINGS-LLC`.
-- **Repos asignados:** 6 (staging + 5 Nivel 1).
+- **Repos asignados:** 6 de 11 repos staging (maestro + 5 hijos Nivel 1). Los 5 hijos Nivel 2 (F6) se asignan a voluntarios cuando se contraten.
 - **Flujo:** crear cuenta → invitar a la org → añadir al equipo → asignar a repo staging del idioma.
 
 ## Por qué rol funcional y no nombre personal
