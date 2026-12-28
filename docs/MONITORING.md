@@ -1,8 +1,8 @@
 # MONITORING.md — Monitoreo: la Triple Capa de Salud
 ## Ritmo Fuego Celestial AI
 
-**Versión:** 1.0.0
-**Última actualización:** 2026-11-23
+**Versión:** 1.1.0
+**Última actualización:** 2026-12-28
 **Fuente:** VISION §5, SECURITY §6.1, docs/runbook.md
 
 ---
@@ -12,15 +12,15 @@
 | Capa | Quién | Qué vigila | Muerto si |
 |---|---|---|---|
 | **1 — Interna** | `maintenance.js` de cada micro | SU propio health.json en R2 | — |
-| **2 — Shell** | `engine.js` global (raíz) | Los 3 health_url en paralelo (timeout 5s) | Si el shell cae, los micros siguen (extraíbles) |
-| **3 — Externa** | Monitor de terceros (UptimeRobot / Cloudflare Health Checks) | Al propio shell + los 3 health_url | Nada — por eso existe |
+| **2 — Shell** | `engine.js` global (raíz) | Los 4 health_url en paralelo (timeout 5s) | Si el shell cae, los micros siguen (extraíbles) |
+| **3 — Externa** | Monitor de terceros (UptimeRobot (Cloudflare Health Checks no está en plan Free)) | Al propio shell + los 4 health_url | Nada — por eso existe |
 
 **Regla de oro:** el health check en cliente NO puede avisar de la caída de su propio contenedor. El monitor externo es la única capa que vigila al vigilante.
 
 ## 2. Comportamiento
 
 - Micro cae → shell lo oculta (degradación elegante); los demás siguen visibles.
-- Los 3 caen → mensaje global de mantenimiento (traducido, i18n del shell).
+- Los 4 caen → mensaje global de mantenimiento (traducido, i18n del shell).
 - Micro se recupera → reaparece en el próximo ciclo (30-60s) — **detección** de recuperación, no "recuperación automática": restaurar depende del deploy o del mantenedor (SECURITY §6.1, honesto a propósito).
 - Health check programado en GitHub: `scheduled-healthcheck.yml` (cron 45 min) — separado del CI porque CI que falla por red es CI inútil.
 
@@ -43,10 +43,6 @@ Los pings `fetch()` cruzan orígenes (repo ↔ R2). El CORS del bucket es tarea 
 ## 6. Métricas de producto
 
 Analítica privacy-first (Plausible self-hosted / PostHog): sin cookies de tracking, sin perfiles. KPI del ROADMAP: usuarios activos (1,000 MVP → 50,000+ escala). Instrumentar en F5.2.
-
----
-
-**Versión:** 1.0.0
 
 ---
 
