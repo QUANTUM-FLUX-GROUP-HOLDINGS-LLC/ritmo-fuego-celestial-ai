@@ -3,7 +3,7 @@
 
 **Versión:** 1.0.0
 **Última actualización:** 2026-11-23
-**Aplica a:** las 3 verticales (preaching / meditation / worship).
+**Aplica a:** las 4 verticales (preaching / meditation / worship / study).
 **Justificación:** VISION §9.5 — "errores de matiz teológico introducidos por traducción IA son invisibles para un lingüista y letales para la comunidad objetivo. El badge 'AI' es transparencia, no escudo doctrinal."
 
 ---
