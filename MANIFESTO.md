@@ -19,6 +19,7 @@ No hay venta. No hay suscripción. No hay lucro. Se sostiene únicamente con **d
 - **`ritmo-worship`** — Música de adoración en 52 géneros: Trap, Gospel, Afrobeats, Bachata y muchos más. Tracks de 2-5 minutos con letras y videos.
 - **`ritmo-preaching`** — Predicaciones de 20-40 minutos: enseñanza, discipulado, esperanza. Con transcripción y capítulos.
 - **`ritmo-meditation`** — Meditaciones guiadas de 3-7 minutos con voz suave y silencios, para descansar y reflexionar en la paz de Dios.
+- **`ritmo-study`** — Estudio bíblico expositivo + audio bíblico de dominio público (F6.5).
 
 Todo en tu idioma. Todo gratuito. Todo descargable y compartible.
 
