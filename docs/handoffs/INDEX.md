@@ -11,6 +11,7 @@
 - `SESSION-2026-12-29-08.md` — Revisión de coherencia completa (INDEX, workflows, ROADMAP, CONTINUITY, ARCHITECTURE, ADRs)
 - `SESSION-2026-12-29-07.md` — Cierre F1.2: R2 + custom domain + CORS + health real + micros active
 - `SESSION-2026-12-29-06.md` — ROADMAP v1.22.0 + README pipeline + sync CONTINUITY
+- `SESSION-2026-12-28-02.md` — F0.4 cierre: C2PA validado + F1.6 monitor externo
 - `SESSION-2026-12-28-01.md` — F2.1 smoke test real: worship + preaching + meditation
 - `SESSION-2026-12-27-02.md` — Correcciones de coherencia + endurecimiento de workflows
 - `SESSION-2026-12-27.md` — F4.5/F4.6: i18n-staging + workflow de sync + convención de usernames
