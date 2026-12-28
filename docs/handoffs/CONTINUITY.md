@@ -46,7 +46,7 @@ Resumen de lo hecho (no repetir):
   shared/i18n-global/ (5 idiomas).
 
 Pendientes abiertos:
-1. TMS (Locize): decisión de negocio.
+1. ~~TMS (Locize): decisión de negocio.~~ — **cerrado 2026-12-28:** no usar Locize por ahora (Git + PR; ver `docs/TRANSLATION.md`).
 2. Cuentas de revisores rfc-ai-linguist-* / rfc-ai-doctrinal-*: pendiente de contratación.
 3. Workflows de sync: implementar verificación de doble firma y status approved, quitar el `exit 1`.
    (Regla 6 implementada con normalización de prefijo; smoke test feliz pendiente.)
