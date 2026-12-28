@@ -14,7 +14,7 @@
 | **Titular legal** | Ritmo Fuego Celestial AI LLC | Dueño de marca, voz, contenido y contratos |
 | **Mantenedor** | @maximumflashpower | Merge de PRs, releases, decidir arquitectura, admin de los 4 repos |
 | **CODEOWNERS** | El mantenedor (hoy) | Guarda de zonas sensibles: LICENSE*, SECURITY.md, COMPLIANCE.md, legal/, shared/contracts/ |
-| **Revisores N1** | 5 contratados (es,en,pt,zh,hi) | Firma lingüística + doctrinal de SU idioma vía PR |
+| **Revisores N1** | 5 (es,en,pt,zh,hi) — **pendientes de contratación** | Firma lingüística + doctrinal de SU idioma vía PR |
 | **Revisores N2** | Voluntarios (ar,fr,ru,ja,de) | Idem + `maintainer_approval` del mantenedor |
 | **Contribuidores** | Comunidad | PRs según CONTRIBUTING.md |
 
