@@ -8,10 +8,10 @@
 - `CONTINUITY.md` — contexto de continuidad entre chats/sesiones (mini-prompt + reglas + pendientes; actualizar al cierre)
 
 ### Sesiones (más reciente primero)
+- `SESSION-2026-12-27-02.md` — Correcciones de coherencia + endurecimiento de workflows
+- `SESSION-2026-12-27.md` — F4.5/F4.6: i18n-staging + workflow de sync + convención de usernames
 - `SESSION-2026-12-29-07.md` — Cierre F1.2: R2 + custom domain + CORS + health real + micros active
 - `SESSION-2026-12-29-06.md` — ROADMAP v1.22.0 + README pipeline + sync CONTINUITY
-- `SESSION-2026-12-27.md` — F4.5/F4.6: i18n-staging + workflow de sync + convención de usernames
-- `SESSION-2026-12-27-02.md` — Correcciones de coherencia + endurecimiento de workflows
 
 ### Otros documentos activos
 - `ADDENDUM-S39-FIX.md` — addendum de la sesión S39 (corrección puntual; ver archivo)
