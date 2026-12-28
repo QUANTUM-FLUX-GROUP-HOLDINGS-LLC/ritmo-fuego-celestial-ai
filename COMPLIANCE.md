@@ -1,8 +1,8 @@
 # COMPLIANCE.md — Cumplimiento Legal y Regulatorio
 ## Ritmo Fuego Celestial AI
 
-**Versión:** 1.1.0
-**Última actualización:** 2026-11-23
+**Versión:** 1.2.0
+**Última actualización:** 2026-12-28
 **Titular:** Ritmo Fuego Celestial AI LLC (Delaware, EE. UU.)
 
 ---
@@ -18,7 +18,7 @@ El Artículo 50 del EU AI Act exige que el contenido sintético (audio, video, i
 
 | Requisito | Implementación |
 |-----------|----------------|
-| **Marcado machine-readable** | AudioSeal (watermark inaudible, ADR 0002) + C2PA Content Credentials (ADR 0003) + metadatos JSON con `synthetic_voice: true`, `ai_disclosure: "100% AI-generated"` |
+| **Marcado machine-readable** | AudioSeal (watermark inaudible, ADR 0002) + C2PA Content Credentials (ADR 0003, **validado con validator oficial 2026-12-28**) + metadatos JSON con `synthetic_voice: true`, `ai_disclosure: "100% AI-generated"` |
 | **Etiquetado perceptible** | Badge "AI" visible en la UI + `README.txt` en cada descarga (`docs/README-DOWNLOAD-template.txt`) + nombre del repo con "AI" |
 | **Documentación de proveedor** | ToS del proveedor TTS guardados en `legal/vendor-tos/`; confirman que permiten clonar la voz y distribuir el output |
 
