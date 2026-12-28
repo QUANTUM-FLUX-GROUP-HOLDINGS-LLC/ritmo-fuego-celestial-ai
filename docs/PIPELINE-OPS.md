@@ -1,5 +1,6 @@
 # PIPELINE-OPS — Procedimientos operativos del repo `ritmo-fuego-celestial-ai-pipeline`
 
+> **Nota (2026-12-28):** F2.1 y F0.4 cerrados; el pipeline funciona de punta a punta (Deepgram → watermark → derive → R2 → C2PA).
 > Documento de operaciones derivado de las sesiones 11–19 (actas SESSION-2026-12-02-11 a SESSION-2026-12-06-18).
 > Estado al cierre de sesión 19: en vuelo agrupado local `5046122` (`.gitignore`) + esta edición + acta 18; origin/main al cierre de la 18: `2c56a07`. Nocturnos firmando C2PA `embedded` real en producción desde s17, con triple testigo verificado (log del run, Reader local, validator público — 6-dic).
 > Regla transversal: **primera pasada SIEMPRE en vivo** — ninguna primera corrida con redirección ni silenciamiento de errores.
