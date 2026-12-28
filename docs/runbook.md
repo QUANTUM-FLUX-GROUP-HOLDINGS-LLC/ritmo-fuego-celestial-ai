@@ -1,14 +1,14 @@
 # runbook.md — Manual de Operaciones
 ## Ritmo Fuego Celestial AI
 
-**Versión:** 1.0.0 · **Última actualización:** 2026-11-23
+**Versión:** 1.1.0 · **Última actualización:** 2026-12-28
 **Para:** Mantenedor (Ritmo Fuego Celestial AI LLC)
 
 ---
 
 ## 1. Cae el content store (R2)
 
-**Síntomas:** los 3 micros aparecen caídos en el shell; monitor externo (UptimeRobot/Cloudflare) alerta; health.json no responde o responde lento.
+**Síntomas:** los 4 micros aparecen caídos en el shell; monitor externo (UptimeRobot (Cloudflare Health Checks no está en plan Free)) alerta; health.json no responde o responde lento.
 
 1. Confirmar alcance: ¿bucket entero o un objeto? — `curl -I https://content.ritmofuegocelestialai.com/ritmo-worship/health.json`
 2. Si es Cloudflare-wide: revisar status.cloudflare.com antes de tocar nada.
@@ -45,15 +45,16 @@
 
 ```bash
 # En el repo de pipeline (privado), con torch instalado:
-python3 pipeline/audio/watermark.py --detect \
-  --input downloaded-master.mp3 \
-  --threshold 0.90
-# salida esperada: detect_confidence >= 0.90 → exit 0
+python3 pipeline/audio/watermark.py <<'EOF'
+{"action":"verify","input_wav":"downloaded-master.mp3","watermark_id":"worship:album-001:track-01:es:v1"}
+EOF
+# salida esperada: {"ok": true, "detect_confidence": 0.9x, "threshold": 0.9}
 # sin marca o confianza < 0.90 → exit != 0 (FAIL)
 ```
 
 - **Auditoría pre-lanzamiento (ROADMAP F5.2):** 10 audios aleatorios del catálogo → 10/10 deben pasar.
 - **Auditoría trimestral (F6.4):** muestra aleatoria del catálogo completo, confianza ≥ 0.90.
+- **C2PA (F0.4):** el MP3 lleva C2PA embebido (Content Credentials, ADR 0003). Se valida con `verify.contentauthenticity.org` o `c2pa-python`. El watermark es el gate; el C2PA es transparencia (fail-open).
 
 ## 6. Uso no autorizado de la voz (deepfake)
 
