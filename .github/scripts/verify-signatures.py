@@ -91,7 +91,6 @@ def check_signed_after_last_commit(file_path: str, signed_at_str: str) -> None:
         last_commit_dt = datetime.fromtimestamp(int(last_commit_ts), tz=timezone.utc)
     except (subprocess.CalledProcessError, ValueError):
         return
-
     signed_dt = parse_iso(signed_at_str)
     if signed_dt < last_commit_dt:
         fail(
