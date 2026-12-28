@@ -1,0 +1,22 @@
+name: validate-index
+
+on:
+  push:
+    paths:
+      - 'docs/handoffs/SESSION-*.md'
+      - 'docs/handoffs/INDEX.md'
+      - 'docs/scripts/rebuild-index.sh'
+  pull_request:
+    paths:
+      - 'docs/handoffs/SESSION-*.md'
+      - 'docs/handoffs/INDEX.md'
+      - 'docs/scripts/rebuild-index.sh'
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check INDEX is up to date
+        run: |
+          bash docs/scripts/rebuild-index.sh --check
