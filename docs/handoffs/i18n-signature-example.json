@@ -10,7 +10,7 @@
       "signed_at": "2026-12-27T22:05:00Z"
     }
   },
-  "_comment": "EJEMPLO DE REFERENCIA — no usar en producción. Copiar este formato al firmar un i18n-staging/<lang>.json.",
+  "_comment": "EJEMPLO DE REFERENCIA — no usar en producción. Copiar este formato al firmar un i18n-staging/<lang>.json EN EL REPO MAESTRO STAGING (no en el público).",
   "strings": {
     "example.key": "Ejemplo de cadena traducida"
   }
