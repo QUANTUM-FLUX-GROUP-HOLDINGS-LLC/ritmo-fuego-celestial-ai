@@ -65,7 +65,7 @@ Estado: acuerdo redactado y en repo; los 5 idiomas entran en F6.1 con repos hijo
 2. **La fuente es el español:** `shared/i18n-global/es.json`; todo fluye es → X, nunca X → Y directo.
 3. **Un idioma sin sus dos firmas no se publica** (N1/N2). Un idioma N3 sin muestreo registrado no cuenta como cubierto.
 4. **Código ISO 639-1** para carpetas, archivos y `watermark_id`.
-5. **Canonicidad de traducciones:** repo maestro staging es el archivo; el TMS (Locize) es herramienta desechable (VISION §6.7).
+5. **Canonicidad de traducciones:** repo maestro staging es el archivo; el TMS (Locize) es herramienta desechable (VISION §6.7). **Decisión 2026-12-28:** **no usar Locize** (Git + PR; ver `docs/TRANSLATION.md`).
 
 ---
 
