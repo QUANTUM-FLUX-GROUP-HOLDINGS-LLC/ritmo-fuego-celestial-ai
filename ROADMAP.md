@@ -158,7 +158,7 @@ Construir el pipeline de generación para los 3 tipos de contenido (worship, pre
 - [x] Paso C2PA opcional (fail-open con alerta; ADR 0003) — `pipeline/audio/c2pa.py`; `embedded` real registrado (sesión 2026-12-05). La validación con validator oficial sigue en F0.4.
 
 #### 2.1 Pipeline de Worship (`pipeline/worship/`)
-- [x] `generate.js` (orquestador; **invoca watermark.py como subproceso, fail-closed**). — **S2026-12-29:** existe (`pipeline/worship/generate.js`); tests 29/29, coverage 98% líneas.
+- [x] `generate.js` (orquestador; **invoca watermark.py como subproceso, fail-closed**). — **S2026-12-29:** existe (`pipeline/worship/generate.js`); tests 29/29, coverage 98% líneas. **Smoke test real 2026-12-28:** `smoke-test-012` pasó (8/8 uploaded, watermark 0.9947).
 - [x] `generate-audio.js` (TTS → WAV → **watermark** → MP3). — **S2026-12-29:** existe.
 - [x] `generate-video.js` (Remotion/FFmpeg). — **S2026-12-29:** existe.
 - [x] `generate-image.js` (portadas + fondos). — **S2026-12-29:** existe (solo worship).
