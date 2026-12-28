@@ -1,15 +1,15 @@
 # ARCHITECTURE.md — Arquitectura Técnica
 ## Ritmo Fuego Celestial AI
 
-**Versión:** 1.1.0
-**Última actualización:** 2026-11-23
+**Versión:** 1.2.0
+**Última actualización:** 2026-12-29
 **Fuente de verdad:** VISION.md v1.2.1 (este documento deriva de ella y no la contradice)
 
 ---
 
 ## 1. Visión General
 
-Ritmo Fuego Celestial AI se organiza en **4 piezas** — 3 micros independientes + 1 shell — y **4 tipos de repositorios**. Cada micro es autónomo, extraíble y funcional por sí mismo. El contenido (audio, video, imagen) vive fuera del repo, en un Content Store externo (Cloudflare R2).
+Ritmo Fuego Celestial AI se organiza en **5 piezas** — 4 micros (3 desplegados + `ritmo-study` en F6.5) + 1 shell — y **4 tipos de repositorios**. Cada micro es autónomo, extraíble y funcional por sí mismo. El contenido (audio, video, imagen) vive fuera del repo, en un Content Store externo (Cloudflare R2).
 
 **Titular:** Ritmo Fuego Celestial AI LLC (Delaware, EE. UU.)
 **Dominio oficial:** `https://ritmofuegocelestialai.com`
@@ -88,16 +88,9 @@ micros/{micro}/
 ├── engine.js          # motor de render propio
 ├── maintenance.js     # health check interno (solo su micro)
 ├── router.js          # navegación interna
-├── generator/         # generador interno del micro (duplicado por diseño)
-│   ├── generate.js
-│   ├── audio-engine.js
-│   ├── video-engine.js       # solo ritmo-worship (Remotion/FFmpeg)
-│   ├── transcript-engine.js  # solo ritmo-preaching
-│   ├── timeline-engine.js     # solo ritmo-meditation
-│   ├── lyrics-engine.js      # solo ritmo-worship
-│   ├── image-engine.js
-│   ├── folder-builder.js
-│   └── manifest-updater.js
+# NOTA: los generadores NO viven en el micro. Viven en el repo pipeline
+# (pipeline/worship/, pipeline/preaching/, pipeline/meditation/).
+# El micro solo consume el contenido generado vía fetch a R2 + metadata.
 ├── i18n/              # 30 archivos JSON (UI del micro)
 ├── data/
 │   ├── index.json     # índice liviano (~30 KB)
@@ -145,7 +138,7 @@ La duplicación de código entre micros es el **precio deliberado de la independ
     → reintento continúa desde el último completado; idempotente
         ↓
 [7. Upload a R2]
-    upload-r2.js → audio/, video/, image/, lyrics/, metadata.json
+    r2_upload.py → audio/, video/, image/, lyrics/, metadata.json
         ↓
 [8. Commit al repo público]
     SOLO metadata.json → micros/{micro}/data/{genre}/{album}/
@@ -164,8 +157,8 @@ La duplicación de código entre micros es el **precio deliberado de la independ
 CAPA 1 — INTERNA (por micro):
     maintenance.js del micro hace fetch a SU health.json
 CAPA 2 — GLOBAL (shell):
-    engine.js del shell pingea en paralelo los 3 health_url
-    (timeout 5 s; oculta micros caídos; mensaje si caen los 3)
+    engine.js del shell pingea en paralelo los 4 health_url
+    (timeout 5 s; oculta micros caídos; mensaje si caen los 4)
 CAPA 3 — EXTERNA:
     Monitor (UptimeRobot / Cloudflare) vigila al shell —
     el health check en cliente no puede avisar de su propia muerte
@@ -259,6 +252,13 @@ Los contratos formales (JSON Schema, validados con ajv en CI) viven en `shared/c
 | **`validate-micro.sh`** | Verifica archivos obligatorios + aislamiento por carpeta | `shared/tooling/` |
 | **`validate-manifest.sh`** | Validación ajv de manifiestos (formato `watermark_id` incluido) | `shared/tooling/` |
 | **CI `ci-global.yml`** | Lint, schemas, aislamiento, JSON — en cada push/PR | `.github/workflows/` |
+| **`validate-sitemap.py`** | Sitemap ↔ hreflang de las 10 páginas | `shared/tooling/scripts/` |
+| **`validate-jsonld.py`** | JSON-LD schema.org en las 10 páginas | `shared/tooling/scripts/` |
+| **`validate-csp.py`** | CSP en `<meta http-equiv>` de las 11 páginas | `shared/tooling/scripts/` |
+| **`validate-examples-index.yml`** | Idempotencia `EXAMPLES-INDEX.md` ↔ `docs/examples/` | `.github/workflows/` |
+| **`validate-index.yml`** | Idempotencia `INDEX.md` ↔ `docs/handoffs/SESSION-*.md` | `.github/workflows/` |
+| **`validate-legal-i18n.yml`** | JSON i18n global + `_meta.source` | `.github/workflows/` |
+| **`validate-timelines.yml`** | Timelines de `docs/examples/**` | `.github/workflows/` |
 
 ---
 
