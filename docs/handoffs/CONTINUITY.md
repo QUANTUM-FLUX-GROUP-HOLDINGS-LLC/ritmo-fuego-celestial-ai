@@ -38,6 +38,7 @@ Resumen de lo hecho (no repetir):
 - SESSION-2026-12-27-03 (pipeline): smoke test real (bug path master/.github/scripts/verify-signatures.py),
   regla 6 fase 2 (check_signed_after_last_commit con EXEMPT_PATHS exacta, no substring),
   re-sync CONTINUITY (dos CONTINUITY independientes), limpieza (46 refs recortadas).
+- **F2.1 smoke test real (2026-12-28):** worship (0.9947), preaching (0.9752), meditation (0.9913); 8/8 uploaded en R2; pipeline funciona de punta a punta.
 - F4.5/F4.6 (2026-12-27): i18n-staging (5 idiomas draft), workflows de sync
   (sync-to-master.yml, sync-to-public.yml), convención usernames rfc-ai-<rol>-<idioma>,
   shared/i18n-global/ (5 idiomas).
