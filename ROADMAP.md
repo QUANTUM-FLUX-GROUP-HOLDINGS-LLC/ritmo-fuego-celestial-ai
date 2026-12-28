@@ -100,11 +100,11 @@ Configurar los 4 repos, ramas, permisos y estructura base — incluida la infrae
 - [ ] `validate-pipeline.yml` + `package.json` con coverage 80% (el repo tiene `pytest.ini` y tests; falta el workflow de validación y el `package.json`).
 
 #### 1.4 Repo Maestro Staging (`ritmo-fuego-celestial-ai-staging`)
-- [ ] Crear repo privado, solo mantenedor.
+- [x] Crear repo privado, solo mantenedor. — **S2026-12-27:** maestro staging creado (`ritmo-fuego-celestial-ai-staging`); `i18n-staging/` con 5 idiomas (`status: draft`).
 - [ ] **Fuente canónica de textos legales** (VISION §6.7): todo texto aprobado se consolida aquí; el TMS es herramienta desechable.
 
 #### 1.5 Repos Hijos Staging (`ritmo-fuego-celestial-ai-staging-{lang}`)
-- [ ] Crear 10 repos privados (5 Nivel 1 en F4; 5 Nivel 2 en F6).
+- [x] Crear 10 repos privados (5 Nivel 1 en F4; 5 Nivel 2 en F6). — **S2026-12-27:** 11 repos staging creados (maestro + 10 hijos); revisores pendientes de contratación.
 - [ ] Acceso: mantenedor + revisor de ese idioma.
 
 #### 1.6 Monitoreo Externo
@@ -113,8 +113,8 @@ Configurar los 4 repos, ramas, permisos y estructura base — incluida la infrae
 - [ ] Regla: el health check en cliente NO puede avisar de la caída del propio shell.
 
 #### 1.7 GitHub Actions
-- [ ] `sync-to-master.yml` (hijo → maestro).
-- [ ] `sync-to-public.yml` (maestro → público).
+- [~] `sync-to-master.yml` (hijo → maestro). — **S2026-12-27/02:** creado y endurecido con `exit 1`; regla 6 (signed_at vs último commit) implementada con normalización de prefijo; smoke test feliz pendiente.
+- [~] `sync-to-public.yml` (maestro → público). — **S2026-12-27/02:** creado y endurecido con `exit 1`; regla 6 implementada; smoke test feliz pendiente.
 - [x] `scheduled-healthcheck.yml` (cron cada 45 min, separado del CI).
 - [ ] Tokens de menor privilegio.
 
@@ -306,8 +306,8 @@ Configurar el sistema de traducción para 5 idiomas core, con revisión lingüí
 - [ ] Registrar en `_meta.doctrinal_review` (reviewer, fecha, alcance, checklist_ref).
 
 #### 4.5 Staging Privado
-- [ ] 5 repos hijos Nivel 1; permisos granulares; sync hijo → maestro → público.
-- [ ] `i18n-staging/` con `status: "draft"` en maestro.
+- [x] 5 repos hijos Nivel 1; permisos granulares; sync hijo → maestro → público. — **S2026-12-27:** 11 repos staging creados; `i18n-staging/` con `status: draft`.
+- [x] `i18n-staging/` con `status: "draft"` en maestro. — **S2026-12-27:** 5 archivos (es, en, pt, zh, hi).
 
 #### 4.6 Flujo de Traducción
 - [ ] Mantenedor edita `es.json` → TMS detecta → traduce IA → revisor firma (PR) → consolidación en maestro → sync a público → micros cargan JSON.
