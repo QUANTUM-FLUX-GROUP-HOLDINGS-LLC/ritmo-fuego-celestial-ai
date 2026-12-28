@@ -18,9 +18,8 @@ mapfile -t SESSIONS < <(
     [[ -e "$f" ]] || continue
     base="$(basename "$f")"
     [[ "$base" == "SESSION-TEMPLATE.md" ]] && continue
-    ts="$(git -C "$REPO_ROOT" log -1 --format=%ct -- "$f" 2>/dev/null || echo 0)"
-    printf '%s\t%s\n' "$ts" "$base"
-  done | sort -rn | cut -f2
+    printf '%s\n' "$base"
+  done | sort -rV
 )
 
 if [[ ${#SESSIONS[@]} -eq 0 ]]; then
