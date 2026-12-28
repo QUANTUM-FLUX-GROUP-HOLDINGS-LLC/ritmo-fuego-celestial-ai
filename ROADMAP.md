@@ -199,7 +199,7 @@ Construir el pipeline de generación para los 3 tipos de contenido (worship, pre
 - [x] `package.json` con `coverageThreshold.global` (80%). **S2026-12-25:** script `test:coverage` con threshold 80% líneas/branches/funciones (PR #45).
 
 ### Criterio de Aceptación
-- [ ] El pipeline genera contenido para los 3 tipos y **ningún audio se publica sin watermark verificado**.
+- [x] El pipeline genera contenido para los 3 tipos y **ningún audio se publica sin watermark verificado**. — **Smoke test real 2026-12-28:** worship (0.9947), preaching (0.9752), meditation (0.9913); 8/8 uploaded en R2.
 - [ ] Los tests corren sin secrets en CI; coverage ≥ 80%.
 - [ ] Un workflow interrumpido a mitad de álbum se reintenta y completa solo los tracks faltantes (track_state).
 - [ ] `watermark_id` presente en el 100% de los metadata.json generados (validado en CI).
