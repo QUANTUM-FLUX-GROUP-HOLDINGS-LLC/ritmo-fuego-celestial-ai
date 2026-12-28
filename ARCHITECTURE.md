@@ -201,8 +201,10 @@ content-store/
 │       └── README.txt
 ├── ritmo-preaching/
 │   └── {idioma}/{preaching_id}/
-└── ritmo-meditation/
-    └── {idioma}/{meditation_id}/
+├── ritmo-meditation/
+│   └── {idioma}/{meditation_id}/
+└── ritmo-study/
+    └── {idioma}/{study_id}/
 ```
 
 **Regla de carpeta autónoma:** cada carpeta `{track_id}/` se puede copiar a otro repo, USB o Archive.org y funciona sola (VISION §3.2).
