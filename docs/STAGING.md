@@ -1,8 +1,8 @@
 # STAGING.md — Arquitectura de Staging Privado (4 Repos)
 ## Ritmo Fuego Celestial AI
 
-**Versión:** 1.1.0
-**Última actualización:** 2026-11-24
+**Versión:** 1.2.0
+**Última actualización:** 2026-12-28
 **Fuente:** VISION §6.7-§6.9, §7 · ADR 0005 (gobernanza multi-repo, dictámenes externos)
 
 ---
@@ -20,7 +20,7 @@ Los borradores de traducciones y textos legales no pueden ser públicos: un text
 | `...-staging` (maestro) | PRIVADO | Consolidado de aprobados — **fuente canónica legal** | → sync al público |
 | `...-staging-{lang}` ×10 | PRIVADOS | Borrador del revisor de ese idioma | → PR al maestro |
 
-**Regla de canonicidad (VISION §6.7):** el TMS (Locize) es herramienta desechable. Todo texto aprobado se exporta al maestro; ningún `contract_ref` apunta solo al TMS.
+**Regla de canonicidad (VISION §6.7):** el TMS (Locize) es herramienta desechable. **Decisión 2026-12-28:** **no usar Locize** (Git + PR; ver `docs/TRANSLATION.md`). Todo texto aprobado se exporta al maestro; ningún `contract_ref` apunta solo al TMS.
 
 ## 3. Permisos granulares (VISION §6.8)
 
@@ -50,7 +50,7 @@ Mantenedor aprueba → sync maestro → público (GitHub App: token de instalaci
         ↓
 public: shared/i18n-global/{lang}.json (status: published)
         ↓
-Los 3 micros hacen fetch del JSON actualizado
+Los 4 micros hacen fetch del JSON actualizado
 ```
 
 ## 5. Estados de un texto
@@ -65,7 +65,7 @@ Jamás existe texto `draft` en el repo público. La sync es unidireccional (stag
 
 ## 6. Estado actual
 
-- Repos pipeline/maestro/hijos: ✅ creados en GitHub (F1.3-F1.5 ejecutados 2026-11-24; 12 repos privados verificados). Contenido interno ⏳ (pipeline F2, staging F4/F5).
+- Repos pipeline/maestro/hijos: ✅ creados en GitHub (F1.3-F1.5 ejecutados 2026-11-24; 12 repos privados verificados). **F2.1 smoke test real cerrado (2026-12-28):** pipeline funciona de punta a punta (Deepgram → watermark → derive → R2 → C2PA). **F0.4 C2PA validado (2026-12-28).** Staging: `i18n-staging/` con 5 idiomas `draft`; workflows de sync creados (`sync-to-master.yml`, `sync-to-public.yml`).
 - El repo público ya tiene la estructura de destino (`shared/i18n-global/es.json` fuente).
 - 10 repos hijos: 5 N1 (F4) + 5 N2 (F6). Los 20 N3 no tienen hijo (auditoría por muestreo, LANGUAGES.md §4); hijo solo por excepción (promoción a revisión humana).
 
