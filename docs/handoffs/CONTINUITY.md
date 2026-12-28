@@ -39,17 +39,20 @@ Resumen de lo hecho (no repetir):
   regla 6 fase 2 (check_signed_after_last_commit con EXEMPT_PATHS exacta, no substring),
   re-sync CONTINUITY (dos CONTINUITY independientes), limpieza (46 refs recortadas).
 - **F2.1 smoke test real (2026-12-28):** worship (0.9947), preaching (0.9752), meditation (0.9913); 8/8 uploaded en R2; pipeline funciona de punta a punta.
+- **F0.4 C2PA (2026-12-28):** C2PA embebido en `smoke-test-025` (worship); validator oficial (`verify.contentauthenticity.org`) reconoce el C2PA (self-signed, "No reconocido" esperado); watermark 0.9978.
+- **F1.6 monitor externo (2026-12-28):** UptimeRobot con 5 monitores (shell + 4 health_url), intervalo 5 min, alertas por email, 100% uptime.
 - F4.5/F4.6 (2026-12-27): i18n-staging (5 idiomas draft), workflows de sync
   (sync-to-master.yml, sync-to-public.yml), convención usernames rfc-ai-<rol>-<idioma>,
   shared/i18n-global/ (5 idiomas).
 
 Pendientes abiertos:
-1. F2.1 (audio real): generadores por vertical (worship, preaching, meditation) — todo [ ].
-2. TMS (Locize): decisión de negocio.
-3. Cuentas de revisores rfc-ai-linguist-* / rfc-ai-doctrinal-*: pendiente de contratación.
-4. Workflows de sync: implementar verificación de doble firma y status approved, quitar el `exit 1`.
+1. TMS (Locize): decisión de negocio.
+2. Cuentas de revisores rfc-ai-linguist-* / rfc-ai-doctrinal-*: pendiente de contratación.
+3. Workflows de sync: implementar verificación de doble firma y status approved, quitar el `exit 1`.
    (Regla 6 implementada con normalización de prefijo; smoke test feliz pendiente.)
-5. Smoke test del camino feliz: requiere i18n firmado real (es.json sigue draft).
+4. Smoke test del camino feliz: requiere i18n firmado real (es.json sigue draft).
+5. Revisión VISION/ROADMAP: 2027-01-28.
+6. **F2.1 (audio real):** generadores por vertical (worship, preaching, meditation) — **cerrado 2026-12-28** (smoke test real: worship 0.9947, preaching 0.9752, meditation 0.9913).
 6. Canonicidad i18n: decidir fuente de verdad (`shared/i18n-global/` vs `i18n/` raíz vs `micros/*/i18n/`).
 7. `docs/history/` vacío: cerrado (la carpeta no existe / vacía, nada que hacer).
 8. `6295daf`: cerrado (es PR #78, commit normal; no huérfano).
