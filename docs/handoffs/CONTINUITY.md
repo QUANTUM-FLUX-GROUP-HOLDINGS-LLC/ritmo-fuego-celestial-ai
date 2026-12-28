@@ -84,6 +84,11 @@ Reglas de la casa (recordatorio):
 - Paths de workflows con checkouts múltiples: el script debe invocarse con
   el prefijo del path del checkout (p. ej. master/.github/scripts/...), NO
   desde la raíz del workspace. Verificado en 2026-12-27 (bug A).
+- **INDEX.md obligatorio en cada sesión:** al crear SESSION-YYYY-MM-DD.md,
+  añadir la entrada en INDEX.md en el mismo commit (o ejecutar
+  `bash docs/scripts/rebuild-index.sh`). Si el INDEX no se actualiza en el
+  mismo commit, el PR se rechaza. (Regla añadida 2026-12-29 tras detectar
+  que SESSION-2026-12-27-03.md existía pero no estaba en INDEX.)
 - Exenciones en scripts de verificación: lista blanca exacta (set de paths),
   NUNCA substring match ("_example" in path es bypassable).
 
