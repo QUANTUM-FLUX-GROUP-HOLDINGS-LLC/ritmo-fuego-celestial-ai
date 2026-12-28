@@ -6,7 +6,7 @@
 
 **Última actualización:** 2026-12-29
 **Sesión de referencia:** SESSION-2026-12-29-07 (cierre F1.2) + SESSION-2026-12-29-06 (ROADMAP v1.23.0) + SESSION-2026-12-27-03 (pipeline: smoke test + regla 6) + SESSION-2026-12-27-02 (coherencia + endurecimiento) + SESSION-2026-12-27 (F4.5/F4.6) + SESSION-2026-12-28-02 (F0.4 + F1.6) + SESSION-2026-12-28-03 (TMS)
-**Repo público:** ritmo-fuego-celestial-ai — HEAD origin/main = 30dd6bb
+**Repo público:** ritmo-fuego-celestial-ai — HEAD origin/main = 3d47f2a
 **Repo pipeline:** ritmo-fuego-celestial-ai-pipeline — HEAD origin/main = 8fbd4f3
 **Repo staging (maestro):** ritmo-fuego-celestial-ai-staging — HEAD origin/main = 04168f4
 
