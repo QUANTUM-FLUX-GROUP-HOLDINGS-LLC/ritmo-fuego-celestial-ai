@@ -54,5 +54,9 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add shared/i18n-global/${{ github.event.inputs.lang }}.json
-          git commit -m "sync: ${{ github.event.inputs.lang }} from master to public" || echo "no changes"
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "sync: ${{ github.event.inputs.lang }} from master to public"
+          fi
           git push origin main
