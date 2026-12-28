@@ -52,3 +52,23 @@
 ---
 
 **Versión:** 1.0.0
+
+## TMS (Locize) — decisión
+
+**Decisión (2026-12-28):** **no usar Locize por ahora** (Git + PR).
+
+**Razones:**
+- Volumen de textos pequeño (~1,000 strings para 5 idiomas).
+- El flujo actual (staging → maestro → público, con PRs y doble firma) ya funciona.
+- Presupuesto ajustado (~$7/mes suma).
+- Canonicidad ya en Git (maestro staging es la fuente de verdad, ADR 0005).
+- Locize es "herramienta, no archivo" (VISION §6.7).
+
+**Reevaluar si:**
+- El volumen crece a 30 idiomas × 52 géneros (~312,000 strings, F6).
+- Se necesita CDN de traducciones sin redeploy.
+- Se necesita flujo de traducción automatizado (asignación, notificaciones).
+
+**Alternativas:** Crowdin, Weblate, Phrase (si se necesita TMS en el futuro).
+
+**Referencias:** ROADMAP F4.1, VISION §6.7, ADR 0005.
