@@ -108,7 +108,7 @@ Configurar los 4 repos, ramas, permisos y estructura base — incluida la infrae
 - [ ] Acceso: mantenedor + revisor de ese idioma.
 
 #### 1.6 Monitoreo Externo
-- [ ] Configurar monitor externo gratuito (UptimeRobot o Cloudflare Health Checks) sobre el shell y los 4 `health_url`.
+- [x] Configurar monitor externo gratuito (UptimeRobot) sobre el shell y los 4 `health_url`. — **S2026-12-28:** 5 monitores HTTP(S), intervalo 5 min, alertas por email. Cloudflare Health Checks no disponible en plan Free.
 - [ ] Canal de notificación al mantenedor (email/Telegram).
 - [ ] Regla: el health check en cliente NO puede avisar de la caída del propio shell.
 
