@@ -339,3 +339,20 @@ Revisar esta decisión si:
 - Se introduce un build step (bundler) en el repo.
 
 Fecha: 2026-12-21
+
+---
+
+## i18n — canonicidad
+
+Tres ubicaciones de textos i18n:
+
+| Ubicación | Rol | Idiomas | Fuente de verdad |
+|---|---|---|---|
+| `shared/i18n-global/` | Textos globales (legal, UI del shell) | 5 (es, en, pt, zh, hi) | ✅ **Global** |
+| `micros/*/i18n/` | Textos por micro | 5 cada uno | Derivado de `shared/i18n-global/` |
+| `i18n/` raíz | Legacy del shell | 2 (es, en) | ⚠️ **Legacy** — no es global |
+
+**Regla:** `shared/i18n-global/` es la fuente de verdad global. `i18n/` raíz se conserva como legacy del shell (solo en, es); no se usa para textos globales nuevos.
+
+---
+
