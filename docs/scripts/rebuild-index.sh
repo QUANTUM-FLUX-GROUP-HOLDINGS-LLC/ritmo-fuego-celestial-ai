@@ -41,13 +41,13 @@ done
 
 NEW_BLOCK="$(printf '%s\n' "${LINES[@]}")"
 
-# 3. Reemplazar la sección "### Sesiones (más reciente primero)" en INDEX.md
-python3 - "$INDEX_FILE" "$NEW_BLOCK" <<'PY'
+# 3. Reemplazar la sección "### Sesiones..." (o solo verificar en --check)
+if [[ $CHECK_MODE -eq 1 ]]; then
+  python3 - "$INDEX_FILE" "$NEW_BLOCK" <<'PYINNER'
 import sys, re
 index_path, new_block = sys.argv[1], sys.argv[2]
 with open(index_path, "r", encoding="utf-8") as f:
     content = f.read()
-
 pattern = re.compile(
     r"(### Sesiones \(más reciente primero\)\n)(.*?)(\n\n### |\n\n## )",
     re.DOTALL,
@@ -56,7 +56,27 @@ m = pattern.search(content)
 if not m:
     print("ERROR: no se encontró la sección 'Sesiones (más reciente primero)'", file=sys.stderr)
     sys.exit(1)
-
+expected = content[:m.start(2)] + new_block + content[m.end(2):]
+if expected == content:
+    print("INDEX ya está al día.")
+    sys.exit(0)
+print("ERROR: INDEX.md desfasado. Ejecuta: bash docs/scripts/rebuild-index.sh", file=sys.stderr)
+sys.exit(1)
+PYINNER
+else
+  python3 - "$INDEX_FILE" "$NEW_BLOCK" <<'PYINNER'
+import sys, re
+index_path, new_block = sys.argv[1], sys.argv[2]
+with open(index_path, "r", encoding="utf-8") as f:
+    content = f.read()
+pattern = re.compile(
+    r"(### Sesiones \(más reciente primero\)\n)(.*?)(\n\n### |\n\n## )",
+    re.DOTALL,
+)
+m = pattern.search(content)
+if not m:
+    print("ERROR: no se encontró la sección 'Sesiones (más reciente primero)'", file=sys.stderr)
+    sys.exit(1)
 new_content = content[:m.start(2)] + new_block + content[m.end(2):]
 if new_content == content:
     print("INDEX ya está al día.")
@@ -64,12 +84,5 @@ else:
     with open(index_path, "w", encoding="utf-8") as f:
         f.write(new_content)
     print("INDEX actualizado.")
-PY
-
-# 4. Modo --check (para CI)
-if [[ $CHECK_MODE -eq 1 ]]; then
-  if ! git -C "$REPO_ROOT" diff --quiet -- "$INDEX_FILE"; then
-    echo "ERROR: INDEX.md desfasado. Ejecuta: bash docs/scripts/rebuild-index.sh" >&2
-    exit 1
-  fi
+PYINNER
 fi
