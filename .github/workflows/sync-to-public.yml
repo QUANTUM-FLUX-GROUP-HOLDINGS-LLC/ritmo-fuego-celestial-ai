@@ -12,8 +12,10 @@ on:
 permissions:
   contents: read
 
+# Serializar TODOS los syncs (no solo por idioma): dos syncs de idiomas
+# distintos pueden pisarse en el push a public.
 concurrency:
-  group: sync-to-public-${{ github.event.inputs.lang }}
+  group: sync-to-public
   cancel-in-progress: false
 
 jobs:
@@ -22,7 +24,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - name: Checkout public
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: QUANTUM-FLUX-GROUP-HOLDINGS-LLC/ritmo-fuego-celestial-ai
           ref: main
@@ -30,7 +32,7 @@ jobs:
           path: public
 
       - name: Checkout master
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: QUANTUM-FLUX-GROUP-HOLDINGS-LLC/ritmo-fuego-celestial-ai-staging
           ref: main
@@ -43,8 +45,14 @@ jobs:
             --file master/i18n-staging/${{ github.event.inputs.lang }}.json \
             --lang ${{ github.event.inputs.lang }}
 
+      - name: Verify source exists
+        run: |
+          test -f master/i18n-staging/${{ github.event.inputs.lang }}.json \
+            || { echo "❌ no existe master/i18n-staging/${{ github.event.inputs.lang }}.json"; exit 1; }
+
       - name: Copy i18n-staging to public
         run: |
+          mkdir -p public/shared/i18n-global
           cp master/i18n-staging/${{ github.event.inputs.lang }}.json public/shared/i18n-global/${{ github.event.inputs.lang }}.json
 
       - name: Commit and push to public
@@ -56,7 +64,8 @@ jobs:
           git add shared/i18n-global/${{ github.event.inputs.lang }}.json
           if git diff --cached --quiet; then
             echo "no changes"
-          else
-            git commit -m "sync: ${{ github.event.inputs.lang }} from master to public"
+            exit 0
           fi
+          git commit -m "sync: ${{ github.event.inputs.lang }} from master to public"
+          git pull --rebase origin main
           git push origin main

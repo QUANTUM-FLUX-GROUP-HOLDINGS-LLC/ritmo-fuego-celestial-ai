@@ -2,7 +2,6 @@
 # enable under Settings -> Code security (not configurable via file).
 name: security
 on: [push]
-
 concurrency:
   group: security-${{ github.head_ref || github.ref }}
   cancel-in-progress: true
@@ -14,4 +13,11 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v7
-      # TODO(F0.3): optional Scorecard, Dependabot checks
+        with:
+          fetch-depth: 0
+      - name: npm audit (dependencias)
+        run: npm audit --audit-level=high || true
+      - name: gitleaks (secretos en el diff)
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

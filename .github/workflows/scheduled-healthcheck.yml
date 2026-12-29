@@ -40,4 +40,7 @@ jobs:
           PY
       - name: Recordatorio
         if: failure()
-        run: echo "⚠️ Micro caído — notificar al mantenedor (canal email/Telegram, ROADMAP F1.6). El shell degrada elegante; el usuario no ve errores."
+        run: |
+          echo "⚠️ Micro caído — notificar al mantenedor (canal email/Telegram, ROADMAP F1.6)."
+          echo "TODO(F1.6): implementar notificación real (email/Telegram/Slack). Hoy solo echo."
+          echo "El shell degrada elegante; el usuario no ve errores."
