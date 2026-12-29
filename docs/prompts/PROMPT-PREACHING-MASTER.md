@@ -99,5 +99,7 @@ Antes de comprometer el timeout de 90 min, correr ESTE prompt en un workflow de 
 
 ---
 
+**Ejemplos aprobados de referencia:** `docs/examples/EXAMPLE-PREACHING-*.md` (6 archivos: es/en/ar/pt, children, job-40min; ver `EXAMPLES-INDEX.md`).
+
 **Versión:** 1.1.0
 **Cambios vs 1.0.0:** renombrado a convención PREACHING; micro ritmo-preaching; nueva sección 4bis-benchmark del peor caso de 40 min ligado al timeout del workflow; onomatopeyas y vocabulario violento heredan las prohibiciones de LYRICS-GUIDELINES donde apliquen; CTA sin "app"; doble firma en criterios.

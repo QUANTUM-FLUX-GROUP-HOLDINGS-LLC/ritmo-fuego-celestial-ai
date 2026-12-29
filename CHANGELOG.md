@@ -1,5 +1,17 @@
 # CHANGELOG.md — Historial de Versiones del Repo
 
+## [2026-12-05] LYRICS-GUIDELINES.md v1.3.0
+
+- **Nueva §7 "Regla x1/x2 — diversidad temática obligatoria":** máx. 2 tracks por pasaje-obvio por idioma; fundación → diversificación; verificación por grep previa al commit.
+- **Corregido §3 timeline ilustrativo:** ahora contiguo 0→180 sin huecos (v1.2.0 mostraba salto 72→200 y fin en 210).
+- **Typo:** "agenta"→"agente" en §4.
+
+## [2026-12-05] LYRICS-GUIDELINES.md v1.3.0
+
+- **Nueva §7 "Regla x1/x2 — diversidad temática obligatoria":** máx. 2 tracks por pasaje-obvio por idioma; fundación → diversificación; verificación por grep previa al commit.
+- **Corregido §3 timeline ilustrativo:** ahora contiguo 0→180 sin huecos (v1.2.0 mostraba salto 72→200 y fin en 210).
+- **Typo:** "agenta"→"agente" en §4.
+
 ## [2026-12-28] Revisión de coherencia — Pasos 1-8
 
 - **Paso 1 (higiene):** archivadas 4 sesiones en `docs/handoffs/archive/sessions/`.

@@ -109,11 +109,12 @@
 | 68 | `docs/decisions/0002-audioseal-python.md` | ⏳ (texto aprobado) | — |
 | 69 | `docs/decisions/0003-c2pa-content-credentials.md` | ⏳ (texto aprobado) | checklist F0.4 |
 | 70 | 📁 `docs/history/` | 📁 | versiones muertas |
-| 71 | `docs/prompts/LYRICS-GUIDELINES.md` | ⏳ (texto v1.1.0 aprobado) | — |
+| 71 | `docs/prompts/LYRICS-GUIDELINES.md` | ⏳ (texto v1.3.0 aprobado) | — |
 | 72 | `docs/prompts/PROMPT-LYRICS-MASTER.md` | ⏳ (texto v1.1.0 aprobado) | — |
 | 73 | `docs/prompts/PROMPT-PREACHING-MASTER.md` | ⏳ (texto v1.1.0 aprobado) | benchmark §4bis |
 | 74 | `docs/prompts/PROMPT-MEDITATION-MASTER.md` | ⏳ (texto v1.1.0 aprobado) | — |
-| 75-86 | `docs/examples/EXAMPLE-*.md` (12) | ⏳ (textos v1.1.x aprobados) | ver EXAMPLES-INDEX |
+| 75 | `docs/prompts/PROMPT-STUDY-MASTER.md` | ⏳ (texto v1.1.0 aprobado) | benchmark Salmo 119 + asesoría legal hi |
+| 76-118 | `docs/examples/EXAMPLE-*.md` (43) | ⏳ (textos v1.1.x aprobados) | ver EXAMPLES-INDEX |
 
 ### 1.6 .github (repo público = solo validación)
 | # | Archivo | Estado | Notas |
