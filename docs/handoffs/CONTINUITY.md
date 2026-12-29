@@ -18,7 +18,7 @@ CONTEXTO DE CONTINUIDAD — Repo: ritmo-fuego-celestial-ai
 
 Vengo de la sesión SESSION-2026-12-29-07 (cierre F1.2: R2 + custom domain + CORS + health real + micros active).
 Estado al cierre:
-- Repo público: HEAD = origin/main = 5d8f250
+- Repo público: HEAD = origin/main = 1966838
 - Repo pipeline: HEAD = origin/main = 817fcb6
 - Repo staging (maestro): HEAD = origin/main = 04168f4
 - Working tree limpio en los tres. Todo pusheado.
