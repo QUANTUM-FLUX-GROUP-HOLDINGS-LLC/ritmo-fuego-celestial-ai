@@ -62,3 +62,18 @@
 ---
 
 > **Enmienda (2026-12-05):** las menciones de Quantum Flux Group Holdings LLC como decisor/titular en este ADR se conservan como registro histórico. La titularidad y contraparte vigente es **Ritmo Fuego Celestial AI LLC** (Delaware) — ver ADR 0003, Enmienda 2, y CHANGELOG [2026-12-05].
+
+## Enmienda 2026-12-28
+
+**Token de publicación en la práctica:** `sync-to-public.yml` usa un PAT
+(`SYNC_TOKEN`) en lugar de un token de instalación de GitHub App. El modelo
+objetivo descrito en §3 ("GitHub App en vez de PAT") sigue siendo el diseño
+canónico, pero la implementación vigente es PAT por simplicidad operativa
+(evita instalar y rotar una App en el repo público).
+
+**Pendiente — migrar a GitHub App cuando:**
+- el repo público reciba contribuciones externas (necesita rotación automática), o
+- se creen más de 2 repos públicos que compartan el mismo PAT.
+
+**Referencias:** `.github/workflows/sync-to-public.yml` (usa `SYNC_TOKEN`),
+`docs/handoffs/SESSION-2026-12-28-revision-coherencia.md` §5 (deuda registrada).

@@ -69,3 +69,20 @@ El catálogo original definió 3 verticales (worship, preaching, meditation). El
 > **Enmienda (2026-12-08, Serie B11):** fila hindi de la tabla §4 resuelta por censo: la traducción PD consolidada SÍ existe — Hindi Old Version, NT 1874 (linaje Kellogg/Baptist Mission Press), verificada contra scan primario antes de escribir (protocolo B05; marcas ratificadas por el mantenedor: पावल/अलग किया गया/दाउद/ईश्वर/नहिन लजाता/विशवाससे विशवास/धर्मी जन जीयेगा/क्रोध). El gate de publicación por asesoría legal (Pendiente 2) SE CONSERVA — la verificación documenta la traducción, no sustituye a la asesoría.
 
 > **Enmienda (2026-12-05):** las menciones de Quantum Flux Group Holdings LLC como decisor/titular en este ADR se conservan como registro histórico. La titularidad y contraparte vigente es **Ritmo Fuego Celestial AI LLC** (Delaware) — ver ADR 0003, Enmienda 2, y CHANGELOG [2026-12-05].
+
+## Enmienda 2026-12-28
+
+**Estado real de F6.1:** el micro `ritmo-study` fue construido en la sesión
+S107 (2026-12-27) y desplegado en R2 (health `ok`, ver `docs/handoffs/`).
+Quedan pendientes de F6.1:
+
+- [ ] Tabla de traducciones PD por los 30 idiomas (biblioteca completa).
+- [ ] Ejemplo piloto aprobado (`docs/examples/`) con doble firma.
+- [ ] Checkpoint doctrinal N2+ sobre el primer lote publicado.
+
+El cuerpo de este ADR (§1, §5, §"Estado de ejecución") describe el diseño
+original (F6.1 como futuro). El estado vigente es: **micro construido y
+desplegado; contenido completo pendiente**.
+
+**Referencias:** ROADMAP v1.23.0, `index.json` (study `active`),
+`docs/handoffs/SESSION-2026-12-28-revision-coherencia.md` §5.
