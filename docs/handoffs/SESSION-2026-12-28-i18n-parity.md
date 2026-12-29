@@ -1,4 +1,4 @@
-# SESSION-2026-12-28 — i18n parity bug (hi/pt/zh vs es/en)
+# SESSION 2026-12-28 — i18n parity bug (hi/pt/zh vs es/en)
 
 **Fecha:** 2026-12-28
 **Tipo:** bugfix + validación

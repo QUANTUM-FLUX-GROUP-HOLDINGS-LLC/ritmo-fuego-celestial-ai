@@ -1,4 +1,4 @@
-# EXAMPLES-INDEX.md — Índice de Ejemplos Aprobados
+# EXAMPLES-CHANGELOG.md — Historial de Ejemplos Aprobados
 ## Ritmo Fuego Celestial AI
 
 **Versión:** 1.1.28
