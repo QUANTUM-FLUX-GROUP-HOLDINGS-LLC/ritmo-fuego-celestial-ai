@@ -1,6 +1,6 @@
 # ADR 0003 — C2PA Content Credentials como capa de transparencia operativa
 
-- **Estado:** Aceptado (implementado en pipeline; validación oficial con validator pendiente en F0.4)
+- **Estado:** Aceptado (implementado y validado 2026-12-28, checklist F0.4 completo)
 - **Fecha:** 2026-11-23
 - **Decisores:** Mantenedor + Quantum Flux Group Holdings LLC
 - **Relación con ADR 0002:** C2PA complementa, no reemplaza, al watermark AudioSeal.
