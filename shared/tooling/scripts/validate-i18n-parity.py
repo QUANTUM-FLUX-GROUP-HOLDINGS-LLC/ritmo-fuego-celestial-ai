@@ -64,7 +64,7 @@ def main():
     args = ap.parse_args()
     allow = set(x.strip() for x in args.allow_missing.split(",") if x.strip())
 
-    root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
     os.chdir(root)
 
     total = 0

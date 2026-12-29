@@ -39,7 +39,7 @@ Micro ──✕──▶ código del shell o de otro micro
 ## Recordatorios de construcción (F3)
 
 - Sin dependencias npm en runtime entre micros; la duplicación de código entre micros es el **precio deliberado de la independencia**.
-- Cada micro trae su propio i18n/ (5 idiomas (Nivel 1 del MVP; 30 en hoja de ruta — ver docs/LANGUAGES.md)), su `LICENSE-CONTENT.md`, su `README.md` de extracción, y su `data/index.json` liviano.
+- Cada micro trae su propio i18n/ (5 idiomas del Nivel 1 del MVP; 30 en hoja de ruta — ver docs/LANGUAGES.md), su `LICENSE-CONTENT.md`, su `README.md` de extracción, y su `data/index.json` liviano.
 - El shell NO renderiza producto: enruta y vigila salud, nada más.
 
 ---
