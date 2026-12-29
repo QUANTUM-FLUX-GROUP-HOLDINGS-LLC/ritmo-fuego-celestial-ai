@@ -9,7 +9,7 @@
 
 ## 1. Visión General
 
-Ritmo Fuego Celestial AI se organiza en **5 piezas** — 4 micros (3 desplegados + `ritmo-study` en F6.5) + 1 shell — y **4 tipos de repositorios**. Cada micro es autónomo, extraíble y funcional por sí mismo. El contenido (audio, video, imagen) vive fuera del repo, en un Content Store externo (Cloudflare R2).
+Ritmo Fuego Celestial AI se organiza en **5 piezas** — 4 micros (4 desplegados (`ritmo-study` incluido; health en R2 `ok`)) + 1 shell — y **4 tipos de repositorios**. Cada micro es autónomo, extraíble y funcional por sí mismo. El contenido (audio, video, imagen) vive fuera del repo, en un Content Store externo (Cloudflare R2).
 
 **Titular:** Ritmo Fuego Celestial AI LLC (Delaware, EE. UU.)
 **Dominio oficial:** `https://ritmofuegocelestialai.com`

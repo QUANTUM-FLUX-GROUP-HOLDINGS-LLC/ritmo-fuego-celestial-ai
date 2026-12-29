@@ -43,7 +43,7 @@ Gracias por tu interés. Este repo tiene reglas estrictas de aislamiento — lee
 ```bash
 git clone https://github.com/QUANTUM-FLUX-GROUP-HOLDINGS-LLC/ritmo-fuego-celestial-ai
 cd ritmo-fuego-celestial-ai
-# validar micros (cuando existan, F3):
+# validar micros (existen los 4; ver `shared/tooling/validate-micro.sh`):
 ./shared/tooling/validate-micro.sh
 # validar manifiestos:
 ./shared/tooling/validate-manifest.sh

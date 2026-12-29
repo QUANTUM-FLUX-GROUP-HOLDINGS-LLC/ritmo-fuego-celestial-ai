@@ -36,7 +36,7 @@ En varias jurisdicciones (EE. UU. con el ELVIS Act de Tennessee, la UE, LatAm), 
 
 | Requisito | Implementación |
 |-----------|----------------|
-| **Consentimiento documentado** | `legal/contracts/VOICE-CESSION-CONTRACT.md` — cesión del titular a **Ritmo Fuego Celestial AI LLC**. 🔴 **Firma pendiente = bloqueante de toda generación de audio** |
+| **Consentimiento documentado** | `legal/contracts/VOICE-CESSION-CONTRACT.md` — cesión del titular a **Ritmo Fuego Celestial AI LLC**. ✅ **Contrato firmado 2026-12-06** (no bloqueante) |
 | **Divulgación** | Badge "AI" + metadatos + README por descarga |
 | **Protección contra deepfakes** | AudioSeal + C2PA + monitoreo + acción legal (SECURITY §2.4) |
 
