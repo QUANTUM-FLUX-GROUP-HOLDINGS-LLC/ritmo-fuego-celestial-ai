@@ -41,7 +41,7 @@ done
 
 NEW_BLOCK="$(printf '%s\n' "${LINES[@]}")"
 
-# 3. Reemplazar la sección "### Sesiones..." (o solo verificar en --check)
+# 3. Sección "### Sesiones..." — en --check solo verifica; si no, reescribe si difiere
 if [[ $CHECK_MODE -eq 1 ]]; then
   python3 - "$INDEX_FILE" "$NEW_BLOCK" <<'PYINNER'
 import sys, re
