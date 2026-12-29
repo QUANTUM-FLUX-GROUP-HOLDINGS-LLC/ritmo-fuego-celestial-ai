@@ -9,6 +9,7 @@
 
 ### Sesiones (más reciente primero)
 - `SESSION-2026-12-29-08.md` — Revisión de coherencia completa (INDEX, workflows, ROADMAP, CONTINUITY, ARCHITECTURE, ADRs)
+- `SESSION-2026-12-28-revision-coherencia.md` — Revisión de coherencia (Pasos 1-8)
 - `SESSION-2026-12-28-i18n-parity.md` — i18n parity bug (hi/pt/zh vs es/en)
 - `SESSION-2026-12-28-02.md` — F0.4 cierre: C2PA validado + F1.6 monitor externo
 - `SESSION-2026-12-28-01.md` — F2.1 smoke test real: worship + preaching + meditation

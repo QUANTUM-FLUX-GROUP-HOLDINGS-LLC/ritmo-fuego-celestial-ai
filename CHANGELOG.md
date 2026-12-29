@@ -1,5 +1,17 @@
 # CHANGELOG.md — Historial de Versiones del Repo
 
+## [2026-12-28] Revisión de coherencia — Pasos 1-8
+
+- **Paso 1 (higiene):** archivadas 4 sesiones en `docs/handoffs/archive/sessions/`.
+- **Paso 2 (config):** añadido `.nojekyll` (deshabilita Jekyll en GitHub Pages).
+- **Paso 3 (micros):** revertido `built → active` en `index.json` (F1.2 deploy a R2 ya hecho, per `165d527`).
+- **Paso 4 (i18n):** añadido `validate-i18n-parity.py` + wireado en `validate-legal-i18n.yml`; documentado bug hi/pt/zh (PR #90); corregido "30 idiomas" → "5 idiomas MVP" en `micros/README.md`.
+- **Paso 5 (validadores):** actualizados comentarios (35/35 tests, 43 timelines); añadida validación de `data/index.json` syntax en `validate-micro.sh`; creado `shared/contracts/README.md`.
+- **Paso 6 (CI):** arreglado `sync-to-public.yml` (concurrency global, mkdir -p, pull --rebase, checkout@v7); implementado `security.yml` (npm audit + gitleaks); añadido TODO de notificación en `scheduled-healthcheck.yml`; eliminada línea duplicada en `create-pipeline-repo.sh`.
+- **Paso 7 (docs):** corregido título de `EXAMPLES-CHANGELOG.md`; corregido formato de `SESSION-2026-12-28-i18n-parity.md`; rebuild `docs/handoffs/INDEX.md`.
+- **Paso 8 (ADRs):** creado `docs/decisions/README.md` + `0000-template.md`; actualizado ADR 0003 (estado).
+- **Acta:** `docs/handoffs/SESSION-2026-12-28-revision-coherencia.md`.
+
 ## [2026-12-28] F2.1 smoke test real + F0.4 C2PA + F1.6 monitor externo + TMS
 
 - **F2.1 smoke test real:** worship (0.9947), preaching (0.9752), meditation (0.9913); 8/8 uploaded en R2; pipeline funciona de punta a punta (Deepgram → watermark → derive → R2 → C2PA).
