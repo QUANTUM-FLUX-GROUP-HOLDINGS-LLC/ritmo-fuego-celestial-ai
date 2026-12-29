@@ -8,6 +8,7 @@
 - `CONTINUITY.md` — contexto de continuidad entre chats/sesiones (mini-prompt + reglas + pendientes; actualizar al cierre)
 
 ### Sesiones (más reciente primero)
+- `SESSION-2026-12-29-09.md` — Polish deuda §5 + ADRs 0008–0011 + Paso 9
 - `SESSION-2026-12-29-08.md` — Revisión de coherencia completa (INDEX, workflows, ROADMAP, CONTINUITY, ARCHITECTURE, ADRs)
 - `SESSION-2026-12-28-revision-coherencia.md` — Revisión de coherencia (Pasos 1-8)
 - `SESSION-2026-12-28-i18n-parity.md` — i18n parity bug (hi/pt/zh vs es/en)

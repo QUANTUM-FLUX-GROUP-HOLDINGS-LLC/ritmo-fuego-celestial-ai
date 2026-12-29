@@ -1,5 +1,13 @@
 # CHANGELOG.md — Historial de Versiones del Repo
 
+## [2026-12-29] Polish deuda §5 + ADRs 0008-0011 + Paso 9
+
+- **Deuda §5 (10/11 cerrados):** COMPLIANCE firma, CHANGELOG Pasos 1-8, CONTINUITY HEAD, TRANSLATION Locize, ARCHITECTURE 3→4 desplegados, CONTRIBUTING "cuando existan, F3", ADR 0004 S107, ADR 0005 PAT vs GitHub App, VISION 3 desplegados (cuerpo; changelog histórico revertido).
+- **ADRs 0008-0011:** no Locize (Git + PR), R2 content store, GitHub Pages hosting, CSP lista cerrada.
+- **Paso 9 (prompts):** REVIEW-CHECKLIST fila 75 study + v1.3.0 LYRICS-GUIDELINES + examples 43; PROMPT-STUDY/PREACHING con refs a examples; CHANGELOG v1.3.0.
+- **Fix scripts:** rebuild-index --check (solo lectura en Python, sin git diff con ruta absoluta); CONTINUITY sed pisó línea histórica (revertido).
+- **Acta:** `docs/handoffs/SESSION-2026-12-29-09.md`.
+
 ## [2026-12-05] LYRICS-GUIDELINES.md v1.3.0
 
 - **Nueva §7 "Regla x1/x2 — diversidad temática obligatoria":** máx. 2 tracks por pasaje-obvio por idioma; fundación → diversificación; verificación por grep previa al commit.
