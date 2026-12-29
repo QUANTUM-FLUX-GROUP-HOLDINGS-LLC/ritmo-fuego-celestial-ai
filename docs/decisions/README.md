@@ -15,6 +15,9 @@ contexto, decisión, consecuencias y alternativas consideradas.
 | [0006](0006-pipeline-mixto-js-python.md) | Pipeline mixto JS + Python (orquestación JS, watermark/R2 en Python) | 2026-12-21 | Aceptado |
 | [0007](0007-analitica-privacy-first.md) | Analítica privacy-first: Plausible (default) con escape a PostHog | 2026-12-21 | Aceptado |
 | [0008](0008-no-locize-git-pr.md) | No usar Locize: Git + PR como TMS | 2026-12-28 | Aceptado |
+| [0009](0009-r2-content-store.md) | Cloudflare R2 como content store | 2026-11-24 | Aceptado |
+| [0010](0010-github-pages-hosting.md) | GitHub Pages como hosting de la shell y los micros | 2026-11-22 | Aceptado |
+| [0011](0011-csp-lista-cerrada.md) | Content-Security-Policy de lista cerrada | 2026-12-21 | Aceptado |
 
 ## Cómo crear un ADR nuevo
 
