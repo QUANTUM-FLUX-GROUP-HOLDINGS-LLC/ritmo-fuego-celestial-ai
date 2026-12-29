@@ -58,6 +58,12 @@ for dir in $MICROS; do
     echo "  ❌ ${dir}/config.json no es JSON válido"
     FAIL=1
   fi
+
+  # data/index.json debe ser JSON válido
+  if [[ -f "${dir}/data/index.json" ]] && ! python3 -c "import json;json.load(open('${dir}/data/index.json'))" 2>/dev/null; then
+    echo "  ❌ ${dir}/data/index.json no es JSON válido"
+    FAIL=1
+  fi
 done
 
 if [[ "$FAIL" -eq 1 ]]; then

@@ -7,7 +7,7 @@
 # embebidos — recenso B09: 2 existían y cuadraban tras normalizar, 2 nacieron aquí).
 # Los tests de contrato: docs/scripts/test_validate_timeline.py (batería 35/35).
 #
-# Este runner valida TODO el corpus susceptible — 37 EXAMPLE-* — no solo los
+# Este runner valida TODO el corpus susceptible — 43 EXAMPLE-* — no solo los
 # modificados en el PR: en CI el checkout es barato y un parche en un archivo
 # puede romper a otro (los ratios comparativos de las tablas ya lo hicieron una
 # vez, B06 §7.1). TODAS las listas son EXPLÍCITAS: el glob MEDITATION-*-APPROVED

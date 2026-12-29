@@ -1,6 +1,6 @@
-# Valida el corpus EXAMPLE-* susceptible (18: study+meditation+worship) y corre la batería de tests de contrato (25/25).
+# Valida el corpus EXAMPLE-* susceptible (43: study+meditation+worship+preaching) y corre la batería de tests de contrato (35/35).
 # El validador vive en docs/scripts/validate_timeline.py v1.2.0 (Serie B08, dialecto worship);
-# sus tests en docs/scripts/test_validate_timeline.py — 25/25 verdes al cierre de B08.
+# sus tests en docs/scripts/test_validate_timeline.py — 35/35 verdes al cierre de B08.
 name: validate-timeline
 on:
   pull_request:
