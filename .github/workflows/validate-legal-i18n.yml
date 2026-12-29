@@ -1,4 +1,5 @@
-# Valida JSONs de i18n (global + shell) y el contenido del _meta de textos legales.
+# Valida JSONs de i18n (global + shell + micros), el _meta de textos legales
+# y la paridad de claves entre idiomas.
 # La aprobación (doble firma) vive en repos staging; este CI solo valida ESTRUCTURA.
 name: validate-legal-i18n
 on:
@@ -6,10 +7,14 @@ on:
     paths:
       - 'shared/i18n-global/**'
       - 'i18n/**'
+      - 'micros/*/i18n/**'
+      - 'shared/tooling/scripts/validate-i18n-parity.py'
   pull_request:
     paths:
       - 'shared/i18n-global/**'
       - 'i18n/**'
+      - 'micros/*/i18n/**'
+      - 'shared/tooling/scripts/validate-i18n-parity.py'
 jobs:
   i18n:
     runs-on: ubuntu-latest
@@ -20,7 +25,7 @@ jobs:
           python3 - <<'PY'
           import json, glob, sys
           errors = []
-          for f in glob.glob('shared/i18n-global/*.json') + glob.glob('i18n/*.json'):
+          for f in glob.glob('shared/i18n-global/*.json') + glob.glob('i18n/*.json') + glob.glob('micros/*/i18n/*.json'):
               try:
                   d = json.load(open(f))
               except Exception as e:
@@ -30,3 +35,9 @@ jobs:
           for e in errors: print('❌', e)
           sys.exit(1 if errors else 0)
           PY
+      - name: Validar paridad de claves i18n
+        run: |
+          # Excepción temporal: hi/pt/zh de meditation, preaching y study
+          # tienen claves de worship (bug PR #90). Arreglar cuando haya traductor.
+          # Ver docs/handoffs/SESSION-2026-12-28-i18n-parity.md
+          python3 shared/tooling/scripts/validate-i18n-parity.py --allow-missing hi,pt,zh
