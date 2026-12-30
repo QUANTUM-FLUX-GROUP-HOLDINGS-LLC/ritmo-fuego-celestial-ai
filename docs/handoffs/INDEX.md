@@ -23,6 +23,10 @@
 - `../decisions/0005-multi-repo-i18n-governance.md`
 - `../decisions/0006-pipeline-mixto-js-python.md`
 - `../decisions/0007-analitica-privacy-first.md`
+- `../decisions/0008-no-locize-git-pr.md`
+- `../decisions/0009-r2-content-store.md`
+- `../decisions/0010-github-pages-hosting.md`
+- `../decisions/0011-csp-lista-cerrada.md`
 
 ### Runbooks
 - `../runbooks/F1.2-F2.1-r2-deploy-health.md` — cierre F1.2 (R2 + custom domain + CORS + health)
@@ -31,7 +35,7 @@
 - `archive/shell/` — Handoffs por sesión de shell (S01–S124)
 - `archive/original/` — Handoffs originales (B01–B29)
 - `archive/esqueleto/` — Handoffs de esqueleto
-- `archive/sessions/` — Sesiones fechadas (2026-11-24 → 2026-12-29-05; actualizado 2026-12-29)
+- `archive/sessions/` — Sesiones fechadas (2026-11-24 → 2026-12-29-08; actualizado 2026-12-30)
 
 > Nota: los archivos en `archive/` se conservan solo como referencia histórica.
 > No se mantienen activamente.
