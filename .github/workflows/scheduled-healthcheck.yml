@@ -23,6 +23,12 @@ jobs:
               print(f'Sin micros desplegados (active=0): {len(built)} construidos sin deploy ({", ".join(built)}) — nada que vigilar todavía.')
               sys.exit(0)
           def ping(u):
+    try:
+        req = urllib.request.Request(u, headers={"User-Agent": "ritmo-fuego-healthcheck/1.0"})
+        r = urllib.request.urlopen(req, timeout=5)
+        return (u, r.status)
+    except Exception as e:
+        return (u, f'DOWN: {e}')
               try:
                   r = urllib.request.urlopen(u, timeout=5)
                   return (u, r.status)
