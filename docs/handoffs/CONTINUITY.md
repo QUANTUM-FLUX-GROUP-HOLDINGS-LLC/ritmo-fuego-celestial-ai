@@ -80,6 +80,7 @@ Reglas de la casa (recordatorio):
 - **Heredoc:** SIEMPRE `python3 - <<'PY'` (con comillas). NUNCA `<<PY` sin comillas con
   backticks, `<...>`, `$VAR` o `!`. Variables de bash → `export VAR=...` + `os.environ["VAR"]`
   en Python.
+- **Copy-paste de bloques `python3 - <<'PY' ... PY`:** pasar SOLO el comando (el heredoc completo). No mezclar markdown/texto fuera del `PY` en el mismo bloque: el shell ejecuta lo suelto como comandos y puede quedar un `>` esperando input (Ctrl+C para salir).
 - **Heredoc con Markdown con bloques ` ``` `:** construir como lista de líneas
   (`lines = [...]`, `"\n".join(lines)`) y verificar `grep -c '```'` == 2 × nº de bloques.
 - **Bloque Python en shell:** siempre `python3 - <<'PY' ... PY`. Si se pega Python suelto
