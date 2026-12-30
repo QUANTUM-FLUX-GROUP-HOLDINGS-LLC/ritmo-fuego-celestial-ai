@@ -74,3 +74,46 @@
 **Alternativas:** Crowdin, Weblate, Phrase (si se necesita TMS en el futuro).
 
 **Referencias:** ROADMAP F4.1, VISION §6.7, ADR 0005.
+
+## Estado de la excepción i18n parity (hi/pt/zh)
+
+**Deuda activa:** los micros `ritmo-meditation`, `ritmo-preaching` y
+`ritmo-study` tienen desbalance de claves i18n entre es/en y hi/pt/zh:
+
+- `es/en` tienen las claves específicas de cada vertical (p.ej. `ui.meditations_unit_*`,
+  `header.audience_nav` en meditation).
+- `hi/pt/zh` tienen las claves del molde worship (`ui.albums`, `ui.genre_label`,
+  `ui.tracks_unit_*`, `header.genre_nav`), que son incorrectas para esos micros.
+
+**Causa raíz:** PR #90 (commit `356e43e`, 2026-12-27) añadió hi/pt/zh a los 4 micros
+traduciendo contra la plantilla de worship en lugar de la plantilla específica de cada
+vertical. en/es se habían actualizado el 2026-12-20 (S119) con las claves correctas.
+
+**Excepción CI activa:** `.github/workflows/validate-legal-i18n.yml:43` llama al
+validador con `--allow-missing hi,pt,zh`. Es una excepción temporal.
+
+**Cómo se cierra:** re-traducir hi/pt/zh de meditation, preaching y study contra
+`es.json` de cada micro. Requiere traductor Nivel 1 (ver docs/TRANSLATION.md §3).
+
+**Deadline:** pendiente de asignación (bloqueado por contratación de traductor).
+
+**Referencias:** `docs/handoffs/archive/sessions/SESSION-2026-12-28-i18n-parity.md`
+(archivada).
+
+## Canonicidad i18n — 3 ubicaciones
+
+Hay 3 ubicaciones de i18n, cada una con un propósito distinto. **No hay
+conflicto de canonicidad** — son cosas separadas:
+
+| Ubicación | Qué es | Idiomas | Notas |
+|---|---|---|---|
+| `i18n/` (raíz) | Shell (título, error global, msg. mantenimiento) | es, en | MVP shell solo es/en (VISION §150) |
+| `shared/i18n-global/` | Legal global (disclaimers, license, etc.) | es, en, pt, zh, hi | 5 idiomas |
+| `micros/*/i18n/` | UI específica de cada micro | es, en, pt, zh, hi | 5 idiomas; con bug de parity en meditation/preaching/study (ver §"Estado de la excepción i18n parity") |
+
+**Regla:** un texto legal global va en `shared/i18n-global/`; un texto de shell
+(título, error, mantenimiento) va en `i18n/` raíz; un texto de UI de micro va en
+`micros/*/i18n/`.
+
+**No confundir con `i18n-staging/`** (en el repo staging `ritmo-fuego-celestial-ai-staging`),
+que es el archivo de borradores pendientes de firma.
