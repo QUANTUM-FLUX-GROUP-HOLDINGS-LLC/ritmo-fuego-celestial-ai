@@ -5,8 +5,8 @@
 > contexto. Actualizar al cierre de cada sesión.
 
 **Última actualización:** 2026-12-30
-**Sesión de referencia:** SESSION-2026-12-30-15 (dependabot: #107 mergeado, #106 cerrado + sync CONTINUITY a 0e0a6d2) + SESSION-2026-12-30-14 (ROADMAP v1.24.0: coherencia con estado real) + SESSION-2026-12-30-13 (docs/history + rangos archive en INDEX) + SESSION-2026-12-30-12 (cierre #10 gitleaks + HEAD real acta 30-10) + SESSION-2026-12-30-11 (mantenimiento: sync CONTINUITY + alineación cabecera) + SESSION-2026-12-30-10 (Pasos 10-12: legal, handoffs, examples + i18n parity/canonicidad) + SESSION-2026-12-29-09 (Pasos 9 + deuda §5 + ADRs) + SESSION-2026-12-29-07 (cierre F1.2) + SESSION-2026-12-29-06 (ROADMAP v1.23.0) + SESSION-2026-12-27-03 (pipeline: smoke test + regla 6) + SESSION-2026-12-27-02 (coherencia + endurecimiento) + SESSION-2026-12-27 (F4.5/F4.6) + SESSION-2026-12-28-02 (F0.4 + F1.6) + SESSION-2026-12-28-03 (TMS)
-**Repo público:** ritmo-fuego-celestial-ai — HEAD origin/main = 0e0a6d2
+**Sesión de referencia:** SESSION-2026-12-30-15-cierre (seguridad: #108 minimatch, #109 gitleaks v3, #110 GITLEAKS_LICENSE; security en verde) + SESSION-2026-12-30-15 (dependabot: #107 mergeado, #106 cerrado + sync CONTINUITY a 0e0a6d2)
+**Repo público:** ritmo-fuego-celestial-ai — HEAD origin/main = 2249a84
 **Repo pipeline:** ritmo-fuego-celestial-ai-pipeline — HEAD origin/main = 8fbd4f3
 **Repo staging (maestro):** ritmo-fuego-celestial-ai-staging — HEAD origin/main = 2d5f8ca
 
@@ -20,9 +20,9 @@
 
 CONTEXTO DE CONTINUIDAD — Repo: ritmo-fuego-celestial-ai
 
-Vengo de la sesión SESSION-2026-12-30-15 (dependabot #107/#106 + sync CONTINUITY a 0e0a6d2; antes: ROADMAP v1.24.0, cierre #10 gitleaks, docs/history + INDEX rangos, acta 13).
+Vengo de la sesión SESSION-2026-12-30-15-cierre (dependabot #106/#107/#108 + gitleaks-action v3 + GITLEAKS_LICENSE; sync a 2249a84)
 Estado al cierre:
-- Repo público: HEAD = origin/main = 0e0a6d2
+- Repo público: HEAD = origin/main = 2249a84
 - Repo pipeline: HEAD = origin/main = 8fbd4f3
 - Repo staging (maestro): HEAD = origin/main = 2d5f8ca
 - Working tree limpio en los tres. Todo pusheado.
@@ -117,7 +117,7 @@ Mi petición para esta sesión: [ESCRIBE AQUÍ QUÉ QUIERES HACER]
 - pwd → debe terminar en ritmo-fuego-celestial-ai
 - git remote -v → confirmar repo público
 - git status → limpio, al día con origin/main
-- git log -1 --oneline origin/main → 0e0a6d2 (o HEAD real)
+- git log -1 --oneline origin/main → 2249a84 (o HEAD real)
 - ls docs/handoffs/ → INDEX.md, README.md, SESSION-TEMPLATE.md, CONTINUITY.md, archive/
 
 ---
