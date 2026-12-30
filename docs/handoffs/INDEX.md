@@ -8,9 +8,9 @@
 - `CONTINUITY.md` — contexto de continuidad entre chats/sesiones (mini-prompt + reglas + pendientes; actualizar al cierre)
 
 ### Sesiones (más reciente primero)
-- `SESSION-2026-12-30-10.md` — Pasos 10, 11, 12 (legal, handoffs, examples)
-- `SESSION-2026-12-30-11.md` — Mantenimiento: sync CONTINUITY + alineación cabecera
 - `SESSION-2026-12-30-12.md` — Cierre #10 gitleaks + HEAD real acta 30-10
+- `SESSION-2026-12-30-11.md` — Mantenimiento: sync CONTINUITY + alineación cabecera
+- `SESSION-2026-12-30-10.md` — Pasos 10, 11, 12 (legal, handoffs, examples)
 
 ### Otros documentos activos
 - `ADDENDUM-S39-FIX.md` — addendum de la sesión S39 (corrección puntual; ver archivo)
