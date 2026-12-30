@@ -6,7 +6,7 @@
 
 **Última actualización:** 2026-12-30
 **Sesión de referencia:** SESSION-2026-12-30-10 (Pasos 10-12: legal, handoffs, examples + i18n parity/canonicidad) + SESSION-2026-12-29-09 (Pasos 9 + deuda §5 + ADRs) + SESSION-2026-12-29-07 (cierre F1.2) + SESSION-2026-12-29-06 (ROADMAP v1.23.0) + SESSION-2026-12-27-03 (pipeline: smoke test + regla 6) + SESSION-2026-12-27-02 (coherencia + endurecimiento) + SESSION-2026-12-27 (F4.5/F4.6) + SESSION-2026-12-28-02 (F0.4 + F1.6) + SESSION-2026-12-28-03 (TMS)
-**Repo público:** ritmo-fuego-celestial-ai — HEAD origin/main = 65c0f0a
+**Repo público:** ritmo-fuego-celestial-ai — HEAD origin/main = 1dd47cf
 **Repo pipeline:** ritmo-fuego-celestial-ai-pipeline — HEAD origin/main = 8fbd4f3
 **Repo staging (maestro):** ritmo-fuego-celestial-ai-staging — HEAD origin/main = 2d5f8ca
 
@@ -22,7 +22,7 @@ CONTEXTO DE CONTINUIDAD — Repo: ritmo-fuego-celestial-ai
 
 Vengo de la sesión SESSION-2026-12-30-10 (Pasos 10-12: legal contracts/checklists, handoffs INDEX, examples README + i18n parity/canonicidad; opcionales 9-10 cerrados).
 Estado al cierre:
-- Repo público: HEAD = origin/main = 69c613d
+- Repo público: HEAD = origin/main = 1dd47cf
 - Repo pipeline: HEAD = origin/main = 8fbd4f3
 - Repo staging (maestro): HEAD = origin/main = 2d5f8ca
 - Working tree limpio en los tres. Todo pusheado.
@@ -117,7 +117,7 @@ Mi petición para esta sesión: [ESCRIBE AQUÍ QUÉ QUIERES HACER]
 - pwd → debe terminar en ritmo-fuego-celestial-ai
 - git remote -v → confirmar repo público
 - git status → limpio, al día con origin/main
-- git log -1 --oneline origin/main → 69c613d (o HEAD real)
+- git log -1 --oneline origin/main → 1dd47cf (o HEAD real)
 - ls docs/handoffs/ → INDEX.md, README.md, SESSION-TEMPLATE.md, CONTINUITY.md, archive/
 
 ---
