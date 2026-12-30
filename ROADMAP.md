@@ -5,9 +5,9 @@
 | Fase | Duración | Entregable principal | Estado |
 |------|----------|---------------------|--------|
 | **Fase 0: Legal & Seguridad** | Semanas 1-2 | Contratos, licencias, watermarking | 🟡 En progreso |
-| **Fase 1: Repos & Arquitectura** | Semanas 3-4 | 4 repos configurados, ramas, permisos | 🟡 En progreso (repo público y pipeline vivos; R2/staging/monitor pendientes) |
-| **Fase 2: Pipeline MVP** | Semanas 5-8 | Pipeline worship, preaching, meditation (+ study, §6.5) | 🟡 En progreso (watermark/C2PA/derive/track-state vivos; generadores por vertical pendientes) |
-| **Fase 3: Micros MVP** | Semanas 9-12 | 4 micros funcionales con su interfaz + shell con health check | 🟡 En progreso (interfaz viva; audio real y deploy pendientes de F2.1/F1.2) |
+| **Fase 1: Repos & Arquitectura** | Semanas 3-4 | 4 repos configurados, ramas, permisos | 🟡 En progreso (repo público, pipeline, R2, staging y monitor vivos; backup frío, secrets y tokens pendientes) |
+| **Fase 2: Pipeline MVP** | Semanas 5-8 | Pipeline worship, preaching, meditation (+ study, §6.5) | 🟡 En progreso (watermark/C2PA/derive/track-state + generadores audio/lyrics/transcript/timeline vivos; faltan generate-image en preaching/meditation y smoke test del camino feliz) |
+| **Fase 3: Micros MVP** | Semanas 9-12 | 4 micros funcionales con su interfaz + shell con health check | 🟡 En progreso (interfaz viva; audio real verificado en smoke test; R2/health cerrado; falta health check en 3 capas end-to-end) |
 | **Fase 4: Traducción MVP** | Semanas 13-16 | 5 idiomas core, TMS, staging | ⏳ Pendiente |
 | **Fase 5: Lanzamiento MVP** | Semanas 17-20 | 5 idiomas x 5 géneros x 4 verticales | ⏳ Pendiente |
 | **Fase 6: Escala** | Mes 6+ | 30 idiomas x 52 géneros | ⏳ Pendiente |
@@ -61,7 +61,7 @@ Blindar el proyecto legalmente antes de escribir una línea de código público.
 ### Criterio de Aceptación
 - [ ] Contrato de voz **firmado** y archivado.
 - [ ] Anexos zh/hi con visto bueno de asesoría local.
-- [ ] ADR 0003 validado con sample real (fail-open confirmado).
+- [x] ADR 0003 validado con sample real (fail-open confirmado; self-signed, "No reconocido" esperado — S2026-12-28).
 - [x] Resto de documentos legales y de seguridad en repo.
 
 ---
@@ -75,7 +75,7 @@ Configurar los 4 repos, ramas, permisos y estructura base — incluida la infrae
 
 #### 1.1 Repo Público (`ritmo-fuego-celestial-ai`)
 - [x] Repo público creado y conectado. — S121: verificado `private: false` tras hacerlo público (estaba privado: Pages 422 y branch protection 403).
-- [x] Rama `main` única con PR-only (branch protection). — S121: protección puesta por API (`required_status_checks: ["validate"]`, PR).
+- [~] Rama `main` única con PR-only (branch protection). — S121: protección puesta por API (`required_status_checks: ["validate"]`, PR). **Matiz 2026-12-29:** API 403 en plan Free orgs; sin enforcement, merge manual es política del equipo (ver F0.3 y CONTINUITY).
 - [x] Estructura de carpetas (`micros/`, `shared/`, `legal/`, `docs/`, `i18n/`).
 - [x] `README.md` público.
 - [x] CI de validación (`ci-global.yml`).
@@ -109,7 +109,7 @@ Configurar los 4 repos, ramas, permisos y estructura base — incluida la infrae
 
 #### 1.6 Monitoreo Externo
 - [x] Configurar monitor externo gratuito (UptimeRobot) sobre el shell y los 4 `health_url`. — **S2026-12-28:** 5 monitores HTTP(S), intervalo 5 min, alertas por email. Cloudflare Health Checks no disponible en plan Free.
-- [ ] Canal de notificación al mantenedor (email/Telegram).
+- [~] Canal de notificación al mantenedor (email/Telegram). — Email activo (UptimeRobot, S2026-12-28); Telegram pendiente.
 - [ ] Regla: el health check en cliente NO puede avisar de la caída del propio shell.
 
 #### 1.7 GitHub Actions
@@ -418,7 +418,7 @@ Escalar a 30 idiomas x 52 géneros, con 90% coverage y servidor propio si es nec
 | **H1: Legal blindado** | Semana 2 | Contrato de voz firmado + 5 anexos + ADR 0002/0003 validados |
 | **H2: Repos configurados** | Semana 4 | 4 repos + PR-only + CORS R2 + monitor externo |
 | **H3: Pipeline funcional** | Semana 8 | 3 workflows resumibles + watermark fail-closed + benchmark 40-min + coverage 80% |
-| **H4: Micros funcionales** | Semana 12 | 4 micros + interfaz viva + shell aislado + health 3 capas + degradación |
+| **H4: Micros funcionales** | Semana 12 | 4 micros + interfaz viva + shell aislado + degradación (health 3 capas end-to-end pendiente: falta canal Telegram + verificación) |
 | **H5: Traducción MVP** | Semana 16 | 5 idiomas + doble firma + staging privado |
 | **H6: Lanzamiento MVP** | Semana 20 | ~350 audios + auditoría 10/10 + analítica activa |
 | **H7: Escala completa** | Mes 6+ | 30 x 52 + ~18,600 audios + coverage 90% + muestreo ≥ 5% |
@@ -468,7 +468,7 @@ Escalar a 30 idiomas x 52 géneros, con 90% coverage y servidor propio si es nec
 |----------|----------------|-------|
 | **Cloudflare R2** | ~$5/mes | Storage + egress gratis |
 | **Backblaze B2 (backup)** | ~$3/mes | Backup frío |
-| **Locize** | ~$7/mes | Verificar pricing actual en F4.1 |
+| **Locize** | $0 | **No aplica** — decisión 2026-12-28: Git + PR (ver `docs/TRANSLATION.md`) |
 | **GitHub Actions** | $0 (free tier) | Cache pip para torch; benchmark F2.0 antes de asumir cuota |
 | **Monitor externo** | $0 | UptimeRobot free tier |
 | **Analítica privacy-first** | $0 | Plausible self-hosted o PostHog free tier |
@@ -486,7 +486,7 @@ Escalar a 30 idiomas x 52 géneros, con 90% coverage y servidor propio si es nec
 |----------|----------------|-------|
 | **Cloudflare R2** | ~$50/mes | 150 GB storage |
 | **Backblaze B2** | ~$10/mes | Backup frío |
-| **Locize** | ~$50/mes | 30 idiomas |
+| **Locize** | $0 | **No aplica** — decisión 2026-12-28: Git + PR |
 | **Servidor propio (VPS)** | ~$100/mes | Al superar 80% de cuota Actions o GPU para watermarking |
 | **Revisores** | ~$2,000/año | N1 + N2 |
 | **Total Escala** | ~$3,000-4,000/año | A partir del mes 6 |
@@ -500,8 +500,9 @@ Escalar a 30 idiomas x 52 géneros, con 90% coverage y servidor propio si es nec
 3. **F2 (sem. 5):** empezar pipeline de worship con `watermark.py` desde el día uno + benchmark 40-min.
 
 ---
-**Versión:** 1.23.0
-**Última actualización:** 2026-12-29
+**Versión:** 1.24.0
+**Última actualización:** 2026-12-30
+**Cambios vs 1.23.0 (S2026-12-30):** revisión de coherencia con el estado real del repo (HEAD `fa979c8`): Resumen Ejecutivo F1/F2/F3 actualizado (R2/staging/monitor ya vivos; generadores audio/lyrics/transcript/timeline vivos, faltan images preaching/meditation + smoke feliz; audio real y deploy ya cerrados); F0.4 criterio ADR 0003 marcado `[x]` (self-signed, S2026-12-28); F1.1 branch protection con matiz Free orgs (coherente con F0.3/F1.3); F1.6 canal de notificación `[~]` (email activo, Telegram pendiente); presupuesto MVP y Escala sin Locize (no aplica, decisión 2026-12-28); H4 matizado (health 3 capas end-to-end pendiente). Higiene documental: `docs/history/` creado (`1dd47cf`), rangos archive en INDEX cuadrados (S111 ausente; sessions 2026-11-24-02 → 2026-12-29), cierre formal #10 gitleaks (`9f13b32`), acta SESSION-2026-12-30-13 (`fa979c8`). VISION v1.3.1 sin cambios.
 **Cambios vs 1.20.0 (S2026-12-28):** revisión 2026-12-28 con insumos de la sesión de recorte de Actions 2026-12-24 (SESSION-2026-12-24-pipeline.md + SESSION-2026-12-24.md): F1.7 (tabla de workflows) — nota de concurrency en `ci-global`/`security` (24-dic) y `publish-watermark-test` con cron semanal (domingos 03:17 UTC) + canary 180s en push; F2.0 (benchmark) — matiz: benchmark completo 2400s en schedule/dispatch, canary 180s en push; F6.3 (migración al 80% de cuota) — nota: el recorte del 24-dic aleja el umbral (enero proyectado < 2.000 brutos). Decisión cerrada 24-dic: NO unificar concurrency push+PR en `ci-global` (`validate` es check obligatorio; unificar deja `validate` en `cancelled` y bloquea el merge). VISION v1.3.1 sin cambios sustantivos en el cuerpo (§8.4 vigente).
 **Cambios vs 1.21.0 (S2026-12-29):** revisión con insumos de las sesiones 2026-12-29-02 → -05: F0.3 (branch protection: matiz de plan Free orgs — no disponible, merge manual es política del equipo, documentado en CONTINUITY); F1.3 (misma limitación en el pipeline privado); F1.2 (runbook completo: checklist §0 + pasos 1–7 + verificación + rollback, bloqueado sin mantenedor); F2.1 (nota: generadores pendientes, dependen de F1.2 para publicar audio). VISION v1.3.1 sin cambios.
 **Cambios vs 1.22.0 (S2026-12-29-07):** cierre de F1.2 — bucket R2 `ritmo-fuego-content` (ENAM), custom domain `content.ritmofuegocelestialai.com`, CORS, 4 `health.json` en R2 (`ok`), `index.json` en `active`, `scheduled-healthcheck.yml` con 4 URLs activas, shell verificado en navegador. DNS migrado a Cloudflare; `CNAME` corregido (bypass admin, `5d8f250`). F1.2 cerrado y verificado en producción.
