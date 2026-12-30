@@ -2,6 +2,11 @@
 
 ## [2026-12-30] Opcionales 9-10 + bloques i18n
 
+### Notas
+
+- **gitleaks-action@v2 (deuda §5 #10):** se mantiene `gitleaks-action@v2` en CI. La licencia de la action es solo nota informativa, no bloqueante (no impide el check `validate`). Migración a CLI o a v3 evaluada y descartada por ahora: el escaneo funciona y el coste de migrar no se justifica. Reevaluar si la action deja de funcionar o cambia de licencia.
+
+
 - **Opcionales 9-10:** G6/G9/G10 (prompts LYRICS + STUDY) + P10-E (CHANGELOG versiones) — `0ceebae`.
 - **i18n parity doc:** sección en `docs/TRANSLATION.md` (deuda activa, causa raíz PR #90, excepción CI, cómo se cierra, deadline) — `ed51e4d`.
 - **Canonicidad i18n:** 3 ubicaciones documentadas (`i18n/` shell, `shared/i18n-global/` legal, `micros/*/i18n/` UI) — `ed51e4d`.

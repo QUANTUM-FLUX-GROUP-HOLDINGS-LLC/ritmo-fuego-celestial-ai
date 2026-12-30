@@ -58,7 +58,7 @@ Pendientes abiertos:
 5. Revisión VISION/ROADMAP: 2027-01-28.
 6. ~~Canonicidad i18n~~ — **cerrado 2026-12-30:** 3 ubicaciones documentadas en docs/TRANSLATION.md (ed51e4d): i18n/ (shell) vs shared/i18n-global/ (legal) vs micros/*/i18n/ (UI).
 7. i18n parity hi/pt/zh: bloqueado por traductor Nivel 1 (excepción CI --allow-missing hi,pt,zh activa). Causa raíz: PR #90.
-8. #10 deuda §5: gitleaks-action@v2 licencia — nota informativa, no bloqueante.
+8. ~~#10 deuda §5: gitleaks-action@v2 licencia~~ — **cerrado 2026-12-30:** nota informativa no bloqueante; decisión: mantener v2, migración descartada por ahora (ver CHANGELOG.md §Notas).
 9. Opcionales Paso 10 no aplicados: P10-F (SPANISH v1.1.2 vs otros v1.1.1) — decisión: no tocar.
 
 Reglas de la casa (recordatorio):
