@@ -7,6 +7,8 @@
 **Guía de filtros:** docs/prompts/LYRICS-GUIDELINES.md (obligatoria junto con este prompt)
 **Checklist doctrinal:** legal/checklists/worship-v1.md
 
+> **Nota:** este es el prompt maestro de la vertical **worship** (letras de canciones). El nombre "LYRICS" refleja el género (letras), no otra vertical. Las otras 3 verticales tienen prompt propio: `PROMPT-PREACHING-MASTER.md`, `PROMPT-MEDITATION-MASTER.md`, `PROMPT-STUDY-MASTER.md`.
+
 ---
 
 ## 1. Instrucción base (usar tal cual)
@@ -72,7 +74,9 @@ Input:
 
 Output esperado: letra en español con flow de trap auténtico, Daniel 3 correctamente referido, agentes espirituales solo divinos, sin armas ni flexing; timeline JSON; autoevaluación de 5 filtros; cero mención de app o del nombre del proyecto en la letra.
 
-> El ejemplo de letra APROBADA completa vive en LYRICS-GUIDELINES.md sección 4. Este prompt genera contenido que debe pasar aquel ejemplo de control.
+> El ejemplo de letra APROBADA completa (control canónico) vive en LYRICS-GUIDELINES.md sección 4. Este prompt genera contenido que debe pasar aquel ejemplo de control.
+>
+> **Ejemplos aprobados adicionales:** `docs/examples/EXAMPLE-WORSHIP-*.md` (6 archivos: es/en/pt, pop/rock/gospel/reverente/balada; ver `EXAMPLES-INDEX.md`).
 
 ---
 

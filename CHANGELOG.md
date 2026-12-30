@@ -1,5 +1,13 @@
 # CHANGELOG.md — Historial de Versiones del Repo
 
+## [2026-12-30] Versiones actuales de contracts/checklists
+
+- `VOICE-CESSION-CONTRACT.md`: v1.0.1 (firmado por decreto 2026-12-06; PDF pendiente)
+- `LEVEL-1-REVIEWER-CONTRACT.md`: v1.1.1 (🔴 Pendiente de firma)
+- `LEVEL-2-VOLUNTEER-AGREEMENT.md`: v1.1.1 (🔴 Pendiente)
+- Anexos N1: SPANISH v1.1.2; ENGLISH/PORTUGUESE/CHINESE/HINDI v1.1.1
+- `checklists/`: worship-v1, preaching-v1, meditation-v1, study-v1 (todos v1)
+
 ## [2026-12-30] Pasos 10, 11, 12 (legal, handoffs, examples)
 
 - **Paso 10 (legal):** Estado explícito en `LEVEL-1-REVIEWER-CONTRACT` y `LEVEL-2-VOLUNTEER-AGREEMENT`; 5 anexos `v1.1.0 -> v1.1.1` (framework contract); nota de estado de hashes en `signatures/README.md`.
