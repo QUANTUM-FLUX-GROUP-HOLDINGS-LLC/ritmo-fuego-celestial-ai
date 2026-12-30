@@ -1,5 +1,13 @@
 # CHANGELOG.md — Historial de Versiones del Repo
 
+## [2026-12-30] Pasos 10, 11, 12 (legal, handoffs, examples)
+
+- **Paso 10 (legal):** Estado explícito en `LEVEL-1-REVIEWER-CONTRACT` y `LEVEL-2-VOLUNTEER-AGREEMENT`; 5 anexos `v1.1.0 -> v1.1.1` (framework contract); nota de estado de hashes en `signatures/README.md`.
+- **Paso 11 (handoffs):** `docs/handoffs/INDEX.md` con ADRs 0008-0011 + rango `archive/sessions/` actualizado a `2026-12-29-08`.
+- **Paso 12 (examples):** `docs/examples/README.md` creado (convención ROMANOS vs ROMANS, cobertura 43, validación CI).
+- **Fix técnico:** heredoc anidado roto en `apply-fix-paso12.sh` — README recreado directamente con Python.
+- **Acta:** `docs/handoffs/SESSION-2026-12-30-10.md`.
+
 ## [2026-12-29] Polish deuda §5 + ADRs 0008-0011 + Paso 9
 
 - **Deuda §5 (10/11 cerrados):** COMPLIANCE firma, CHANGELOG Pasos 1-8, CONTINUITY HEAD, TRANSLATION Locize, ARCHITECTURE 3→4 desplegados, CONTRIBUTING "cuando existan, F3", ADR 0004 S107, ADR 0005 PAT vs GitHub App, VISION 3 desplegados (cuerpo; changelog histórico revertido).
