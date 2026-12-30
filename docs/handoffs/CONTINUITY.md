@@ -4,8 +4,8 @@
 > adjuntar este archivo + el acta de la última sesión) para retomar sin perder
 > contexto. Actualizar al cierre de cada sesión.
 
-**Última actualización:** 2026-12-29
-**Sesión de referencia:** SESSION-2026-12-29-07 (cierre F1.2) + SESSION-2026-12-29-06 (ROADMAP v1.23.0) + SESSION-2026-12-27-03 (pipeline: smoke test + regla 6) + SESSION-2026-12-27-02 (coherencia + endurecimiento) + SESSION-2026-12-27 (F4.5/F4.6) + SESSION-2026-12-28-02 (F0.4 + F1.6) + SESSION-2026-12-28-03 (TMS)
+**Última actualización:** 2026-12-30
+**Sesión de referencia:** SESSION-2026-12-30-10 (Pasos 10-12: legal, handoffs, examples + i18n parity/canonicidad) + SESSION-2026-12-29-09 (Pasos 9 + deuda §5 + ADRs) + SESSION-2026-12-29-07 (cierre F1.2) + SESSION-2026-12-29-06 (ROADMAP v1.23.0) + SESSION-2026-12-27-03 (pipeline: smoke test + regla 6) + SESSION-2026-12-27-02 (coherencia + endurecimiento) + SESSION-2026-12-27 (F4.5/F4.6) + SESSION-2026-12-28-02 (F0.4 + F1.6) + SESSION-2026-12-28-03 (TMS)
 **Repo público:** ritmo-fuego-celestial-ai — HEAD origin/main = 11c4cd0
 **Repo pipeline:** ritmo-fuego-celestial-ai-pipeline — HEAD origin/main = 8fbd4f3
 **Repo staging (maestro):** ritmo-fuego-celestial-ai-staging — HEAD origin/main = 04168f4
@@ -20,15 +20,16 @@
 
 CONTEXTO DE CONTINUIDAD — Repo: ritmo-fuego-celestial-ai
 
-Vengo de la sesión SESSION-2026-12-29-07 (cierre F1.2: R2 + custom domain + CORS + health real + micros active).
+Vengo de la sesión SESSION-2026-12-30-10 (Pasos 10-12: legal contracts/checklists, handoffs INDEX, examples README + i18n parity/canonicidad; opcionales 9-10 cerrados).
 Estado al cierre:
-- Repo público: HEAD = origin/main = 1966838
-- Repo pipeline: HEAD = origin/main = 817fcb6
-- Repo staging (maestro): HEAD = origin/main = 04168f4
+- Repo público: HEAD = origin/main = 69c613d
+- Repo pipeline: HEAD = origin/main = 8fbd4f3
+- Repo staging (maestro): HEAD = origin/main = 2d5f8ca
 - Working tree limpio en los tres. Todo pusheado.
 - Ramas remotas: SOLO origin/main en los tres.
 
 Resumen de lo hecho (no repetir):
+- **Pasos 10-12 (2026-12-30):** Paso 10 legal cerrado (P10-A..D: Estado explícito en LEVEL-1/LEVEL-2, anexos v1.1.0→v1.1.1, nota de hashes en signatures/README). Paso 11 handoffs cerrado (P11-A: ADRs 0008-0011 en INDEX; P11-B: archive/sessions → 2026-12-29-08). Paso 12 examples cerrado (P12-A/B: docs/examples/README.md creado; 43 examples -APPROVED; cobertura WORSHIP 6, PREACHING 5, MEDITATION 9, STUDY 23; G11 ROMANOS vs ROMANS cubierto). Opcionales 9-10 cerrados (G6, G9, G10, P10-E CHANGELOG). i18n: bloque A (parity doc) + C (canonicidad, 3 ubicaciones en docs/TRANSLATION.md) en ed51e4d; bloque B (workflows sync) YA estaba completo (verify-signatures.py: status approved + doble firma + regla 6). Deuda §5: 10/11 cerrados; #10 gitleaks-action@v2 = nota informativa no bloqueante.
 - F1.2 cerrado: bucket R2 `ritmo-fuego-content` (ENAM), custom domain
   `content.ritmofuegocelestialai.com`, CORS (AllowedOrigins apex+www, GET/HEAD),
   API token S3 `pipeline-github-actions`, 4 `health.json` en R2 (`ok`),
@@ -50,16 +51,15 @@ Resumen de lo hecho (no repetir):
   shared/i18n-global/ (5 idiomas).
 
 Pendientes abiertos:
-1. ~~TMS (Locize): decisión de negocio.~~ — **cerrado 2026-12-28:** no usar Locize por ahora (Git + PR; ver `docs/TRANSLATION.md`).
+1. ~~TMS (Locize)~~ — **cerrado 2026-12-28:** no usar Locize (Git + PR; ver docs/TRANSLATION.md).
 2. Cuentas de revisores rfc-ai-linguist-* / rfc-ai-doctrinal-*: pendiente de contratación.
-3. Workflows de sync: implementar verificación de doble firma y status approved, quitar el `exit 1`.
-   (Regla 6 implementada con normalización de prefijo; smoke test feliz pendiente.)
-4. Smoke test del camino feliz: requiere i18n firmado real (es.json sigue draft).
+3. ~~Workflows de sync: doble firma + status approved + quitar exit 1~~ — **cerrado 2026-12-30:** verify-signatures.py implementa status==approved + doble firma + regla 6. Solo falta smoke test del camino feliz.
+4. Smoke test del camino feliz: requiere i18n firmado real (es.json sigue draft). Bloqueado.
 5. Revisión VISION/ROADMAP: 2027-01-28.
-6. **F2.1 (audio real):** generadores por vertical (worship, preaching, meditation) — **cerrado 2026-12-28** (smoke test real: worship 0.9947, preaching 0.9752, meditation 0.9913).
-6. Canonicidad i18n: decidir fuente de verdad (`shared/i18n-global/` vs `i18n/` raíz vs `micros/*/i18n/`).
-7. `docs/history/` vacío: cerrado (la carpeta no existe / vacía, nada que hacer).
-8. `6295daf`: cerrado (es PR #78, commit normal; no huérfano).
+6. ~~Canonicidad i18n~~ — **cerrado 2026-12-30:** 3 ubicaciones documentadas en docs/TRANSLATION.md (ed51e4d): i18n/ (shell) vs shared/i18n-global/ (legal) vs micros/*/i18n/ (UI).
+7. i18n parity hi/pt/zh: bloqueado por traductor Nivel 1 (excepción CI --allow-missing hi,pt,zh activa). Causa raíz: PR #90.
+8. #10 deuda §5: gitleaks-action@v2 licencia — nota informativa, no bloqueante.
+9. Opcionales Paso 10 no aplicados: P10-F (SPANISH v1.1.2 vs otros v1.1.1) — decisión: no tocar.
 
 Reglas de la casa (recordatorio):
 - Micros independientes (sin web/ ni app/; sin imports cruzados).
@@ -117,7 +117,7 @@ Mi petición para esta sesión: [ESCRIBE AQUÍ QUÉ QUIERES HACER]
 - pwd → debe terminar en ritmo-fuego-celestial-ai
 - git remote -v → confirmar repo público
 - git status → limpio, al día con origin/main
-- git log -1 --oneline origin/main → 5d8f250 (o HEAD real)
+- git log -1 --oneline origin/main → 69c613d (o HEAD real)
 - ls docs/handoffs/ → INDEX.md, README.md, SESSION-TEMPLATE.md, CONTINUITY.md, archive/
 
 ---
