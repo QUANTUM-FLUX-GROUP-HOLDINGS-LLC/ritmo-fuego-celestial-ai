@@ -34,10 +34,10 @@
 - `../runbooks/F1.2-F2.1-r2-deploy-health.md` — cierre F1.2 (R2 + custom domain + CORS + health)
 
 ## Archivo histórico
-- `archive/shell/` — Handoffs por sesión de shell (S01–S124)
+- `archive/shell/` — Handoffs por sesión de shell (S01–S124; S111 ausente — hueco histórico, no regenerar)
 - `archive/original/` — Handoffs originales (B01–B29)
 - `archive/esqueleto/` — Handoffs de esqueleto
-- `archive/sessions/` — Sesiones fechadas (2026-11-24 → 2026-12-29-08; actualizado 2026-12-30)
+- `archive/sessions/` — Sesiones fechadas (2026-11-24-02 → 2026-12-29; actualizado 2026-12-30)
 
 > Nota: los archivos en `archive/` se conservan solo como referencia histórica.
 > No se mantienen activamente.
