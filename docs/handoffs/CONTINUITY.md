@@ -5,7 +5,7 @@
 > contexto. Actualizar al cierre de cada sesión.
 
 **Última actualización:** 2026-12-30
-**Sesión de referencia:** SESSION-2026-12-30-10 (Pasos 10-12: legal, handoffs, examples + i18n parity/canonicidad) + SESSION-2026-12-29-09 (Pasos 9 + deuda §5 + ADRs) + SESSION-2026-12-29-07 (cierre F1.2) + SESSION-2026-12-29-06 (ROADMAP v1.23.0) + SESSION-2026-12-27-03 (pipeline: smoke test + regla 6) + SESSION-2026-12-27-02 (coherencia + endurecimiento) + SESSION-2026-12-27 (F4.5/F4.6) + SESSION-2026-12-28-02 (F0.4 + F1.6) + SESSION-2026-12-28-03 (TMS)
+**Sesión de referencia:** SESSION-2026-12-30-13 (docs/history + rangos archive en INDEX) + SESSION-2026-12-30-12 (cierre #10 gitleaks + HEAD real acta 30-10) + SESSION-2026-12-30-11 (mantenimiento: sync CONTINUITY + alineación cabecera) + SESSION-2026-12-30-10 (Pasos 10-12: legal, handoffs, examples + i18n parity/canonicidad) + SESSION-2026-12-29-09 (Pasos 9 + deuda §5 + ADRs) + SESSION-2026-12-29-07 (cierre F1.2) + SESSION-2026-12-29-06 (ROADMAP v1.23.0) + SESSION-2026-12-27-03 (pipeline: smoke test + regla 6) + SESSION-2026-12-27-02 (coherencia + endurecimiento) + SESSION-2026-12-27 (F4.5/F4.6) + SESSION-2026-12-28-02 (F0.4 + F1.6) + SESSION-2026-12-28-03 (TMS)
 **Repo público:** ritmo-fuego-celestial-ai — HEAD origin/main = 1dd47cf
 **Repo pipeline:** ritmo-fuego-celestial-ai-pipeline — HEAD origin/main = 8fbd4f3
 **Repo staging (maestro):** ritmo-fuego-celestial-ai-staging — HEAD origin/main = 2d5f8ca
