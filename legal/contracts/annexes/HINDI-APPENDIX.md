@@ -4,7 +4,7 @@
 **Last updated:** 2026-11-23
 **Reference:** contract-marco-2026-001 / anexo-hi-2026-001
 **Contracting party:** Ritmo Fuego Celestial AI LLC (Delaware, USA)
-**Framework contract:** legal/contracts/LEVEL-1-REVIEWER-CONTRACT.md v1.1.0
+**Framework contract:** legal/contracts/LEVEL-1-REVIEWER-CONTRACT.md v1.1.1
 
 > IMPORTANT — MANDATORY LOCAL LEGAL COUNSEL: this appendix requires review by a lawyer qualified in the applicable Indian jurisdiction BEFORE signature (ROADMAP F0.1, budget reserved). Confidentiality clauses and IP assignments may require local adaptation. Do not sign without that sign-off.
 

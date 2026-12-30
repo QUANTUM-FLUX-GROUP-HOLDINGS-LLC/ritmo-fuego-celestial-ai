@@ -4,7 +4,7 @@
 **Última actualización:** 2026-11-23
 **Referencia:** contract-marco-2026-001 · anexo-es-2026-001
 **Contratante:** Ritmo Fuego Celestial AI LLC (Delaware, EE. UU.)
-**Contrato marco asociado:** `legal/contracts/LEVEL-1-REVIEWER-CONTRACT.md` v1.1.0
+**Contrato marco asociado:** `legal/contracts/LEVEL-1-REVIEWER-CONTRACT.md` v1.1.1
 
 ---
 

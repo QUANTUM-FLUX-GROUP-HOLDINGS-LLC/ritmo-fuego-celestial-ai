@@ -4,7 +4,7 @@
 **Last updated:** 2026-11-23
 **Reference:** contract-marco-2026-001 · anexo-en-2026-001
 **Contracting party:** Ritmo Fuego Celestial AI LLC (Delaware, USA)
-**Framework contract:** legal/contracts/LEVEL-1-REVIEWER-CONTRACT.md v1.1.0
+**Framework contract:** legal/contracts/LEVEL-1-REVIEWER-CONTRACT.md v1.1.1
 
 > Document language convention: appendices for Level 1 languages are drafted in English for the contractor-facing parts, with the reviewed strings being in the target language. Review work itself is performed in the appendix language.
 

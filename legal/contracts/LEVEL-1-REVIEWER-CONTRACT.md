@@ -5,6 +5,7 @@
 **Última actualización:** 2026-11-23
 **Referencia:** contract-marco-2026-001
 **Contratante:** Ritmo Fuego Celestial AI LLC (Delaware, EE. UU.)
+**Estado:** 🔴 Pendiente de firma (contrato marco; 5 anexos por idioma)
 
 > Este contrato marco aplica a los 5 anexos por idioma (es, en, pt, zh, hi — `legal/contracts/annexes/`). Sin anexo firmado, el contrato no cubre ese idioma.
 
