@@ -1,5 +1,13 @@
 # CHANGELOG.md — Historial de Versiones del Repo
 
+## [2026-12-30] Opcionales 9-10 + bloques i18n
+
+- **Opcionales 9-10:** G6/G9/G10 (prompts LYRICS + STUDY) + P10-E (CHANGELOG versiones) — `0ceebae`.
+- **i18n parity doc:** sección en `docs/TRANSLATION.md` (deuda activa, causa raíz PR #90, excepción CI, cómo se cierra, deadline) — `ed51e4d`.
+- **Canonicidad i18n:** 3 ubicaciones documentadas (`i18n/` shell, `shared/i18n-global/` legal, `micros/*/i18n/` UI) — `ed51e4d`.
+- **Bloque B (workflows sync):** ya completo (`verify-signatures.py` implementa status approved + doble firma + regla 6). Smoke test bloqueado por es.json draft.
+- **Acta actualizada:** `docs/handoffs/SESSION-2026-12-30-10.md` §11-12.
+
 ## [2026-12-30] Versiones actuales de contracts/checklists
 
 - `VOICE-CESSION-CONTRACT.md`: v1.0.1 (firmado por decreto 2026-12-06; PDF pendiente)
