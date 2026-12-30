@@ -8,6 +8,7 @@
 - `CONTINUITY.md` — contexto de continuidad entre chats/sesiones (mini-prompt + reglas + pendientes; actualizar al cierre)
 
 ### Sesiones (más reciente primero)
+- `SESSION-2026-12-30-16.md` — F1.6 Telegram (en progreso: rama local + bloqueo bot/secrets)
 - `SESSION-2026-12-30-15.md` — dependabot (#107 mergeado, #106 cerrado) + sync CONTINUITY a 0e0a6d2
 - `SESSION-2026-12-30-14.md` — ROADMAP v1.24.0 + sync CONTINUITY
 - `SESSION-2026-12-30-13.md` — docs/history + rangos archive en INDEX
