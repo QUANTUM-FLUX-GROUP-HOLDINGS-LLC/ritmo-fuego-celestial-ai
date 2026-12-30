@@ -9,7 +9,6 @@
 
 ### Sesiones (más reciente primero)
 - `SESSION-2026-12-30-10.md` — Pasos 10, 11, 12 (legal, handoffs, examples)
-- `SESSION-2026-12-29-09.md` — Polish deuda §5 + ADRs 0008–0011 + Paso 9
 
 ### Otros documentos activos
 - `ADDENDUM-S39-FIX.md` — addendum de la sesión S39 (corrección puntual; ver archivo)
