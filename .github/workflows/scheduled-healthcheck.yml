@@ -38,9 +38,13 @@ jobs:
                   downs += 1
           sys.exit(0 if downs == 0 else 1)
           PY
-      - name: Recordatorio
+      - name: Notificar Telegram si hay micro caído
         if: failure()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
-          echo "⚠️ Micro caído — notificar al mantenedor (canal email/Telegram, ROADMAP F1.6)."
-          echo "TODO(F1.6): implementar notificación real (email/Telegram/Slack). Hoy solo echo."
-          echo "El shell degrada elegante; el usuario no ve errores."
+          curl -s -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            -d "chat_id=${TELEGRAM_CHAT_ID}" \
+            -d "text=⚠️ Healthcheck: micro caído detectado. Revisar Actions: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
+            -d "disable_web_page_preview=true"
