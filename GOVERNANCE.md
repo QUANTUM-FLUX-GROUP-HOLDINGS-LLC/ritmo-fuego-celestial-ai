@@ -24,7 +24,7 @@
 |---|---|
 | Técnica menor (bug, doc) | PR directo del mantenedor |
 | Técnica estructural (arquitectura, aislamiento) | ADR nuevo en `docs/decisions/` con contexto/alternativas/consecuencias; aceptado = merge |
-| Doctrinal (contenido, traducción) | Doble firma por idioma (THEOLOGICAL-REVIEW.md §2) |
+| Doctrinal (contenido, traducción) | Doble firma por idioma (VISION §9.5 + `legal/checklists/`) |
 | Legal (contratos, licencias, marca) | Titular legal + asesora externa; registro en `legal/` |
 | Estratégica (fases, scope) | ROADMAP como plan; cambios por PR del mantenedor con justificación |
 
