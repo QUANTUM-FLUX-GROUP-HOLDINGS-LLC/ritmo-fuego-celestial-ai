@@ -20,9 +20,9 @@
 
 CONTEXTO DE CONTINUIDAD — Repo: ritmo-fuego-celestial-ai
 
-Vengo de la sesión SESSION-2026-12-30-16 (F1.6 Telegram en progreso; rama local feat/f1.6-telegram-healthcheck, pendiente bot+secrets; HEAD main = 6c3bd2b)
+Vengo de la sesión SESSION-2026-12-30-17 (cierre F1.6 Telegram + fix UA Cloudflare BIC; HEAD main = 235d1f0)
 Estado al cierre:
-- Repo público: HEAD = origin/main = 2249a84
+- Repo público: HEAD = origin/main = 235d1f0
 - Repo pipeline: HEAD = origin/main = 8fbd4f3
 - Repo staging (maestro): HEAD = origin/main = 2d5f8ca
 - Working tree limpio en los tres. Todo pusheado.
@@ -60,6 +60,7 @@ Pendientes abiertos:
 7. i18n parity hi/pt/zh: bloqueado por traductor Nivel 1 (excepción CI --allow-missing hi,pt,zh activa). Causa raíz: PR #90.
 8. ~~#10 deuda §5: gitleaks-action@v2 licencia~~ — **cerrado 2026-12-30:** nota informativa no bloqueante; decisión: mantener v2, migración descartada por ahora (ver CHANGELOG.md §Notas).
 9. Opcionales Paso 10 no aplicados: P10-F (SPANISH v1.1.2 vs otros v1.1.1) — decisión: no tocar.
+10. **F1.6 Telegram — cerrado 2026-12-30** (bot `@RitmoFuego_Healthbot`; falta **rotar el token** expuesto en capturas: BotFather revoke + actualizar `TELEGRAM_BOT_TOKEN`).
 
 Reglas de la casa (recordatorio):
 - Micros independientes (sin web/ ni app/; sin imports cruzados).
@@ -117,7 +118,7 @@ Mi petición para esta sesión: [ESCRIBE AQUÍ QUÉ QUIERES HACER]
 - pwd → debe terminar en ritmo-fuego-celestial-ai
 - git remote -v → confirmar repo público
 - git status → limpio, al día con origin/main
-- git log -1 --oneline origin/main → 2249a84 (o HEAD real)
+- git log -1 --oneline origin/main → 235d1f0 (o HEAD real)
 - ls docs/handoffs/ → INDEX.md, README.md, SESSION-TEMPLATE.md, CONTINUITY.md, archive/
 
 ---
