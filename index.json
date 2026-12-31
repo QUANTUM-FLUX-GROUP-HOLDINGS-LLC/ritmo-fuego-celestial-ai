@@ -5,7 +5,7 @@
     {
       "id": "ritmo-worship",
       "path": "micros/ritmo-worship/",
-      "health_url": "https://content.ritmofuegocelestialai.com/ritmo-worship/health.json__force_fail__",
+      "health_url": "https://content.ritmofuegocelestialai.com/ritmo-worship/health.json",
       "status": "active"
     },
     {
