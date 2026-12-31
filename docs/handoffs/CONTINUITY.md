@@ -125,6 +125,18 @@ Mi petición para esta sesión: [ESCRIBE AQUÍ QUÉ QUIERES HACER]
 
 **Mantenimiento:** actualizar este archivo al cierre de cada sesión (fecha, HEAD, resumen, pendientes). El SESSION-YYYY-MM-DD.md de esa sesión es la fuente de detalle.
 
+> **⚠️ Nota sobre el patrón de sync (descubierto 2026-12-31):** el script de sync de CONTINUITY **no debe** hacer reemplazo global de hashes. Debe actualizar SOLO las líneas del repo público (L9 cabecera, L23 sesión ref, L25 Mini-prompt). Los hashes de pipeline (L10, L26) y staging (L11, L27) tienen sus propios valores y NO deben pisarse. Patrón robusto:
+>
+> ```python
+> patterns = [
+>     (r"(\*\*Repo público:\*\* ritmo-fuego-celestial-ai — HEAD origin/main = )([0-9a-f]{7})", r"\g<1>" + new),
+>     (r"(- Repo público: HEAD = origin/main = )([0-9a-f]{7})", r"\g<1>" + new),
+>     (r"(HEAD main = )([0-9a-f]{7})", r"\g<1>" + new),
+> ]
+> for pat, repl in patterns:
+>     s, n = re.subn(pat, repl, s, count=1)
+> ```
+
 ---
 
 ## Qué adjuntar en el chat nuevo
