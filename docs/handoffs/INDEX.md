@@ -15,6 +15,7 @@
 - `ADDENDUM-S39-FIX.md` — addendum de la sesión S39 (corrección puntual; ver archivo)
 - `C2PA-F04-CENSO-B12.md` — censo C2PA F0.4 (B12)
 - `SOURCES-ZH-HI-B11-CENSO.md` — fuentes zh/hi (censo B11)
+- `i18n-signature-example.json` — ejemplo de referencia para firmar `i18n-staging/<lang>.json` (status approved + doble firma); exento en `verify-signatures.py`; no usar en producción
 
 ### Decisiones (ADRs)
 - `../decisions/0001-micros-por-vertical.md`
