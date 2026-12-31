@@ -52,7 +52,7 @@ El usuario debe saber que el contenido es AI antes de consumirlo.
 | Requisito | Implementación |
 |-----------|----------------|
 | **Nombre del repo con "AI"** | "Ritmo Fuego Celestial AI" |
-| **Badge "AI" en la UI** | Visible en los 3 micros, no ocultable |
+| **Badge "AI" en la UI** | Visible en los 4 micros, no ocultable |
 | **Metadatos** | `synthetic_voice`, `ai_disclosure`, `source_voice_owner`, `watermark_id` |
 | **README por descarga** | Declara origen AI + licencia + qué puede/no puede hacer con el archivo |
 | **Manifiesto público** | `MANIFESTO.md` — "La AI trabajando para el Reino de Dios" |
@@ -131,7 +131,7 @@ Las donaciones son liberalidades, no pagos por servicio. Deben ser claras para e
 
 ---
 
-**Versión:** 1.1.0
-**Última actualización:** 2026-11-23
+**Versión:** 1.2.0
+**Última actualización:** 2026-12-28
 **Titular:** Ritmo Fuego Celestial AI LLC (Delaware, EE. UU.)
 **Dominio oficial:** https://ritmofuegocelestialai.com
