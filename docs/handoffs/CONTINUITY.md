@@ -6,9 +6,9 @@
 
 **Última actualización:** 2026-12-31
 **Sesión de referencia:** SESSION-2026-12-30-18 (rotación y validación token Telegram; HEAD 95a1763) + SESSION-2026-12-30-17 (cierre F1.6 Telegram + fix UA Cloudflare BIC; HEAD 235d1f0)
-**Repo público:** ritmo-fuego-celestial-ai — HEAD origin/main = fef709a
-**Repo pipeline:** ritmo-fuego-celestial-ai-pipeline — HEAD origin/main = 8fbd4f3
-**Repo staging (maestro):** ritmo-fuego-celestial-ai-staging — HEAD origin/main = 2d5f8ca
+**Repo público:** ritmo-fuego-celestial-ai — HEAD origin/main = 0f56433
+**Repo pipeline:** ritmo-fuego-celestial-ai-pipeline — HEAD origin/main = 0f56433
+**Repo staging (maestro):** ritmo-fuego-celestial-ai-staging — HEAD origin/main = 0f56433
 
 > **Nota:** HEAD refleja el último commit antes del sync; el commit del sync
 > y el chore posterior quedan 1-2 commits por detrás por autorreferencia
@@ -20,7 +20,7 @@
 
 CONTEXTO DE CONTINUIDAD — Repo: ritmo-fuego-celestial-ai
 
-Vengo de la sesión SESSION-2026-12-31-01 (higiene documental INDEX + REPO-MAP 1.17.0; HEAD main = fef709a)
+Vengo de la sesión SESSION-2026-12-31-01 (higiene documental INDEX + REPO-MAP 1.17.0; HEAD main = 0f56433)
 Estado al cierre:
 - Repo público: HEAD = origin/main = 6081fc8
 - Repo pipeline: HEAD = origin/main = 8fbd4f3
