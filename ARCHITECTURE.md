@@ -1,15 +1,15 @@
 # ARCHITECTURE.md — Arquitectura Técnica
 ## Ritmo Fuego Celestial AI
 
-**Versión:** 1.2.0
-**Última actualización:** 2026-12-29
-**Fuente de verdad:** VISION.md v1.2.1 (este documento deriva de ella y no la contradice)
+**Versión:** 1.2.1
+**Última actualización:** 2026-12-31
+**Fuente de verdad:** VISION.md v1.3.1 (este documento deriva de ella y no la contradice)
 
 ---
 
 ## 1. Visión General
 
-Ritmo Fuego Celestial AI se organiza en **5 piezas** — 4 micros (4 desplegados (`ritmo-study` incluido; health en R2 `ok`)) + 1 shell — y **4 tipos de repositorios**. Cada micro es autónomo, extraíble y funcional por sí mismo. El contenido (audio, video, imagen) vive fuera del repo, en un Content Store externo (Cloudflare R2).
+Ritmo Fuego Celestial AI se organiza en **5 piezas** — 4 micros construidos (4 con `health.json` en R2 `ok`; 3 con contenido de audio en MVP — worship, preaching, meditation; `ritmo-study` desplegable en F6.5, ADR 0004) + 1 shell — y **4 tipos de repositorios**. Cada micro es autónomo, extraíble y funcional por sí mismo. El contenido (audio, video, imagen) vive fuera del repo, en un Content Store externo (Cloudflare R2).
 
 **Titular:** Ritmo Fuego Celestial AI LLC (Delaware, EE. UU.)
 **Dominio oficial:** `https://ritmofuegocelestialai.com`
@@ -21,7 +21,7 @@ Ritmo Fuego Celestial AI se organiza en **5 piezas** — 4 micros (4 desplegados
 | `ritmo-worship` | Música de adoración, 52 géneros | 2-5 min/track | ✅ (music video + lyric video) |
 | `ritmo-preaching` | Predicaciones | 20-40 min | ❌ |
 | `ritmo-meditation` | Meditaciones guiadas | 3-7 min | ❌ (fondo estático) |
-| `ritmo-study` | Estudio expositivo + audio bíblico PD | 15-35 min/parte (series) | ✅ (S107, ADR 0004) |
+| `ritmo-study` | Estudio expositivo + audio bíblico PD | 15-35 min/parte (series) | ❌ (sin video; audio + texto, ADR 0004) |
 
 > Cuarto micro (ADR 0004): `ritmo-study` — vertical de contenido ya abierta; micro desplegable en F6.5. La arquitectura de tres micros desplegados + shell no cambia hasta esa fase.
 
@@ -294,8 +294,8 @@ Ambas se registran en `metadata.json` (`watermark_id` siempre; `c2pa_manifest_id
 
 ---
 
-**Versión:** 1.2.0
-**Última actualización:** 2026-12-28
+**Versión:** 1.2.1
+**Última actualización:** 2026-12-31
 **Titular:** Ritmo Fuego Celestial AI LLC (Delaware, EE. UU.)
 **Dominio oficial:** https://ritmofuegocelestialai.com
 **Licencia del código:** MIT
