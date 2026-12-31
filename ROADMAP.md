@@ -109,7 +109,7 @@ Configurar los 4 repos, ramas, permisos y estructura base — incluida la infrae
 
 #### 1.6 Monitoreo Externo
 - [x] Configurar monitor externo gratuito (UptimeRobot) sobre el shell y los 4 `health_url`. — **S2026-12-28:** 5 monitores HTTP(S), intervalo 5 min, alertas por email. Cloudflare Health Checks no disponible en plan Free.
-- [~] Canal de notificación al mantenedor (email/Telegram). — Email activo (UptimeRobot, S2026-12-28); Telegram pendiente.
+- [x] Canal de notificación al mantenedor (email/Telegram). — Email activo (UptimeRobot, S2026-12-28); Telegram operativo (@RitmoFuego_Healthbot, alerta en `if: failure()` del `scheduled-healthcheck.yml`, S2026-12-30).
 - [ ] Regla: el health check en cliente NO puede avisar de la caída del propio shell.
 
 #### 1.7 GitHub Actions
@@ -418,7 +418,7 @@ Escalar a 30 idiomas x 52 géneros, con 90% coverage y servidor propio si es nec
 | **H1: Legal blindado** | Semana 2 | Contrato de voz firmado + 5 anexos + ADR 0002/0003 validados |
 | **H2: Repos configurados** | Semana 4 | 4 repos + PR-only + CORS R2 + monitor externo |
 | **H3: Pipeline funcional** | Semana 8 | 3 workflows resumibles + watermark fail-closed + benchmark 40-min + coverage 80% |
-| **H4: Micros funcionales** | Semana 12 | 4 micros + interfaz viva + shell aislado + degradación (health 3 capas end-to-end pendiente: falta canal Telegram + verificación) |
+| **H4: Micros funcionales** | Semana 12 | 4 micros + interfaz viva + shell aislado + degradación (health 3 capas end-to-end: canal Telegram operativo; verificación pendiente) |
 | **H5: Traducción MVP** | Semana 16 | 5 idiomas + doble firma + staging privado |
 | **H6: Lanzamiento MVP** | Semana 20 | ~350 audios + auditoría 10/10 + analítica activa |
 | **H7: Escala completa** | Mes 6+ | 30 x 52 + ~18,600 audios + coverage 90% + muestreo ≥ 5% |
