@@ -22,7 +22,7 @@ CONTEXTO DE CONTINUIDAD — Repo: ritmo-fuego-celestial-ai
 
 Vengo de la sesión SESSION-2026-12-31-01 (higiene documental INDEX + REPO-MAP 1.17.0; HEAD main = 0f56433)
 Estado al cierre:
-- Repo público: HEAD = origin/main = 6081fc8
+- Repo público: HEAD = origin/main = 0f56433
 - Repo pipeline: HEAD = origin/main = 8fbd4f3
 - Repo staging (maestro): HEAD = origin/main = 2d5f8ca
 - Working tree limpio en los tres. Todo pusheado.
