@@ -5,8 +5,8 @@
 > contexto. Actualizar al cierre de cada sesión.
 
 **Última actualización:** 2026-12-30
-**Sesión de referencia:** SESSION-2026-12-30-16 (F1.6 Telegram en progreso: rama local feat/f1.6-telegram-healthcheck, bloqueado por bot/secrets) + SESSION-2026-12-30-15-cierre (seguridad: #108/#109/#110; security en verde)
-**Repo público:** ritmo-fuego-celestial-ai — HEAD origin/main = 2249a84
+**Sesión de referencia:** SESSION-2026-12-30-17 (cierre F1.6 Telegram + fix UA Cloudflare BIC; HEAD 235d1f0) + SESSION-2026-12-30-15-cierre (seguridad: #108/#109/#110; security en verde)
+**Repo público:** ritmo-fuego-celestial-ai — HEAD origin/main = 235d1f0
 **Repo pipeline:** ritmo-fuego-celestial-ai-pipeline — HEAD origin/main = 8fbd4f3
 **Repo staging (maestro):** ritmo-fuego-celestial-ai-staging — HEAD origin/main = 2d5f8ca
 
