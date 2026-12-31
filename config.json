@@ -5,5 +5,5 @@
   "content_store_base": "https://content.ritmofuegocelestialai.com/",
   "health_check_interval_sec": 45,
   "health_timeout_sec": 5,
-  "note": "Todas las URLs del shell se construyen desde este archivo; nunca hardcodeadas. Relleno de content_store_base al crear el bucket R2 (Fase 1.2)."
+  "note": "Todas las URLs del shell se construyen desde este archivo; nunca hardcodeadas. content_store_base apunta al bucket R2 (F1.2 cerrado 2026-12-29)."
 }
