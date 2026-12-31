@@ -20,7 +20,7 @@ El Artículo 50 del EU AI Act exige que el contenido sintético (audio, video, i
 |-----------|----------------|
 | **Marcado machine-readable** | AudioSeal (watermark inaudible, ADR 0002) + C2PA Content Credentials (ADR 0003, **validado con validator oficial 2026-12-28**) + metadatos JSON con `synthetic_voice: true`, `ai_disclosure: "100% AI-generated"` |
 | **Etiquetado perceptible** | Badge "AI" visible en la UI + `README.txt` en cada descarga (`docs/README-DOWNLOAD-template.txt`) + nombre del repo con "AI" |
-| **Documentación de proveedor** | ToS del proveedor TTS guardados en `legal/vendor-tos/`; confirman que permiten clonar la voz y distribuir el output |
+| **Documentación de proveedor** | ToS del proveedor TTS **a documentar en `legal/vendor-tos/`** al seleccionar proveedor final (ROADMAP §Riesgos: Google Cloud TTS recomendada vs Deepgram Aura-2-es) |
 
 ---
 
@@ -83,7 +83,7 @@ Si se recogen datos de usuarios (ej. email para donaciones), se debe cumplir con
 | **Consentimiento** | Checkbox explícito en formularios |
 | **Minimización** | Solo datos necesarios (email) |
 | **Derecho al olvido** | Email para solicitar eliminación |
-| **Política de privacidad** | https://ritmofuegocelestialai.com/privacy |
+| **Política de privacidad** | https://ritmofuegocelestialai.com/privacy — **pendiente de crear** (F5.x, requiere redacción legal) |
 | **Analítica** | Privacy-first (Plausible self-hosted o PostHog): sin cookies de tracking, sin perfiles personales |
 
 ---
