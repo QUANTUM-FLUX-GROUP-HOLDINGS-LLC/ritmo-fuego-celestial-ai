@@ -9,13 +9,6 @@
 
 ### Sesiones (más reciente primero)
 - `SESSION-2026-12-30-17.md` — cierre F1.6 Telegram + fix UA Cloudflare BIC
-- `SESSION-2026-12-30-16.md` — F1.6 Telegram (en progreso) + apertura de sesión
-- `SESSION-2026-12-30-15.md` — dependabot (#107 mergeado, #106 cerrado) + sync CONTINUITY a 0e0a6d2
-- `SESSION-2026-12-30-14.md` — ROADMAP v1.24.0 + sync CONTINUITY
-- `SESSION-2026-12-30-13.md` — docs/history + rangos archive en INDEX
-- `SESSION-2026-12-30-12.md` — Cierre #10 gitleaks + HEAD real acta 30-10
-- `SESSION-2026-12-30-11.md` — Mantenimiento: sync CONTINUITY + alineación cabecera
-- `SESSION-2026-12-30-10.md` — Pasos 10, 11, 12 (legal, handoffs, examples)
 
 ### Otros documentos activos
 - `ADDENDUM-S39-FIX.md` — addendum de la sesión S39 (corrección puntual; ver archivo)
@@ -42,7 +35,7 @@
 - `archive/shell/` — Handoffs por sesión de shell (S01–S124; S111 ausente — hueco histórico, no regenerar)
 - `archive/original/` — Handoffs originales (B01–B29)
 - `archive/esqueleto/` — Handoffs de esqueleto
-- `archive/sessions/` — Sesiones fechadas (2026-11-24-02 → 2026-12-29; actualizado 2026-12-30)
+- `archive/sessions/` — Sesiones fechadas (2026-11-24-02 → 2026-12-30-16; actualizado 2026-12-30)
 
 > Nota: los archivos en `archive/` se conservan solo como referencia histórica.
 > No se mantienen activamente.
