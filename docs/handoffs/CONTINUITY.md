@@ -5,8 +5,8 @@
 > contexto. Actualizar al cierre de cada sesión.
 
 **Última actualización:** 2026-12-30
-**Sesión de referencia:** SESSION-2026-12-30-17 (cierre F1.6 Telegram + fix UA Cloudflare BIC; HEAD 235d1f0) + SESSION-2026-12-30-15-cierre (seguridad: #108/#109/#110; security en verde)
-**Repo público:** ritmo-fuego-celestial-ai — HEAD origin/main = 235d1f0
+**Sesión de referencia:** SESSION-2026-12-30-18 (rotación y validación token Telegram; HEAD 95a1763) + SESSION-2026-12-30-17 (cierre F1.6 Telegram + fix UA Cloudflare BIC; HEAD 235d1f0)
+**Repo público:** ritmo-fuego-celestial-ai — HEAD origin/main = 95a1763
 **Repo pipeline:** ritmo-fuego-celestial-ai-pipeline — HEAD origin/main = 8fbd4f3
 **Repo staging (maestro):** ritmo-fuego-celestial-ai-staging — HEAD origin/main = 2d5f8ca
 
@@ -20,9 +20,9 @@
 
 CONTEXTO DE CONTINUIDAD — Repo: ritmo-fuego-celestial-ai
 
-Vengo de la sesión SESSION-2026-12-30-17 (cierre F1.6 Telegram + fix UA Cloudflare BIC; HEAD main = 235d1f0)
+Vengo de la sesión SESSION-2026-12-30-18 (rotación y validación token Telegram; HEAD main = 95a1763)
 Estado al cierre:
-- Repo público: HEAD = origin/main = 235d1f0
+- Repo público: HEAD = origin/main = 95a1763
 - Repo pipeline: HEAD = origin/main = 8fbd4f3
 - Repo staging (maestro): HEAD = origin/main = 2d5f8ca
 - Working tree limpio en los tres. Todo pusheado.
