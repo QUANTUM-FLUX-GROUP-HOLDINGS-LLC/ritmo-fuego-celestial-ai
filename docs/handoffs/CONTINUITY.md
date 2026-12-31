@@ -60,7 +60,7 @@ Pendientes abiertos:
 7. i18n parity hi/pt/zh: bloqueado por traductor Nivel 1 (excepción CI --allow-missing hi,pt,zh activa). Causa raíz: PR #90.
 8. ~~#10 deuda §5: gitleaks-action@v2 licencia~~ — **cerrado 2026-12-30:** nota informativa no bloqueante; decisión: mantener v2, migración descartada por ahora (ver CHANGELOG.md §Notas).
 9. Opcionales Paso 10 no aplicados: P10-F (SPANISH v1.1.2 vs otros v1.1.1) — decisión: no tocar.
-10. **F1.6 Telegram — cerrado 2026-12-30** (bot `@RitmoFuego_Healthbot`; falta **rotar el token** expuesto en capturas: BotFather revoke + actualizar `TELEGRAM_BOT_TOKEN`).
+10. **F1.6 Telegram — cerrado 2026-12-30** (bot `@RitmoFuego_Healthbot`; token rotado y validado 2026-12-30: BotFather revoke + `TELEGRAM_BOT_TOKEN` actualizado en GitHub; prueba controlada con PR #118, revertido en `711197b`).
 
 Reglas de la casa (recordatorio):
 - Micros independientes (sin web/ ni app/; sin imports cruzados).
