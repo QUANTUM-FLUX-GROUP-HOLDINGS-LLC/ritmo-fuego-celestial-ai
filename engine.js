@@ -151,7 +151,7 @@
 
     var msgs = Engine.state.messages || {};
     var alive = [], down = 0;
-    var micros = Engine.state.index.micros;
+    var micros = (Engine.state.index && Engine.state.index.micros) || [];
     for (var i = 0; i < micros.length; i++) {
       var h = Engine.state.health[micros[i].id];
       if (h && h.ok) { alive.push(micros[i]); }
