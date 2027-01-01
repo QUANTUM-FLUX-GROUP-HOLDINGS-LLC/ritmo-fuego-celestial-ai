@@ -5,9 +5,9 @@
 > contexto. Actualizar al cierre de cada sesión.
 
 **Última actualización:** 2026-12-31
-**Sesión de referencia:** SESSION-2026-12-31-04 (fix CI del pipeline: coverage global >= 80% en Node 22 + PR 4 pendiente; HEAD pipeline f90840e → acta c3e78e6; HEAD público 7d05547)
+**Sesión de referencia:** SESSION-2026-12-31-05 (diseño visual + arquitectura del backend; ADR 0012; HEAD pipeline 87cce14, público 4d3db38)
 **Repo público:** ritmo-fuego-celestial-ai — HEAD origin/main = 7d05547
-**Repo pipeline:** ritmo-fuego-celestial-ai-pipeline — HEAD origin/main = c3e78e6
+**Repo pipeline:** ritmo-fuego-celestial-ai-pipeline — HEAD origin/main = 87cce14
 **Repo staging (maestro):** ritmo-fuego-celestial-ai-staging — HEAD origin/main = 2d5f8ca
 
 > **Nota:** HEAD refleja el último commit antes del sync; el commit del sync
@@ -20,10 +20,10 @@
 
 CONTEXTO DE CONTINUIDAD — Repo: ritmo-fuego-celestial-ai
 
-Vengo de la sesión SESSION-2026-12-31-04 (fix CI del pipeline: coverage global >= 80% en Node 22 + PR 4 pendiente; HEAD main = 7d05547)
+Vengo de la sesión SESSION-2026-12-31-05 (diseño visual + arquitectura del backend; HEAD main = 4d3db38)
 Estado al cierre:
 - Repo público: HEAD = origin/main = 7d05547
-- Repo pipeline: HEAD = origin/main = c3e78e6
+- Repo pipeline: HEAD = origin/main = 87cce14
 - Repo staging (maestro): HEAD = origin/main = 2d5f8ca
 - Working tree limpio en los tres. Todo pusheado.
 - Ramas remotas: SOLO origin/main en los tres.
@@ -54,6 +54,7 @@ Resumen de lo hecho (no repetir):
   quitados (Node 22 los aplica por archivo; global >= 80%). PR #57 mergeado (f90840e);
   validate-pipeline en main en verde (run 53084381076). Acta en pipeline:
   SESSION-2026-12-31-04-pipeline.md (commit c3e78e6).
+- **Backend diseño + arquitectura (SESSION-2026-12-31-05):** B0 `brand.json` + `DESIGN-VISUAL.md` + plantilla SVG con variante cover/background + watermark + pie track_id (13/13 tests); B1 `ARCHITECTURE.md` (contratos de datos, JS↔Python, fail-closed/fail-open, resumibilidad, observabilidad) con revisión manual contra el código; B2 ADR 0012 + fila en decisions/README; B5 decisión: mantener duplicación publish-* (reevaluar con study); B6 REPO-MAP v1.0.5 + actas + sync. Commit pipeline 87cce14.
 
 Pendientes abiertos:
 1. ~~TMS (Locize)~~ — **cerrado 2026-12-28:** no usar Locize (Git + PR; ver docs/TRANSLATION.md).
