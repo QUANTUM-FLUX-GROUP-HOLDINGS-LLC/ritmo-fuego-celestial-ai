@@ -76,6 +76,7 @@ body {
   font-size: 0.85rem;
   text-decoration: none;
 }
+
 .genre-chip:hover,
 .genre-chip:focus-visible { border-color: var(--rfc-wsh-fire); color: var(--rfc-wsh-fire); }
 
@@ -110,10 +111,10 @@ body {
   text-decoration: none;
   transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
+
 .album-card:hover,
 .album-card:focus-visible {
   border-color: var(--rfc-wsh-fire);
-  border-left-color: var(--rfc-wsh-fire);
   transform: translateY(-2px);
   box-shadow: 0 6px 18px rgb(0 0 0 / 35%);
 }
@@ -174,7 +175,7 @@ body {
   z-index: 10;
 }
 
-@media (max-width: 640px) {
+@media (width <= 640px) {
   .now-playing { flex-basis: 100%; }
   #player { width: 100%; }
 }

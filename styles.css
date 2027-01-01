@@ -132,7 +132,6 @@ body {
 .micro-card:hover,
 .micro-card:focus-within {
   border-color: var(--rfc-shl-accent);
-  border-left-color: var(--rfc-shl-accent);
   transform: translateY(-2px);
   box-shadow: 0 6px 18px rgb(0 0 0 / 35%);
 }
