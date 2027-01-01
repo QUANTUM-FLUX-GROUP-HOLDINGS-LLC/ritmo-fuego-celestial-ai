@@ -12,6 +12,7 @@
   --rfc-med-border: #22303a;
   --rfc-med-radius: 16px;
   --rfc-med-on-accent: #0d1114;
+
   /* Tokens base (replicados a propósito — micros independientes, sin imports cruzados).
      El color sigue siendo propio de cada micro (--rfc-med-bg, -fg, -fire, ...). */
   --rfc-med-space-1: 0.25rem;
@@ -21,7 +22,6 @@
   --rfc-med-space-5: 1.5rem;
   --rfc-med-space-6: 2rem;
   --rfc-med-space-7: 3rem;
-
   --rfc-med-fs-1: 0.75rem;
   --rfc-med-fs-2: 0.875rem;
   --rfc-med-fs-3: 1rem;
@@ -29,14 +29,11 @@
   --rfc-med-fs-5: 1.5rem;
   --rfc-med-fs-6: 2rem;
   --rfc-med-fs-7: 2.5rem;
-
   --rfc-med-lh-tight: 1.25;
   --rfc-med-lh-normal: 1.6;
   --rfc-med-lh-loose: 1.8;
-
   --rfc-med-shadow-sm: 0 2px 6px rgb(0 0 0 / 25%);
   --rfc-med-shadow-md: 0 6px 18px rgb(0 0 0 / 35%);
-
   --rfc-med-motion-fast: 0.15s ease;
   --rfc-med-motion-normal: 0.2s ease;
 

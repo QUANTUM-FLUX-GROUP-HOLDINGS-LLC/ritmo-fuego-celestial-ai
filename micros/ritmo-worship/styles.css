@@ -12,6 +12,7 @@
   --rfc-wsh-border: #33291f;
   --rfc-wsh-radius: 12px;
   --rfc-wsh-on-accent: #14100c;
+
   /* Tokens base (replicados a propósito — micros independientes, sin imports cruzados).
      El color sigue siendo propio de cada micro (--rfc-wsh-bg, -fg, -fire, ...). */
   --rfc-wsh-space-1: 0.25rem;
@@ -21,7 +22,6 @@
   --rfc-wsh-space-5: 1.5rem;
   --rfc-wsh-space-6: 2rem;
   --rfc-wsh-space-7: 3rem;
-
   --rfc-wsh-fs-1: 0.75rem;
   --rfc-wsh-fs-2: 0.875rem;
   --rfc-wsh-fs-3: 1rem;
@@ -29,14 +29,11 @@
   --rfc-wsh-fs-5: 1.5rem;
   --rfc-wsh-fs-6: 2rem;
   --rfc-wsh-fs-7: 2.5rem;
-
   --rfc-wsh-lh-tight: 1.25;
   --rfc-wsh-lh-normal: 1.6;
   --rfc-wsh-lh-loose: 1.8;
-
   --rfc-wsh-shadow-sm: 0 2px 6px rgb(0 0 0 / 25%);
   --rfc-wsh-shadow-md: 0 6px 18px rgb(0 0 0 / 35%);
-
   --rfc-wsh-motion-fast: 0.15s ease;
   --rfc-wsh-motion-normal: 0.2s ease;
 
