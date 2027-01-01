@@ -12,6 +12,34 @@
   --rfc-stu-border: #2a3040;
   --rfc-stu-radius: 10px;
   --rfc-stu-on-accent: #101218;
+  /* Tokens base (replicados a propósito — micros independientes, sin imports cruzados).
+     El color sigue siendo propio de cada micro (--rfc-stu-bg, -fg, -fire, ...). */
+  --rfc-stu-space-1: 0.25rem;
+  --rfc-stu-space-2: 0.5rem;
+  --rfc-stu-space-3: 0.75rem;
+  --rfc-stu-space-4: 1rem;
+  --rfc-stu-space-5: 1.5rem;
+  --rfc-stu-space-6: 2rem;
+  --rfc-stu-space-7: 3rem;
+
+  --rfc-stu-fs-1: 0.75rem;
+  --rfc-stu-fs-2: 0.875rem;
+  --rfc-stu-fs-3: 1rem;
+  --rfc-stu-fs-4: 1.25rem;
+  --rfc-stu-fs-5: 1.5rem;
+  --rfc-stu-fs-6: 2rem;
+  --rfc-stu-fs-7: 2.5rem;
+
+  --rfc-stu-lh-tight: 1.25;
+  --rfc-stu-lh-normal: 1.6;
+  --rfc-stu-lh-loose: 1.8;
+
+  --rfc-stu-shadow-sm: 0 2px 6px rgb(0 0 0 / 25%);
+  --rfc-stu-shadow-md: 0 6px 18px rgb(0 0 0 / 35%);
+
+  --rfc-stu-motion-fast: 0.15s ease;
+  --rfc-stu-motion-normal: 0.2s ease;
+
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
