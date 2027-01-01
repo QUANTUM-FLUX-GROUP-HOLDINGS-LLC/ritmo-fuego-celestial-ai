@@ -8,9 +8,9 @@
 - `CONTINUITY.md` — contexto de continuidad entre chats/sesiones (mini-prompt + reglas + pendientes; actualizar al cierre)
 
 ### Sesiones (más reciente primero)
+- `SESSION-2026-12-31-03.md` — (sin título)
+- `SESSION-2026-12-31-02.md` — corrección de CONTINUITY + regla de sync robusto
 - `SESSION-2026-12-31-01.md` — verificación de bloqueos + higiene documental (INDEX)
-- `SESSION-2026-12-31-02.md` — corrección CONTINUITY + regla sync robusto (HEAD `197da95`)
-- [SESSION-2026-12-31-03.md](SESSION-2026-12-31-03.md) — Verificación de los 5 pendientes abiertos (todos siguen bloqueados); cierre documental.
 - `SESSION-2026-12-30-18.md` — rotación y validación del token Telegram (F1.6)
 - `SESSION-2026-12-30-17.md` — cierre F1.6 Telegram + fix UA Cloudflare BIC
 
