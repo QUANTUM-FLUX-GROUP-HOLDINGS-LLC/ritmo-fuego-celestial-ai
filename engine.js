@@ -154,7 +154,7 @@
     var micros = (Engine.state.index && Engine.state.index.micros) || [];
     for (var i = 0; i < micros.length; i++) {
       var h = Engine.state.health[micros[i].id];
-      if (h && h.ok) { alive.push(micros[i]); }
+      if (h && h.ok) { alive.push({ micro: micros[i], status: (h.status || 'ok') }); }
       else { down++; }
     }
 
@@ -205,14 +205,23 @@
     return micro.path;
   };
 
-  Engine._renderMicroCard = function (micro) {
+  Engine._renderMicroCard = function (entry) {
+    var micro = entry.micro;
     var li = document.createElement('li');
     li.className = 'micro-card';
+    li.setAttribute('data-status', entry.status || 'ok');
     var a = document.createElement('a');
     a.href = Engine._microHref(micro);
     var name = document.createElement('span');
     name.className = 'micro-name';
     name.textContent = Engine._microLabel(micro.id);
+    if (entry.status === 'degraded') {
+      var st = document.createElement('span');
+      st.className = 'micro-status';
+      var msgs = Engine.state.messages || {};
+      st.textContent = ' · ' + ((msgs.shell && msgs.shell.degraded) || 'degraded');
+      name.appendChild(st);
+    }
     var arrow = document.createElement('span');
     arrow.className = 'arrow';
     arrow.textContent = '→';

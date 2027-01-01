@@ -3,7 +3,8 @@
   "shell": {
     "title": "Ritmo Fuego Celestial AI",
     "tagline": "Contenido cristiano 100% generado por IA, en 30 idiomas",
-    "badge_ai": "Contenido 100% IA"
+    "badge_ai": "Contenido 100% IA",
+    "degraded": "degradado"
   },
   "error": {
     "load_failed": "No pudimos cargar la lista de micros. Reintentando…",
