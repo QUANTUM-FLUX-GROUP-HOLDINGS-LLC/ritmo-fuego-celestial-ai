@@ -6,8 +6,8 @@
 
 **Última actualización:** 2026-12-31
 **Sesión de referencia:** SESSION-2026-12-31-03 (verificación de los 5 pendientes abiertos — todos siguen bloqueados; HEAD al cierre de esa sesión: 4f86161, sync posterior en b41bf38)
-**Repo público:** ritmo-fuego-celestial-ai — HEAD origin/main = 661fc74
-**Repo pipeline:** ritmo-fuego-celestial-ai-pipeline — HEAD origin/main = fb090f2
+**Repo público:** ritmo-fuego-celestial-ai — HEAD origin/main = a1f83e9
+**Repo pipeline:** ritmo-fuego-celestial-ai-pipeline — HEAD origin/main = f90840e
 **Repo staging (maestro):** ritmo-fuego-celestial-ai-staging — HEAD origin/main = 2d5f8ca
 
 > **Nota:** HEAD refleja el último commit antes del sync; el commit del sync
@@ -20,10 +20,10 @@
 
 CONTEXTO DE CONTINUIDAD — Repo: ritmo-fuego-celestial-ai
 
-Vengo de la sesión SESSION-2026-12-31-01 (higiene documental INDEX + REPO-MAP 1.17.0; HEAD main = 661fc74)
+Vengo de la sesión SESSION-2026-12-31-01 (higiene documental INDEX + REPO-MAP 1.17.0; HEAD main = a1f83e9)
 Estado al cierre:
-- Repo público: HEAD = origin/main = 661fc74
-- Repo pipeline: HEAD = origin/main = fb090f2
+- Repo público: HEAD = origin/main = a1f83e9
+- Repo pipeline: HEAD = origin/main = f90840e
 - Repo staging (maestro): HEAD = origin/main = 2d5f8ca
 - Working tree limpio en los tres. Todo pusheado.
 - Ramas remotas: SOLO origin/main en los tres.
