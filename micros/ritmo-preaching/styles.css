@@ -104,6 +104,9 @@ body {
 }
 .genre-chip:hover { border-color: var(--rfc-pre-fire); color: var(--rfc-pre-fire); }
 
+.genre-chip[aria-current="page"] { border-color: var(--rfc-pre-fire); color: var(--rfc-pre-fire); }
+
+
 .worship-main {
   flex: 1;
   width: 100%;
