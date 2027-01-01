@@ -14,6 +14,7 @@
   --rfc-shl-border: #262a31;
   --rfc-shl-radius: 12px;
   --rfc-shl-on-accent: #14100c;
+  --rfc-shl-warn: #d9a441;
 
   /* Tokens base (replicados a propósito — micros independientes, sin imports cruzados).
      El color sigue siendo propio de cada micro (--rfc-shl-bg, -fg, -fire, ...). */
@@ -175,6 +176,18 @@ body {
 
 .arrow { color: var(--rfc-shl-accent); transition: transform 0.2s ease; }
 .micro-card:hover .arrow { transform: translateX(3px); }
+
+/* Estado degradado: el micro responde pero con health.status=degraded.
+   Se diferencia de ok con borde ámbar + etiqueta. */
+.micro-card[data-status="degraded"] {
+  border-left-color: var(--rfc-shl-warn);
+}
+
+.micro-status {
+  color: var(--rfc-shl-warn);
+  font-size: var(--rfc-shl-fs-2);
+  font-weight: 400;
+}
 
 /* ── Degradación elegante (§5.2) ── */
 .maintenance, .load-failed {
