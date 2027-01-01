@@ -5,9 +5,9 @@
 > contexto. Actualizar al cierre de cada sesión.
 
 **Última actualización:** 2026-12-31
-**Sesión de referencia:** SESSION-2026-12-31-03 (verificación de los 5 pendientes abiertos — todos siguen bloqueados; HEAD al cierre de esa sesión: 4f86161, sync posterior en b41bf38)
-**Repo público:** ritmo-fuego-celestial-ai — HEAD origin/main = a1f83e9
-**Repo pipeline:** ritmo-fuego-celestial-ai-pipeline — HEAD origin/main = f90840e
+**Sesión de referencia:** SESSION-2026-12-31-04 (fix CI del pipeline: coverage global >= 80% en Node 22 + PR 4 pendiente; HEAD pipeline f90840e → acta c3e78e6; HEAD público 7d05547)
+**Repo público:** ritmo-fuego-celestial-ai — HEAD origin/main = 7d05547
+**Repo pipeline:** ritmo-fuego-celestial-ai-pipeline — HEAD origin/main = c3e78e6
 **Repo staging (maestro):** ritmo-fuego-celestial-ai-staging — HEAD origin/main = 2d5f8ca
 
 > **Nota:** HEAD refleja el último commit antes del sync; el commit del sync
@@ -20,10 +20,10 @@
 
 CONTEXTO DE CONTINUIDAD — Repo: ritmo-fuego-celestial-ai
 
-Vengo de la sesión SESSION-2026-12-31-01 (higiene documental INDEX + REPO-MAP 1.17.0; HEAD main = a1f83e9)
+Vengo de la sesión SESSION-2026-12-31-04 (fix CI del pipeline: coverage global >= 80% en Node 22 + PR 4 pendiente; HEAD main = 7d05547)
 Estado al cierre:
-- Repo público: HEAD = origin/main = a1f83e9
-- Repo pipeline: HEAD = origin/main = f90840e
+- Repo público: HEAD = origin/main = 7d05547
+- Repo pipeline: HEAD = origin/main = c3e78e6
 - Repo staging (maestro): HEAD = origin/main = 2d5f8ca
 - Working tree limpio en los tres. Todo pusheado.
 - Ramas remotas: SOLO origin/main en los tres.
@@ -49,6 +49,11 @@ Resumen de lo hecho (no repetir):
 - F4.5/F4.6 (2026-12-27): i18n-staging (5 idiomas draft), workflows de sync
   (sync-to-master.yml, sync-to-public.yml), convención usernames rfc-ai-<rol>-<idioma>,
   shared/i18n-global/ (5 idiomas).
+- **Fix CI pipeline (SESSION-2026-12-31-04):** parser Python con limpieza ANSI (re.sub)
+  + split("|") en lugar de awk; NO_COLOR=1 en step de tests; thresholds por archivo
+  quitados (Node 22 los aplica por archivo; global >= 80%). PR #57 mergeado (f90840e);
+  validate-pipeline en main en verde (run 53084381076). Acta en pipeline:
+  SESSION-2026-12-31-04-pipeline.md (commit c3e78e6).
 
 Pendientes abiertos:
 1. ~~TMS (Locize)~~ — **cerrado 2026-12-28:** no usar Locize (Git + PR; ver docs/TRANSLATION.md).
