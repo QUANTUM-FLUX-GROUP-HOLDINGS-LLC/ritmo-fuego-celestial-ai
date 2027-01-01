@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ritmofuegocelestialai.com/docs/schemas/index.schema.json",
+  "title": "index.json — registro de micros del shell",
+  "type": "object",
+  "required": [
+    "version",
+    "micros"
+  ],
+  "properties": {
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "generated": {
+      "type": "string",
+      "format": "date"
+    },
+    "micros": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "path",
+          "health_url",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^ritmo-[a-z]+$"
+          },
+          "path": {
+            "type": "string",
+            "pattern": "^micros/ritmo-[a-z]+/$"
+          },
+          "health_url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://content\\.ritmofuegocelestialai\\.com/"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "inactive"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "note": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}
