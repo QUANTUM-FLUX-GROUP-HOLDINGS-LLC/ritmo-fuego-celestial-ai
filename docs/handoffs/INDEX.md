@@ -8,6 +8,7 @@
 - `CONTINUITY.md` — contexto de continuidad entre chats/sesiones (mini-prompt + reglas + pendientes; actualizar al cierre)
 
 ### Sesiones (más reciente primero)
+- `SESSION-2026-12-31-04.md` — Fix CI del pipeline (coverage por archivo en Node 22) + PR 4 pendiente
 - `SESSION-2026-12-31-03.md` — Verificación de los 5 pendientes abiertos (todos siguen bloqueados)
 - `SESSION-2026-12-31-02.md` — corrección de CONTINUITY + regla de sync robusto
 - `SESSION-2026-12-31-01.md` — verificación de bloqueos + higiene documental (INDEX)
