@@ -1,0 +1,27 @@
+# Valida index.json y micros/*/health.json contra docs/schemas/*.schema.json.
+# Complementa ci-global.yml (que solo valida sintaxis JSON); este valida semántica.
+# Patrón: validate-timeline.yml (un workflow por validación).
+name: validate-schemas
+
+on:
+  pull_request:
+    paths:
+      - 'docs/schemas/**'
+      - 'docs/scripts/validate_schemas.py'
+      - 'docs/scripts/test_validate_schemas.py'
+      - 'index.json'
+      - 'micros/*/health.json'
+      - '.github/workflows/validate-schemas.yml'
+
+jobs:
+  schemas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: Instalar jsonschema
+        run: python3 -m pip install --quiet jsonschema
+      - name: Batería de tests de contrato (unittest)
+        run: python3 docs/scripts/test_validate_schemas.py
+      - name: Validación de los JSON reales contra sus esquemas
+        run: python3 docs/scripts/validate_schemas.py
