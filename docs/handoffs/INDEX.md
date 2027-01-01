@@ -8,7 +8,7 @@
 - `CONTINUITY.md` — contexto de continuidad entre chats/sesiones (mini-prompt + reglas + pendientes; actualizar al cierre)
 
 ### Sesiones (más reciente primero)
-- `SESSION-2026-12-31-03.md` — (sin título)
+- `SESSION-2026-12-31-03.md` — Verificación de los 5 pendientes abiertos (todos siguen bloqueados)
 - `SESSION-2026-12-31-02.md` — corrección de CONTINUITY + regla de sync robusto
 - `SESSION-2026-12-31-01.md` — verificación de bloqueos + higiene documental (INDEX)
 - `SESSION-2026-12-30-18.md` — rotación y validación del token Telegram (F1.6)
