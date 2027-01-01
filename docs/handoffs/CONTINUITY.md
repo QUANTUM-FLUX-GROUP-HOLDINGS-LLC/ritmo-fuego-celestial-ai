@@ -5,7 +5,7 @@
 > contexto. Actualizar al cierre de cada sesión.
 
 **Última actualización:** 2026-12-31
-**Sesión de referencia:** SESSION-2026-12-31-01 (higiene documental INDEX + REPO-MAP 1.17.0; HEAD al cierre de esa sesión: ba8ddd1)
+**Sesión de referencia:** SESSION-2026-12-31-03 (verificación de los 5 pendientes abiertos — todos siguen bloqueados; HEAD al cierre de esa sesión: 4f86161, sync posterior en b41bf38)
 **Repo público:** ritmo-fuego-celestial-ai — HEAD origin/main = 661fc74
 **Repo pipeline:** ritmo-fuego-celestial-ai-pipeline — HEAD origin/main = 8fbd4f3
 **Repo staging (maestro):** ritmo-fuego-celestial-ai-staging — HEAD origin/main = 2d5f8ca
