@@ -169,14 +169,14 @@ Construir el pipeline de generación para los 3 tipos de contenido (worship, pre
 - [x] `generate.js` (orquestador; fail-closed). — **S2026-12-29:** existe (`pipeline/preaching/generate.js`).
 - [x] `generate-audio.js` (TTS tono docente → WAV → **watermark** → MP3). — **S2026-12-29:** existe.
 - [x] `generate-transcript.js` (transcripción + capítulos). — **S2026-12-29:** existe.
-- [ ] `generate-image.js` (portadas + fondos).
+- [x] `generate-image.js` (portadas + fondos). — **S2026-12-31:** implementado en `pipeline/worship/generate-image.js` (compartido, paleta por `spec.micro`; preaching/meditation ya lo invocan desde sus orquestadores). Tests de paleta añadidos en el repo pipeline.
 - [x] `publish-preaching.yml` (timeout 90 min; benchmark 40 min en §2.0). — **S2026-12-29:** existe.
 
 #### 2.3 Pipeline de Meditation (`pipeline/meditation/`)
 - [x] `generate.js` (orquestador; fail-closed). — **S2026-12-29:** existe (`pipeline/meditation/generate.js`).
 - [x] `generate-audio.js` (TTS susurro + silencios + fade → WAV → **watermark** → MP3). — **S2026-12-29:** existe.
 - [x] `generate-timeline.js` (timeline de instrucciones; valida contra `timeline.schema.json`). — **S2026-12-29:** existe.
-- [ ] `generate-image.js` (fondos + portadas).
+- [x] `generate-image.js` (fondos + portadas). — **S2026-12-31:** mismo generador compartido que preaching (paleta meditation); invocado desde `meditation/generate.js`.
 - [x] `publish-meditation.yml` (timeout 30 min, resumible). — **S2026-12-29:** existe.
 
 #### 2.4 Lógica Compartida (`pipeline/shared/`)
