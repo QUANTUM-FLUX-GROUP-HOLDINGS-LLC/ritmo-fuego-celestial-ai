@@ -9,6 +9,7 @@
 
 ### Sesiones (más reciente primero)
 - `SESSION-2026-12-31-01.md` — verificación de bloqueos + higiene documental (INDEX)
+- `SESSION-2026-12-31-02.md` — corrección CONTINUITY + regla sync robusto (HEAD `197da95`)
 - `SESSION-2026-12-30-18.md` — rotación y validación del token Telegram (F1.6)
 - `SESSION-2026-12-30-17.md` — cierre F1.6 Telegram + fix UA Cloudflare BIC
 
