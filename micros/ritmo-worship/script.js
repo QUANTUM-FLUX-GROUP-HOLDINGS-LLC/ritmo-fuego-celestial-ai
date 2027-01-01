@@ -71,7 +71,30 @@
     });
   };
 
+  // Marca el chip activo del nav (aria-current + clase active) según la ruta actual.
+  // Compara con endsWith: chip.href es relativo en el stub de tests y absoluto en el navegador.
+  App.markActiveNav = function (route) {
+    var nav = document.getElementById('genre-nav');
+    if (!nav) { return; }
+    var activeHref = null;
+    if (route && route.name === 'genre' && route.genre) {
+      activeHref = '#/genre/' + encodeURIComponent(route.genre);
+    }
+    var chips = nav.children || [];
+    for (var i = 0; i < chips.length; i++) {
+      var chip = chips[i];
+      if (activeHref && typeof chip.href === 'string' && chip.href.endsWith(activeHref)) {
+        chip.setAttribute('aria-current', 'page');
+        chip.className = 'genre-chip active';
+      } else {
+        chip.setAttribute('aria-current', 'false');
+        chip.className = 'genre-chip';
+      }
+    }
+  };
+
   App.route = function (route) {
+    App.markActiveNav(route);
     var engine = window.RFCWorshipEngine;
     var cat = engine.state.catalog;
     var root = document.getElementById('view');
