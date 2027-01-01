@@ -60,11 +60,9 @@ body {
 .genre-nav {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0.5rem;
-
-  /* S113: se reserva una fila de chips (alto real: padding + chip + borde) para que
-     la nav no crezca al llenarse tras el boot y empuje <main> (CLS 0.58 → ~0). */
-  min-height: calc(0.9rem * 2 + 0.25rem * 2 + 0.85rem * 1.6 + 2px + 1px);
+  min-height: 3.2rem;
   padding: 0.9rem clamp(1rem, 4vw, 3rem);
   border-bottom: 1px solid var(--rfc-wsh-border);
 }
@@ -72,12 +70,15 @@ body {
 .genre-chip {
   padding: 0.25rem 0.85rem;
   border: 1px solid var(--rfc-wsh-border);
+  background: var(--rfc-wsh-bg-elev);
   border-radius: 999px;
   color: var(--rfc-wsh-fg-muted);
   font-size: 0.85rem;
   text-decoration: none;
 }
-.genre-chip:hover { border-color: var(--rfc-wsh-fire); color: var(--rfc-wsh-fire); }
+
+.genre-chip:hover,
+.genre-chip:focus-visible { border-color: var(--rfc-wsh-fire); color: var(--rfc-wsh-fire); }
 
 .worship-main {
   flex: 1;
@@ -101,14 +102,22 @@ body {
   flex-direction: column;
   gap: 0.3rem;
   padding: 1.2rem;
+  padding-left: calc(1.2rem - 3px);
   background: var(--rfc-wsh-bg-elev);
   border: 1px solid var(--rfc-wsh-border);
+  border-left: 3px solid var(--rfc-wsh-fire-deep);
   border-radius: var(--rfc-wsh-radius);
   color: inherit;
   text-decoration: none;
-  transition: border-color 0.2s ease, transform 0.2s ease;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
-.album-card:hover { border-color: var(--rfc-wsh-fire); transform: translateY(-2px); }
+
+.album-card:hover,
+.album-card:focus-visible {
+  border-color: var(--rfc-wsh-fire);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 35%);
+}
 
 .album-title { font-weight: 700; }
 .album-meta { color: var(--rfc-wsh-fg-muted); font-size: 0.85rem; }
@@ -130,17 +139,20 @@ body {
   flex-wrap: wrap;
   gap: 0.4rem;
   padding: 0.8rem 1rem;
+  padding-left: calc(1rem - 3px);
   background: var(--rfc-wsh-bg-elev);
   border: 1px solid var(--rfc-wsh-border);
+  border-left: 3px solid var(--rfc-wsh-border);
   border-radius: var(--rfc-wsh-radius);
 }
+.track-item:hover { border-left-color: var(--rfc-wsh-fire-deep); }
 
 .play-btn {
   padding: 0.4rem 1rem;
   background: var(--rfc-wsh-fire);
   color: var(--rfc-wsh-on-accent);
   border: none;
-  border-radius: var(--rfc-wsh-radius);
+  border-radius: 999px;
   font-weight: 700;
   cursor: pointer;
 }
@@ -155,11 +167,17 @@ body {
   right: 0;
   display: flex;
   align-items: center;
-  gap: 1rem;
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
   padding: 0.8rem clamp(1rem, 4vw, 3rem);
-  background: var(--rfc-wsh-bg-elev);
+  background: rgb(27 23 21 / 92%);
   border-top: 1px solid var(--rfc-wsh-border);
   z-index: 10;
+}
+
+@media (width <= 640px) {
+  .now-playing { flex-basis: 100%; }
+  #player { width: 100%; }
 }
 
 .now-playing {
@@ -222,3 +240,10 @@ select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
   padding: 0 0.35rem;
 }
 .fav-btn.active { color: var(--rfc-wsh-fire); }
+
+/* Jerarquía de sección (rediseño 2026-12-31) */
+.worship-main h2 {
+  font-size: 1.25rem;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.25rem;
+}
