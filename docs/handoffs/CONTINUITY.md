@@ -5,8 +5,8 @@
 > contexto. Actualizar al cierre de cada sesión.
 
 **Última actualización:** 2026-12-31
-**Sesión de referencia:** SESSION-2026-12-31-05 (diseño visual + arquitectura del backend; ADR 0012; HEAD pipeline 87cce14, público 4d3db38)
-**Repo público:** ritmo-fuego-celestial-ai — HEAD origin/main = 7d05547
+**Sesión de referencia:** SESSION-2026-12-31-05 (diseño visual + arquitectura del backend; ADR 0012; HEAD pipeline c8ef9a3, público 4d3db38)
+**Repo público:** ritmo-fuego-celestial-ai — HEAD origin/main = b6b5653
 **Repo pipeline:** ritmo-fuego-celestial-ai-pipeline — HEAD origin/main = c8ef9a3
 **Repo staging (maestro):** ritmo-fuego-celestial-ai-staging — HEAD origin/main = 2d5f8ca
 
@@ -20,9 +20,9 @@
 
 CONTEXTO DE CONTINUIDAD — Repo: ritmo-fuego-celestial-ai
 
-Vengo de la sesión SESSION-2026-12-31-05 (diseño visual + arquitectura del backend; HEAD main = 4d3db38)
+Vengo de la sesión SESSION-2026-12-31-05 (diseño visual + arquitectura del backend; HEAD main = b6b5653)
 Estado al cierre:
-- Repo público: HEAD = origin/main = 7d05547
+- Repo público: HEAD = origin/main = b6b5653
 - Repo pipeline: HEAD = origin/main = c8ef9a3
 - Repo staging (maestro): HEAD = origin/main = 2d5f8ca
 - Working tree limpio en los tres. Todo pusheado.
