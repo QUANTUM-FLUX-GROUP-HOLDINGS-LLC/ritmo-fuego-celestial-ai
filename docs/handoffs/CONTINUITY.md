@@ -5,8 +5,8 @@
 > contexto. Actualizar al cierre de cada sesión.
 
 **Última actualización:** 2026-12-31
-**Sesión de referencia:** SESSION-2026-12-30-18 (rotación y validación token Telegram; HEAD 95a1763) + SESSION-2026-12-30-17 (cierre F1.6 Telegram + fix UA Cloudflare BIC; HEAD 235d1f0)
-**Repo público:** ritmo-fuego-celestial-ai — HEAD origin/main = 8e5c40d
+**Sesión de referencia:** SESSION-2026-12-31-01 (higiene documental INDEX + REPO-MAP 1.17.0; HEAD ba8ddd1)
+**Repo público:** ritmo-fuego-celestial-ai — HEAD origin/main = ba8ddd1
 **Repo pipeline:** ritmo-fuego-celestial-ai-pipeline — HEAD origin/main = 8fbd4f3
 **Repo staging (maestro):** ritmo-fuego-celestial-ai-staging — HEAD origin/main = 2d5f8ca
 
@@ -20,9 +20,9 @@
 
 CONTEXTO DE CONTINUIDAD — Repo: ritmo-fuego-celestial-ai
 
-Vengo de la sesión SESSION-2026-12-31-01 (higiene documental INDEX + REPO-MAP 1.17.0; HEAD main = 8e5c40d)
+Vengo de la sesión SESSION-2026-12-31-01 (higiene documental INDEX + REPO-MAP 1.17.0; HEAD main = ba8ddd1)
 Estado al cierre:
-- Repo público: HEAD = origin/main = 8e5c40d
+- Repo público: HEAD = origin/main = ba8ddd1
 - Repo pipeline: HEAD = origin/main = 8fbd4f3
 - Repo staging (maestro): HEAD = origin/main = 2d5f8ca
 - Working tree limpio en los tres. Todo pusheado.
@@ -74,6 +74,7 @@ Reglas de la casa (recordatorio):
 - **Excepción documentada (2026-12-24):** el sync de CONTINUITY.md (solo líneas de HEAD
   y fecha) puede ir por push directo a main con bypass admin si el PR añade latencia sin
   valor. Cualquier otro cambio va por PR. Si se usa el bypass, anotarlo en el acta.
+- **Sync de CONTINUITY (fix robusto):** calcular el hash dentro del propio Python con `subprocess.check_output(["git","log","-1","--format=%h","origin/main"])`; NO usar `export`/`os.environ` (falló 2026-12-31, dejó literal `<NUEVO_HASH>` en CONTINUITY).
 - **Autorreferencia imposible:** el commit del sync no puede incluir su propio hash;
   CONTINUITY queda 1+ commit detrás del HEAD real. No es bug.
 - **Verificación de coherencia:** anclar a "Repo público:" / "Repo pipeline:" (regex laxo
@@ -118,7 +119,7 @@ Mi petición para esta sesión: [ESCRIBE AQUÍ QUÉ QUIERES HACER]
 - pwd → debe terminar en ritmo-fuego-celestial-ai
 - git remote -v → confirmar repo público
 - git status → limpio, al día con origin/main
-- git log -1 --oneline origin/main → 235d1f0 (o HEAD real)
+- git log -1 --oneline origin/main → ba8ddd1 (o HEAD real)
 - ls docs/handoffs/ → INDEX.md, README.md, SESSION-TEMPLATE.md, CONTINUITY.md, archive/
 
 ---
